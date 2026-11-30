@@ -1,0 +1,11 @@
+"column_name","extract_date","n_before_1900","n_1900_1989","n_1990_extract","n_future","n_missing"
+"birth_date","2026-09-27",238,3387119,89951834,12927,123
+"first_use_date","2026-09-27",122,3041739,90297362,12895,123
+"firstUsedDate_DVSA","2026-09-27",109,1808264,75027019,1,16516848
+"registrationDate_DVSA","2026-09-27",173,3328442,89941782,12935,68909
+"manufactureDate_DVSA","2026-09-27",224,3094168,89761850,12941,483058
+"monthOfFirstRegistration_DVLA","2026-09-27",19,2737101,69111292,0,21503829
+"monthOfFirstDvlaRegistration_DVLA","2026-09-27",0,460,931698,0,92420083
+"first_test_date_DVSA","2026-09-27",16,16,78131748,0,15220461
+"final_test_date_DVSA","2026-09-27",0,0,78131780,0,15220461
+"lastMotTestDate_DVSA","2026-09-27",0,144,80263432,7222733,5865932

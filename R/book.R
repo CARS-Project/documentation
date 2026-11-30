@@ -461,9 +461,208 @@ values_plot <- function(col) {
   }
 }
 
+# ---- Date patterns ---------------------------------------------------------
+# Charts of the date columns on the dates page, from the summaries made by
+# scripts/run-dates.R: agreement with a related date, the commonest single
+# days (possible placeholders), and the spread over the week, month and year.
+
+# Each date column is compared with a partner that it should equal or follow.
+# expect: "same", "after" (col >= partner) or "before" (col <= partner).
+# month: compare at month level, as one side is recorded to the month only.
+date_partners <- data.frame(
+  column_name = c("birth_date", "first_use_date", "firstUsedDate_DVSA",
+                  "registrationDate_DVSA", "manufactureDate_DVSA",
+                  "monthOfFirstRegistration_DVLA",
+                  "monthOfFirstDvlaRegistration_DVLA",
+                  "first_test_date_DVSA", "final_test_date_DVSA",
+                  "lastMotTestDate_DVSA"),
+  partner = c("first_use_date", "registrationDate_DVSA",
+              "registrationDate_DVSA", "manufactureDate_DVSA",
+              "firstUsedDate_DVSA", "firstUsedDate_DVSA",
+              "monthOfFirstRegistration_DVLA", "first_use_date",
+              "first_test_date_DVSA", "final_test_date_DVSA"),
+  expect = c("before", "same", "same", "after", "before", "same", "after",
+             "after", "after", "same"),
+  month = c(FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE,
+            FALSE),
+  stringsAsFactors = FALSE
+)
+
+# Signed bins of the difference column - partner, in days
+date_bins <- c("> 5 years earlier", "1-5 years earlier",
+               "1 month-1 year earlier", "1 day-1 month earlier", "Same day",
+               "1 day-1 month later", "1 month-1 year later",
+               "1-5 years later", "> 5 years later")
+
+# Dates often used as placeholders
+date_placeholders <- as.Date(c("1900-01-01", "1970-01-01", "2000-01-01",
+                               "1899-12-30", "1901-01-01", "9999-12-31"))
+
+read_dates <- function(name) {
+  p <- file.path("data", "dates", paste0(name, ".csv"))
+  if (!file.exists(p)) {
+    stop("Dates table missing: ", p, ". Run scripts/run-dates.R")
+  }
+  utils::read.csv(p, stringsAsFactors = FALSE, check.names = FALSE,
+                  na.strings = "")
+}
+
+date_panel_theme <- function() {
+  theme_cars(base_size = 9) +
+    theme(plot.title = element_text(size = 9.5),
+          plot.subtitle = element_text(size = 8, colour = ink_muted),
+          panel.grid.major.y = element_blank(),
+          legend.position = "none")
+}
+
+date_diff_panel <- function(col) {
+  pt <- date_partners[date_partners$column_name == col, ]
+  d <- read_dates("date_diffs")
+  d <- d[d$column_name == col, ]
+  both <- d[d$bin %in% date_bins, ]
+  n_both <- sum(both$n_vehicles)
+  n_missing <- sum(d$n_vehicles[d$bin == "Partner missing"])
+  n_col <- n_both + n_missing
+  same <- if (pt$month) "Same month" else "Same day"
+  labs_bins <- sub("Same day", same, date_bins)
+  if (pt$month) labs_bins <- sub("1 day-1 month", "1 month", labs_bins)
+  s <- data.frame(bin = date_bins, label = labs_bins)
+  s$n <- both$n_vehicles[match(s$bin, both$bin)]
+  s$n[is.na(s$n)] <- 0
+  s$share <- s$n / max(n_both, 1)
+  i <- seq_along(date_bins)
+  s$fill <- ifelse(s$bin == "Same day", "same",
+            ifelse((pt$expect == "after" & i < 5) |
+                     (pt$expect == "before" & i > 5), "wrong", "other"))
+  s$label <- factor(s$label, rev(labs_bins))
+  s$text <- ifelse(s$share >= 0.0005, fmt_pct(s$share, 1),
+                   ifelse(s$n > 0, "<0.1%", ""))
+  rule <- switch(pt$expect, same = "expected to match",
+                 after = "expected on or after",
+                 before = "expected on or before")
+  ggplot(s, aes(share, label, fill = fill)) +
+    geom_col(width = 0.75) +
+    geom_text(aes(label = text), hjust = -0.1, size = 2.6, colour = ink_muted) +
+    scale_fill_manual(values = c(same = cars_cols[1], wrong = cars_cols[2],
+                                 other = cars_seq[2])) +
+    scale_x_continuous(labels = scales::label_percent(),
+                       expand = expansion(mult = c(0, 0.25))) +
+    labs(x = NULL, y = NULL,
+         title = sprintf("Compared with %s", pt$partner),
+         subtitle = sprintf("%s; orange is out of order. Partner missing for %s.",
+                            paste0(toupper(substr(rule, 1, 1)),
+                                   substring(rule, 2)),
+                            fmt_pct(n_missing / max(n_col, 1), 1))) +
+    date_panel_theme()
+}
+
+# The n_top days with the highest ratio, plus any placeholder date present
+date_spike_panel <- function(col, n_top = 6) {
+  sp <- read_dates("date_spikes")
+  sp <- sp[sp$column_name == col, ]
+  sp$date <- as.Date(sp$date)
+  sp <- sp[order(-sp$ratio), ]
+  sp <- sp[seq_len(nrow(sp)) <= n_top | sp$date %in% date_placeholders, ]
+  # A month-only column puts a whole month on one day: compare with a month
+  month <- date_month_only(col)
+  if (month) sp$ratio <- sp$ratio / (365.25 / 12)
+  rg <- read_dates("date_range")
+  rg <- rg[rg$column_name == col, ]
+  sp$fill <- ifelse(sp$date %in% date_placeholders, "placeholder",
+             ifelse(format(sp$date, "%m-%d") %in% c("01-01", "12-31"),
+                    "jan1", "other"))
+  sp$label <- factor(format(sp$date), rev(format(sp$date)))
+  sp$text <- sprintf("%s (%s)", fmt_n(sp$n_vehicles),
+                     formatC(sp$ratio, format = "f", digits = 0, big.mark = ","))
+  ggplot(sp, aes(ratio, label, fill = fill)) +
+    geom_col(width = 0.75) +
+    geom_text(aes(label = text), hjust = -0.05, size = 2.4, colour = ink_muted) +
+    scale_fill_manual(values = c(placeholder = cars_cols[2],
+                                 jan1 = cars_cols[4], other = cars_seq[3])) +
+    scale_x_continuous(trans = "log10", breaks = 10^(0:3),
+                       labels = scales::label_number(suffix = "x"),
+                       expand = expansion(mult = c(0, 0.6))) +
+    labs(x = sprintf("Times an average %s in that year",
+                     if (month) "month" else "day"), y = NULL,
+         title = "Most over-represented days",
+         subtitle = sprintf("Vehicles (ratio). Before 1900: %s; after %s: %s.",
+                            fmt_n(rg$n_before_1900), rg$extract_date,
+                            fmt_n(rg$n_future))) +
+    date_panel_theme()
+}
+
+date_calendar_panel <- function(col, unit) {
+  cal <- read_dates("date_calendar")
+  cal <- cal[cal$column_name == col & cal$unit == unit, ]
+  keys <- switch(unit, weekday = 0:6, mday = 1:31, month = 1:12)
+  s <- data.frame(key = keys)
+  s$n <- cal$n_vehicles[match(s$key, cal$key)]
+  s$n[is.na(s$n)] <- 0
+  s$share <- s$n / sum(s$n)
+  # Even spread; for day of month, days 29-31 occur in fewer months
+  s$expected <- switch(unit,
+    weekday = rep(1 / 7, 7),
+    mday = c(rep(12, 28), 11.25, 11, 7) / 365.25,
+    month = c(31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31) / 365.25)
+  lab <- switch(unit,
+    weekday = c("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"),
+    mday = ifelse(keys %in% c(1, 10, 20, 31), keys, ""),
+    month = substr(month.abb, 1, 1))
+  title <- switch(unit, weekday = "Day of week", mday = "Day of month",
+                  month = "Month")
+  ggplot(s, aes(factor(key), share)) +
+    geom_col(fill = cars_cols[1], width = 0.8) +
+    geom_errorbar(aes(ymin = expected, ymax = expected), width = 1,
+                  linetype = "22", colour = ink, linewidth = 0.35) +
+    scale_x_discrete(labels = lab) +
+    scale_y_continuous(labels = scales::label_percent(accuracy = 1),
+                       expand = expansion(mult = c(0, 0.05))) +
+    labs(x = NULL, y = NULL, title = title) +
+    date_panel_theme() +
+    theme(panel.grid.major.x = element_blank(),
+          panel.grid.major.y = element_line(colour = "#e6e5e1",
+                                            linewidth = 0.3))
+}
+
+# Whether a column is recorded to the month only (nearly every date a 1st)
+date_month_only <- function(col) {
+  cal <- read_dates("date_calendar")
+  cal <- cal[cal$column_name == col & cal$unit == "mday", ]
+  sum(cal$n_vehicles[cal$key == 1]) >= 0.99 * sum(cal$n_vehicles)
+}
+
+date_plot <- function(col) {
+  top <- patchwork::wrap_plots(date_diff_panel(col), date_spike_panel(col),
+                               widths = c(1, 1))
+  bottom <- if (date_month_only(col)) {
+    patchwork::wrap_plots(date_calendar_panel(col, "month"),
+                          patchwork::plot_spacer(), widths = c(1, 1))
+  } else {
+    patchwork::wrap_plots(date_calendar_panel(col, "weekday"),
+                          date_calendar_panel(col, "mday"),
+                          date_calendar_panel(col, "month"),
+                          widths = c(0.8, 1.6, 1))
+  }
+  patchwork::wrap_plots(top, bottom, ncol = 1, heights = c(1.15, 1))
+}
+
+date_caption <- function(col) {
+  pt <- date_partners[date_partners$column_name == col, ]
+  month <- date_month_only(col)
+  sprintf(paste0(
+    "Patterns in %s. Top left: difference from %s%s. Top right: the single ",
+    "days with most vehicles relative to an average day of their year; ",
+    "orange marks common placeholder dates, yellow 1 January or 31 December (often a year recorded without a day). Bottom: share ",
+    "of dates %s from 1990, with an even spread dashed.%s"),
+    col, pt$partner, if (pt$month) ", by month" else "",
+    if (month) "by month" else "by day of week, day of month and month",
+    if (month) " Recorded to the month only." else "")
+}
+
 # The Values section of a dictionary chapter: one subsection per column, with
 # its description and a chart of its values. Use in an `output: asis` chunk.
-dict_values <- function(group) {
+# With dates = TRUE, date columns get date_plot() instead of values_plot().
+dict_values <- function(group, dates = FALSE) {
   d <- dict_columns()
   parts <- vapply(dict_groups[[group]], function(k) {
     row <- d[d$column_name == k, ]
@@ -472,6 +671,11 @@ dict_values <- function(group) {
     if (kind == "id") {
       return(paste0(head, "Each value belongs to one vehicle, so the values ",
                     "are not summarised.\n\n"))
+    }
+    if (dates && kind == "date") {
+      return(paste0(head, sprintf(
+        "```{r}\n#| label: fig-dd-v-%s\n#| fig-cap: \"%s\"\n#| fig-height: 5.2\ndate_plot(\"%s\")\n```\n\n",
+        gsub("[^a-z0-9]+", "-", tolower(k)), date_caption(k), k)))
     }
     paste0(head, sprintf(
       "```{r}\n#| label: fig-dd-v-%s\n#| fig-cap: \"%s\"\n#| fig-height: %s\nvalues_plot(\"%s\")\n```\n\n",

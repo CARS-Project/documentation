@@ -104,13 +104,51 @@ coverage_plot(cols)
 
 ## Values
 
-How the values of each column change over time, by year of first use, from 1990. Numeric columns and
-dates show the minimum, lower quartile (Q1), median, upper quartile (Q3) and
-maximum; other columns show the share of vehicles with each value, with the
-less common values grouped as *All other values* and missing values as
-*Blank*.
+The charts for the date columns look for three kinds of problem rather than
+showing how the dates change over time, which for most columns is simply a
+diagonal line. In each chart:
+
+- **Top left** compares the date with a related date that it should match or
+  follow, such as the registration date with the manufacture date. Bars in
+  orange break the expected order.
+- **Top right** shows the single days that are most over-represented compared
+  with an average day of their year. Orange marks dates often used as
+  placeholders, such as 1970-01-01, and yellow 1 January or 31 December,
+  which often mean only the year was recorded. Some spikes are
+  real, such as the registration plate changes in March and September.
+- **Bottom** shows how dates from 1990 onwards are spread over the week, the
+  month and the year, with an even spread dashed.
+
+```{r}
+dr <- read_dates("date_range")
+dsp <- read_dates("date_spikes")
+dd <- read_dates("date_diffs")
+md <- dsp[dsp$column_name == "manufactureDate_DVSA" &
+            substr(dsp$date, 6, 10) == "12-31" & dsp$date >= "1990-01-01", ]
+spk <- function(col, d) dsp$n_vehicles[dsp$column_name == col & dsp$date == d]
+late <- dd[dd$column_name == "manufactureDate_DVSA", ]
+late_share <- sum(late$n_vehicles[late$bin %in% date_bins[6:9]]) /
+  sum(late$n_vehicles[late$bin %in% date_bins])
+```
+
+A few things stand out. Many `manufactureDate_DVSA` values record only the
+year, as 31 December: `r fmt_n(max(md$n_vehicles))` vehicles on a single
+31 December in the 1990s. This makes manufacture appear to come after first
+use for `r fmt_pct(late_share, 0)` of vehicles.
+`r fmt_n(spk("first_use_date", "1970-01-01"))` vehicles have a first use date
+of 1970-01-01 and `r fmt_n(spk("first_use_date", "1900-01-01") + spk("first_use_date", "1901-01-01"))`
+of 1900-01-01 or 1901-01-01, all likely placeholders.
+`lastMotTestDate_DVSA` is after the extract date for
+`r fmt_n(dr$n_future[dr$column_name == "lastMotTestDate_DVSA"])` vehicles,
+the never-tested vehicles described above. Registrations cluster in March and
+September, when new registration plates are issued.
+
+The other columns show, by year of first use from 1990, the minimum, lower
+quartile (Q1), median, upper quartile (Q3) and maximum for numbers, or the
+share of vehicles with each value, with the less common values grouped as
+*All other values* and missing values as *Blank*.
 
 ```{r}
 #| output: asis
-cat(dict_values("dates"))
+cat(dict_values("dates", dates = TRUE))
 ```

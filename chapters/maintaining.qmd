@@ -46,7 +46,9 @@ Nothing in the book reads the pipeline repository directly. Instead:
    the counts in `data/coverage/` for the coverage sections of the data
    [dictionary](dictionary/index.qmd).
    **`scripts/run-values.R`** likewise summarises each column's values over
-   time, in `data/values/`, for the dictionary's Values sections.
+   time, in `data/values/`, for the dictionary's Values sections, and
+   **`scripts/run-dates.R`** summarises the date columns, in `data/dates/`,
+   for the date pattern charts on the dates page.
 5. **Chapters** read the copies with `read_pipeline()` and `read_example()`
    from `R/book.R`, and compute every number, table and chart from them when
    the book is rendered.
@@ -64,6 +66,7 @@ Rscript scripts/sync-pipeline.R   # copy the new outputs
 Rscript scripts/run-examples.R    # rerun the examples (needs the parquet)
 Rscript scripts/run-coverage.R    # recount column coverage (needs the parquet)
 Rscript scripts/run-values.R      # resummarise column values (needs the parquet)
+Rscript scripts/run-dates.R       # resummarise date patterns (needs the parquet)
 Rscript scripts/rebuild.R         # re-execute every chapter and render
 ```
 
