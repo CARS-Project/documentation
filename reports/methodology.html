@@ -462,6 +462,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -532,6 +538,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#cross-checks-between-tables" id="toc-cross-checks-between-tables" class="nav-link" data-scroll-target="#cross-checks-between-tables">9.1 Cross-checks between tables</a></li>
   <li><a href="#consistency-across-variables" id="toc-consistency-across-variables" class="nav-link" data-scroll-target="#consistency-across-variables">9.2 Consistency across variables</a></li>
   <li><a href="#the-racf-smmt-linked-fleet" id="toc-the-racf-smmt-linked-fleet" class="nav-link" data-scroll-target="#the-racf-smmt-linked-fleet">9.3 The RACF / SMMT linked fleet</a></li>
+  <li><a href="#the-vca-linked-fleet" id="toc-the-vca-linked-fleet" class="nav-link" data-scroll-target="#the-vca-linked-fleet">9.4 The VCA linked fleet</a></li>
   </ul></li>
   <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">10. Reproducibility</a></li>
   <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">11. Validation</a></li>
@@ -671,24 +678,30 @@ ul.task-list li input[type="checkbox"] {
 <td><code>racf_reference</code>, <code>racf_linked_tables</code></td>
 </tr>
 <tr class="odd">
+<td>6c VCA linked fleet</td>
+<td>VCA type-approval fuel use, pollutants, engine and gearbox linked to the MOT cars</td>
+<td><a href="R/vca.R"><code>R/vca.R</code></a>, <a href="R/vca_linked.R"><code>R/vca_linked.R</code></a></td>
+<td><code>vca_names</code>, <code>vca_reference</code>, <code>vca_linked_tables</code></td>
+</tr>
+<tr class="even">
 <td>7 Quality</td>
 <td>Quality tables, DfT comparison, cross-checks</td>
 <td><a href="R/report_quality.R"><code>R/report_quality.R</code></a>, <a href="R/dft_compare.R"><code>R/dft_compare.R</code></a>, <a href="R/report_inputs.R"><code>R/report_inputs.R</code></a>, <a href="R/cross_checks.R"><code>R/cross_checks.R</code></a></td>
 <td><code>quality_tables</code>, <code>dft_comparison</code>, <code>cross_checks</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Reports</td>
 <td>Quarto templates rendered to Markdown</td>
 <td><a href="R/reports.R"><code>R/reports.R</code></a>, <a href="reports/"><code>reports/</code></a></td>
 <td><code>*_report</code>, <code>methodology_doc</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Shared</td>
 <td>DuckDB helpers, CSV writer</td>
 <td><a href="R/utils_duckdb.R"><code>R/utils_duckdb.R</code></a></td>
 <td>-</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Pipeline</td>
 <td>Every target and its inputs</td>
 <td><a href="_targets.R"><code>_targets.R</code></a></td>
@@ -2407,7 +2420,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="population-and-definitions" class="level3">
 <h3 class="anchored" data-anchor-id="population-and-definitions">7.1 Population and definitions</h3>
 <ul>
-<li><p><strong>Population:</strong> vehicles with test class 4 (cars, vans and small motorhomes), using the harmonised <code>test_class</code> (<code>churn.test_class_column</code>). Vehicles with a missing test class are excluded. Of the class 4 vehicles, the anonymised <code>test_class_ANON</code> the churn v2 tables used is missing for 15.1%; it is missing for every Northern Ireland vehicle. The Set 1 tables carry the class in a <code>test_class</code> column; churn v2 named it <code>test_class_ANON</code>.</p></li>
+<li><p><strong>Population:</strong> cars, by the pipeline’s body type (<code>churn.body_type</code>; Section 5), which comes from the make and model, else the type approval, else the test class. Until December 2026 the population was MOT test class 4 (<code>churn.test_class</code>), which also holds light vans: about 3.3 million vans in 2017, 2.5 million of them diesels in the Set 7 non-compliant category. Of the churn vehicles, the anonymised <code>test_class_ANON</code> the churn v2 tables used is missing for 16.0%; it is missing for every Northern Ireland vehicle. The Set 1 tables carry the class in a <code>test_class</code> column (cars are almost all class 4); churn v2 named it <code>test_class_ANON</code>.</p></li>
 <li><p><strong>Real PCA:</strong> any <code>pca_YYYY</code> value other than <code>dead</code>, <code>unborn</code> or <code>unknown</code>. Northern Ireland is the real PCA <code>BT</code>; <code>churn.exclude_ni_rows</code> removes it from table rows while still counting moves to and from it.</p></li>
 <li><p><strong>Status relative to a reference year:</strong></p>
 <table class="caption-top table">
@@ -2478,10 +2491,10 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><p><strong><code>movement_rate</code> is biased by age in both directions, and should not be compared across ages or anything correlated with age.</strong> Its numerator counts moves over at most ten year pairs (2007-2017), including the back-filled years before the first test, while its denominator is (age − 3). A vehicle aged 4 has about 4.5 observed year pairs over a denominator of 1, so its rate is inflated; a vehicle aged 20 has at most 10 over a denominator of 17, so its rate is deflated. In the 2017 cohort (Set 6, <code>set6_moverate_by_ageband.csv</code>) the mean churn v2 rate falls steadily from 0.47 at age 4 to 0.05 at 20+, while <code>movement_rate_window</code> stays between 0.10 and 0.20. Use the windowed rate. Even it is a lower bound, because the back-filled and carried-forward years are counted as observed pairs although no move can appear in them.</p></li>
 <li><p><strong><code>different</code> mixes three things:</strong> genuine moves, vehicles that became unobserved (<code>unknown</code>), and in Sets 1b and 1c new vehicles. About 30% of Set 1b’s <code>different</code> are new vehicles; Set 1d separates the flows.</p></li>
-<li><p><strong>The Set 7 CAZ categories need both the first use date and the Euro standard</strong>: petrol first used before 2006 and not Euro 4+, diesel first used before 2015 and not Euro 6+. A vehicle with no standard is placed by its date. Most standards are themselves assumed from the date (Section 5.7), so for those vehicles the Euro condition only repeats the date test. Only a recorded or borrowed standard moves a vehicle out of a chargeable category, so the categories partly reflect which vehicles have one (<code>set7_check_caz_status_change.csv</code>). Set 7’s rows add Inner London, Outer London and “All other” (areas with no clean air zone), and repeat the areas partly in London and each clean air zone area, which belong to no group (config <code>set7</code>). A vehicle is “present” in 2023 if it is still in the same row, so a move from E to N stays in Inner London. Set 7B splits the leavers into those still running elsewhere, scrapped and not located. Set 7D follows the 2018 vehicles in a chargeable category to 2023: those scrapped, those still in the row, those that moved into Inner London, Outer London, All other, the partly-London and clean air zone areas, or the excluded area (BT) from outside them, those that moved within the kind of area they were in, and those not located, which together add up to the row; with an All row. Mileage is given both over the vehicles with a mileage in each year and, like for like, over those with a mileage in both years, since fewer vehicles have a 2023 mileage.</p></li>
+<li><p><strong>The Set 7 CAZ categories need both the first use date and the Euro standard</strong>: petrol first used before 2006 and not Euro 4+, diesel first used before 2015 and not Euro 6+. A vehicle with no standard is placed by its date. Most standards are themselves assumed from the date (Section 5.7), so for those vehicles the Euro condition only repeats the date test. Only a recorded or borrowed standard moves a vehicle out of a chargeable category, so the categories partly reflect which vehicles have one (<code>set7_check_caz_status_change.csv</code>). Set 7’s rows add seven groups that between them hold every area (config <code>set7</code>): Inner London, Outer London, Partial London (partly in London or on the ULEZ boundary, with SL), Clean air zones (the English zones charging cars: B, BS), Scottish LEZ (G, EH, AB, DD), Northern Ireland (BT, partial in some years) and All other; the Partial London, clean air zone and Scottish LEZ areas are also listed after their group. A vehicle stays if it is still in the same row, so a move from E to N stays in Inner London. The base year is 2016 (<code>set7.base_year</code>), before the London T-charge of October 2017; 7A runs to 2022 (<code>set7.compare_year</code>) and adds the non-compliant categories in 2024 (<code>set7.end_year</code>), the last complete year. Set 7D follows the 2016 vehicles in a chargeable category to 2024: those <code>dead</code>, those still in the row, those that moved into each group from outside it, those that moved within the kind of area they were in, and those not located (alive, but with no area that year), which together add up to the row; with an All row. Because an area is carried forward two years after the last MOT, <code>dead</code> lags the end of testing; 7D’s <code>n_no_mileage_YYYY</code> columns count the vehicles still located in the end year with no mileage, most of them past their last test. Mileage is given both over the vehicles with a mileage in each year and, like for like, over those with a mileage in both years. Set 7E is Sets 1b and 1d for the non-compliant vehicles at the Set 7 rows. The leaver and stayer tables 7B and 7C were dropped in December 2026.</p></li>
 <li><p><strong>The date-only proxy (<code>caz_cat</code>) is kept for checking.</strong> Set 7 includes a cross-check of the proxy against the harmonised <code>euro_status</code>, which now covers 91.2% of in-scope vehicles against 14.5% with a VES value. Read that cross-check with care: since Section 5.7 fills a missing Euro status from the date the vehicle was made, most of the Euro statuses it compares are themselves derived from a date, so agreement is partly built in. <code>set7_check_caz_proxy_agreement_by_source.csv</code> splits the agreement by <code>euro_status_src</code>; only <code>dvla</code>, <code>variant</code> and <code>model_year_fuel</code> values are an independent test.</p></li>
 <li><p><strong>The data end in 2025, and 2025 is partial.</strong> 25,803,313 vehicles have a 2025 mileage against 36,734,471 in 2024, so a vehicle last seen in 2024 may simply not have been tested yet. Measures described as “left by” a year are measured against the last year in <code>years</code>.</p></li>
-<li><p><strong>The churn tables use the harmonised attributes by default</strong> (<code>churn.test_class_column</code>, <code>churn.fuel_column</code>, <code>churn.engine_column</code>, <code>churn.euro_column</code>), so they cover more vehicles than the values as supplied and carry the corrections of Section 5. Each setting takes the churn v2 column instead (<code>test_class_ANON</code>, <code>fuel_DVSA</code>, <code>engineSize_DVSA</code>, <code>euroStatus_DVLA</code>) to reproduce the old tables. What this changes, for class 4 vehicles (<code>quality/churn_profile/attribute_coverage.csv</code>):</p>
+<li><p><strong>The churn tables use the harmonised attributes by default</strong> (<code>churn.test_class_column</code>, <code>churn.fuel_column</code>, <code>churn.engine_column</code>, <code>churn.euro_column</code>), so they cover more vehicles than the values as supplied and carry the corrections of Section 5. Each setting takes the churn v2 column instead (<code>test_class_ANON</code>, <code>fuel_DVSA</code>, <code>engineSize_DVSA</code>, <code>euroStatus_DVLA</code>) to reproduce the old tables (with <code>churn.test_class: 4</code> and no body type). What this changes, for the churn vehicles (<code>quality/churn_profile/attribute_coverage.csv</code>):</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -2498,28 +2511,28 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Test class</td>
-<td style="text-align: right;">84.9%</td>
-<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">84.0%</td>
+<td style="text-align: right;">98.4%</td>
 </tr>
 <tr class="even">
 <td>Engine size</td>
-<td style="text-align: right;">87.9%</td>
+<td style="text-align: right;">87.1%</td>
 <td style="text-align: right;">100.0%</td>
 </tr>
 <tr class="odd">
 <td>Euro status</td>
-<td style="text-align: right;">14.6%</td>
-<td style="text-align: right;">34.8% recorded or backfilled; 95.2% with the schedule</td>
+<td style="text-align: right;">14.0%</td>
+<td style="text-align: right;">34.2% recorded or backfilled; 95.5% with the schedule</td>
 </tr>
 <tr class="even">
 <td>Fuel</td>
 <td style="text-align: right;">100.0%</td>
-<td style="text-align: right;">100.0% (0.3% of values corrected)</td>
+<td style="text-align: right;">100.0% (0.4% of values corrected)</td>
 </tr>
 </tbody>
 </table></li>
 <li><p><strong>The Set 7 Euro status check column is <code>euro_status</code>,</strong> named <code>euro_status_recorded</code> in churn v2, because the value may now be backfilled rather than recorded.</p></li>
-<li><p><strong>An engine size of 0 cc is its own band, <code>0 (electric)</code>.</strong> The harmonised <code>engine_cc</code> is 0 for the fuels with no engine, so the band is electric vehicles and a handful of fuel cell vehicles (1,763,153 class 4 vehicles in all). They are not small-engined vehicles, so the lowest size band starts at 1 cc and is named for that: <code>1-1400</code> in the 3 and 4 band breakdowns, <code>1-600</code> in the 100 cc breakdown and <code>1-1000</code> in the detailed one. Churn v2 treated 0 cc as missing. Set 3 gains an <code>n_engine_zero</code> column; <code>n_engine_lt1400</code> keeps its name and now counts 1-1399 cc.</p></li>
+<li><p><strong>An engine size of 0 cc is its own band, <code>0 (electric)</code>.</strong> The harmonised <code>engine_cc</code> is 0 for the fuels with no engine, so the band is electric vehicles and a handful of fuel cell vehicles (2,218,321 churn vehicles in all). They are not small-engined vehicles, so the lowest size band starts at 1 cc and is named for that: <code>1-1400</code> in the 3 and 4 band breakdowns, <code>1-600</code> in the 100 cc breakdown and <code>1-1000</code> in the detailed one. Churn v2 treated 0 cc as missing. Set 3 gains an <code>n_engine_zero</code> column; <code>n_engine_lt1400</code> keeps its name and now counts 1-1399 cc.</p></li>
 <li><p><strong>In churn v2 reproduction mode</strong> (<code>engine_column: engineSize_DVSA</code>) the same band instead holds every 0 cc recording, which on the October 2026 build was 48,800 diesel and 294 petrol vehicles as well as 11,550 electric ones.</p></li>
 </ul>
 </section>
@@ -2680,7 +2693,8 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p><code>outputs/reports/churn_tables_report.md</code> (figures in <code>churn_tables_report_figures/</code>) | <code>reports/churn_tables_report.qmd</code> | <code>churn_tables_report</code> |<br>
 <code>outputs/reports/fleet_profile_report.md</code> (figures in <code>fleet_profile_report_figures/</code>) | <code>reports/fleet_profile_report.qmd</code> | <code>profile_report</code> |<br>
-<code>outputs/reports/racf_linked_report.md</code> (figures in <code>racf_linked_report_figures/</code>) | <code>reports/racf_linked_report.qmd</code> | <code>racf_linked_report</code> |</p>
+<code>outputs/reports/racf_linked_report.md</code> (figures in <code>racf_linked_report_figures/</code>) | <code>reports/racf_linked_report.qmd</code> | <code>racf_linked_report</code> |<br>
+<code>outputs/reports/vca_linked_report.md</code> (figures in <code>vca_linked_report_figures/</code>) | <code>reports/vca_linked_report.qmd</code> | <code>vca_linked_report</code> |</p>
 <p>Every report with figures writes them as PNG files at 300 DPI next to the Markdown, one graph or map per table or family of tables.</p>
 <p>Rendering needs the Quarto command-line tool. The pipeline finds it on the PATH, through <code>QUARTO_PATH</code>, through <code>quarto_path</code> in <code>config.yml</code>, or in the usual install locations. Set <code>MOT_QUARTO_VERBOSE=1</code> to see Quarto’s messages when a report fails.</p>
 <section id="cross-checks-between-tables" class="level3">
@@ -2693,7 +2707,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Profile:</strong> every characteristic of the fleet profile partitions the same vehicles, and the car counts and miles equal the mileage area table’s plausible-mileage counts, which are computed by different code.</li>
 <li><strong>External:</strong> cars aged 3+ against DfT licensed + SORN counts (a warning, not an identity).</li>
 </ul>
-<p>In this build 1,347 of 1,358 checks pass, 0 fail and 11 warn. The data quality report lists every check that does not pass.</p>
+<p>In this build 1,614 of 1,625 checks pass, 0 fail and 11 warn. The data quality report lists every check that does not pass.</p>
 </section>
 <section id="consistency-across-variables" class="level3">
 <h3 class="anchored" data-anchor-id="consistency-across-variables">9.2 Consistency across variables</h3>
@@ -2758,6 +2772,18 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="the-racf-smmt-linked-fleet">9.3 The RACF / SMMT linked fleet</h3>
 <p><em>Code: <code>R/racf_linked.R</code>; targets <code>racf_reference</code>, <code>racf_linked_tables</code>, <code>racf_linked_report</code>; outputs <code>outputs/tables/racf/</code> and <code>outputs/reports/racf_linked_report.md</code>.</em></p>
 <p>The RACF reference (DfT’s car fleet by model, year of first use and fuel, with the SMMT segment and EU / RDW model attributes) is reduced to one row per make, generic model, model string (or the generic model alone), year and fuel group, with fleet-weighted mean attributes over the rows where a value is present and plausible (<code>racf_attributes()</code>). A CO2 above 0 on an electric row is dropped: RACF’s fuel-agnostic match gives some electric models a combustion variant’s CO2. Each MOT car links at the model string if it can, else at the generic model, always by year of first use and fuel group (RACF keeps non-plug-in hybrids with petrol and diesel). The report validates the link and both registers (the MOT stock against DfT’s by fuel and segment, fuel shares model by model, VES CO2 against EU CO2, revenue weight against EU mass, SMMT segment against type approval) and describes the located car fleet’s size, mass, CO2 and SUV share by year, cohort and area, and its mileage by size. Every table’s car count is cross-checked against the DfT comparison and the fleet profile, and the RACF totals against VEH0124.</p>
+</section>
+<section id="the-vca-linked-fleet" class="level3">
+<h3 class="anchored" data-anchor-id="the-vca-linked-fleet">9.4 The VCA linked fleet</h3>
+<p><em>Code: <code>R/vca.R</code>, <code>R/vca_linked.R</code>; targets <code>vca_names</code>, <code>vca_reference</code>, <code>vca_linked_tables</code>, <code>vca_linked_report</code>; outputs <code>outputs/tables/vca/</code>, <code>outputs/quality/vca_name_review.csv</code> and <code>outputs/reports/vca_linked_report.md</code>.</em></p>
+<p>The Vehicle Certification Agency (VCA) car fuel data lists every car model variant on sale in each year’s guide, 2004 on, with its type-approval (laboratory) fuel use by drive cycle, CO2, NOx, CO, hydrocarbons, particulates, real driving NOx (from 2019), engine power, gearbox, noise, powertrain and Euro sub-standard. The pipeline reads the harmonised file built by PublicHealthDataGeek/VCA_fuel_CO2 (<code>inputs/vca_harmonised_*.Rds</code>, <code>vca.file</code>), one row per listing. It gives each MOT car (body type Cars) the <code>vca_*</code> columns of the maximal table: values of the car’s model variant, not measurements of the car.</p>
+<ul>
+<li><strong>Names.</strong> The VCA manufacturer is resolved to a DfT make with the pipeline’s make aliases plus <code>inputs/vca_make_aliases.csv</code> (MG Rover is MG or ROVER; SsangYong (KGM) is SSANGYONG or KGM). The model text loses its model-year and launch-date tags (“XC40, MY21”, “i30, from March 2012”), accents and a “New” prefix (<code>vca_model_text()</code>), and is matched to a DfT generic model with <code>match_models()</code> (Section 4.3). Text that fits several generic models is tried again on the listing’s description (“Cooper S”); where that does not settle it (two-letter Lexus names, which DfT splits by engine), the listing is kept for every candidate and the engine size and fuel decide at the link. Reviewed decisions are in <code>inputs/vca_model_overrides.csv</code>. 99.8% of listings are named.</li>
+<li><strong>Groups.</strong> Listings are grouped by make, generic model, fuel group (petrol, diesel, petrol or diesel hybrid, plug-in, battery electric) and engine size rounded to <code>vca.engine_band_cc</code> (<code>variant</code>); by make, generic model and fuel group (<code>model</code>); and by Euro standard and fuel group (<code>euro_fuel</code>), each within a guide. A group’s value is the median over its listings, unweighted: a listing is a model on sale, not a car sold. Mild hybrids count under both their hybrid and their petrol or diesel group, as the register records them either way. A manufacturer’s listing copied unchanged from the year before (<code>release_repeated</code>) is left out.</li>
+<li><strong>Years.</strong> A car first used in year Y takes the guide of Y, Y-1 or Y+1. VCA’s data is supplied by manufacturers voluntarily, and VW, Audi, BMW, MINI, Skoda, Porsche and Vauxhall supplied none for several of the years 2019-2024, so failing those a car takes the nearest guide of the same test cycle (NEDC to 2018, WLTP from 2019) at most <code>vca.max_year_gap</code> years away (<code>variant_nearest</code>, <code>model_nearest</code>).</li>
+<li><strong>The link.</strong> Each car takes the first of <code>variant</code>, <code>variant_nearest</code>, <code>model</code>, <code>model_nearest</code> and <code>euro_fuel</code> that exists (<code>vca_link_level</code>). Each attribute comes from the first of the car’s variant, model and euro_fuel groups that has a value for it, since VCA did not publish every figure in every guide (<code>vca_nox_from</code> records where the NOx came from). The Euro sub-standard is never borrowed: it comes only from the car’s own variant or model in a guide of its own years.</li>
+<li><strong>Checks.</strong> The report compares the VES CO2 with the VCA CO2 of cars linked at their own variant (within 10% for about nine cars in ten each year), the recorded and the date-assumed Euro status with the VCA sub-standard, and the pipeline’s plug-in hybrids with the models VCA lists only as plug-in. The pipeline’s own <code>euro_status</code> and <code>fuel</code> are not changed by the VCA data.</li>
+</ul>
 </section>
 </section>
 <section id="reproducibility" class="level2">

@@ -462,6 +462,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -513,6 +519,8 @@ ul.task-list li input[type="checkbox"] {
 <li><strong><code>fuel_simple</code></strong> groups the harmonised fuel into six categories: Petrol, Diesel, Electric, Hybrid Electric, Plug-in Hybrid Electric and Other (<a href="../../reports/methodology.html#derived-fields">section 6.1</a>). It is the column most analyses need.</li>
 <li><strong><code>engine_cc</code></strong> is the engine size in cc: DVSA, else DVLA, else the most common for similar vehicles, and 0 for electric and fuel cell vehicles (<a href="../../reports/methodology.html#engine-size">section 5.4</a>). <code>engine_cc_src</code> and <code>engine_check</code> record where it came from and what was corrected.</li>
 <li><strong><code>fuel_DVSA</code></strong>, <strong><code>fuelType_DVLA</code></strong>, <strong><code>engineSize_DVSA</code></strong> and <strong><code>engineCapacity_DVLA</code></strong> are the values as supplied.</li>
+<li>For cars, the VCA car fuel data (<a href="make-model.html#sec-dd-vca" class="quarto-xref"><span>Section 25.1.2</span></a>) adds the model variant’s <strong><code>vca_powertrain</code></strong> (ICE, micro hybrid, MHEV, HEV, PHEV, REEV or BEV), <strong><code>vca_engine_kw</code></strong> (engine power), <strong><code>vca_gearbox</code></strong>, and the share of its listings with an automatic gearbox (<strong><code>vca_share_automatic</code></strong>) or stated all-wheel drive (<strong><code>vca_share_awd</code></strong>, a lower bound, as most gearbox codes do not say).</li>
+<li>The <strong><code>vca_nedc_*_l_100km</code></strong> and <strong><code>vca_wltp_*_l_100km</code></strong> columns are the model variant’s laboratory fuel use in litres per 100km, by phase of the NEDC test (urban, extra-urban, combined) and of the WLTP test that replaced it (low, medium, high, extra-high, combined). <strong><code>vca_wltp_comb_weighted_l_100km</code></strong> is the weighted combined figure for plug-in hybrids, which allows for driving on electricity.</li>
 </ul>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -537,11 +545,11 @@ Table&nbsp;30.1: Fuel and engine columns.
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
+<col style="width: 8%">
+<col style="width: 2%">
+<col style="width: 2%">
 <col style="width: 5%">
-<col style="width: 2%">
-<col style="width: 2%">
-<col style="width: 3%">
-<col style="width: 83%">
+<col style="width: 79%">
 <col style="width: 2%">
 </colgroup>
 <thead>
@@ -659,6 +667,118 @@ Table&nbsp;30.1: Fuel and engine columns.
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
 <td style="text-align: left;">24.05%</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_powertrain</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">VARCHAR</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">Most common VCA powertrain of the listings (ICE, Micro hybrid, MHEV, HEV, PHEV, REEV, BEV)</td>
+<td style="text-align: left;">34.08%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_engine_kw</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA engine power (kW): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">84.42%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_gearbox</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">VARCHAR</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">Most common VCA gearbox of the listings (Manual, Automatic, Dual-clutch, …)</td>
+<td style="text-align: left;">34.49%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_share_automatic</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">Share of the listings with an automatic gearbox (automated manuals and CVTs count as automatic)</td>
+<td style="text-align: left;">34.08%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_share_awd</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">Share of the listings whose gearbox code states all- or four-wheel drive (most codes say nothing)</td>
+<td style="text-align: left;">34.08%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_nedc_urban_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA NEDC urban fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">48.59%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_nedc_extra_urban_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA NEDC extra-urban fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">48.56%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_nedc_comb_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA NEDC combined fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">48.48%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_wltp_low_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA WLTP low phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">86.73%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_wltp_medium_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA WLTP medium phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">86.73%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_wltp_high_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA WLTP high phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">86.73%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_wltp_extra_high_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA WLTP extra-high phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">86.73%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_wltp_comb_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA WLTP combined fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">86.73%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_wltp_comb_weighted_l_100km</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">DOUBLE</td>
+<td style="text-align: left;">VCA (pipeline link)</td>
+<td style="text-align: left;">VCA WLTP weighted combined fuel use, plug-in hybrids (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
+<td style="text-align: left;">89.91%</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -672,6 +792,7 @@ Table&nbsp;30.1: Fuel and engine columns.
 <p>The harmonised fuel is never blank: <code>fuel_DVSA</code> is supplied for every vehicle, and 98.5% of harmonised values are the DVSA value unchanged. A fuel of <code>Other</code> or a <code>fuel_check</code> of <code>unknown_fuel</code> or <code>no_reference</code> means the fuel is not really known, or could not be checked.</p>
 <p><code>fuel_DFT</code> is present for 94% of vehicles, those whose model is found in the DfT statistics with a fuel of the same group. It is lower for the oldest vehicles (90% of those first used before 2000), as for the model match itself (<a href="make-model.html" class="quarto-xref"><span>Chapter 25</span></a>).</p>
 <p>The engine size shows most clearly why the harmonised columns are worth using (<a href="#fig-dd-fuel-engine" class="quarto-xref">Figure&nbsp;<span>30.1</span></a>). The DVSA engine size comes from the MOT history, so it is missing for vehicles that have not yet been tested: only 1% of vehicles first used in 2024 have one. The DVLA engine capacity fills most of these, but is itself missing for older vehicles with no VES record. Combining them, and filling the rest from similar vehicles, gives <code>engine_cc</code> for 99.1% of vehicles, at every age.</p>
+<p>The VCA columns are present only for linked cars first used from about 2000. Fuel use follows the test cycle: the NEDC figures are present for cars first used up to 2018, the WLTP figures for those first used from 2020 (63% of vehicles first used in 2022), and either for 2019. <code>vca_engine_kw</code> is present for only 16% of vehicles, as engine power is missing from most guides.</p>
 <div class="cell" data-layout-align="center">
 <div id="tbl-dd-fuel-engine-coverage" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -682,12 +803,12 @@ Table&nbsp;30.2: Share of vehicles with a value, by year of first use.
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 30%">
-<col style="width: 18%">
-<col style="width: 16%">
-<col style="width: 11%">
-<col style="width: 11%">
-<col style="width: 11%">
+<col style="width: 40%">
+<col style="width: 15%">
+<col style="width: 14%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -803,6 +924,118 @@ Table&nbsp;30.2: Share of vehicles with a value, by year of first use.
 <td style="text-align: right;">64.1%</td>
 <td style="text-align: right;">95.6%</td>
 <td style="text-align: right;">81.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_powertrain</code></td>
+<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">81.3%</td>
+<td style="text-align: right;">76.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_engine_kw</code></td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">8.1%</td>
+<td style="text-align: right;">76.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_gearbox</code></td>
+<td style="text-align: right;">65.5%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">74.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_share_automatic</code></td>
+<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">81.3%</td>
+<td style="text-align: right;">76.4%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_share_awd</code></td>
+<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">81.3%</td>
+<td style="text-align: right;">76.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_nedc_urban_l_100km</code></td>
+<td style="text-align: right;">51.4%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">76.6%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_nedc_extra_urban_l_100km</code></td>
+<td style="text-align: right;">51.4%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_nedc_comb_l_100km</code></td>
+<td style="text-align: right;">51.5%</td>
+<td style="text-align: right;">9.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">77.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_wltp_low_l_100km</code></td>
+<td style="text-align: right;">13.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">63.1%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_wltp_medium_l_100km</code></td>
+<td style="text-align: right;">13.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">63.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_wltp_high_l_100km</code></td>
+<td style="text-align: right;">13.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">63.1%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_wltp_extra_high_l_100km</code></td>
+<td style="text-align: right;">13.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">63.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_wltp_comb_l_100km</code></td>
+<td style="text-align: right;">13.3%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">8.0%</td>
+<td style="text-align: right;">63.1%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_wltp_comb_weighted_l_100km</code></td>
+<td style="text-align: right;">10.1%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">7.9%</td>
+<td style="text-align: right;">44.6%</td>
 </tr>
 </tbody>
 </table>
@@ -1058,6 +1291,258 @@ Figure&nbsp;30.13: Minimum, quartiles and maximum of engineSize_DVSA, by year of
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-enginecapacity-dvla-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;30.14: Minimum, quartiles and maximum of engineCapacity_DVLA, by year of first use, among vehicles with a value. Log scale.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_powertrain" class="level3">
+<h3 class="anchored" data-anchor-id="vca_powertrain"><code>vca_powertrain</code></h3>
+<p>Most common VCA powertrain of the listings (ICE, Micro hybrid, MHEV, HEV, PHEV, REEV, BEV).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-powertrain" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-powertrain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-powertrain-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-powertrain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.15: Share of vehicles by value of vca_powertrain, by year of first use.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_engine_kw" class="level3">
+<h3 class="anchored" data-anchor-id="vca_engine_kw"><code>vca_engine_kw</code></h3>
+<p>VCA engine power (kW): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-engine-kw" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-engine-kw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-engine-kw-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-engine-kw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.16: Minimum, quartiles and maximum of vca_engine_kw, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_gearbox" class="level3">
+<h3 class="anchored" data-anchor-id="vca_gearbox"><code>vca_gearbox</code></h3>
+<p>Most common VCA gearbox of the listings (Manual, Automatic, Dual-clutch, …).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-gearbox" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-gearbox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-gearbox-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-gearbox-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.17: Share of vehicles by value of vca_gearbox, by year of first use.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_share_automatic" class="level3">
+<h3 class="anchored" data-anchor-id="vca_share_automatic"><code>vca_share_automatic</code></h3>
+<p>Share of the listings with an automatic gearbox (automated manuals and CVTs count as automatic).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-share-automatic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-share-automatic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-share-automatic-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-share-automatic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.18: Minimum, quartiles and maximum of vca_share_automatic, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_share_awd" class="level3">
+<h3 class="anchored" data-anchor-id="vca_share_awd"><code>vca_share_awd</code></h3>
+<p>Share of the listings whose gearbox code states all- or four-wheel drive (most codes say nothing).</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-share-awd" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-share-awd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-share-awd-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-share-awd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.19: Minimum, quartiles and maximum of vca_share_awd, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_nedc_urban_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_nedc_urban_l_100km"><code>vca_nedc_urban_l_100km</code></h3>
+<p>VCA NEDC urban fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-nedc-urban-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-nedc-urban-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-nedc-urban-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-nedc-urban-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.20: Minimum, quartiles and maximum of vca_nedc_urban_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_nedc_extra_urban_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_nedc_extra_urban_l_100km"><code>vca_nedc_extra_urban_l_100km</code></h3>
+<p>VCA NEDC extra-urban fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-nedc-extra-urban-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-nedc-extra-urban-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-nedc-extra-urban-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-nedc-extra-urban-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.21: Minimum, quartiles and maximum of vca_nedc_extra_urban_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_nedc_comb_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_nedc_comb_l_100km"><code>vca_nedc_comb_l_100km</code></h3>
+<p>VCA NEDC combined fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-nedc-comb-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-nedc-comb-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-nedc-comb-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-nedc-comb-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.22: Minimum, quartiles and maximum of vca_nedc_comb_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_wltp_low_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_wltp_low_l_100km"><code>vca_wltp_low_l_100km</code></h3>
+<p>VCA WLTP low phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-wltp-low-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-wltp-low-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-wltp-low-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-wltp-low-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.23: Minimum, quartiles and maximum of vca_wltp_low_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_wltp_medium_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_wltp_medium_l_100km"><code>vca_wltp_medium_l_100km</code></h3>
+<p>VCA WLTP medium phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-wltp-medium-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-wltp-medium-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-wltp-medium-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-wltp-medium-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.24: Minimum, quartiles and maximum of vca_wltp_medium_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_wltp_high_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_wltp_high_l_100km"><code>vca_wltp_high_l_100km</code></h3>
+<p>VCA WLTP high phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-wltp-high-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-wltp-high-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-wltp-high-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-wltp-high-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.25: Minimum, quartiles and maximum of vca_wltp_high_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_wltp_extra_high_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_wltp_extra_high_l_100km"><code>vca_wltp_extra_high_l_100km</code></h3>
+<p>VCA WLTP extra-high phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-wltp-extra-high-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-wltp-extra-high-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-wltp-extra-high-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-wltp-extra-high-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.26: Minimum, quartiles and maximum of vca_wltp_extra_high_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_wltp_comb_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_wltp_comb_l_100km"><code>vca_wltp_comb_l_100km</code></h3>
+<p>VCA WLTP combined fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-wltp-comb-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-wltp-comb-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-wltp-comb-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-wltp-comb-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.27: Minimum, quartiles and maximum of vca_wltp_comb_l_100km, by year of first use, among vehicles with a value.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="vca_wltp_comb_weighted_l_100km" class="level3">
+<h3 class="anchored" data-anchor-id="vca_wltp_comb_weighted_l_100km"><code>vca_wltp_comb_weighted_l_100km</code></h3>
+<p>VCA WLTP weighted combined fuel use, plug-in hybrids (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-dd-v-vca-wltp-comb-weighted-l-100km" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dd-v-vca-wltp-comb-weighted-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fuel-engine_files/figure-html/fig-dd-v-vca-wltp-comb-weighted-l-100km-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dd-v-vca-wltp-comb-weighted-l-100km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;30.28: Minimum, quartiles and maximum of vca_wltp_comb_weighted_l_100km, by year of first use, among vehicles with a value.
 </figcaption>
 </figure>
 </div>

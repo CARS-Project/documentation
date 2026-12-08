@@ -462,6 +462,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -488,7 +494,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#fleet-profile-tables" id="toc-fleet-profile-tables" class="nav-link" data-scroll-target="#fleet-profile-tables"><span class="header-section-number">12.3</span> Fleet profile tables</a></li>
   <li><a href="#registration-tables" id="toc-registration-tables" class="nav-link" data-scroll-target="#registration-tables"><span class="header-section-number">12.4</span> Registration tables</a></li>
   <li><a href="#car-size-and-model-tables" id="toc-car-size-and-model-tables" class="nav-link" data-scroll-target="#car-size-and-model-tables"><span class="header-section-number">12.5</span> Car size and model tables</a></li>
-  <li><a href="#churn-tables" id="toc-churn-tables" class="nav-link" data-scroll-target="#churn-tables"><span class="header-section-number">12.6</span> Churn tables</a></li>
+  <li><a href="#car-fuel-and-emissions-tables" id="toc-car-fuel-and-emissions-tables" class="nav-link" data-scroll-target="#car-fuel-and-emissions-tables"><span class="header-section-number">12.6</span> Car fuel and emissions tables</a></li>
+  <li><a href="#churn-tables" id="toc-churn-tables" class="nav-link" data-scroll-target="#churn-tables"><span class="header-section-number">12.7</span> Churn tables</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/chapters/aggregate-tables.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -514,7 +521,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The aggregate tables are CSV files that open in any spreadsheet. They answer most common questions without the vehicle table, and they have been built so that results can be combined correctly. This chapter explains the four families of table and the ideas common to all of them. <a href="table-catalogue.html" class="quarto-xref"><span>Appendix B</span></a> lists every file, and each family has a detailed report among the appendices.</p>
+<p>The aggregate tables are CSV files that open in any spreadsheet. They answer most common questions without the vehicle table, and they have been built so that results can be combined correctly. This chapter explains the families of table and the ideas common to all of them. <a href="table-catalogue.html" class="quarto-xref"><span>Appendix B</span></a> lists every file, and each family has a detailed report among the appendices.</p>
 <section id="ideas-common-to-all-the-tables" class="level2" data-number="12.1">
 <h2 data-number="12.1" class="anchored" data-anchor-id="ideas-common-to-all-the-tables"><span class="header-section-number">12.1</span> Ideas common to all the tables</h2>
 <section id="grain" class="level3">
@@ -637,10 +644,34 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="churn-tables" class="level2" data-number="12.6">
-<h2 data-number="12.6" class="anchored" data-anchor-id="churn-tables"><span class="header-section-number">12.6</span> Churn tables</h2>
+<section id="car-fuel-and-emissions-tables" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="car-fuel-and-emissions-tables"><span class="header-section-number">12.6</span> Car fuel and emissions tables</h2>
+<p><em>Folder <code>tables/vca/</code> · report: <a href="../reports/vca_linked_report.html">The VCA car fuel and emissions data, linked to the MOT cars</a></em></p>
+<p>These tables describe cars by the type-approval fuel use, pollutants, engine power and gearbox of their model variant, from the VCA car fuel data linked to each car (the VCA columns of the vehicle table, <a href="dictionary/make-model.html#sec-dd-vca" class="quarto-xref"><span>Section 25.1.2</span></a>). They fall into four groups:</p>
+<ul>
+<li><strong>the VCA data</strong>: listings in each guide, the manufacturers missing from some guides, and how the listings’ names were matched;</li>
+<li><strong>the link</strong>: the cars linked at each level, by year of first use and by make;</li>
+<li><strong>validation</strong>: the DVLA CO<sub>2</sub> against the VCA CO<sub>2</sub>, the recorded and date-assumed Euro status against the VCA sub-standard, and the hybrids that VCA lists only as plug-in;</li>
+<li><strong>the fleet’s characteristics</strong>: laboratory NOx, particulates, RDE NOx, fuel use, power and gearbox of the cars located each year by fuel group (<code>vca_characteristics_by_year.csv</code>), NOx and particulates by Euro standard, and by postcode area, including NOx and particulates over the year’s plausible mileage (<code>vca_by_area.csv</code>).</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Pitfall: laboratory values, not emissions on the road
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every figure is the type-approval value of the car’s model variant, the median over VCA’s listings rather than a sales-weighted average. Laboratory NOx in particular understates real-world emissions, most of all for older diesel cars; multiplying it by mileage gives an index for comparing areas, not an emissions inventory.</p>
+</div>
+</div>
+</section>
+<section id="churn-tables" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="churn-tables"><span class="header-section-number">12.7</span> Churn tables</h2>
 <p><em>Folder <code>tables/churn/</code> · report: <a href="../reports/churn_tables_report.html">Churn tables</a></em></p>
-<p>The churn tables describe how the vehicles in each postcode area change: which vehicles stay, which arrive from elsewhere or new, and which leave by moving or by ceasing to be tested. They cover <strong>MOT test class 4</strong> vehicles: cars, vans up to 3,000kg and small minibuses. They are organised in numbered sets:</p>
+<p>The churn tables describe how the vehicles in each postcode area change: which vehicles stay, which arrive from elsewhere or new, and which leave by moving or by ceasing to be tested. They cover <strong>cars</strong> (<code>body_type</code> Cars). Tables built before December 2026 covered MOT test class 4, which also includes vans up to 3,000kg and small minibuses, so their counts are higher. They are organised in numbered sets:</p>
 <div id="tbl-churn-sets" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-churn-sets-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -689,7 +720,7 @@ Table&nbsp;12.1: The churn table sets
 </tr>
 <tr class="even">
 <td>7</td>
-<td>How many vehicles in each area are likely to fall foul of a Clean Air Zone, and which leave?</td>
+<td>How many cars in each area, and in London, the clean air zones, the Scottish low emission zones and Northern Ireland, are likely to fall foul of a clean air zone, and where do they go?</td>
 </tr>
 </tbody>
 </table>

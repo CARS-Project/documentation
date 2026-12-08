@@ -462,6 +462,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -554,18 +560,20 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <section id="aggregate-tables" class="level2" data-number="10.1">
 <h2 data-number="10.1" class="anchored" data-anchor-id="aggregate-tables"><span class="header-section-number">10.1</span> Aggregate tables</h2>
-<p>The aggregate tables count vehicles and sum their mileage by postcode area and year, broken down by body type, fuel, age, engine size and other characteristics. There are four families, described in <a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 12</span></a> and catalogued in <a href="table-catalogue.html" class="quarto-xref"><span>Appendix B</span></a>:</p>
+<p>The aggregate tables count vehicles and sum their mileage by postcode area and year, broken down by body type, fuel, age, engine size and other characteristics. They come in families, described in <a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 12</span></a> and catalogued in <a href="table-catalogue.html" class="quarto-xref"><span>Appendix B</span></a>:</p>
 <ul>
 <li><strong>mileage tables</strong>: vehicles and annual mileage by postcode area, year, body type and fuel;</li>
 <li><strong>fleet profile tables</strong>: the make-up of the fleet by year, body type and age band;</li>
+<li><strong>registration tables</strong>: the CARS counts set against DfT’s vehicle licensing statistics;</li>
 <li><strong>car size and model tables</strong>: the size, mass, CO<sub>2</sub> and SUV share of the cars in each year and postcode area, from the RACF car fleet;</li>
-<li><strong>churn tables</strong>: how the vehicles in each postcode area change from year to year as vehicles arrive, move, age and leave.</li>
+<li><strong>car fuel and emissions tables</strong>: the laboratory NOx, particulates, fuel use, power and gearbox of the cars in each year and postcode area, from the VCA car fuel data;</li>
+<li><strong>churn tables</strong>: how the cars in each postcode area change from year to year as cars arrive, move, age and leave.</li>
 </ul>
 <p>Vehicles that cannot be located in a year are included in the tables under the statuses <code>unknown</code>, <code>dead</code> and <code>unborn</code>, so totals can be reconciled.</p>
 </section>
 <section id="the-vehicle-table" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="the-vehicle-table"><span class="header-section-number">10.2</span> The vehicle table</h2>
-<p><code>vehicles_enhanced.parquet</code> has one row for each of the 93.4 million vehicles in scope, and 271 columns, including 21 years each of mileage, plausibility flag and postcode area. It is described in <a href="vehicle-table.html" class="quarto-xref"><span>Chapter 11</span></a>, and every column is listed in the <a href="../chapters/dictionary/index.html">data dictionary</a>.</p>
+<p><code>vehicles_enhanced.parquet</code> has one row for each of the 93.4 million vehicles in scope, and 299 columns, including 21 years each of mileage, plausibility flag and postcode area. It is described in <a href="vehicle-table.html" class="quarto-xref"><span>Chapter 11</span></a>, and every column is listed in the <a href="../chapters/dictionary/index.html">data dictionary</a>.</p>
 </section>
 <section id="the-linked-source-table" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="the-linked-source-table"><span class="header-section-number">10.3</span> The linked source table</h2>

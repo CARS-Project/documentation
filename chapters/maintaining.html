@@ -497,6 +497,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -566,11 +572,11 @@ Table&nbsp;C.1: The pipeline build behind this edition.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">pipeline_commit</td>
-<td style="text-align: left;">2b2410d</td>
+<td style="text-align: left;">c8f8453</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pipeline_commit_date</td>
-<td style="text-align: left;">2026-11-23</td>
+<td style="text-align: left;">2026-12-04</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pipeline_branch</td>
@@ -582,15 +588,15 @@ Table&nbsp;C.1: The pipeline build behind this edition.
 </tr>
 <tr class="odd">
 <td style="text-align: left;">parquet_modified</td>
-<td style="text-align: left;">2026-11-22</td>
+<td style="text-align: left;">2026-12-03</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">synced_at</td>
-<td style="text-align: left;">2026-11-23 07:30</td>
+<td style="text-align: left;">2026-12-08 06:26</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">examples_run_at</td>
-<td style="text-align: left;">2026-11-23 07:30</td>
+<td style="text-align: left;">2026-12-08 06:28</td>
 </tr>
 </tbody>
 </table>
@@ -720,6 +726,7 @@ Table&nbsp;C.2: Software versions of the pipeline build.
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-values.R      <span class="co"># resummarise column values (needs the parquet)</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run-dates.R       <span class="co"># resummarise date patterns (needs the parquet)</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/rebuild.R         <span class="co"># re-execute every chapter and render</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The scripts that read the parquet use DuckDB with a 16 GB memory limit. If one stops with an out-of-memory error, raise it with <code>DUCKDB_MEMORY_LIMIT</code> (for example <code>DUCKDB_MEMORY_LIMIT=64GB</code>): the year-by-year summaries in <code>run-values.R</code> needed more than 16 GB once the VCA columns were added.</p>
 <p>Then check the result, and commit <code>data/</code>, <code>reports/</code> and <code>_freeze/</code>. Pushing to <code>main</code> publishes the book.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">

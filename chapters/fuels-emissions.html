@@ -462,6 +462,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -861,7 +867,7 @@ Table&nbsp;4.3: Where the Euro status of vehicles in the CARS vehicle table come
 <section id="clean-air-zones-and-low-emission-zones" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="clean-air-zones-and-low-emission-zones"><span class="header-section-number">4.5</span> Clean Air Zones and low emission zones</h2>
 <p>Several UK cities charge or restrict the most polluting vehicles in Clean Air Zones (CAZ), and London has its Ultra Low Emission Zone (ULEZ). The usual minimum standards are <strong>Euro 4 for petrol</strong> cars and vans, <strong>Euro 6 for diesel</strong> cars and vans, and <strong>Euro VI</strong> for buses, coaches and lorries.</p>
-<p>Because recorded Euro status was so sparse, the CARS churn tables (Set 7, <a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 12</span></a>) use the vehicle’s first-use date as a proxy: petrol vehicles first used before 2006, and diesel vehicles first used before 2015, are counted as likely non-compliant.</p>
+<p>Because recorded Euro status was so sparse, the CARS churn tables (Set 7, <a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 12</span></a>) use the vehicle’s first-use date as a proxy: petrol cars first used before 2006, and diesel cars first used before 2015, are counted as likely non-compliant, unless their Euro status shows they meet the standard. As that status is mostly recorded or borrowed from similar vehicles, the exceptions partly reflect which cars have a recorded standard. Set 7 reports London, the English clean air zones that charge cars, the Scottish low emission zones and Northern Ireland as groups of postcode areas, from a 2016 base year, before the London T-charge. For cars, the vehicle table also gives the Euro sub-standard of the car’s model variant from the VCA car fuel data, <code>vca_euro_substandard</code> (<a href="dictionary/emissions.html" class="quarto-xref"><span>Chapter 31</span></a>), which shows that many cars on sale already met a standard before it became compulsory.</p>
 <div class="todo callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

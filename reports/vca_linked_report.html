@@ -1,0 +1,4549 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The VCA car fuel and emissions data, linked to the MOT cars – Using the CARS vehicle data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../reports/racf_linked_report.html" rel="prev">
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/methodology.html">Pipeline reports</a></li><li class="breadcrumb-item"><a href="../reports/vca_linked_report.html">The VCA car fuel and emissions data, linked to the MOT cars</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Using the CARS vehicle data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/CARS-Project/documentation" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Background</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/mot-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The MOT test</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-landscape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Who holds vehicle data in the UK</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classifying vehicles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/fuels-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fuels, emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The life of a vehicle</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Geography: postcode areas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sources-linkage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Source data and linkage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From linked data to research-ready data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/aggregate-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Using the data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pitfalls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-spreadsheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/methodology/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Methodology</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Methodology">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/data-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Description and acquisition of the primary data sources</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-anon-dvsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Linking the anonymous and DVSA data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-ves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Linking the VES data set</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/annualising.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Annualising the data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cleaning and enhancing the vehicle data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/dictionary/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Data dictionary</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Data dictionary">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/registration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/wheelplan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dvla-status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/table-catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Catalogue of aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methodology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/data_quality_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data quality report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/mileage_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vehicles and mileage by postcode area</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/registration_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Does the MOT data hold every registered vehicle?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/churn_tables_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Churn tables: what each one contains and exactly how it was made</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/fleet_profile_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fleet profile tables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/racf_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#the-vca-data" id="toc-the-vca-data" class="nav-link" data-scroll-target="#the-vca-data">1. The VCA data</a>
+  <ul class="collapse">
+  <li><a href="#listings-per-guide" id="toc-listings-per-guide" class="nav-link" data-scroll-target="#listings-per-guide">1.1 Listings per guide</a></li>
+  </ul></li>
+  <li><a href="#names" id="toc-names" class="nav-link" data-scroll-target="#names">2. Names</a>
+  <ul class="collapse">
+  <li><a href="#how-the-listings-were-named" id="toc-how-the-listings-were-named" class="nav-link" data-scroll-target="#how-the-listings-were-named">2.1 How the listings were named</a></li>
+  </ul></li>
+  <li><a href="#linking-the-mot-cars" id="toc-linking-the-mot-cars" class="nav-link" data-scroll-target="#linking-the-mot-cars">3. Linking the MOT cars</a>
+  <ul class="collapse">
+  <li><a href="#link-level-by-make-2023" id="toc-link-level-by-make-2023" class="nav-link" data-scroll-target="#link-level-by-make-2023">3.1 Link level by make, 2023</a></li>
+  </ul></li>
+  <li><a href="#validation" id="toc-validation" class="nav-link" data-scroll-target="#validation">4. Validation</a>
+  <ul class="collapse">
+  <li><a href="#co2-ves-against-vca" id="toc-co2-ves-against-vca" class="nav-link" data-scroll-target="#co2-ves-against-vca">4.1 CO2: VES against VCA</a></li>
+  <li><a href="#euro-standard-recorded-ves-status-against-vca" id="toc-euro-standard-recorded-ves-status-against-vca" class="nav-link" data-scroll-target="#euro-standard-recorded-ves-status-against-vca">4.2 Euro standard: recorded VES status against VCA</a></li>
+  <li><a href="#euro-standard-the-assumed-status-against-vca" id="toc-euro-standard-the-assumed-status-against-vca" class="nav-link" data-scroll-target="#euro-standard-the-assumed-status-against-vca">4.3 Euro standard: the assumed status against VCA</a></li>
+  <li><a href="#plug-in-hybrids" id="toc-plug-in-hybrids" class="nav-link" data-scroll-target="#plug-in-hybrids">4.4 Plug-in hybrids</a></li>
+  </ul></li>
+  <li><a href="#what-the-linked-data-shows" id="toc-what-the-linked-data-shows" class="nav-link" data-scroll-target="#what-the-linked-data-shows">5. What the linked data shows</a>
+  <ul class="collapse">
+  <li><a href="#lab-nox-by-euro-standard-2023" id="toc-lab-nox-by-euro-standard-2023" class="nav-link" data-scroll-target="#lab-nox-by-euro-standard-2023">5.1 Lab NOx by Euro standard, 2023</a></li>
+  <li><a href="#by-postcode-area" id="toc-by-postcode-area" class="nav-link" data-scroll-target="#by-postcode-area">5.2 By postcode area</a></li>
+  </ul></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">6. Limitations</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/vca_linked_report.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/methodology.html">Pipeline reports</a></li><li class="breadcrumb-item"><a href="../reports/vca_linked_report.html">The VCA car fuel and emissions data, linked to the MOT cars</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-vca-linked-report" class="quarto-section-identifier">The VCA car fuel and emissions data, linked to the MOT cars</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Generated by the pipeline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This appendix is <code>outputs/reports/vca_linked_report.md</code> from the MOT-pipline repository, copied unchanged into the book by <code>scripts/sync-pipeline.R</code>. Paths such as <code>outputs/...</code> refer to that repository. See <a href="../chapters/maintaining.html" class="quarto-xref"><span>Appendix C — Maintaining this book</span></a>.</p>
+</div>
+</div>
+<p><em>Generated from <code>reports/vca_linked_report.qmd</code> by the MOT-pipline <code>vca_linked_report</code> target (profile: main). Tables: <code>outputs/tables/vca/</code>. Edit the template, not this file.</em></p>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li><strong>What the VCA data is.</strong> The Vehicle Certification Agency’s car fuel data: every car model variant on sale in each year’s guide, with its type-approval (laboratory) fuel use, CO2, NOx, particulates and other pollutants, engine power, gearbox and Euro standard. The harmonised file (vca_harmonised_2026-12-01.Rds, from PublicHealthDataGeek/VCA_fuel_CO2) has 102,089 listings from 2004 to
+<ol start="2026" type="1">
+<li>A listing is a model on sale, not a car sold, and its figures are laboratory values, not real-world ones.</li>
+</ol></li>
+<li><strong>Almost every listing names a DfT model.</strong> 99.8% of the listings were matched to a DfT make and generic model with the pipeline’s own make/model matcher (Section 2).</li>
+<li><strong>Almost every car links.</strong> Of the 35,126,747 cars first used from 2003 that were located in 2023, 92.2% link to their own variant (make, generic model, fuel group and engine size) in a guide of their year or one either side, and 96.6% once the nearest guide is allowed. 0.1% do not link at all.</li>
+<li><strong>Manufacturers missing from the guides.</strong> VCA’s data is supplied by the manufacturers voluntarily, and VW, Audi, BMW, MINI, Skoda, Porsche and Vauxhall supplied nothing for several of the years 2019-2024. Their cars first used then take the same variant from the nearest guide of the same test cycle (up to 5 years away): for cars first used in 2020-2023, 28.4% are linked this way.</li>
+<li><strong>The link is right.</strong> For petrol cars first used up to 2017 and linked at their own variant, the VES CO2 is within 10% of the VCA NEDC CO2 for 89.1%-96.0% of cars each year, and for those first used from 2021 within 10% of the WLTP CO2 for 89.7%-97.6%.</li>
+<li><strong>It improves on what the pipeline has.</strong> The Euro status of most older cars is assumed from the date they were made. In the years before a new standard became compulsory VCA’s sub-standard often differs (agreement 50% in 2005, 69% in 2010 and 60% in 2015): many cars on sale already met the new standard. And VCA lists some models only as plug-in hybrids that the MOT data records as ordinary hybrids (Section 4.4).</li>
+</ul>
+</section>
+<section id="the-vca-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-vca-data">1. The VCA data</h2>
+<section id="listings-per-guide" class="level3">
+<h3 class="anchored" data-anchor-id="listings-per-guide">1.1 Listings per guide</h3>
+<p>One row per VCA guide (<code>vca_dataset_year</code>, the year of the guide, not of the car). Copied releases (a manufacturer’s whole listing repeated unchanged from the year before) are left out of the link, so those cars borrow from the nearest real guide. The <code>pct_</code> columns are the share of listings with each figure: NOx was published too coarsely in 2004 to keep for petrol cars, one 2009 file has no pollutants, and many 2025-2026 listings have no NOx.</p>
+<ul>
+<li><code>guide_year</code>: VCA guide</li>
+<li><code>n_listings</code>: listings</li>
+<li><code>n_copied_release</code>: listings in a copied release</li>
+<li><code>n_named</code>: listings matched to a DfT make and generic model</li>
+<li><code>pct_nox</code>: % with lab NOx</li>
+<li><code>pct_pm</code>: % with particulate mass</li>
+<li><code>pct_rde_nox</code>: % with real driving NOx</li>
+<li><code>pct_nedc_fuel</code>: % with NEDC combined fuel use</li>
+<li><code>pct_wltp_fuel</code>: % with WLTP combined fuel use</li>
+<li><code>pct_engine_kw</code>: % with engine power</li>
+<li><code>n_bev</code>: battery electric listings</li>
+<li><code>n_phev</code>: plug-in hybrid listings</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">guide_year</th>
+<th style="text-align: right;">n_listings</th>
+<th style="text-align: right;">n_copied_release</th>
+<th style="text-align: right;">n_named</th>
+<th style="text-align: right;">pct_nox</th>
+<th style="text-align: right;">pct_pm</th>
+<th style="text-align: right;">pct_rde_nox</th>
+<th style="text-align: right;">pct_nedc_fuel</th>
+<th style="text-align: right;">pct_wltp_fuel</th>
+<th style="text-align: right;">pct_engine_kw</th>
+<th style="text-align: right;">n_bev</th>
+<th style="text-align: right;">n_phev</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2,004</td>
+<td style="text-align: right;">3,081</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,071</td>
+<td style="text-align: right;">30.2</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,005</td>
+<td style="text-align: right;">3,677</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,672</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: right;">32.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,006</td>
+<td style="text-align: right;">3,513</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">3,508</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: right;">33.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,007</td>
+<td style="text-align: right;">2,970</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2,966</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: right;">36.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,008</td>
+<td style="text-align: right;">3,290</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3,278</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,009</td>
+<td style="text-align: right;">3,834</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,827</td>
+<td style="text-align: right;">8.3</td>
+<td style="text-align: right;">4.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,010</td>
+<td style="text-align: right;">4,441</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,437</td>
+<td style="text-align: right;">99.9</td>
+<td style="text-align: right;">44.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: right;">3,731</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,729</td>
+<td style="text-align: right;">99.9</td>
+<td style="text-align: right;">39.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: right;">3,524</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,518</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">40.9</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: right;">4,310</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4,305</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">44.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: right;">4,572</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">4,559</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">44.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: right;">4,998</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">4,985</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">44.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: right;">4,507</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,497</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: right;">42.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: right;">5,114</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">5,104</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">42.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: right;">7,369</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">7,342</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">41.5</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: right;">5,236</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,236</td>
+<td style="text-align: right;">99.0</td>
+<td style="text-align: right;">51.3</td>
+<td style="text-align: right;">23.3</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">98.9</td>
+<td style="text-align: right;">98.9</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">4,657</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,655</td>
+<td style="text-align: right;">99.2</td>
+<td style="text-align: right;">52.3</td>
+<td style="text-align: right;">43.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">99.1</td>
+<td style="text-align: right;">99.5</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: right;">6,340</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,337</td>
+<td style="text-align: right;">94.0</td>
+<td style="text-align: right;">47.4</td>
+<td style="text-align: right;">42.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">97.2</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">179</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: right;">4,351</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4,347</td>
+<td style="text-align: right;">91.5</td>
+<td style="text-align: right;">31.8</td>
+<td style="text-align: right;">57.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">97.9</td>
+<td style="text-align: right;">98.3</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;">129</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: right;">4,229</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,224</td>
+<td style="text-align: right;">86.9</td>
+<td style="text-align: right;">36.3</td>
+<td style="text-align: right;">55.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">96.1</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">347</td>
+<td style="text-align: right;">309</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,024</td>
+<td style="text-align: right;">3,931</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,923</td>
+<td style="text-align: right;">81.0</td>
+<td style="text-align: right;">33.9</td>
+<td style="text-align: right;">52.9</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">94.6</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">388</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,025</td>
+<td style="text-align: right;">4,567</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">4,555</td>
+<td style="text-align: right;">57.7</td>
+<td style="text-align: right;">26.1</td>
+<td style="text-align: right;">31.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">1,009</td>
+<td style="text-align: right;">547</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,026</td>
+<td style="text-align: right;">5,847</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,795</td>
+<td style="text-align: right;">61.7</td>
+<td style="text-align: right;">28.9</td>
+<td style="text-align: right;">31.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">93.3</td>
+<td style="text-align: right;">99.9</td>
+<td style="text-align: right;">1,438</td>
+<td style="text-align: right;">733</td>
+</tr>
+</tbody>
+</table>
+<p><img src="vca_linked_report_figures/manufacturers-1.png" class="img-fluid"></p>
+<p><strong>Figure 1.</strong> The 30 makes with most MOT cars (first used from 2003, located in 2023 ), by whether each VCA guide lists any of their cars (<code>vca_input_manufacturers.csv</code>). The gaps are years the manufacturer supplied no data, not years without cars.</p>
+</section>
+</section>
+<section id="names" class="level2">
+<h2 class="anchored" data-anchor-id="names">2. Names</h2>
+<section id="how-the-listings-were-named" class="level3">
+<h3 class="anchored" data-anchor-id="how-the-listings-were-named">2.1 How the listings were named</h3>
+<p>Each VCA manufacturer is resolved to a DfT make (with <code>inputs/make_aliases.csv</code> and <code>inputs/vca_make_aliases.csv</code>) and its model text, stripped of model-year and launch-date tags (<code>vca_model_text()</code>), is matched to a DfT generic model with the pipeline’s own matcher (<code>match_models()</code>, R/make_model.R). Text that fits several generic models (Lexus “UX”, MINI “Hatchback”) is tried again on the listing’s description; where that does not settle it the listing is kept for every candidate (<code>candidate</code>), and the engine size and fuel decide at the link. Reviewed decisions are in <code>inputs/vca_model_overrides.csv</code>; the names left over are in <code>outputs/quality/vca_name_review.csv</code>.</p>
+<ul>
+<li><code>name_method</code>: how the model was matched (see <code>match_models()</code>); <code>override</code> is a reviewed decision</li>
+<li><code>name_text</code>: the text that matched: the model, the description, or both</li>
+<li><code>n_listings</code>: listings</li>
+<li><code>pct</code>: percentage of listings</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">name_method</th>
+<th style="text-align: left;">name_text</th>
+<th style="text-align: right;">n_listings</th>
+<th style="text-align: right;">pct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">generic</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">43,757</td>
+<td style="text-align: right;">42.86</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">40,747</td>
+<td style="text-align: right;">39.91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">14,699</td>
+<td style="text-align: right;">14.40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">description</td>
+<td style="text-align: right;">1,133</td>
+<td style="text-align: right;">1.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">candidate</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">468</td>
+<td style="text-align: right;">0.46</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">override</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">words</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">194</td>
+<td style="text-align: right;">0.19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">model_description</td>
+<td style="text-align: right;">116</td>
+<td style="text-align: right;">0.11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">generic</td>
+<td style="text-align: left;">description</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">description</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">0.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">make_only</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">words</td>
+<td style="text-align: left;">description</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">no_make</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">model_description</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">generic</td>
+<td style="text-align: left;">model_description</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="linking-the-mot-cars" class="level2">
+<h2 class="anchored" data-anchor-id="linking-the-mot-cars">3. Linking the MOT cars</h2>
+<p>Each car takes the first of these that exists (<code>vca_link_level</code>):</p>
+<ul>
+<li><code>variant</code>: the same make, generic model, fuel group and engine size (to the nearest 100 cc), in the guide of the year of first use or one either side.</li>
+<li><code>variant_nearest</code>: the same variant from the nearest guide of the same test cycle (NEDC to 2018, WLTP from 2019), at most 5 years away.</li>
+<li><code>model</code> / <code>model_nearest</code>: the same, for the generic model and fuel group, any engine size.</li>
+<li><code>euro_fuel</code>: every listing with the car’s Euro standard and fuel group.</li>
+</ul>
+<p>Each value is the median over the group’s listings. A figure the car’s group lacks (VCA did not publish it in that guide) comes from the next group down; <code>vca_nox_from</code> says which group gave the NOx. The Euro sub-standard is never borrowed: it comes only from the car’s own variant or model in a guide of its own years.</p>
+<p><img src="vca_linked_report_figures/link-1.png" class="img-fluid"></p>
+<p><strong>Figure 2.</strong> Cars located in a real postcode area in 2023 by year of first use and link level (<code>vca_link_by_cohort.csv</code>). The cars first used in 2020-2023 lean on the nearest guide because several large manufacturers are missing from those guides (Figure 1).</p>
+<section id="link-level-by-make-2023" class="level3">
+<h3 class="anchored" data-anchor-id="link-level-by-make-2023">3.1 Link level by make, 2023</h3>
+<p>The 40 makes with most cars first used from 2003 and located in 2023 , with the percentage of their cars at each link level.</p>
+<ul>
+<li><code>pct_variant</code>: own variant, guide of its years</li>
+<li><code>pct_variant_nearest</code>: own variant, nearest guide</li>
+<li><code>pct_model</code>: generic model and fuel group, any engine</li>
+<li><code>pct_euro_fuel</code>: Euro standard and fuel group only</li>
+<li><code>pct_none</code>: not linked</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">make_final</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">pct_variant</th>
+<th style="text-align: right;">pct_variant_nearest</th>
+<th style="text-align: right;">pct_model</th>
+<th style="text-align: right;">pct_euro_fuel</th>
+<th style="text-align: right;">pct_none</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FORD</td>
+<td style="text-align: right;">4,302,168</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VAUXHALL</td>
+<td style="text-align: right;">3,286,572</td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">6.1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VOLKSWAGEN</td>
+<td style="text-align: right;">3,069,692</td>
+<td style="text-align: right;">84.6</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">4.3</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BMW</td>
+<td style="text-align: right;">2,165,625</td>
+<td style="text-align: right;">80.6</td>
+<td style="text-align: right;">11.8</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">5.4</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AUDI</td>
+<td style="text-align: right;">2,046,986</td>
+<td style="text-align: right;">81.1</td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">2.2</td>
+<td style="text-align: right;">5.5</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MERCEDES</td>
+<td style="text-align: right;">1,802,750</td>
+<td style="text-align: right;">95.8</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TOYOTA</td>
+<td style="text-align: right;">1,749,391</td>
+<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">0.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NISSAN</td>
+<td style="text-align: right;">1,697,402</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">3.7</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PEUGEOT</td>
+<td style="text-align: right;">1,460,020</td>
+<td style="text-align: right;">97.6</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KIA</td>
+<td style="text-align: right;">1,119,763</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HYUNDAI</td>
+<td style="text-align: right;">1,068,717</td>
+<td style="text-align: right;">99.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HONDA</td>
+<td style="text-align: right;">1,041,702</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RENAULT</td>
+<td style="text-align: right;">1,040,276</td>
+<td style="text-align: right;">97.4</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CITROEN</td>
+<td style="text-align: right;">983,153</td>
+<td style="text-align: right;">96.7</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LAND ROVER</td>
+<td style="text-align: right;">938,788</td>
+<td style="text-align: right;">96.3</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MINI</td>
+<td style="text-align: right;">923,538</td>
+<td style="text-align: right;">83.5</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">3.1</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SKODA</td>
+<td style="text-align: right;">917,210</td>
+<td style="text-align: right;">81.3</td>
+<td style="text-align: right;">16.0</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FIAT</td>
+<td style="text-align: right;">714,475</td>
+<td style="text-align: right;">98.1</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SEAT</td>
+<td style="text-align: right;">681,839</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VOLVO</td>
+<td style="text-align: right;">674,022</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MAZDA</td>
+<td style="text-align: right;">597,909</td>
+<td style="text-align: right;">97.9</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SUZUKI</td>
+<td style="text-align: right;">490,013</td>
+<td style="text-align: right;">95.5</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">2.9</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">JAGUAR</td>
+<td style="text-align: right;">384,258</td>
+<td style="text-align: right;">97.8</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DACIA</td>
+<td style="text-align: right;">229,818</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">2.8</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MITSUBISHI</td>
+<td style="text-align: right;">227,196</td>
+<td style="text-align: right;">87.2</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">6.4</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LEXUS</td>
+<td style="text-align: right;">186,319</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PORSCHE</td>
+<td style="text-align: right;">179,901</td>
+<td style="text-align: right;">70.8</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">6.7</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MG</td>
+<td style="text-align: right;">156,194</td>
+<td style="text-align: right;">90.3</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TESLA</td>
+<td style="text-align: right;">131,389</td>
+<td style="text-align: right;">99.9</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SMART</td>
+<td style="text-align: right;">103,501</td>
+<td style="text-align: right;">84.5</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">JEEP</td>
+<td style="text-align: right;">84,629</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ALFA ROMEO</td>
+<td style="text-align: right;">82,942</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CHEVROLET</td>
+<td style="text-align: right;">82,933</td>
+<td style="text-align: right;">96.6</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SAAB</td>
+<td style="text-align: right;">67,666</td>
+<td style="text-align: right;">98.7</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SUBARU</td>
+<td style="text-align: right;">65,372</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DS</td>
+<td style="text-align: right;">49,619</td>
+<td style="text-align: right;">98.4</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CHRYSLER</td>
+<td style="text-align: right;">34,168</td>
+<td style="text-align: right;">79.2</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ABARTH</td>
+<td style="text-align: right;">31,696</td>
+<td style="text-align: right;">92.6</td>
+<td style="text-align: right;">4.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SSANGYONG</td>
+<td style="text-align: right;">25,433</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">7.4</td>
+<td style="text-align: right;">0.7</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASTON MARTIN</td>
+<td style="text-align: right;">22,659</td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">5.6</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">5.7</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="validation" class="level2">
+<h2 class="anchored" data-anchor-id="validation">4. Validation</h2>
+<section id="co2-ves-against-vca" class="level3">
+<h3 class="anchored" data-anchor-id="co2-ves-against-vca">4.1 CO2: VES against VCA</h3>
+<section id="co2-of-cars-linked-at-their-own-variant" class="level4">
+<h4 class="anchored" data-anchor-id="co2-of-cars-linked-at-their-own-variant">CO2 of cars linked at their own variant</h4>
+<p>Cars with a recorded VES CO2, linked at <code>variant</code> (their own variant in a guide of their years), located in 2023 . The VES CO2 is the car’s own type-approval figure, so the two should agree closely if the link finds the right variant. Up to 2018 the comparison is with NEDC; cars first used in 2018-2019 were tested on WLTP but VES and the guides still gave NEDC-correlated figures, and from 2020 the comparison is with WLTP.</p>
+<ul>
+<li><code>fuel_group</code>: P petrol, D diesel, HP petrol hybrid</li>
+<li><code>median_ves_co2</code>: median VES CO2 (g/km)</li>
+<li><code>median_vca_nedc</code>: median VCA NEDC CO2</li>
+<li><code>median_vca_wltp</code>: median VCA WLTP CO2</li>
+<li><code>median_ratio_to_nedc</code>: median of VES / VCA NEDC</li>
+<li><code>median_ratio_to_wltp</code>: median of VES / VCA WLTP</li>
+<li><code>pct_within_10pct_nedc</code>: % within 10% of the VCA NEDC figure</li>
+<li><code>pct_within_10pct_wltp</code>: % within 10% of the VCA WLTP figure</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">first_use_year</th>
+<th style="text-align: left;">fuel_group</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">median_ves_co2</th>
+<th style="text-align: right;">median_vca_nedc</th>
+<th style="text-align: right;">median_vca_wltp</th>
+<th style="text-align: right;">median_ratio_to_nedc</th>
+<th style="text-align: right;">median_ratio_to_wltp</th>
+<th style="text-align: right;">pct_within_10pct_nedc</th>
+<th style="text-align: right;">pct_within_10pct_wltp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2,003</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">104,494</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">169.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">94.2</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,004</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">161,676</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">169.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">94.8</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,005</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">247,045</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">163.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,006</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">330,784</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">164.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">94.7</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,007</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">456,744</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">159.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">91.1</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,008</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">506,698</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: right;">157.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">86.3</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,009</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">552,066</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">150.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">81.8</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,010</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">687,228</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">143.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">81.4</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">772,026</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">136.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">83.4</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">863,241</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">129.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">83.7</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">983,672</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">127.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">77.6</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">1,111,042</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">123.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">81.2</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">1,162,387</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">119.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">82.5</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">1,179,551</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">118.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">88.0</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">984,512</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">119.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.7</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">688,968</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">124.0</td>
+<td style="text-align: right;">138.0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">81.7</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">555,953</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">131.0</td>
+<td style="text-align: right;">161.0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">84.2</td>
+<td style="text-align: right;">12.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">169,361</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">175.0</td>
+<td style="text-align: right;">170.0</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">39.8</td>
+<td style="text-align: right;">58.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">105,070</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">156.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">91.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">58,896</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">170.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">90.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">2,820</td>
+<td style="text-align: right;">171</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">177.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">84.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,003</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">104.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">99.3</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,004</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">892</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">104.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">99.9</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,005</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">3,176</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">104.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,006</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">5,373</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">104.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,007</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">9,929</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">104.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,008</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">9,604</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">104.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,009</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">9,082</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">103.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">96.4</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,010</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">13,217</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">90.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">99.3</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">16,111</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">98.6</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">19,485</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">93.9</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">24,185</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">92.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">34,109</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">92.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.2</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">37,675</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">86.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">95.5</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">44,641</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">89.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">76.6</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">64,724</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">85.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">86.0</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">83,442</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">45.0</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">79.2</td>
+<td style="text-align: right;">30.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">101,910</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">86.0</td>
+<td style="text-align: right;">110.0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">84.6</td>
+<td style="text-align: right;">9.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">128,835</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">40.0</td>
+<td style="text-align: right;">113.5</td>
+<td style="text-align: right;">4.47</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">69.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">189,646</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">117.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">80.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">213,020</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">114.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">79.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">14,549</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">112.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">83.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,003</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">352,929</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">181.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.6</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,004</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">451,644</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">181.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.9</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,005</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">542,992</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">169.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.1</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,006</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">673,522</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">163.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">91.6</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,007</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">809,076</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">161.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">93.8</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,008</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">788,813</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">157.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">92.4</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,009</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">903,275</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">146.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">93.4</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,010</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">899,179</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">143.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.4</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">824,467</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">139.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.8</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">888,895</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">128.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">95.3</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,025,693</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">124.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">94.5</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,117,283</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">123.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">93.1</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,223,380</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">121.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">96.0</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,256,590</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">119.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">95.3</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,292,435</td>
+<td style="text-align: right;">119</td>
+<td style="text-align: right;">120.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">95.4</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,375,563</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">122.0</td>
+<td style="text-align: right;">149.5</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">19.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,356,877</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">122.5</td>
+<td style="text-align: right;">169.0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">89.7</td>
+<td style="text-align: right;">14.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">549,484</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">133.0</td>
+<td style="text-align: right;">139.0</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">65.3</td>
+<td style="text-align: right;">67.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">460,238</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">137.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">89.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">390,922</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">135.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">93.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">23,808</td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">132.5</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">97.6</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="euro-standard-recorded-ves-status-against-vca" class="level3">
+<h3 class="anchored" data-anchor-id="euro-standard-recorded-ves-status-against-vca">4.2 Euro standard: recorded VES status against VCA</h3>
+<section id="recorded-euro-standard-against-vca" class="level4">
+<h4 class="anchored" data-anchor-id="recorded-euro-standard-against-vca">Recorded Euro standard against VCA</h4>
+<p>Cars whose Euro status is recorded by VES (<code>euro_status_src</code> dvla) and that have a VCA sub-standard. VES returns a Euro status mostly for cars first registered from 2018.</p>
+<ul>
+<li><code>pct_same_standard</code>: % where the VES standard (1-6) equals the VCA one</li>
+<li><code>pct_ves_older</code>: % where VES gives an older standard</li>
+<li><code>pct_ves_newer</code>: % where VES gives a newer one</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">first_use_year</th>
+<th style="text-align: left;">fuel_group</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">pct_same_standard</th>
+<th style="text-align: right;">pct_ves_older</th>
+<th style="text-align: right;">pct_ves_newer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">183</td>
+<td style="text-align: right;">80.9</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">18.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">648</td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">11.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">1,691</td>
+<td style="text-align: right;">77.8</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">22.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">3,558</td>
+<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">13.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">3,857</td>
+<td style="text-align: right;">83.3</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">13.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">938</td>
+<td style="text-align: right;">87.4</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">1,337</td>
+<td style="text-align: right;">99.7</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">51,318</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">545,891</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">172,086</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">109,319</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">63,975</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">3,122</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">1,577</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">7,702</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">9,514</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">6,756</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">417</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,010</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">70.4</td>
+<td style="text-align: right;">3.5</td>
+<td style="text-align: right;">26.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">68.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">31.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">466</td>
+<td style="text-align: right;">51.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">48.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">1,682</td>
+<td style="text-align: right;">58.1</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">41.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">4,620</td>
+<td style="text-align: right;">34.7</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">65.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">3,646</td>
+<td style="text-align: right;">23.1</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">76.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">3,421</td>
+<td style="text-align: right;">74.1</td>
+<td style="text-align: right;">25.3</td>
+<td style="text-align: right;">0.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">4,491</td>
+<td style="text-align: right;">99.8</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">7,784</td>
+<td style="text-align: right;">98.5</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">106,262</td>
+<td style="text-align: right;">99.4</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">132,106</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">191,022</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">213,600</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">14,655</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">OTHER</td>
+<td style="text-align: right;">756</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">OTHER</td>
+<td style="text-align: right;">2,265</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">OTHER</td>
+<td style="text-align: right;">3,305</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">OTHER</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,005</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">223</td>
+<td style="text-align: right;">55.2</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">43.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,010</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">70.7</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">25.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">75.8</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">20.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">474</td>
+<td style="text-align: right;">92.8</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">5.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">734</td>
+<td style="text-align: right;">79.2</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">7.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,323</td>
+<td style="text-align: right;">73.6</td>
+<td style="text-align: right;">21.3</td>
+<td style="text-align: right;">5.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,637</td>
+<td style="text-align: right;">45.6</td>
+<td style="text-align: right;">48.0</td>
+<td style="text-align: right;">6.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,797</td>
+<td style="text-align: right;">50.6</td>
+<td style="text-align: right;">48.0</td>
+<td style="text-align: right;">1.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,593</td>
+<td style="text-align: right;">99.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">99,525</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1,313,857</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">556,910</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">461,863</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">392,841</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">23,891</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">2,842</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">17,231</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">26,842</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">52,919</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">54,106</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">3,684</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ves-euro-status-against-the-vca-sub-standard-first-used-2015-on" class="level4">
+<h4 class="anchored" data-anchor-id="ves-euro-status-against-the-vca-sub-standard-first-used-2015-on">VES Euro status against the VCA sub-standard (first used 2015 on)</h4>
+<p>The VES status is written with the EU emission code (“EURO 6 AP”); VCA gives the sub-standard (6d-TEMP, 6d). The VCA value is the most common over the car’s variant, which can mix sub-standards in a changeover year, so the pairs are not one-to-one.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">ves_euro_status</th>
+<th style="text-align: left;">vca_euro_substandard</th>
+<th style="text-align: right;">n_vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">EURO 5</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">3,437</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 5</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">1,396</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 5 J</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">227</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">106,472</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">35,273</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">28,319</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6</td>
+<td style="text-align: left;">6c</td>
+<td style="text-align: right;">7,846</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">3,289</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">1,947</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AD</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">111,972</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AD</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">20,834</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AD</td>
+<td style="text-align: left;">6c</td>
+<td style="text-align: right;">6,918</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AD</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">797</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AG</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">509,692</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AG</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">338,944</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AG</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">68,684</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AG</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">11,591</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AG</td>
+<td style="text-align: left;">6c</td>
+<td style="text-align: right;">1,611</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AI</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">366</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AJ</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">1,970</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AM</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">107,883</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AM</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">83,019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AM</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">12,868</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AM</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">2,535</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AP</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">1,333,396</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AP</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">328,945</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 AP</td>
+<td style="text-align: left;">6e</td>
+<td style="text-align: right;">2,823</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 AP</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">290</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 B</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">3,359</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 B</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">701</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 B</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 BG</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">133,194</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 BG</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">40,644</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 BG</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">10,606</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 BG</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">280</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 C</td>
+<td style="text-align: left;">6c</td>
+<td style="text-align: right;">949</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 C</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">738</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 C</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">528</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 CG</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">3,590</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 CI</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">244</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 D</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">50,905</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 D</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">329</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 D-FCM-AP</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">3,588</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 D-ISC-FCM</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">5,398</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 D-TEMP</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">5,256</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 D-TEMP</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">3,970</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 D-TEMP</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">518</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 D-TEMP-AG</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">530</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 D-TEMP-BG</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">358</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 D-TEMP-DG</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">1,101</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 D-TEMP-DG</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">421</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 D-TEMP-EVAP-ISC</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">361</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 D-TEMP-EVAP-ISC</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">341</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 DAP</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">1,782</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 DAP</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">440</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 DG</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">680,665</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 DG</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">300,438</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 DG</td>
+<td style="text-align: left;">6d</td>
+<td style="text-align: right;">198,804</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 DG</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">54,794</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 DG</td>
+<td style="text-align: left;">6c</td>
+<td style="text-align: right;">7,039</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 P</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">302</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 W</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">12,168</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 W</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">5,928</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 W</td>
+<td style="text-align: left;">6b</td>
+<td style="text-align: right;">4,403</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 W</td>
+<td style="text-align: left;">6c</td>
+<td style="text-align: right;">469</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 W</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: right;">145</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 Y</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">153</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO 6 ZA</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">468</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO 6 ZD</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">1,099</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EURO VI</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: right;">458</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EURO VI</td>
+<td style="text-align: left;">6d-TEMP</td>
+<td style="text-align: right;">137</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="euro-standard-the-assumed-status-against-vca" class="level3">
+<h3 class="anchored" data-anchor-id="euro-standard-the-assumed-status-against-vca">4.3 Euro standard: the assumed status against VCA</h3>
+<section id="cars-whose-euro-status-is-assumed-from-the-date" class="level4">
+<h4 class="anchored" data-anchor-id="cars-whose-euro-status-is-assumed-from-the-date">Cars whose Euro status is assumed from the date</h4>
+<p>Most cars have no recorded Euro status, and the pipeline gives them the standard that was compulsory when they were made (methodology, Section 5.7). That is the oldest standard the car can meet; VCA says which standard the variants on sale actually met. Agreement drops in the years before each standard became compulsory for new registrations (Euro 4 in 2006, 5 in 2011, 6 in September 2015), when many cars on sale already met it. The pipeline’s <code>euro_status</code> is not changed: compare it with <code>vca_euro_substandard</code>.</p>
+<ul>
+<li><code>n_vehicles</code>: cars with an assumed Euro status</li>
+<li><code>n_with_vca_substandard</code>: of which with a VCA sub-standard</li>
+<li><code>pct_same_standard</code>: % of those where the assumed standard equals the VCA one</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 16%">
+<col style="width: 33%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">first_use_year</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">n_with_vca_substandard</th>
+<th style="text-align: right;">pct_same_standard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2,003</td>
+<td style="text-align: right;">595,178</td>
+<td style="text-align: right;">571,286</td>
+<td style="text-align: right;">73.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,004</td>
+<td style="text-align: right;">791,317</td>
+<td style="text-align: right;">771,520</td>
+<td style="text-align: right;">71.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,005</td>
+<td style="text-align: right;">813,375</td>
+<td style="text-align: right;">793,174</td>
+<td style="text-align: right;">50.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,006</td>
+<td style="text-align: right;">1,195,217</td>
+<td style="text-align: right;">1,170,091</td>
+<td style="text-align: right;">81.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,007</td>
+<td style="text-align: right;">1,509,928</td>
+<td style="text-align: right;">1,472,510</td>
+<td style="text-align: right;">98.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,008</td>
+<td style="text-align: right;">1,451,063</td>
+<td style="text-align: right;">1,403,902</td>
+<td style="text-align: right;">99.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,009</td>
+<td style="text-align: right;">1,488,943</td>
+<td style="text-align: right;">1,452,629</td>
+<td style="text-align: right;">90.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,010</td>
+<td style="text-align: right;">1,487,024</td>
+<td style="text-align: right;">1,458,743</td>
+<td style="text-align: right;">69.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,011</td>
+<td style="text-align: right;">1,203,113</td>
+<td style="text-align: right;">1,179,870</td>
+<td style="text-align: right;">78.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,012</td>
+<td style="text-align: right;">1,030,809</td>
+<td style="text-align: right;">1,008,720</td>
+<td style="text-align: right;">98.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,013</td>
+<td style="text-align: right;">1,012,635</td>
+<td style="text-align: right;">993,631</td>
+<td style="text-align: right;">99.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,014</td>
+<td style="text-align: right;">917,656</td>
+<td style="text-align: right;">901,018</td>
+<td style="text-align: right;">96.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,015</td>
+<td style="text-align: right;">664,586</td>
+<td style="text-align: right;">647,974</td>
+<td style="text-align: right;">60.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,016</td>
+<td style="text-align: right;">902,844</td>
+<td style="text-align: right;">874,043</td>
+<td style="text-align: right;">97.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,017</td>
+<td style="text-align: right;">647,419</td>
+<td style="text-align: right;">616,747</td>
+<td style="text-align: right;">100.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,018</td>
+<td style="text-align: right;">214,598</td>
+<td style="text-align: right;">198,076</td>
+<td style="text-align: right;">99.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,019</td>
+<td style="text-align: right;">4,232</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">34.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">2,783</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">15.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,021</td>
+<td style="text-align: right;">2,791</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">21.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2,022</td>
+<td style="text-align: right;">1,614</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">92.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2,023</td>
+<td style="text-align: right;">638</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">92.7</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="plug-in-hybrids" class="level3">
+<h3 class="anchored" data-anchor-id="plug-in-hybrids">4.4 Plug-in hybrids</h3>
+<section id="hybrids-not-called-plug-in-on-variants-vca-lists-only-as-plug-in" class="level4">
+<h4 class="anchored" data-anchor-id="hybrids-not-called-plug-in-on-variants-vca-lists-only-as-plug-in">Hybrids not called plug-in, on variants VCA lists only as plug-in</h4>
+<p>MOT cars the pipeline records as hybrids, on models whose VCA listings for that year (or the year before) and engine size are all plug-in hybrids. The DVLA records many plug-in hybrids as <code>HYBRID ELECTRIC</code>, and the pipeline finds plug-ins from the DfT fuel detail (methodology, Section 5.5); these models are where it misses some. Models with at least 20 such cars are listed.</p>
+<ul>
+<li><code>n_hybrids</code>: MOT hybrids and plug-in hybrids on these variants</li>
+<li><code>n_called_plugin</code>: of which the pipeline calls plug-in</li>
+<li><code>n_not_plugin_vca_plugin_only</code>: hybrids not called plug-in, on variants VCA lists only as plug-in</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">make_final</th>
+<th style="text-align: left;">model_final</th>
+<th style="text-align: right;">n_hybrids</th>
+<th style="text-align: right;">n_called_plugin</th>
+<th style="text-align: right;">n_not_plugin_vca_plugin_only</th>
+<th style="text-align: right;">first_year</th>
+<th style="text-align: right;">last_year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">BMW</td>
+<td style="text-align: left;">5 SERIES</td>
+<td style="text-align: right;">9,874</td>
+<td style="text-align: right;">212</td>
+<td style="text-align: right;">9,487</td>
+<td style="text-align: right;">2,012</td>
+<td style="text-align: right;">2,019</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MERCEDES</td>
+<td style="text-align: left;">C CLASS</td>
+<td style="text-align: right;">23,491</td>
+<td style="text-align: right;">2,338</td>
+<td style="text-align: right;">9,121</td>
+<td style="text-align: right;">2,015</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VOLKSWAGEN</td>
+<td style="text-align: left;">GOLF</td>
+<td style="text-align: right;">8,506</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">8,402</td>
+<td style="text-align: right;">2,015</td>
+<td style="text-align: right;">2,019</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VOLVO</td>
+<td style="text-align: left;">XC90</td>
+<td style="text-align: right;">22,244</td>
+<td style="text-align: right;">5,790</td>
+<td style="text-align: right;">4,158</td>
+<td style="text-align: right;">2,015</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MINI</td>
+<td style="text-align: left;">COUNTRYMAN</td>
+<td style="text-align: right;">4,064</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">4,029</td>
+<td style="text-align: right;">2,017</td>
+<td style="text-align: right;">2,019</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VOLKSWAGEN</td>
+<td style="text-align: left;">PASSAT</td>
+<td style="text-align: right;">3,390</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">3,352</td>
+<td style="text-align: right;">2,016</td>
+<td style="text-align: right;">2,019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MERCEDES</td>
+<td style="text-align: left;">E CLASS</td>
+<td style="text-align: right;">11,461</td>
+<td style="text-align: right;">982</td>
+<td style="text-align: right;">2,628</td>
+<td style="text-align: right;">2,013</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BMW</td>
+<td style="text-align: left;">2 SERIES</td>
+<td style="text-align: right;">4,568</td>
+<td style="text-align: right;">2,408</td>
+<td style="text-align: right;">2,160</td>
+<td style="text-align: right;">2,016</td>
+<td style="text-align: right;">2,019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BMW</td>
+<td style="text-align: left;">X5</td>
+<td style="text-align: right;">1,865</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,859</td>
+<td style="text-align: right;">2,016</td>
+<td style="text-align: right;">2,018</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KIA</td>
+<td style="text-align: left;">CEED</td>
+<td style="text-align: right;">2,268</td>
+<td style="text-align: right;">237</td>
+<td style="text-align: right;">1,817</td>
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AUDI</td>
+<td style="text-align: left;">A3</td>
+<td style="text-align: right;">1,625</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1,611</td>
+<td style="text-align: right;">2,016</td>
+<td style="text-align: right;">2,019</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VOLVO</td>
+<td style="text-align: left;">XC60</td>
+<td style="text-align: right;">24,267</td>
+<td style="text-align: right;">7,895</td>
+<td style="text-align: right;">1,031</td>
+<td style="text-align: right;">2,017</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VOLVO</td>
+<td style="text-align: left;">V60</td>
+<td style="text-align: right;">6,710</td>
+<td style="text-align: right;">1,735</td>
+<td style="text-align: right;">791</td>
+<td style="text-align: right;">2,013</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MERCEDES</td>
+<td style="text-align: left;">GLE CLASS</td>
+<td style="text-align: right;">3,536</td>
+<td style="text-align: right;">2,697</td>
+<td style="text-align: right;">498</td>
+<td style="text-align: right;">2,016</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MERCEDES</td>
+<td style="text-align: left;">S CLASS</td>
+<td style="text-align: right;">1,850</td>
+<td style="text-align: right;">385</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">2,014</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KIA</td>
+<td style="text-align: left;">XCEED</td>
+<td style="text-align: right;">2,986</td>
+<td style="text-align: right;">2,752</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VOLVO</td>
+<td style="text-align: left;">V90</td>
+<td style="text-align: right;">2,911</td>
+<td style="text-align: right;">594</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">2,017</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PEUGEOT</td>
+<td style="text-align: left;">3008</td>
+<td style="text-align: right;">6,393</td>
+<td style="text-align: right;">5,374</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">2,012</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MG</td>
+<td style="text-align: left;">HS</td>
+<td style="text-align: right;">4,260</td>
+<td style="text-align: right;">4,207</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CITROEN</td>
+<td style="text-align: left;">C5</td>
+<td style="text-align: right;">2,009</td>
+<td style="text-align: right;">1,957</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">2,023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VOLVO</td>
+<td style="text-align: left;">XC40</td>
+<td style="text-align: right;">31,166</td>
+<td style="text-align: right;">14,988</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">2,020</td>
+<td style="text-align: right;">2,026</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="what-the-linked-data-shows" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-linked-data-shows">5. What the linked data shows</h2>
+<p><img src="vca_linked_report_figures/nox-year-1.png" class="img-fluid"></p>
+<p><strong>Figure 3.</strong> The mean lab NOx (left) and particulate mass (right) of the cars located each year, by fuel group (<code>vca_characteristics_by_year.csv</code>). These are type-approval values of each car’s model: on the road diesel NOx of the Euro 5 and early Euro 6 years was several times higher.</p>
+<section id="lab-nox-by-euro-standard-2023" class="level3">
+<h3 class="anchored" data-anchor-id="lab-nox-by-euro-standard-2023">5.1 Lab NOx by Euro standard, 2023</h3>
+<p>Cars located in 2023 by the pipeline’s Euro standard and fuel group. VCA advises comparing pollutants by Euro standard rather than car by car. Real driving NOx (RDE) exists only for cars type-approved from 2019.</p>
+<ul>
+<li><code>euro_standard</code>: the pipeline’s Euro standard (recorded or assumed)</li>
+<li><code>n_nox</code>: cars with a lab NOx</li>
+<li><code>mean_nox</code>: mean lab NOx (mg/km)</li>
+<li><code>median_nox</code>: median lab NOx</li>
+<li><code>mean_pm</code>: mean particulates (mg/km)</li>
+<li><code>mean_rde_nox</code>: mean real driving NOx (mg/km)</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">euro_standard</th>
+<th style="text-align: left;">fuel_group</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">n_nox</th>
+<th style="text-align: right;">mean_nox</th>
+<th style="text-align: right;">median_nox</th>
+<th style="text-align: right;">mean_pm</th>
+<th style="text-align: right;">mean_rde_nox</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">35,844</td>
+<td style="text-align: right;">2,005</td>
+<td style="text-align: right;">510.4</td>
+<td style="text-align: right;">583.0</td>
+<td style="text-align: right;">49.91</td>
+<td style="text-align: right;">168.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">86,699</td>
+<td style="text-align: right;">43,234</td>
+<td style="text-align: right;">537.9</td>
+<td style="text-align: right;">600.0</td>
+<td style="text-align: right;">38.96</td>
+<td style="text-align: right;">168.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">820,647</td>
+<td style="text-align: right;">820,561</td>
+<td style="text-align: right;">373.7</td>
+<td style="text-align: right;">400.0</td>
+<td style="text-align: right;">29.71</td>
+<td style="text-align: right;">168.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">2,925,572</td>
+<td style="text-align: right;">2,516,469</td>
+<td style="text-align: right;">212.8</td>
+<td style="text-align: right;">198.5</td>
+<td style="text-align: right;">12.18</td>
+<td style="text-align: right;">162.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">3,853,987</td>
+<td style="text-align: right;">3,853,894</td>
+<td style="text-align: right;">143.2</td>
+<td style="text-align: right;">143.0</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;">148.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: right;">5,470,688</td>
+<td style="text-align: right;">5,470,681</td>
+<td style="text-align: right;">59.4</td>
+<td style="text-align: right;">51.0</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">152.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">5,208</td>
+<td style="text-align: right;">5,208</td>
+<td style="text-align: right;">155.7</td>
+<td style="text-align: right;">158.0</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">HD</td>
+<td style="text-align: right;">79,471</td>
+<td style="text-align: right;">79,471</td>
+<td style="text-align: right;">35.8</td>
+<td style="text-align: right;">39.5</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">132.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">32.0</td>
+<td style="text-align: right;">32.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">4,067</td>
+<td style="text-align: right;">3,938</td>
+<td style="text-align: right;">18.5</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">34,381</td>
+<td style="text-align: right;">34,173</td>
+<td style="text-align: right;">11.2</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">60.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">156,521</td>
+<td style="text-align: right;">156,079</td>
+<td style="text-align: right;">8.4</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">60.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">HP</td>
+<td style="text-align: right;">1,115,747</td>
+<td style="text-align: right;">1,115,486</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">69.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">116,671</td>
+<td style="text-align: right;">1,501</td>
+<td style="text-align: right;">38.3</td>
+<td style="text-align: right;">35.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">60.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">385,726</td>
+<td style="text-align: right;">2,386</td>
+<td style="text-align: right;">28.1</td>
+<td style="text-align: right;">29.0</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">76.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">2,070,038</td>
+<td style="text-align: right;">513,815</td>
+<td style="text-align: right;">30.6</td>
+<td style="text-align: right;">28.5</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">94.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">4,623,156</td>
+<td style="text-align: right;">3,821,927</td>
+<td style="text-align: right;">27.3</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">92.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">4,919,658</td>
+<td style="text-align: right;">4,919,053</td>
+<td style="text-align: right;">24.2</td>
+<td style="text-align: right;">24.5</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">89.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">8,694,590</td>
+<td style="text-align: right;">8,694,566</td>
+<td style="text-align: right;">22.0</td>
+<td style="text-align: right;">21.0</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">71.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">P</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">3,596</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">18,955</td>
+<td style="text-align: right;">18,953</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">PHEV</td>
+<td style="text-align: right;">313,729</td>
+<td style="text-align: right;">313,727</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">71.0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="by-postcode-area" class="level3">
+<h3 class="anchored" data-anchor-id="by-postcode-area">5.2 By postcode area</h3>
+<section id="the-ten-postcode-areas-with-the-highest-mileage-weighted-lab-nox-2023" class="level4">
+<h4 class="anchored" data-anchor-id="the-ten-postcode-areas-with-the-highest-mileage-weighted-lab-nox-2023">The ten postcode areas with the highest mileage-weighted lab NOx, 2023</h4>
+<p>Cars located in each area in 2023 . <code>lab_nox_kg</code> and <code>lab_pm_kg</code> multiply each car’s plausible mileage for the year by its lab figure: an index of where the lab emissions are driven, not an estimate of real emissions (real NOx is higher, and the mileage is where the car is kept, not where it is driven). Every area is in <code>vca_by_area.csv</code>.</p>
+<ul>
+<li><code>n_linked</code>: linked to VCA</li>
+<li><code>mean_nox</code>: mean lab NOx (mg/km)</li>
+<li><code>mean_pm</code>: mean particulates (mg/km)</li>
+<li><code>diesel_share</code>: share diesel</li>
+<li><code>n_with_mileage</code>: cars with a plausible mileage</li>
+<li><code>total_km</code>: their mileage (km)</li>
+<li><code>lab_nox_kg</code>: mileage × lab NOx (kg)</li>
+<li><code>lab_pm_kg</code>: mileage × lab PM (kg)</li>
+<li><code>km_weighted_nox</code>: lab NOx weighted by mileage (mg/km)</li>
+<li><code>pct_linked</code>: percentage linked</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">pca</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">n_linked</th>
+<th style="text-align: right;">mean_nox</th>
+<th style="text-align: right;">mean_pm</th>
+<th style="text-align: right;">diesel_share</th>
+<th style="text-align: right;">n_with_mileage</th>
+<th style="text-align: right;">total_km</th>
+<th style="text-align: right;">lab_nox_kg</th>
+<th style="text-align: right;">lab_pm_kg</th>
+<th style="text-align: right;">km_weighted_nox</th>
+<th style="text-align: right;">pct_linked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LD</td>
+<td style="text-align: right;">27,539</td>
+<td style="text-align: right;">26,762</td>
+<td style="text-align: right;">93.6</td>
+<td style="text-align: right;">3.80</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">23,544</td>
+<td style="text-align: right;">272,165,274</td>
+<td style="text-align: right;">20,480</td>
+<td style="text-align: right;">497.0</td>
+<td style="text-align: right;">79.5</td>
+<td style="text-align: right;">97.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DT</td>
+<td style="text-align: right;">129,549</td>
+<td style="text-align: right;">125,392</td>
+<td style="text-align: right;">89.0</td>
+<td style="text-align: right;">3.99</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">109,912</td>
+<td style="text-align: right;">1,136,122,662</td>
+<td style="text-align: right;">82,821</td>
+<td style="text-align: right;">2,130.6</td>
+<td style="text-align: right;">79.1</td>
+<td style="text-align: right;">96.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BT</td>
+<td style="text-align: right;">1,122,981</td>
+<td style="text-align: right;">1,105,023</td>
+<td style="text-align: right;">87.6</td>
+<td style="text-align: right;">2.83</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">933,544</td>
+<td style="text-align: right;">11,983,797,329</td>
+<td style="text-align: right;">912,299</td>
+<td style="text-align: right;">17,050.1</td>
+<td style="text-align: right;">78.7</td>
+<td style="text-align: right;">98.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TR</td>
+<td style="text-align: right;">199,560</td>
+<td style="text-align: right;">194,065</td>
+<td style="text-align: right;">90.4</td>
+<td style="text-align: right;">3.83</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">169,618</td>
+<td style="text-align: right;">1,793,361,163</td>
+<td style="text-align: right;">130,491</td>
+<td style="text-align: right;">3,350.4</td>
+<td style="text-align: right;">78.0</td>
+<td style="text-align: right;">97.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PL</td>
+<td style="text-align: right;">338,780</td>
+<td style="text-align: right;">330,933</td>
+<td style="text-align: right;">86.8</td>
+<td style="text-align: right;">3.40</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">291,037</td>
+<td style="text-align: right;">3,064,866,463</td>
+<td style="text-align: right;">223,126</td>
+<td style="text-align: right;">5,192.2</td>
+<td style="text-align: right;">77.6</td>
+<td style="text-align: right;">97.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TA</td>
+<td style="text-align: right;">214,986</td>
+<td style="text-align: right;">208,676</td>
+<td style="text-align: right;">88.4</td>
+<td style="text-align: right;">3.69</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">185,190</td>
+<td style="text-align: right;">1,964,779,747</td>
+<td style="text-align: right;">141,665</td>
+<td style="text-align: right;">3,471.0</td>
+<td style="text-align: right;">77.4</td>
+<td style="text-align: right;">97.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LL</td>
+<td style="text-align: right;">325,852</td>
+<td style="text-align: right;">318,535</td>
+<td style="text-align: right;">86.1</td>
+<td style="text-align: right;">3.29</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">278,650</td>
+<td style="text-align: right;">3,171,480,277</td>
+<td style="text-align: right;">226,258</td>
+<td style="text-align: right;">5,032.2</td>
+<td style="text-align: right;">75.1</td>
+<td style="text-align: right;">97.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TQ</td>
+<td style="text-align: right;">167,945</td>
+<td style="text-align: right;">162,547</td>
+<td style="text-align: right;">84.1</td>
+<td style="text-align: right;">3.56</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">145,096</td>
+<td style="text-align: right;">1,419,231,461</td>
+<td style="text-align: right;">97,721</td>
+<td style="text-align: right;">2,356.1</td>
+<td style="text-align: right;">74.7</td>
+<td style="text-align: right;">96.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HR</td>
+<td style="text-align: right;">128,839</td>
+<td style="text-align: right;">125,087</td>
+<td style="text-align: right;">86.8</td>
+<td style="text-align: right;">3.51</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">111,280</td>
+<td style="text-align: right;">1,236,493,070</td>
+<td style="text-align: right;">86,139</td>
+<td style="text-align: right;">2,076.9</td>
+<td style="text-align: right;">73.7</td>
+<td style="text-align: right;">97.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EX</td>
+<td style="text-align: right;">372,349</td>
+<td style="text-align: right;">362,017</td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">324,296</td>
+<td style="text-align: right;">3,479,816,826</td>
+<td style="text-align: right;">239,390</td>
+<td style="text-align: right;">5,944.2</td>
+<td style="text-align: right;">73.5</td>
+<td style="text-align: right;">97.2</td>
+</tr>
+</tbody>
+</table>
+<p><img src="vca_linked_report_figures/area-maps-1.png" class="img-fluid"></p>
+<p><strong>Figure 4.</strong> The mean lab NOx of the cars located in each postcode area in 2023 (top), and the same weighted by each car’s plausible mileage for the year (bottom), from <code>vca_by_area.csv</code>. The pattern follows the diesel share. Each map has an inset of Greater London.</p>
+</section>
+</section>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">6. Limitations</h2>
+<ul>
+<li><strong>Laboratory values.</strong> Every figure is a type-approval value: real-world fuel use and emissions are higher, and for the NOx of Euro 5 and early Euro 6 diesels much higher. The real driving NOx (RDE) figures exist only from 2019.</li>
+<li><strong>Model values, not car values.</strong> A car is given the median of its variant’s listings, unweighted by sales: trims and options it does not have count as much as the ones it does.</li>
+<li><strong>Borrowed years.</strong> Cars of manufacturers missing from the guides of their years take another guide’s values (<code>variant_nearest</code>, <code>model_nearest</code>): close for a model unchanged between the years, less so across a facelift or a new Euro sub-standard. The Euro sub-standard itself is never borrowed.</li>
+<li><strong>Gaps VCA left.</strong> NOx for petrol cars of the 2004 guide, every pollutant of one 2009 file, and many 2025-2026 NOx figures were not published; the next group down fills them where it can (<code>vca_nox_from</code>), and otherwise they are missing.</li>
+<li><strong>Cars only.</strong> Vans, motorcycles and passenger versions of vans are outside VCA’s scope; <code>vca_link_level</code> is empty for every vehicle that is not a car.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cars-project\.github\.io\/documentation\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../reports/racf_linked_report.html" class="pagination-link" aria-label="The RACF / SMMT car fleet, linked to the MOT data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">The RACF / SMMT car fleet, linked to the MOT data</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>The CARS Project: Connecting Administrative vehicle data for Research on Sustainable transport</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/vca_linked_report.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://cars-project.github.io/">cars-project.github.io</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

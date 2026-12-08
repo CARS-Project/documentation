@@ -462,6 +462,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -480,7 +486,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#fleet-profile-tables-tablesprofile" id="toc-fleet-profile-tables-tablesprofile" class="nav-link" data-scroll-target="#fleet-profile-tables-tablesprofile"><span class="header-section-number">B.2</span> Fleet profile tables: <code>tables/profile/</code></a></li>
   <li><a href="#registration-tables-tablesregistration" id="toc-registration-tables-tablesregistration" class="nav-link" data-scroll-target="#registration-tables-tablesregistration"><span class="header-section-number">B.3</span> Registration tables: <code>tables/registration/</code></a></li>
   <li><a href="#car-size-and-model-tables-tablesracf" id="toc-car-size-and-model-tables-tablesracf" class="nav-link" data-scroll-target="#car-size-and-model-tables-tablesracf"><span class="header-section-number">B.4</span> Car size and model tables: <code>tables/racf/</code></a></li>
-  <li><a href="#churn-tables-tableschurn" id="toc-churn-tables-tableschurn" class="nav-link" data-scroll-target="#churn-tables-tableschurn"><span class="header-section-number">B.5</span> Churn tables: <code>tables/churn/</code></a></li>
+  <li><a href="#car-fuel-and-emissions-tables-tablesvca" id="toc-car-fuel-and-emissions-tables-tablesvca" class="nav-link" data-scroll-target="#car-fuel-and-emissions-tables-tablesvca"><span class="header-section-number">B.5</span> Car fuel and emissions tables: <code>tables/vca/</code></a></li>
+  <li><a href="#churn-tables-tableschurn" id="toc-churn-tables-tableschurn" class="nav-link" data-scroll-target="#churn-tables-tableschurn"><span class="header-section-number">B.6</span> Churn tables: <code>tables/churn/</code></a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/chapters/table-catalogue.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -794,16 +801,105 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="churn-tables-tableschurn" class="level2" data-number="B.5">
-<h2 data-number="B.5" class="anchored" data-anchor-id="churn-tables-tableschurn"><span class="header-section-number">B.5</span> Churn tables: <code>tables/churn/</code></h2>
+<section id="car-fuel-and-emissions-tables-tablesvca" class="level2" data-number="B.5">
+<h2 data-number="B.5" class="anchored" data-anchor-id="car-fuel-and-emissions-tables-tablesvca"><span class="header-section-number">B.5</span> Car fuel and emissions tables: <code>tables/vca/</code></h2>
+<p>Details: <a href="../reports/vca_linked_report.html">The VCA car fuel and emissions data, linked to the MOT cars</a>.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 10%">
+<col style="width: 67%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_input_by_guide.csv</code></td>
+<td style="text-align: left;">VCA input</td>
+<td style="text-align: left;">Listings per guide year: copied releases, listings named, and the share with each figure</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_input_manufacturers.csv</code></td>
+<td style="text-align: left;">VCA input</td>
+<td style="text-align: left;">Listings per guide year for the 30 makes with most MOT cars: 0 is a year the make is missing</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_name_methods.csv</code></td>
+<td style="text-align: left;">VCA input</td>
+<td style="text-align: left;">How the VCA listings’ names were matched to DfT makes and generic models</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_link_by_cohort.csv</code></td>
+<td style="text-align: left;">Link</td>
+<td style="text-align: left;">Cars located in the map year by year of first use and link level</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_link_by_make.csv</code></td>
+<td style="text-align: left;">Link</td>
+<td style="text-align: left;">Share of each make’s cars (first used 2003 on, map year) at each link level</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_euro_validation.csv</code></td>
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">Recorded VES Euro standard against the standard of the VCA sub-standard</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_euro_crosstab.csv</code></td>
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">Recorded VES Euro status against the VCA sub-standard (first used 2015 on)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_euro_assumed.csv</code></td>
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">Cars whose Euro status is assumed from the schedule, and how many have a VCA sub-standard</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_plugin_check.csv</code></td>
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">MOT hybrids not called plug-in, on models whose VCA listings for that year and engine are all plug-in</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_co2_validation.csv</code></td>
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">VES CO2 against the VCA NEDC / WLTP CO2 (cars linked at their own variant and years)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_characteristics_by_year.csv</code></td>
+<td style="text-align: left;">Characteristics</td>
+<td style="text-align: left;">Lab NOx, PM, RDE NOx, fuel use, power and gearbox of the cars located each year, by fuel group</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>vca_nox_by_euro.csv</code></td>
+<td style="text-align: left;">Characteristics</td>
+<td style="text-align: left;">Lab NOx and PM by Euro standard and fuel group, map year</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>vca_by_area.csv</code></td>
+<td style="text-align: left;">Characteristics</td>
+<td style="text-align: left;">By postcode area, map year: mean lab NOx and PM, and lab NOx and PM over the year’s plausible mileage</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="churn-tables-tableschurn" class="level2" data-number="B.6">
+<h2 data-number="B.6" class="anchored" data-anchor-id="churn-tables-tableschurn"><span class="header-section-number">B.6</span> Churn tables: <code>tables/churn/</code></h2>
 <p>Details: <a href="../reports/churn_tables_report.html">Churn tables</a>.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 8%">
+<col style="width: 6%">
 <col style="width: 0%">
-<col style="width: 90%">
+<col style="width: 92%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -891,12 +987,12 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;"><code>set7_area_definitions.csv</code></td>
 <td style="text-align: left;">Set 7</td>
-<td style="text-align: left;">The Set 7 rows beyond single PCAs: Inner London, Outer London and All other with the PCAs each holds, and the partly-London and clean air zone PCAs reported on their own</td>
+<td style="text-align: left;">The Set 7 groups (Inner London, Outer London, Partial London, Clean air zones, Scottish LEZ, Northern Ireland, All other) with the PCAs each holds, and the Partial London, clean air zone and Scottish LEZ PCAs repeated after their group, with each scheme’s class and start</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>set7a_pca_caz_categories.csv</code></td>
 <td style="text-align: left;">Set 7A</td>
-<td style="text-align: left;">Pre-2006 petrol not Euro 4+ / pre-2015 diesel not Euro 6+ / other by area and year, with average mileage and the vehicles present in 2018 and 2023; sum geography = pca rows only</td>
+<td style="text-align: left;">Pre-2006 petrol not Euro 4+ / pre-2015 diesel not Euro 6+ / other by area and year from set7.base_year to set7.compare_year, the two non-compliant categories again in set7.end_year, with average mileage and the vehicles in the row in both the base and compare years; sum geography = pca rows only</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>set7a_pca_caz_category_by_year_long.csv</code></td>
@@ -904,39 +1000,29 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Long form of the same, with the vehicles behind each average</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>set7b_leavers_2018_to_2023.csv</code></td>
-<td style="text-align: left;">Set 7B</td>
-<td style="text-align: left;">Vehicles in an area in 2018 but not in it in 2023 (judged at the row’s own geography), by category, with average 2018 and 2023 mileage, split into moved (still running elsewhere), dead and unknown</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>set7b_leavers_2018_to_2023_by_breakdown_long.csv</code></td>
-<td style="text-align: left;">Set 7B</td>
-<td style="text-align: left;">The same by 2018 mileage band, engine size, fuel and age band, each split by where the vehicle was in 2023</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>set7c_stayers_2018_to_2023.csv</code></td>
-<td style="text-align: left;">Set 7C</td>
-<td style="text-align: left;">Vehicles in an area in both 2018 and 2023, by category, with average 2018 and 2023 mileage</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>set7c_stayers_2018_to_2023_by_breakdown_long.csv</code></td>
-<td style="text-align: left;">Set 7C</td>
-<td style="text-align: left;">The same by 2018 mileage band, engine size, fuel and age band</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><code>set7d_dirty_2018_destinations_2023.csv</code></td>
+<td style="text-align: left;"><code>set7d_noncompliant_YYYY_destinations_YYYY.csv</code></td>
 <td style="text-align: left;">Set 7D</td>
-<td style="text-align: left;">Non-compliant vehicles (petrol pre-2006 not Euro 4+, diesel pre-2015 not Euro 6+) in an area in 2018: count and 2018 mileage, those scrapped by 2023, those still in the row in 2023, those that moved into Inner London / Outer London / All other / partly-London and clean air zone / excluded (BT) areas from outside them, those that moved within the kind of area they were in, and those not located; these add up to the row. Each subset has the vehicles with a mileage each year, the average and total over them, and like-for-like average and total over the vehicles with a mileage in both years; All row first, sum geography = pca rows only</td>
+<td style="text-align: left;">Non-compliant vehicles (petrol pre-2006 not Euro 4+, diesel pre-2015 not Euro 6+) in an area in set7.base_year, followed to set7.end_year: count and base-year mileage, those gone (dead), those still in the row, those that moved into Inner London / Outer London / Partial London / Clean air zones / Scottish LEZ / Northern Ireland / All other from outside it, those that moved within the kind of area they were in, and those not located (alive, but no area that year); these add up to the row. Each subset has the vehicles with a mileage each year, the average and total over them, like-for-like figures over the vehicles with a mileage in both years, and those located in the end year with no mileage (mostly past their last MOT, as areas are carried forward two years); All row first, sum geography = pca rows only</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>set7e_noncompliant_change_from_year-1.csv</code></td>
+<td style="text-align: left;">Set 7E</td>
+<td style="text-align: left;">Set 1b (lag 1) for the non-compliant vehicles at the Set 7 rows: same / different / unborn / dead against the year before, a group’s same being anywhere in the group; status rows for dead / unborn / unknown. The last two years are provisional</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>set7e_noncompliant_flows_year-1.csv</code></td>
+<td style="text-align: left;">Set 7E</td>
+<td style="text-align: left;">Set 1d for the non-compliant vehicles at the Set 7 rows: year-on-year flows (stayed, moved, new, reappeared, dead, unobserved) that reconcile both years’ stock exactly. The last two years are provisional</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>set7_check_caz_status_change.csv</code></td>
 <td style="text-align: left;">Set 7</td>
-<td style="text-align: left;">How many vehicles the Euro condition moves out of the date-only category, by where the Euro status came from</td>
+<td style="text-align: left;">How many base-year vehicles the Euro condition moves out of the date-only category, by where the Euro status came from</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>set7_check_caz_category_vs_eurostatus.csv</code></td>
 <td style="text-align: left;">Set 7</td>
-<td style="text-align: left;">Check of the registration-date proxy against the euro status (recorded, backfilled or assumed from the date)</td>
+<td style="text-align: left;">Check of the registration-date proxy against the euro status (recorded, backfilled or assumed from the date), base-year vehicles</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>set7_check_caz_proxy_agreement_by_source.csv</code></td>

@@ -465,6 +465,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -712,6 +718,7 @@ Table&nbsp;9.1: Where the harmonised attributes come from: share of vehicles in 
 <h3 class="anchored" data-anchor-id="number-plates-and-derived-fields">4. Number plates and derived fields</h3>
 <p>The registration number is decoded to its format, issue period and issuing office, and flagged where it does not match the vehicle’s age (<a href="number-plates.html" class="quarto-xref"><span>Chapter 5</span></a>). Simplified groupings such as <code>fuel_simple</code> and <code>euro_standard</code> are added.</p>
 <p>Each car is also linked to the RACF car fleet, DfT’s car fleet by model, year of first use and fuel enriched with each model’s SMMT segment and its mass, dimensions, CO<sub>2</sub>, energy use and electric range from the EU type-approval and Dutch RDW registers. The RACF columns give the fleet-weighted average of these for the car’s model, not measurements of the car itself (<a href="dictionary/make-model.html#sec-dd-racf" class="quarto-xref"><span>Section 25.1.1</span></a>).</p>
+<p>Cars are linked in the same way to the Vehicle Certification Agency (VCA) car fuel data, which lists the type-approval fuel use, pollutants, engine power, gearbox and Euro sub-standard of every car model variant on sale each year. The VCA columns give the median of these over the listings of the car’s variant or model in the guide of its year of first use (<a href="dictionary/make-model.html#sec-dd-vca" class="quarto-xref"><span>Section 25.1.2</span></a>).</p>
 </section>
 <section id="outputs" class="level3">
 <h3 class="anchored" data-anchor-id="outputs">Outputs</h3>

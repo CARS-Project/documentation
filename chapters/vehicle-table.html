@@ -462,6 +462,12 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -507,7 +513,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The vehicle table, <code>vehicles_enhanced.parquet</code>, is the most detailed CARS product: one row for each of 93,352,241 vehicles, with 271 columns. This chapter explains how it is organised and how to read it. Every column is described in the <a href="../chapters/dictionary/index.html">data dictionary</a>.</p>
+<p>The vehicle table, <code>vehicles_enhanced.parquet</code>, is the most detailed CARS product: one row for each of 93,352,241 vehicles, with 299 columns. This chapter explains how it is organised and how to read it. Every column is described in the <a href="../chapters/dictionary/index.html">data dictionary</a>.</p>
 <section id="parquet" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="parquet"><span class="header-section-number">11.1</span> Parquet</h2>
 <p>The table is stored as a <a href="https://parquet.apache.org/">Parquet</a> file, a compressed column-based format designed for large tables. You do not need to load the whole file to use it: tools such as DuckDB read only the columns and rows a query needs, so a count of vehicles by fuel reads a few hundred megabytes, not 9 GB, and takes seconds. <a href="getting-started.html" class="quarto-xref"><span>Chapter 15</span></a> explains how to set this up.</p>
@@ -605,6 +611,11 @@ ul.task-list li input[type="checkbox"] {
 <td>For cars, the size, mass and emissions of the car’s model, from the RACF car fleet (<a href="dictionary/make-model.html#sec-dd-racf" class="quarto-xref"><span>Section 25.1.1</span></a>); source <em>RACF (pipeline link)</em> in the data dictionary</td>
 <td><code>smmt_type</code>, <code>mass_kg</code>, <code>co2_wltp</code></td>
 </tr>
+<tr class="even">
+<td>starts <code>vca_</code></td>
+<td>For cars, the laboratory fuel use, pollutants, engine and gearbox of the car’s model variant, from the VCA car fuel data (<a href="dictionary/make-model.html#sec-dd-vca" class="quarto-xref"><span>Section 25.1.2</span></a>); source <em>VCA (pipeline link)</em></td>
+<td><code>vca_nox_mg_km</code>, <code>vca_euro_substandard</code></td>
+</tr>
 </tbody>
 </table>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -671,21 +682,26 @@ Table&nbsp;11.1: The columns of the vehicle table, by group.
 <td style="text-align: left;">racf_link_level, mass_kg, kerb_weight_kg, footprint_m2, length_mm, width_mm, height_mm, wheelbase_mm, co2_nedc, co2_wltp, e_consumption_wh_km, e_range_km, smmt_type</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Car model attributes (VCA)</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">vca_link_level, vca_guide_year, vca_n_listings, vca_nox_from, vca_nox_mg_km, vca_co_mg_km, vca_thc_mg_km, vca_thc_nox_mg_km, vca_pm_mg_km, vca_rde_nox_mg_km, vca_rde_nox_urban_mg_km, vca_nedc_urban_l_100km, vca_nedc_extra_urban_l_100km, vca_nedc_comb_l_100km, vca_wltp_low_l_100km, vca_wltp_medium_l_100km, vca_wltp_high_l_100km, vca_wltp_extra_high_l_100km, vca_wltp_comb_l_100km, vca_wltp_comb_weighted_l_100km, vca_engine_kw, vca_noise_db, vca_nox_iqr_mg_km, vca_euro_substandard, vca_powertrain, vca_gearbox, vca_share_automatic, vca_share_awd</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Dates</td>
 <td style="text-align: right;">18</td>
 <td style="text-align: left;">taxDueDate_DVLA, motExpiryDate_DVLA, birth_date, birth_date_source, first_use_date, firstUsedDate_DVSA, registrationDate_DVSA, manufactureDate_DVSA, monthOfFirstRegistration_DVLA, monthOfFirstDvlaRegistration_DVLA, dateOfLastV5CIssued_DVLA, artEndDate_DVLA, final_test_date_DVSA, last_mot_year, first_test_date_DVSA, first_test_year_DVSA, final_test_year_DVSA, lastMotTestDate_DVSA</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">DVLA lookup and record match</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: left;">collectionDate_DVLA, is_error, error, n_VES_checks_to_linked_DVSA_regs, n_VES_checks_for_DVLA_reg, n_VES_returns, first_VES_check, first_VES_return, last_VES_check, last_VES_return, ever_SORN, v5C_issue_date_ever_changed, change_in_other_VES_field, ever_export_marked, dvla_match, dvla_evidence</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">Scope</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: left;">scope_mileage, scope_pca, scope_born, scope_dvla_activity, total_mileage</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Year by year</td>
 <td style="text-align: right;">63</td>
 <td style="text-align: left;">mileage_YYYY, legit_mileage_YYYY, pca_YYYY</td>
@@ -705,7 +721,7 @@ Table&nbsp;11.1: The columns of the vehicle table, by group.
 <li><strong>DVSA columns are nearly complete</strong>, because every vehicle comes from the DVSA download. <code>engineSize_DVSA</code> is the exception, missing for 17.11%.</li>
 <li><strong>DVLA columns are missing for about 23%</strong> of vehicles, those for which no DVLA record was found. Most of these left the register years ago. Some DVLA fields are rare even when a record exists: <code>euroStatus_DVLA</code> is missing for 85.43%.</li>
 <li><strong>The harmonised columns fill most gaps</strong>: <code>co2</code> is missing for 26.14% against 38% for <code>co2Emissions_DVLA</code>, and <code>euro_status</code> for 0% against 85.43%.</li>
-<li><strong>The RACF columns are blank for every vehicle that is not a car</strong>, and for cars whose model could not be linked: <code>smmt_type</code> is missing for 26.16% of vehicles.</li>
+<li><strong>The RACF columns are blank for every vehicle that is not a car</strong>, and for cars whose model could not be linked: <code>smmt_type</code> is missing for 26.16% of vehicles. So are the VCA columns, which are also blank for cars first used before about 2000 and where VCA did not publish a figure: <code>vca_nox_mg_km</code> is missing for 48.15%.</li>
 <li><strong>Year-by-year columns are blank in most years for most vehicles</strong>, because a vehicle is only on the road for part of the period. <code>mileage_2019</code> is blank for 58.59% of vehicles.</li>
 </ul>
 </section>
