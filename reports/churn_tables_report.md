@@ -1338,8 +1338,8 @@ index written alongside the tables.
 | set2_static_by_fuel.csv | SET2 | 6 | 4 | 0.2 |
 | set2_static_by_mileageband_3.csv | SET2 | 3 | 4 | 0.1 |
 | set2_static_by_mileageband_detail.csv | SET2 | 26 | 4 | 0.9 |
-| set3_movement_rate_distribution_2017.csv | SET3 | 9 | 2 | 0.2 |
 | set3_movement_rate_distribution_2017_by_pca.csv | SET3 | 119 | 10 | 6.6 |
+| set3_movement_rate_distribution_2017.csv | SET3 | 9 | 2 | 0.2 |
 | set3_pca_components_2017.csv | SET3 | 119 | 40 | 27.2 |
 | set4_electric_vehicles_by_pca.csv | SET4 | 119 | 20 | 12.2 |
 | set5_move_vs_mileage.csv | SET5 | 3 | 12 | 0.5 |

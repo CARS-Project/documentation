@@ -1365,7 +1365,7 @@ is missing. Descriptions are in `outputs/data_dictionary.csv`.
 | vca_wltp_comb_weighted_l_100km    | DOUBLE      |       89.91 |
 | vca_engine_kw                     | DOUBLE      |       84.42 |
 | vca_noise_db                      | DOUBLE      |       34.08 |
-| vca_nox_iqr_mg_km                 | DOUBLE      |      100.00 |
+| vca_nox_iqr_mg_km                 | DOUBLE      |       48.28 |
 | vca_euro_substandard              | VARCHAR     |       48.14 |
 | vca_powertrain                    | VARCHAR     |       34.08 |
 | vca_gearbox                       | VARCHAR     |       34.49 |

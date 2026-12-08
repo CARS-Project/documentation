@@ -83,7 +83,7 @@
 "vca_wltp_comb_weighted_l_100km","DOUBLE","VCA (pipeline link)","VCA WLTP weighted combined fuel use, plug-in hybrids (l/100km): median over the listings of the car's link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car",FALSE,93352241,83930846,89.91
 "vca_engine_kw","DOUBLE","VCA (pipeline link)","VCA engine power (kW): median over the listings of the car's link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car",FALSE,93352241,78812060,84.42
 "vca_noise_db","DOUBLE","VCA (pipeline link)","VCA pass-by noise (dB(A)): median over the listings of the car's link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car",FALSE,93352241,31818944,34.08
-"vca_nox_iqr_mg_km","DOUBLE","VCA (pipeline link)","Interquartile range of VCA lab NOx over the listings (mg/km)",FALSE,93352241,93352241,100
+"vca_nox_iqr_mg_km","DOUBLE","VCA (pipeline link)","Interquartile range of VCA lab NOx over the listings (mg/km)",FALSE,93352241,45069169,48.28
 "vca_euro_substandard","VARCHAR","VCA (pipeline link)","Most common VCA Euro sub-standard of the listings (3, 4, 5, 6, 6b, 6c, 6d-TEMP, 6d, 6e, 6e-bis, 6e-bis-FCM, 6 (BEV)); only from the car's own variant or model in a guide of its own years",TRUE,93352241,44941047,48.14
 "vca_powertrain","VARCHAR","VCA (pipeline link)","Most common VCA powertrain of the listings (ICE, Micro hybrid, MHEV, HEV, PHEV, REEV, BEV)",FALSE,93352241,31818871,34.08
 "vca_gearbox","VARCHAR","VCA (pipeline link)","Most common VCA gearbox of the listings (Manual, Automatic, Dual-clutch, ...)",FALSE,93352241,32192925,34.49

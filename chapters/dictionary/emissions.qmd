@@ -55,8 +55,9 @@ fuel data. @sec-fuels-emissions explains what the figures mean and their limits.
   particulate mass in mg/km, and **`vca_rde_nox_mg_km`** and
   **`vca_rde_nox_urban_mg_km`** its NOx in the real driving emissions (RDE)
   test, overall and urban. **`vca_nox_from`** says which group gave the NOx
-  figure, and **`vca_nox_iqr_mg_km`** is meant to give its spread over the
-  listings. **`vca_noise_db`** is the pass-by noise in dB(A). All are
+  figure, and **`vca_nox_iqr_mg_km`** its spread: the interquartile range of
+  the NOx of that group's listings, blank where the group has only one
+  listing with a NOx figure. **`vca_noise_db`** is the pass-by noise in dB(A). All are
   medians over the listings of the car's link group, blank for vehicles that
   are not cars.
 
@@ -123,8 +124,6 @@ each pollutant only where VCA published it:
 - **RDE NOx** has been published only since the 2019 guide, so it is present
   only for cars first used from 2018 (`r cov_year("vca_rde_nox_mg_km", 2022)`
   of vehicles first used in 2022).
-- **`vca_nox_iqr_mg_km`** is blank for every vehicle in this build
-  (`r cov_pct(cs, "vca_nox_iqr_mg_km")`).
 
 ```{r}
 #| label: tbl-dd-emissions-coverage
