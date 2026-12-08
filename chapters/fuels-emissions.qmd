@@ -171,8 +171,16 @@ cars and vans, and **Euro VI** for buses, coaches and lorries.
 
 Because recorded Euro status was so sparse, the CARS churn tables (Set 7,
 @sec-aggregate-tables) use the vehicle's first-use date as a proxy: petrol
-vehicles first used before 2006, and diesel vehicles first used before 2015, are
-counted as likely non-compliant.
+cars first used before 2006, and diesel cars first used before 2015, are
+counted as likely non-compliant, unless their Euro status shows they meet the
+standard. As that status is mostly recorded or borrowed from similar
+vehicles, the exceptions partly reflect which cars have a recorded standard.
+Set 7 reports London, the English clean air zones that charge cars, the
+Scottish low emission zones and Northern Ireland as groups of postcode areas,
+from a 2016 base year, before the London T-charge. For cars, the vehicle table also gives the
+Euro sub-standard of the car's model variant from the VCA car fuel data,
+`vca_euro_substandard` (@sec-dd-emissions), which shows that many cars on
+sale already met a standard before it became compulsory.
 
 ::: {.callout-note .todo title="To be written"}
 A list of current UK Clean Air Zones with their classes and start dates, and

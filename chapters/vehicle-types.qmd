@@ -327,8 +327,8 @@ results are compared with other statistics:
 ::: {.callout-tip title="Which should I use?"}
 For comparisons with DfT statistics, use `body_type`. For questions about the
 MOT test itself, or to reproduce earlier CARS outputs, use `test_class`. The
-churn tables (@sec-aggregate-tables) are built on class 4 vehicles, so they
-include vans and small minibuses alongside cars.
+churn tables (@sec-aggregate-tables) are built on cars by `body_type`; before
+December 2026 they used class 4, and so included vans and small minibuses.
 :::
 
 ::: {.callout-note .todo title="To be written"}

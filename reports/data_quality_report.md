@@ -37,7 +37,7 @@ file.*
   when they were made; these are flagged in `euro_check`, not changed.
 - **Mileage:** 25,803,313 vehicles have a 2025 mileage, 70.2% of the
   36,734,471 in 2024, so 2025 looks like a partial year.
-- **Cross-checks:** 1,347 of 1,358 checks pass, 0 fail and 11 warn
+- **Cross-checks:** 1,614 of 1,625 checks pass, 0 fail and 11 warn
   (`cross_checks.csv`, section below). Every pair of published numbers
   that must agree is compared; the warnings are plausibility checks
   against DfT.
@@ -133,7 +133,7 @@ did not pass:
 
 | area     | pass | fail | warn |
 |:---------|-----:|-----:|-----:|
-| churn    |  449 |    0 |    0 |
+| churn    |  716 |    0 |    0 |
 | external |   13 |    0 |   11 |
 | fleet    |  222 |    0 |    0 |
 | mileage  |  252 |    0 |    0 |
@@ -1343,6 +1343,34 @@ is missing. Descriptions are in `outputs/data_dictionary.csv`.
 | e_consumption_wh_km               | DOUBLE      |       91.79 |
 | e_range_km                        | DOUBLE      |       94.46 |
 | smmt_type                         | VARCHAR     |       26.16 |
+| vca_link_level                    | VARCHAR     |       19.12 |
+| vca_guide_year                    | INTEGER     |       34.08 |
+| vca_n_listings                    | INTEGER     |       34.08 |
+| vca_nox_from                      | VARCHAR     |       48.15 |
+| vca_nox_mg_km                     | DOUBLE      |       48.15 |
+| vca_co_mg_km                      | DOUBLE      |       38.32 |
+| vca_thc_mg_km                     | DOUBLE      |       59.08 |
+| vca_thc_nox_mg_km                 | DOUBLE      |       55.53 |
+| vca_pm_mg_km                      | DOUBLE      |       64.43 |
+| vca_rde_nox_mg_km                 | DOUBLE      |       82.42 |
+| vca_rde_nox_urban_mg_km           | DOUBLE      |       82.42 |
+| vca_nedc_urban_l_100km            | DOUBLE      |       48.59 |
+| vca_nedc_extra_urban_l_100km      | DOUBLE      |       48.56 |
+| vca_nedc_comb_l_100km             | DOUBLE      |       48.48 |
+| vca_wltp_low_l_100km              | DOUBLE      |       86.73 |
+| vca_wltp_medium_l_100km           | DOUBLE      |       86.73 |
+| vca_wltp_high_l_100km             | DOUBLE      |       86.73 |
+| vca_wltp_extra_high_l_100km       | DOUBLE      |       86.73 |
+| vca_wltp_comb_l_100km             | DOUBLE      |       86.73 |
+| vca_wltp_comb_weighted_l_100km    | DOUBLE      |       89.91 |
+| vca_engine_kw                     | DOUBLE      |       84.42 |
+| vca_noise_db                      | DOUBLE      |       34.08 |
+| vca_nox_iqr_mg_km                 | DOUBLE      |      100.00 |
+| vca_euro_substandard              | VARCHAR     |       48.14 |
+| vca_powertrain                    | VARCHAR     |       34.08 |
+| vca_gearbox                       | VARCHAR     |       34.49 |
+| vca_share_automatic               | DOUBLE      |       34.08 |
+| vca_share_awd                     | DOUBLE      |       34.08 |
 | fuel_DVSA                         | VARCHAR     |        0.00 |
 | fuelType_DVLA                     | VARCHAR     |       23.05 |
 | engineSize_DVSA                   | INTEGER     |       17.11 |

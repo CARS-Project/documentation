@@ -120,7 +120,8 @@ dict_groups <- list(
   make_model = c("make_final", "model_final", "derivative_final",
                  "dft_genmodel", "dft_model", "make_method", "model_method",
                  "model_confidence", "make_DVSA", "model_DVSA", "make_DVLA",
-                 "racf_link_level"),
+                 "racf_link_level", "vca_link_level", "vca_guide_year",
+                 "vca_n_listings"),
   vehicle_type = c("body_type", "body_type_src", "test_class",
                    "test_class_src", "test_class_ANON", "type_approval",
                    "type_approval_src", "type_approval_check", "typeApproval_DVLA",
@@ -133,11 +134,21 @@ dict_groups <- list(
   fuel_engine = c("fuel", "fuel_src", "fuel_check", "fuel_simple", "fuel_DFT",
                   "fuel_DFT_src", "fuel_DVSA", "fuelType_DVLA", "engine_cc",
                   "engine_cc_src", "engine_check", "engineSize_DVSA",
-                  "engineCapacity_DVLA"),
+                  "engineCapacity_DVLA", "vca_powertrain", "vca_engine_kw",
+                  "vca_gearbox", "vca_share_automatic", "vca_share_awd",
+                  "vca_nedc_urban_l_100km", "vca_nedc_extra_urban_l_100km",
+                  "vca_nedc_comb_l_100km", "vca_wltp_low_l_100km",
+                  "vca_wltp_medium_l_100km", "vca_wltp_high_l_100km",
+                  "vca_wltp_extra_high_l_100km", "vca_wltp_comb_l_100km",
+                  "vca_wltp_comb_weighted_l_100km"),
   emissions = c("co2", "co2_src", "co2_check", "co2Emissions_DVLA",
                 "euro_status", "euro_status_src", "euro_standard",
                 "euro_check", "euroStatus_DVLA", "realDrivingEmissions_DVLA",
-                "co2_nedc", "co2_wltp", "e_consumption_wh_km", "e_range_km"),
+                "co2_nedc", "co2_wltp", "e_consumption_wh_km", "e_range_km",
+                "vca_euro_substandard", "vca_nox_mg_km", "vca_nox_from",
+                "vca_nox_iqr_mg_km", "vca_co_mg_km", "vca_thc_mg_km",
+                "vca_thc_nox_mg_km", "vca_pm_mg_km", "vca_rde_nox_mg_km",
+                "vca_rde_nox_urban_mg_km", "vca_noise_db"),
   dates = c("birth_date", "birth_date_source", "first_use_date",
             "first_use_source",
             "firstUsedDate_DVSA", "registrationDate_DVSA",
@@ -676,6 +687,10 @@ dict_values <- function(group, dates = FALSE) {
       return(paste0(head, sprintf(
         "```{r}\n#| label: fig-dd-v-%s\n#| fig-cap: \"%s\"\n#| fig-height: 5.2\ndate_plot(\"%s\")\n```\n\n",
         gsub("[^a-z0-9]+", "-", tolower(k)), date_caption(k), k)))
+    }
+    if (nrow(values_data(k)$v) == 0) {
+      return(paste0(head, "Blank for every vehicle in this build, so there ",
+                    "are no values to show.\n\n"))
     }
     paste0(head, sprintf(
       "```{r}\n#| label: fig-dd-v-%s\n#| fig-cap: \"%s\"\n#| fig-height: %s\nvalues_plot(\"%s\")\n```\n\n",

@@ -37,6 +37,18 @@ explains the fuel types and why they matter.
   and `engine_check` record where it came from and what was corrected.
 - **`fuel_DVSA`**, **`fuelType_DVLA`**, **`engineSize_DVSA`** and
   **`engineCapacity_DVLA`** are the values as supplied.
+- For cars, the VCA car fuel data (@sec-dd-vca) adds the model variant's
+  **`vca_powertrain`** (ICE, micro hybrid, MHEV, HEV, PHEV, REEV or BEV),
+  **`vca_engine_kw`** (engine power), **`vca_gearbox`**, and the share of its
+  listings with an automatic gearbox (**`vca_share_automatic`**) or stated
+  all-wheel drive (**`vca_share_awd`**, a lower bound, as most gearbox codes
+  do not say).
+- The **`vca_nedc_*_l_100km`** and **`vca_wltp_*_l_100km`** columns are the
+  model variant's laboratory fuel use in litres per 100km, by phase of the
+  NEDC test (urban, extra-urban, combined) and of the WLTP test that replaced
+  it (low, medium, high, extra-high, combined).
+  **`vca_wltp_comb_weighted_l_100km`** is the weighted combined figure for
+  plug-in hybrids, which allows for driving on electricity.
 
 ::: {.callout-important title="Plug-in hybrids are a lower bound"}
 A vehicle is a plug-in hybrid in `fuel_simple` only when its DfT model is
@@ -72,6 +84,14 @@ one. The DVLA engine capacity fills most of these, but is itself missing for
 older vehicles with no VES record. Combining them, and filling the rest from
 similar vehicles, gives `engine_cc` for `r cov_pct(cs, "engine_cc", digits = 1)`
 of vehicles, at every age.
+
+The VCA columns are present only for linked cars first used from about 2000.
+Fuel use follows the test cycle: the NEDC figures are present for cars first
+used up to 2018, the WLTP figures for those first used from 2020
+(`r cov_year("vca_wltp_comb_l_100km", 2022)` of vehicles first used in 2022),
+and either for 2019.
+`vca_engine_kw` is present for only `r cov_pct(cs, "vca_engine_kw")` of
+vehicles, as engine power is missing from most guides.
 
 ```{r}
 #| label: tbl-dd-fuel-engine-coverage

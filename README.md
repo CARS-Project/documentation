@@ -105,8 +105,15 @@ search the chapters for `.todo` to list them (28 in the first draft).
   (*The MOT test*, *The life of a vehicle*, *Concepts and pitfalls*, *How
   good is the data?* and two worked examples) were corrected. Confirm the
   exact rules for the linkage stage.
+- [ ] **`vca_nox_iqr_mg_km` is blank for every vehicle** (3 December 2026
+  build, data dictionary 100% missing). The *Emissions* dictionary page says
+  so; describe it properly once the pipeline fills it.
+- [ ] **Stale Set 7 sentence in the churn report.** Section 2 of
+  `churn_tables_report.md` still says the Set 7A, 7B and 7C totals
+  reconcile, but 7B and 7C were dropped in the December 2026 redesign. Fix
+  in the pipeline's template (`reports/churn_tables_report.qmd`).
 - [x] **Example results come from the 13 October 2026 parquet.** Rerun on
-  the 22 November 2026 parquet (pipeline commit 2b2410d).
+  the 3 December 2026 parquet (pipeline commit c8f8453).
 
 ### Facts to check
 

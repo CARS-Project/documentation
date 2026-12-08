@@ -8,7 +8,7 @@ area <- read_pipeline("outputs", "tables", "mileage",
 
 The aggregate tables are CSV files that open in any spreadsheet. They answer
 most common questions without the vehicle table, and they have been built so
-that results can be combined correctly. This chapter explains the four
+that results can be combined correctly. This chapter explains the
 families of table and the ideas common to all of them. @sec-table-catalogue
 lists every file, and each family has a detailed report among the appendices.
 
@@ -141,14 +141,46 @@ describing groups of cars, such as the share of SUVs in an area, not to
 comparing individual models closely.
 :::
 
+## Car fuel and emissions tables
+
+*Folder `tables/vca/` · report: [The VCA car fuel and emissions data, linked to the MOT cars](../reports/vca_linked_report.md)*
+
+These tables describe cars by the type-approval fuel use, pollutants, engine
+power and gearbox of their model variant, from the VCA car fuel data linked
+to each car (the VCA columns of the vehicle table, @sec-dd-vca). They fall
+into four groups:
+
+- **the VCA data**: listings in each guide, the manufacturers missing from
+  some guides, and how the listings' names were matched;
+- **the link**: the cars linked at each level, by year of first use and by
+  make;
+- **validation**: the DVLA CO~2~ against the VCA CO~2~, the recorded and
+  date-assumed Euro status against the VCA sub-standard, and the hybrids that
+  VCA lists only as plug-in;
+- **the fleet's characteristics**: laboratory NOx, particulates, RDE NOx,
+  fuel use, power and gearbox of the cars located each year by fuel group
+  (`vca_characteristics_by_year.csv`), NOx and particulates by Euro standard,
+  and by postcode area, including NOx and particulates over the year's
+  plausible mileage (`vca_by_area.csv`).
+
+::: {.callout-important title="Pitfall: laboratory values, not emissions on the road"}
+Every figure is the type-approval value of the car's model variant, the
+median over VCA's listings rather than a sales-weighted average. Laboratory
+NOx in particular understates real-world emissions, most of all for older
+diesel cars; multiplying it by mileage gives an index for comparing areas,
+not an emissions inventory.
+:::
+
 ## Churn tables
 
 *Folder `tables/churn/` · report: [Churn tables](../reports/churn_tables_report.md)*
 
 The churn tables describe how the vehicles in each postcode area change: which
 vehicles stay, which arrive from elsewhere or new, and which leave by moving
-or by ceasing to be tested. They cover **MOT test class 4** vehicles: cars,
-vans up to 3,000kg and small minibuses. They are organised in numbered sets:
+or by ceasing to be tested. They cover **cars** (`body_type` Cars). Tables
+built before December 2026 covered MOT test class 4, which also includes vans
+up to 3,000kg and small minibuses, so their counts are higher. They are
+organised in numbered sets:
 
 | Set | Question |
 |---|---|
@@ -159,7 +191,7 @@ vans up to 3,000kg and small minibuses. They are organised in numbered sets:
 | 4 | Where are electric vehicles, where do they come from and where do they go? |
 | 5 | Does moving area go with a change in mileage? |
 | 6 | Which vehicles move between areas most often? |
-| 7 | How many vehicles in each area are likely to fall foul of a Clean Air Zone, and which leave? |
+| 7 | How many cars in each area, and in London, the clean air zones, the Scottish low emission zones and Northern Ireland, are likely to fall foul of a clean air zone, and where do they go? |
 
 : The churn table sets {#tbl-churn-sets}
 

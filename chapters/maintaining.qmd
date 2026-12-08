@@ -70,6 +70,11 @@ Rscript scripts/run-dates.R       # resummarise date patterns (needs the parquet
 Rscript scripts/rebuild.R         # re-execute every chapter and render
 ```
 
+The scripts that read the parquet use DuckDB with a 16 GB memory limit. If
+one stops with an out-of-memory error, raise it with `DUCKDB_MEMORY_LIMIT`
+(for example `DUCKDB_MEMORY_LIMIT=64GB`): the year-by-year summaries in
+`run-values.R` needed more than 16 GB once the VCA columns were added.
+
 Then check the result, and commit `data/`, `reports/` and `_freeze/`. Pushing
 to `main` publishes the book.
 

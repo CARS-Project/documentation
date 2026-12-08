@@ -102,6 +102,8 @@ numeric_fu <- do.call(rbind, lapply(seq_len(nrow(num)), function(i) {
   k <- num$column_name[i]
   r <- timed(k, DBI::dbGetQuery(con, quartiles_sql(
     as_number(k, num$kind[i]), "fu_year", "v")))
+  # A column with no values at all (blank for every vehicle) has no rows
+  if (nrow(r) == 0) return(NULL)
   cbind(column_name = k, kind = num$kind[i], r)
 }))
 names(numeric_fu)[names(numeric_fu) == "period"] <- "first_use_year"
@@ -136,7 +138,9 @@ numeric_yr <- do.call(rbind, lapply(stems[stem_kind == "numeric"], function(st) 
     x <- as_number(sub("YYYY", y, st), "numeric")
     quartiles_sql(x, as.character(y), src)
   }, character(1)), collapse = "\nUNION ALL\n")
-  cbind(column_name = st, kind = "numeric", timed(st, DBI::dbGetQuery(con, sql)))
+  r <- timed(st, DBI::dbGetQuery(con, sql))
+  if (nrow(r) == 0) return(NULL)
+  cbind(column_name = st, kind = "numeric", r)
 }))
 names(numeric_yr)[names(numeric_yr) == "period"] <- "year"
 write.csv(numeric_yr[order(numeric_yr$column_name, numeric_yr$year), ],

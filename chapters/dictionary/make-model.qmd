@@ -78,6 +78,54 @@ to describe groups of cars, such as the fleet's average size, and for a car
 linked at `genmodel` level they average over several model strings.
 :::
 
+### Model attributes from the VCA car fuel data {#sec-dd-vca}
+
+Cars are also linked to the Vehicle Certification Agency (VCA) car fuel
+data. Each year's VCA guide lists every car model variant on sale, with its
+type-approval (laboratory) fuel use, CO~2~, NOx, particulates and other
+pollutants, engine power, gearbox, noise, powertrain and Euro sub-standard.
+The pipeline matches each listing's make and model to the DfT names, as for
+the MOT data, and groups the listings of each guide by make, generic model,
+fuel group and engine size (a *variant*), by make, generic model and fuel
+group (a *model*), and by Euro standard and fuel group.
+
+**`vca_link_level`** says how the car was linked:
+
+- `variant`: the car's own make, generic model, fuel group and engine size,
+  in the guide of its year of first use or one either side;
+- `variant_nearest`: the same variant in the nearest guide of the same test
+  cycle (NEDC up to 2018, WLTP from 2019). VCA's data is supplied by
+  manufacturers voluntarily, and some large manufacturers (VW, Audi, BMW,
+  MINI, Skoda, Porsche and Vauxhall) supplied none for several of the years
+  2019 to 2024;
+- `model` and `model_nearest`: the same, over any engine size;
+- `euro_fuel`: every listing of the car's Euro standard and fuel group;
+- `none`: not linked.
+
+**`vca_guide_year`** is the guide the values came from and
+**`vca_n_listings`** how many listings they summarise. As for the RACF link,
+only cars are linked, and the linked columns are described with the other
+columns of their kind:
+
+- the powertrain, engine power, gearbox and fuel use by drive cycle in
+  @sec-dd-fuel-engine;
+- the Euro sub-standard, pollutants and noise in @sec-dd-emissions.
+
+Their source is *VCA (pipeline link)* in the tables. Each value is the median
+over the listings of the car's link group, not weighted by sales, as a
+listing is a model on sale, not a car sold. A figure that VCA did not publish
+for the car's own group in that guide comes from the next, wider group. How
+the link is made and checked is set out in the
+[VCA linked report](../../reports/vca_linked_report.md) and the methodology,
+[section 9.4](../../reports/methodology.md#the-vca-linked-fleet).
+
+::: {.callout-important title="Laboratory values for the model"}
+The VCA figures are the type-approval results of the car's model variant,
+measured in the laboratory, not on the road and not for the car itself. Real
+fuel use and emissions are usually higher, and the gap differs by model and
+test cycle.
+:::
+
 ```{r}
 #| label: tbl-dd-make-model
 #| tbl-cap: "Make and model columns."
@@ -104,7 +152,14 @@ The DVLA make is present wherever a VES record was found, which is rarer for
 older vehicles: see @sec-dd-dvla-status.
 
 `racf_link_level` is present for the `r cov_pct(cs, "racf_link_level")` of
-vehicles that are cars, and blank for every other vehicle.
+vehicles that are cars, and blank for every other vehicle; so is
+`vca_link_level`. `vca_guide_year` and `vca_n_listings` are present only for
+linked cars. The VCA guides start in 2004, and a car can take a guide at most
+five years from its year of first use, so cars first used before about 2000
+are not linked: `vca_guide_year` is present for
+`r cov_pct(cs, "vca_guide_year", "Before 2000")` of vehicles first used before
+2000, against `r cov_pct(cs, "vca_guide_year", "2010–19")` of those first used
+in the 2010s.
 
 ```{r}
 #| label: tbl-dd-make-model-coverage

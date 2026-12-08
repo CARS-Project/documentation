@@ -54,6 +54,16 @@ r$file <- paste0("`", r$file, "`")
 kable(r, col.names = c("File", "Group", "Contents"))
 ```
 
+## Car fuel and emissions tables: `tables/vca/`
+
+Details: [The VCA car fuel and emissions data, linked to the MOT cars](../reports/vca_linked_report.md).
+
+```{r}
+v <- read_pipeline("outputs", "tables", "vca", "README_outputs.csv")
+v$file <- paste0("`", v$file, "`")
+kable(v, col.names = c("File", "Group", "Contents"))
+```
+
 ## Churn tables: `tables/churn/`
 
 Details: [Churn tables](../reports/churn_tables_report.md).

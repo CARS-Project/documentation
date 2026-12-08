@@ -54,6 +54,7 @@ from:
 | ends `_method` | How a make or model was matched | `model_method` |
 | starts `scope_` | Why the vehicle is included | `scope_mileage` |
 | unit suffix (`_kg`, `_mm`, `_m2`, `_km`) or `smmt_type` | For cars, the size, mass and emissions of the car's model, from the RACF car fleet (@sec-dd-racf); source *RACF (pipeline link)* in the data dictionary | `smmt_type`, `mass_kg`, `co2_wltp` |
+| starts `vca_` | For cars, the laboratory fuel use, pollutants, engine and gearbox of the car's model variant, from the VCA car fuel data (@sec-dd-vca); source *VCA (pipeline link)* | `vca_nox_mg_km`, `vca_euro_substandard` |
 
 ::: {.callout-tip title="Supplied or harmonised?"}
 For most purposes use the harmonised columns (`fuel`, `engine_cc`, `co2`,
@@ -70,18 +71,20 @@ result does not depend on the pipeline's choices.
 fam <- function(x) {
   ifelse(grepl("^(mileage|legit_mileage|pca)_[0-9]{4}$", x), "Year by year",
   ifelse(dd$source[match(x, dd$column_name)] %in% "RACF (pipeline link)", "Car model attributes (RACF)",
+  ifelse(dd$source[match(x, dd$column_name)] %in% "VCA (pipeline link)", "Car model attributes (VCA)",
   ifelse(grepl("^scope_|^total_mileage$", x), "Scope",
   ifelse(grepl("^(registration_(DVSA|DVLA|clean)$|plate_|vanity|dup_vrm|vehicle_id)", x), "Identity and number plate",
   ifelse(grepl("^(make|model|derivative|dft_|body_type)", x), "Make, model and body type",
   ifelse(grepl("^(n_VES|first_VES|last_VES|is_error|error|collectionDate|plate_ever|ever_|v5C_|change_in|dvla_match|dvla_evidence)", x), "DVLA lookup and record match",
   ifelse(grepl("(Date|date|_year|Year|Registration_DVLA|artEnd)", x), "Dates",
   ifelse(grepl("_(DVSA|DVLA|ANON)$", x), "Attributes as supplied",
-  "Attributes harmonised by the pipeline"))))))))
+  "Attributes harmonised by the pipeline")))))))))
 }
 dd$group <- fam(dd$column_name)
 order_groups <- c("Identity and number plate", "Make, model and body type",
                   "Attributes harmonised by the pipeline",
                   "Attributes as supplied", "Car model attributes (RACF)",
+                  "Car model attributes (VCA)",
                   "Dates",
                   "DVLA lookup and record match", "Scope", "Year by year")
 g <- do.call(rbind, lapply(order_groups, function(k) {
@@ -117,7 +120,9 @@ pm <- setNames(dd$pct_missing, dd$column_name)
   `r pm["euroStatus_DVLA"]`%.
 - **The RACF columns are blank for every vehicle that is not a car**, and
   for cars whose model could not be linked: `smmt_type` is missing for
-  `r pm["smmt_type"]`% of vehicles.
+  `r pm["smmt_type"]`% of vehicles. So are the VCA columns, which are also
+  blank for cars first used before about 2000 and where VCA did not publish a
+  figure: `vca_nox_mg_km` is missing for `r pm["vca_nox_mg_km"]`%.
 - **Year-by-year columns are blank in most years for most vehicles**, because
   a vehicle is only on the road for part of the period. `mileage_2019` is
   blank for `r pm["mileage_2019"]`% of vehicles.

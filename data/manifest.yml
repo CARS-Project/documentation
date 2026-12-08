@@ -48,6 +48,7 @@ data:
   - outputs/tables/mileage/README_outputs.csv
   - outputs/tables/profile/README_outputs.csv
   - outputs/tables/racf/README_outputs.csv
+  - outputs/tables/vca/README_outputs.csv
   - outputs/tables/mileage/mileage_by_pca_year_body_fuel.csv
   - outputs/tables/mileage/mileage_by_legit_flag_year.csv
   - outputs/tables/churn/set4_electric_vehicles_by_pca.csv
@@ -70,8 +71,12 @@ reports:
     figures: outputs/reports/registration_report_figures
   - source: outputs/reports/churn_tables_report.md
     dest: reports/churn_tables_report.md
+    figures: outputs/reports/churn_tables_report_figures
   - source: outputs/reports/fleet_profile_report.md
     dest: reports/fleet_profile_report.md
   - source: outputs/reports/racf_linked_report.md
     dest: reports/racf_linked_report.md
     figures: outputs/reports/racf_linked_report_figures
+  - source: outputs/reports/vca_linked_report.md
+    dest: reports/vca_linked_report.md
+    figures: outputs/reports/vca_linked_report_figures

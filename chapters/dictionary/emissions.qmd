@@ -14,7 +14,9 @@ These columns describe the vehicle's official emissions: its CO~2~ figure and
 the Euro emission standard it was approved to. Both are recorded by the DVLA,
 not DVSA, and both are filled from similar vehicles where the DVLA has no
 value. For cars, the official CO~2~, energy use and electric range of the
-car's model are also linked from the RACF car fleet. @sec-fuels-emissions explains what the figures mean and their limits.
+car's model are also linked from the RACF car fleet, and the laboratory
+pollutant figures and Euro sub-standard of its model variant from the VCA car
+fuel data. @sec-fuels-emissions explains what the figures mean and their limits.
 
 - **`co2`** is the official CO~2~ figure in g/km, measured when the model was
   type approved. It is the DVLA value where the VES record describes this
@@ -42,6 +44,21 @@ car's model are also linked from the RACF car fleet. @sec-fuels-emissions explai
   fleet (@sec-dd-racf), are blank for vehicles that are not cars, and are
   averages for the model, year and fuel, not the car's own figures: for those
   use `co2`.
+- **`vca_euro_substandard`** is the Euro sub-standard of the car's model
+  variant (`5`, `6b`, `6d-TEMP` and so on), from the VCA car fuel data
+  (@sec-dd-vca). Unlike the other VCA columns it is never borrowed from a
+  wider group or a distant guide, only from the car's own variant or model
+  in a guide of its own years. It is not used to change `euro_status`.
+- **`vca_nox_mg_km`**, **`vca_co_mg_km`**, **`vca_thc_mg_km`**,
+  **`vca_thc_nox_mg_km`** and **`vca_pm_mg_km`** are the model variant's
+  laboratory NOx, carbon monoxide, hydrocarbons, hydrocarbons plus NOx and
+  particulate mass in mg/km, and **`vca_rde_nox_mg_km`** and
+  **`vca_rde_nox_urban_mg_km`** its NOx in the real driving emissions (RDE)
+  test, overall and urban. **`vca_nox_from`** says which group gave the NOx
+  figure, and **`vca_nox_iqr_mg_km`** is meant to give its spread over the
+  listings. **`vca_noise_db`** is the pass-by noise in dB(A). All are
+  medians over the listings of the car's link group, blank for vehicles that
+  are not cars.
 
 ::: {.callout-important title="Recorded, filled and assumed values"}
 Filled and assumed values are estimates, not records. Results that depend on
@@ -94,6 +111,20 @@ each figure comes from:
 - **Energy use and electric range** apply only to plug-in cars, so they are
   present for `r cov_pct(cs, "e_range_km", digits = 1)` of vehicles, rising
   for the newest.
+
+The VCA columns are present only for linked cars first used from about 2000,
+and
+each pollutant only where VCA published it:
+
+- **`vca_euro_substandard`** is present for `r cov_pct(cs, "vca_euro_substandard")`
+  of vehicles, as it is not borrowed from distant guides.
+- **Laboratory NOx and CO** are present for most linked cars. Hydrocarbons
+  and particulate mass were not published for every fuel and guide.
+- **RDE NOx** has been published only since the 2019 guide, so it is present
+  only for cars first used from 2018 (`r cov_year("vca_rde_nox_mg_km", 2022)`
+  of vehicles first used in 2022).
+- **`vca_nox_iqr_mg_km`** is blank for every vehicle in this build
+  (`r cov_pct(cs, "vca_nox_iqr_mg_km")`).
 
 ```{r}
 #| label: tbl-dd-emissions-coverage
