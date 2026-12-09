@@ -547,7 +547,7 @@ ul.task-list li input[type="checkbox"] {
     C --&gt; F[3b. Fuel and engine checks]
     M --&gt; F
     F --&gt; D[3c. Fill gaps from&lt;br/&gt;similar vehicles]
-    D --&gt; E[4. Vehicle table&lt;br/&gt;vehicles_enhanced.parquet]
+    D --&gt; E[4. Vehicle table&lt;br/&gt;maximal and simplified]
     E --&gt; G[Churn tables]
     E --&gt; H[Mileage and fleet&lt;br/&gt;profile tables]
     E --&gt; I[Quality reports]
@@ -722,7 +722,7 @@ Table&nbsp;9.1: Where the harmonised attributes come from: share of vehicles in 
 </section>
 <section id="outputs" class="level3">
 <h3 class="anchored" data-anchor-id="outputs">Outputs</h3>
-<p>The result is the vehicle table, <code>vehicles_enhanced.parquet</code>, with its data dictionary (<a href="vehicle-table.html" class="quarto-xref"><span>Chapter 11</span></a>). From it the pipeline builds the aggregate tables (<a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 12</span></a>) and a set of reports that document them, included in this book as appendices.</p>
+<p>The result is the vehicle table, with its data dictionary (<a href="vehicle-table.html" class="quarto-xref"><span>Chapter 11</span></a>), written twice: the maximal table, <code>vehicles_enhanced_maximal.parquet</code>, with every column, and the simplified table, <code>vehicles_enhanced_simplified.parquet</code>, with the finished value of each attribute only. From the maximal table the pipeline builds the aggregate tables (<a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 12</span></a>) and a set of reports that document them, included in this book as appendices.</p>
 </section>
 </section>
 <section id="validation" class="level2" data-number="9.3">

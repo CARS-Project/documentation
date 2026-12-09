@@ -546,7 +546,7 @@ ul.task-list li input[type="checkbox"] {
 <td><strong>Vehicle table</strong></td>
 <td>One row per vehicle, with one column per year</td>
 <td>Parquet</td>
-<td>about 9 GB</td>
+<td>about 6 GB (simplified) or 16 GB (maximal)</td>
 <td>Custom groupings; cohorts; individual makes and models; anything the tables do not cover</td>
 </tr>
 <tr class="odd">
@@ -573,7 +573,12 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="the-vehicle-table" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="the-vehicle-table"><span class="header-section-number">10.2</span> The vehicle table</h2>
-<p><code>vehicles_enhanced.parquet</code> has one row for each of the 93.4 million vehicles in scope, and 299 columns, including 21 years each of mileage, plausibility flag and postcode area. It is described in <a href="vehicle-table.html" class="quarto-xref"><span>Chapter 11</span></a>, and every column is listed in the <a href="../chapters/dictionary/index.html">data dictionary</a>.</p>
+<p>The vehicle table has one row for each of the 93.4 million vehicles in scope. It is released in two versions, with the same vehicles and the same values:</p>
+<ul>
+<li><strong><code>vehicles_enhanced_simplified.parquet</code></strong> (about 6 GB) has 101 columns: the finished, cleaned value of each attribute, with 21 years each of mileage, plausibility flag and postcode area. Start with this one.</li>
+<li><strong><code>vehicles_enhanced_maximal.parquet</code></strong> (about 16 GB) has all 299 columns. It adds where each harmonised value came from (<code>_src</code>) and how it was checked (<code>_check</code>), the values as supplied by DVSA and the DVLA, the yearly odometer estimates and arrival and departure flags, the scope flags and the record of the DVLA lookups. Use it to test whether a result depends on the pipeline’s choices.</li>
+</ul>
+<p>They are described in <a href="vehicle-table.html" class="quarto-xref"><span>Chapter 11</span></a>, and every column is listed in the <a href="../chapters/dictionary/index.html">data dictionary</a>, which says which columns are in the simplified table.</p>
 </section>
 <section id="the-linked-source-table" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="the-linked-source-table"><span class="header-section-number">10.3</span> The linked source table</h2>

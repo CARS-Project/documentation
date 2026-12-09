@@ -572,11 +572,11 @@ Table&nbsp;C.1: The pipeline build behind this edition.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">pipeline_commit</td>
-<td style="text-align: left;">c8f8453</td>
+<td style="text-align: left;">1c7798f</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pipeline_commit_date</td>
-<td style="text-align: left;">2026-12-04</td>
+<td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pipeline_branch</td>
@@ -584,15 +584,23 @@ Table&nbsp;C.1: The pipeline build behind this edition.
 </tr>
 <tr class="even">
 <td style="text-align: left;">pipeline_uncommitted_changes</td>
-<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">parquet_modified</td>
 <td style="text-align: left;">2026-12-08</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">maximal_size_gb</td>
+<td style="text-align: left;">16.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">simplified_size_gb</td>
+<td style="text-align: left;">6.2</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">synced_at</td>
-<td style="text-align: left;">2026-12-08 09:03</td>
+<td style="text-align: left;">2026-12-08 15:22</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">examples_run_at</td>
@@ -715,7 +723,7 @@ Table&nbsp;C.2: Software versions of the pipeline build.
 <li><strong><code>scripts/run-coverage.R</code></strong> counts, for every column of the vehicle table, how many vehicles have a value, by year of first use and by year, and saves the counts in <code>data/coverage/</code> for the coverage sections of the data <a href="../chapters/dictionary/index.html">dictionary</a>. <strong><code>scripts/run-values.R</code></strong> likewise summarises each column’s values over time, in <code>data/values/</code>, for the dictionary’s Values sections, and <strong><code>scripts/run-dates.R</code></strong> summarises the date columns, in <code>data/dates/</code>, for the date pattern charts on the dates page.</li>
 <li><strong>Chapters</strong> read the copies with <code>read_pipeline()</code> and <code>read_example()</code> from <code>R/book.R</code>, and compute every number, table and chart from them when the book is rendered.</li>
 </ol>
-<p>The copies are committed, so anyone can rebuild the book without access to the pipeline or the 9 GB vehicle table.</p>
+<p>The copies are committed, so anyone can rebuild the book without access to the pipeline or the vehicle table, whose maximal version is about 16 GB.</p>
 </section>
 <section id="updating-after-a-new-pipeline-build" class="level2" data-number="C.3">
 <h2 data-number="C.3" class="anchored" data-anchor-id="updating-after-a-new-pipeline-build"><span class="header-section-number">C.3</span> Updating after a new pipeline build</h2>

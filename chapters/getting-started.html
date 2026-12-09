@@ -575,7 +575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="in-code-duckdb" class="level2" data-number="15.2">
 <h2 data-number="15.2" class="anchored" data-anchor-id="in-code-duckdb"><span class="header-section-number">15.2</span> In code: DuckDB</h2>
 <p>The vehicle table is too large for a spreadsheet, and too large to load into memory in most tools, but <a href="https://duckdb.org/">DuckDB</a> can query it in place. DuckDB is a free, fast database that runs inside R, Python or on its own, with no server to set up. It reads only the columns a query needs, so most queries on the vehicle table take seconds on an ordinary laptop.</p>
-<p>The examples in this book are written in DuckDB’s SQL, so they work the same from any language. Each refers to the file as <code>vehicles_enhanced.parquet</code>; replace that with the path to your copy.</p>
+<p>The examples in this book are written in DuckDB’s SQL, so they work the same from any language. Each refers to the file as <code>vehicles_enhanced.parquet</code>; replace that with the path to your copy of either version of the vehicle table, <code>vehicles_enhanced_simplified.parquet</code> or <code>vehicles_enhanced_maximal.parquet</code>. Every example in this book uses only columns that are in both.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Command line</a></li></ul>
 <div class="tab-content">
@@ -630,7 +630,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="hardware" class="level2" data-number="15.3">
 <h2 data-number="15.3" class="anchored" data-anchor-id="hardware"><span class="header-section-number">15.3</span> Hardware</h2>
-<p>Any recent laptop with 8 GB of memory and space for the 9 GB file can run the examples in this book. Reshaping the full table into one row per vehicle per year (about 2 billion rows) is better done on a machine with 32 GB or more, or broken into pieces.</p>
+<p>Any recent laptop with 8 GB of memory and space for the file (about 6 GB for the simplified table, 16 GB for the maximal) can run the examples in this book. Reshaping the full table into one row per vehicle per year (about 2 billion rows) is better done on a machine with 32 GB or more, or broken into pieces.</p>
 
 
 </section>

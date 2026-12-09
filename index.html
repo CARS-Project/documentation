@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="The CARS Project team">
-<meta name="dcterms.date" content="2026-12-08">
+<meta name="dcterms.date" content="2026-12-09">
 
 <title>Using the CARS vehicle data</title>
 <style>
@@ -518,7 +518,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">8 December 2026</p>
+      <p class="date">9 December 2026</p>
     </div>
   </div>
   
@@ -542,7 +542,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This book is a working draft. Chapters marked <strong>To be written</strong> are placeholders for material still being prepared, particularly the linkage and annualisation stages of the method. The numbers in it come from pipeline build c8f8453 (2026-12-04) and will change as the data is refined.</p>
+<p>This book is a working draft. Chapters marked <strong>To be written</strong> are placeholders for material still being prepared, particularly the linkage and annualisation stages of the method. The numbers in it come from pipeline build 1c7798f (2026-12-08) and will change as the data is refined.</p>
 </div>
 </div>
 <section id="what-this-book-is-for" class="level2">
@@ -583,7 +583,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The <strong>vehicle table</strong> (<code>vehicles_enhanced.parquet</code>) has one row per vehicle and is around 9 GB. It is far too large for a spreadsheet, but on an ordinary laptop it can be queried in seconds with DuckDB from R, Python or the command line. <a href="chapters/vehicle-table.html" class="quarto-xref"><span>11&nbsp; The vehicle table</span></a> describes it and <a href="chapters/examples-code.html" class="quarto-xref"><span>17&nbsp; Worked examples: code</span></a> works through examples.</p>
+<p>The <strong>vehicle table</strong> has one row per vehicle and comes in two versions: the <strong>simplified</strong> table (<code>vehicles_enhanced_simplified.parquet</code>, about 6 GB), with the finished value of each attribute, and the <strong>maximal</strong> table (<code>vehicles_enhanced_maximal.parquet</code>, about 16 GB), which adds where each value came from, the values as supplied and the record of the DVLA lookups. Both are far too large for a spreadsheet, but on an ordinary laptop they can be queried in seconds with DuckDB from R, Python or the command line. <a href="chapters/vehicle-table.html" class="quarto-xref"><span>11&nbsp; The vehicle table</span></a> describes it and <a href="chapters/examples-code.html" class="quarto-xref"><span>17&nbsp; Worked examples: code</span></a> works through examples.</p>
 </div>
 </div>
 </section>
