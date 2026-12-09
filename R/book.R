@@ -109,6 +109,19 @@ pca_statuses <- c("unborn", "dead", "unknown")
 # can check that every column belongs to exactly one of them. Year-by-year
 # columns are named with YYYY for the year.
 
+# Size of one of the two vehicle table files, such as "16 GB", as
+# scripts/sync-pipeline.R recorded it
+table_gb <- function(which = c("maximal", "simplified")) {
+  which <- match.arg(which)
+  p <- read_pipeline("provenance.csv")
+  v <- p$value[p$item == paste0(which, "_size_gb")]
+  if (length(v) == 0 || is.na(v)) {
+    stop("No ", which, " table size in data/pipeline/provenance.csv. ",
+         "Run scripts/sync-pipeline.R")
+  }
+  sprintf("%.0f GB", as.numeric(v))
+}
+
 dict_groups <- list(
   identifiers = c("vehicle_id", "dup_vrm", "scope_mileage", "scope_pca",
                   "scope_born", "scope_dvla_activity"),

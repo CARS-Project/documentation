@@ -1,5 +1,9 @@
 # Getting started {#sec-getting-started}
 
+```{r}
+source("R/book.R")
+```
+
 This chapter explains how to open the CARS data in a spreadsheet and in code.
 
 ## In a spreadsheet
@@ -34,7 +38,10 @@ on the vehicle table take seconds on an ordinary laptop.
 
 The examples in this book are written in DuckDB's SQL, so they work the same
 from any language. Each refers to the file as `vehicles_enhanced.parquet`;
-replace that with the path to your copy.
+replace that with the path to your copy of either version of the vehicle
+table, `vehicles_enhanced_simplified.parquet` or
+`vehicles_enhanced_maximal.parquet`. Every example in this book uses only
+columns that are in both.
 
 ::: {.panel-tabset}
 
@@ -107,7 +114,8 @@ duckdb -c "
 
 ## Hardware
 
-Any recent laptop with 8 GB of memory and space for the 9 GB file can run the
-examples in this book. Reshaping the full table into one row per vehicle per
+Any recent laptop with 8 GB of memory and space for the file (about
+`r table_gb("simplified")` for the simplified table, `r table_gb("maximal")`
+for the maximal) can run the examples in this book. Reshaping the full table into one row per vehicle per
 year (about 2 billion rows) is better done on a machine with 32 GB or more,
 or broken into pieces.

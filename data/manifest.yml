@@ -3,7 +3,7 @@
 # scripts/sync-pipeline.R copies every file listed here from the pipeline
 # repository (default ../MOT-pipline, or the MOT_PIPELINE_DIR environment
 # variable) into this repository, so the book can be rebuilt without access to
-# the pipeline and without the 9 GB vehicle table.
+# the pipeline and without the vehicle tables (several GB each).
 #
 # - data:    copied unchanged to data/pipeline/<same relative path>.
 #            Globs are allowed.

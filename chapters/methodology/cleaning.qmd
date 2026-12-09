@@ -522,7 +522,7 @@ For analysis sensitive to these assumptions, filter to recorded values with `*_s
 
 ## Stage 4: Derived fields and number plates {#sec-meth-derived-fields-and-number-plates}
 
-*Code: `R/assemble.R`, `R/plates.R` · Output: `outputs/vehicles_enhanced.parquet`*
+*Code: `R/assemble.R`, `R/plates.R` · Output: `outputs/vehicles_enhanced_maximal.parquet` and `outputs/vehicles_enhanced_simplified.parquet`*
 
 ### Derived fields {#sec-meth-derived-fields}
 

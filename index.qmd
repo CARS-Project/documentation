@@ -58,9 +58,13 @@ in Excel or any spreadsheet. @sec-aggregate-tables describes them and
 :::
 
 ::: {.callout-tip title="Working in code"}
-The **vehicle table** (`vehicles_enhanced.parquet`) has one row per vehicle and
-is around 9 GB. It is far too large for a spreadsheet, but on an ordinary
-laptop it can be queried in seconds with DuckDB from R, Python or the command
+The **vehicle table** has one row per vehicle and comes in two versions: the
+**simplified** table (`vehicles_enhanced_simplified.parquet`, about
+`r table_gb("simplified")`), with the finished value of each attribute, and
+the **maximal** table (`vehicles_enhanced_maximal.parquet`, about
+`r table_gb("maximal")`), which adds where each value came from, the values as
+supplied and the record of the DVLA lookups. Both are far too large for a
+spreadsheet, but on an ordinary laptop they can be queried in seconds with DuckDB from R, Python or the command
 line. @sec-vehicle-table describes it and @sec-examples-code works through
 examples.
 :::

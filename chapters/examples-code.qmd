@@ -12,7 +12,9 @@ pca_names <- read_pipeline("inputs", "postcode_area_names.csv")
 
 These examples query the vehicle table with DuckDB SQL. Run them from R,
 Python or the command line as shown in @sec-getting-started, replacing
-`vehicles_enhanced.parquet` with the path to your copy. The results shown are
+`vehicles_enhanced.parquet` with the path to your copy of the simplified or
+the maximal vehicle table: the queries use only columns that are in both. The
+results shown are
 from running exactly these queries on the current version of the data. The
 queries are kept in the book's [`sql/`](https://github.com/CARS-Project/documentation/tree/main/sql)
 folder.

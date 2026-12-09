@@ -45,7 +45,7 @@ flowchart TD
     C --> F[3b. Fuel and engine checks]
     M --> F
     F --> D[3c. Fill gaps from<br/>similar vehicles]
-    D --> E[4. Vehicle table<br/>vehicles_enhanced.parquet]
+    D --> E[4. Vehicle table<br/>maximal and simplified]
     E --> G[Churn tables]
     E --> H[Mileage and fleet<br/>profile tables]
     E --> I[Quality reports]
@@ -159,8 +159,11 @@ variant or model in the guide of its year of first use (@sec-dd-vca).
 
 ### Outputs
 
-The result is the vehicle table, `vehicles_enhanced.parquet`, with its data
-dictionary (@sec-vehicle-table). From it the pipeline builds the aggregate
+The result is the vehicle table, with its data dictionary
+(@sec-vehicle-table), written twice: the maximal table,
+`vehicles_enhanced_maximal.parquet`, with every column, and the simplified
+table, `vehicles_enhanced_simplified.parquet`, with the finished value of
+each attribute only. From the maximal table the pipeline builds the aggregate
 tables (@sec-aggregate-tables) and a set of reports that document them,
 included in this book as appendices.
 

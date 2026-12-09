@@ -13,7 +13,7 @@ the pitfalls described in @sec-pitfalls.
 | Product | Unit | Format | Size | Best for |
 |---|---|---|---|---|
 | **Aggregate tables** | Postcode area × year × vehicle characteristics | CSV | KB to a few MB each | Spreadsheet users; maps; trends; comparisons between areas |
-| **Vehicle table** | One row per vehicle, with one column per year | Parquet | about 9 GB | Custom groupings; cohorts; individual makes and models; anything the tables do not cover |
+| **Vehicle table** | One row per vehicle, with one column per year | Parquet | about `r table_gb("simplified")` (simplified) or `r table_gb("maximal")` (maximal) | Custom groupings; cohorts; individual makes and models; anything the tables do not cover |
 | **Reports and quality tables** | Documentation | Markdown, CSV | Small | Understanding how each table was made and how complete it is |
 
 ## Aggregate tables
@@ -42,10 +42,24 @@ the statuses `unknown`, `dead` and `unborn`, so totals can be reconciled.
 
 ## The vehicle table
 
-`vehicles_enhanced.parquet` has one row for each of the
-`r fmt_m(dd$n_rows[1])` vehicles in scope, and `r nrow(dd)` columns, including
-21 years each of mileage, plausibility flag and postcode area. It is described
-in @sec-vehicle-table, and every column is listed in the [data dictionary](dictionary/index.qmd).
+The vehicle table has one row for each of the `r fmt_m(dd$n_rows[1])`
+vehicles in scope. It is released in two versions, with the same vehicles and
+the same values:
+
+- **`vehicles_enhanced_simplified.parquet`** (about `r table_gb("simplified")`)
+  has `r sum(dd$in_simplified)` columns: the finished, cleaned value of each
+  attribute, with 21 years each of mileage, plausibility flag and postcode
+  area. Start with this one.
+- **`vehicles_enhanced_maximal.parquet`** (about `r table_gb("maximal")`) has
+  all `r nrow(dd)` columns. It adds where each harmonised value came from
+  (`_src`) and how it was checked (`_check`), the values as supplied by DVSA
+  and the DVLA, the yearly odometer estimates and arrival and departure flags,
+  the scope flags and the record of the DVLA lookups. Use it to test whether a result depends on the
+  pipeline's choices.
+
+They are described in @sec-vehicle-table, and every column is listed in the
+[data dictionary](dictionary/index.qmd), which says which columns are in the
+simplified table.
 
 ## The linked source table
 

@@ -8,9 +8,18 @@ year_cols <- grepl("_[0-9]{4}$", dd$column_name)
 years <- sort(unique(as.integer(sub(".*_", "", dd$column_name[year_cols]))))
 ```
 
-The vehicle table, `vehicles_enhanced.parquet`, is the most detailed CARS
-product: one row for each of `r fmt_n(n_rows)` vehicles, with
-`r nrow(dd)` columns. This chapter explains how it is organised and how to read
+The vehicle table is the most detailed CARS product: one row for each of
+`r fmt_n(n_rows)` vehicles. It comes in two versions with the same vehicles
+and the same values. The **maximal** table,
+`vehicles_enhanced_maximal.parquet` (about `r table_gb("maximal")`), has all
+`r nrow(dd)` columns. The **simplified** table,
+`vehicles_enhanced_simplified.parquet` (about `r table_gb("simplified")`),
+keeps the `r sum(dd$in_simplified)` columns most analyses need: the finished
+value of each attribute, without the `_src`, `_check` and `_method` columns,
+the values as supplied, the yearly odometer estimates and arrival and
+departure flags, the scope flags or the DVLA lookup records. This
+chapter describes the maximal table; everything in it applies to the columns
+the simplified table shares. This chapter explains how it is organised and how to read
 it. Every column is described in the [data dictionary](dictionary/index.qmd).
 
 ## Parquet
@@ -19,7 +28,7 @@ The table is stored as a [Parquet](https://parquet.apache.org/) file, a
 compressed column-based format designed for large tables. You do not need to
 load the whole file to use it: tools such as DuckDB read only the columns and
 rows a query needs, so a count of vehicles by fuel reads a few hundred
-megabytes, not 9 GB, and takes seconds. @sec-getting-started explains how to
+megabytes, not the whole file, and takes seconds. @sec-getting-started explains how to
 set this up.
 
 ## One row per vehicle, one column per year

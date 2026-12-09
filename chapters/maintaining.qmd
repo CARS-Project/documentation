@@ -54,7 +54,8 @@ Nothing in the book reads the pipeline repository directly. Instead:
    the book is rendered.
 
 The copies are committed, so anyone can rebuild the book without access to the
-pipeline or the 9 GB vehicle table.
+pipeline or the vehicle table, whose maximal version is about
+`r table_gb("maximal")`.
 
 ## Updating after a new pipeline build
 

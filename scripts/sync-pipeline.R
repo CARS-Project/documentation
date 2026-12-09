@@ -82,9 +82,15 @@ git <- function(...) {
   if (length(out) == 0) NA_character_ else out[1]
 }
 parquet <- file.path(pipeline_dir, "outputs", "vehicles_enhanced_maximal.parquet")
+simplified <- file.path(pipeline_dir, "outputs",
+                        "vehicles_enhanced_simplified.parquet")
+size_gb <- function(f) {
+  if (file.exists(f)) sprintf("%.1f", file.size(f) / 1e9) else NA
+}
 provenance <- data.frame(
   item = c("pipeline_commit", "pipeline_commit_date", "pipeline_branch",
-           "pipeline_uncommitted_changes", "parquet_modified", "synced_at"),
+           "pipeline_uncommitted_changes", "parquet_modified",
+           "maximal_size_gb", "simplified_size_gb", "synced_at"),
   value = c(
     git("rev-parse", "--short", "HEAD"),
     git("log", "-1", "--format=%cs"),
@@ -93,6 +99,8 @@ provenance <- data.frame(
                                          "status", "--porcelain"),
                                 stdout = TRUE)) > 0),
     if (file.exists(parquet)) format(file.mtime(parquet), "%Y-%m-%d") else NA,
+    size_gb(parquet),
+    size_gb(simplified),
     format(Sys.time(), "%Y-%m-%d %H:%M")
   )
 )
