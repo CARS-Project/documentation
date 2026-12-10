@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="The CARS Project team">
-<meta name="dcterms.date" content="2026-12-09">
+<meta name="dcterms.date" content="2026-12-10">
 
 <title>Using the CARS vehicle data</title>
 <style>
@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./chapters/mot-test.html" rel="next">
+<link href="./chapters/find.html" rel="next">
 <link href="./images/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -127,6 +127,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/find.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find what you need</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -469,6 +475,56 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reports/reference_inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reports/eol_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How long do cars stay registered after their last MOT test?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reports/impossible_combinations_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impossible vehicle-type combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reports/make_model_cleaning_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Audit of the make and model cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reports/pipeline_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, October 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reports/pipeline_audit_november_2026.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, November 2026</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -518,7 +574,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">9 December 2026</p>
+      <p class="date">10 December 2026</p>
     </div>
   </div>
   
@@ -542,7 +598,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This book is a working draft. Chapters marked <strong>To be written</strong> are placeholders for material still being prepared, particularly the linkage and annualisation stages of the method. The numbers in it come from pipeline build 1c7798f (2026-12-08) and will change as the data is refined.</p>
+<p>This book is a working draft. Chapters marked <strong>To be written</strong> are placeholders for material still being prepared, particularly the linkage and annualisation stages of the method. The numbers in it come from pipeline build 4e10e84 (2026-12-10) and will change as the data is refined.</p>
 </div>
 </div>
 <section id="what-this-book-is-for" class="level2">
@@ -592,7 +648,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Part I, Background</strong>, explains the vehicle data system in the UK: what an MOT test is (<a href="chapters/mot-test.html" class="quarto-xref"><span>1&nbsp; The MOT test</span></a>), which organisations hold which data (<a href="chapters/data-landscape.html" class="quarto-xref"><span>2&nbsp; Who holds vehicle data in the UK</span></a>), how vehicles are classified (<a href="chapters/vehicle-types.html" class="quarto-xref"><span>3&nbsp; Classifying vehicles</span></a>), fuels and emissions standards (<a href="chapters/fuels-emissions.html" class="quarto-xref"><span>4&nbsp; Fuels, emissions and Euro standards</span></a>), number plates (<a href="chapters/number-plates.html" class="quarto-xref"><span>5&nbsp; Number plates</span></a>), the life of a vehicle from registration to scrapping (<a href="chapters/vehicle-lifecycle.html" class="quarto-xref"><span>6&nbsp; The life of a vehicle</span></a>) and the geography the data uses (<a href="chapters/geography.html" class="quarto-xref"><span>7&nbsp; Geography: postcode areas</span></a>). Readers who know the field can skip it, but the chapters on the life of a vehicle and on geography explain features of the data that catch out even experienced analysts.</p>
 <p><strong>Part II, The CARS data</strong>, describes where the data comes from and how it was built (<a href="chapters/sources-linkage.html" class="quarto-xref"><span>8&nbsp; Source data and linkage</span></a>, <a href="chapters/pipeline.html" class="quarto-xref"><span>9&nbsp; From linked data to research-ready data</span></a>), what is published (<a href="chapters/data-products.html" class="quarto-xref"><span>10&nbsp; Data products and access</span></a>), the vehicle table and the aggregate tables in detail (<a href="chapters/vehicle-table.html" class="quarto-xref"><span>11&nbsp; The vehicle table</span></a>, <a href="chapters/aggregate-tables.html" class="quarto-xref"><span>12&nbsp; The aggregate tables</span></a>), and how well the data compares with official statistics (<a href="chapters/data-quality.html" class="quarto-xref"><span>13&nbsp; How good is the data?</span></a>).</p>
 <p><strong>Part III, Using the data</strong>, gathers the concepts and pitfalls you need to know before analysing the data (<a href="chapters/pitfalls.html" class="quarto-xref"><span>14&nbsp; Concepts and pitfalls</span></a>), shows how to get started (<a href="chapters/getting-started.html" class="quarto-xref"><span>15&nbsp; Getting started</span></a>), and works through examples in a spreadsheet and in code.</p>
-<p>The <strong>appendices</strong> hold a glossary, the full data dictionary, a catalogue of the aggregate tables, notes on how this book is maintained, and the technical reports produced by the data pipeline.</p>
+<p>The <strong>appendices</strong> hold a glossary, the full data dictionary, a catalogue of the aggregate tables, notes on how this book is maintained, the technical reports produced by the data pipeline, and its one-off analyses and audits.</p>
+<p>Not sure where to look? <a href="./chapters/find.html">Find what you need</a> lists common questions and where each is answered.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1116,8 +1173,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapters/mot-test.html" class="pagination-link" aria-label="The MOT test">
-        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The MOT test</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapters/find.html" class="pagination-link" aria-label="Find what you need">
+        <span class="nav-page-text">Find what you need</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

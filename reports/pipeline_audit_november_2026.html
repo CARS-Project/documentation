@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>MOT-pipline audit, November 2026 – Using the CARS vehicle data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../reports/pipeline_audit.html" rel="prev">
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">Analyses and audits</a></li><li class="breadcrumb-item"><a href="../reports/pipeline_audit_november_2026.html">MOT-pipline audit, November 2026</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Using the CARS vehicle data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/CARS-Project/documentation" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/find.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find what you need</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Background</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/mot-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The MOT test</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-landscape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Who holds vehicle data in the UK</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classifying vehicles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/fuels-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fuels, emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The life of a vehicle</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Geography: postcode areas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sources-linkage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Source data and linkage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From linked data to research-ready data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/aggregate-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Using the data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pitfalls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-spreadsheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/methodology/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Methodology</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Methodology">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/data-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Description and acquisition of the primary data sources</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-anon-dvsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Linking the anonymous and DVSA data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-ves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Linking the VES data set</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/annualising.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Annualising the data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cleaning and enhancing the vehicle data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/dictionary/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Data dictionary</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Data dictionary">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/registration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/wheelplan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dvla-status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/table-catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Catalogue of aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methodology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/data_quality_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data quality report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/mileage_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vehicles and mileage by postcode area</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/registration_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Does the MOT data hold every registered vehicle?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/churn_tables_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Churn tables: what each one contains and exactly how it was made</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/fleet_profile_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fleet profile tables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/racf_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/reference_inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/eol_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How long do cars stay registered after their last MOT test?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/impossible_combinations_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impossible vehicle-type combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/make_model_cleaning_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Audit of the make and model cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, October 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit_november_2026.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">MOT-pipline audit, November 2026</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#contents" id="toc-contents" class="nav-link active" data-scroll-target="#contents">Contents</a></li>
+  <li><a href="#verdict" id="toc-verdict" class="nav-link" data-scroll-target="#verdict">1. Verdict</a></li>
+  <li><a href="#how-the-audit-was-done" id="toc-how-the-audit-was-done" class="nav-link" data-scroll-target="#how-the-audit-was-done">2. How the audit was done</a></li>
+  <li><a href="#findings-at-a-glance" id="toc-findings-at-a-glance" class="nav-link" data-scroll-target="#findings-at-a-glance">3. Findings at a glance</a></li>
+  <li><a href="#findings-in-detail" id="toc-findings-in-detail" class="nav-link" data-scroll-target="#findings-in-detail">4. Findings in detail</a>
+  <ul class="collapse">
+  <li><a href="#f31---the-2017-registration-cohort-is-missing-until-2020-high-input-data" id="toc-f31---the-2017-registration-cohort-is-missing-until-2020-high-input-data" class="nav-link" data-scroll-target="#f31---the-2017-registration-cohort-is-missing-until-2020-high-input-data">F31 - The 2017 registration cohort is missing until 2020 (High, input data)</a></li>
+  <li><a href="#f32---impossible-backfilled-euro-statuses-used-by-set-7-high" id="toc-f32---impossible-backfilled-euro-statuses-used-by-set-7-high" class="nav-link" data-scroll-target="#f32---impossible-backfilled-euro-statuses-used-by-set-7-high">F32 - Impossible backfilled Euro statuses, used by Set 7 (High)</a></li>
+  <li><a href="#f33---set-7s-diesel-date-contradicts-the-euro-6-date-high" id="toc-f33---set-7s-diesel-date-contradicts-the-euro-6-date-high" class="nav-link" data-scroll-target="#f33---set-7s-diesel-date-contradicts-the-euro-6-date-high">F33 - Set 7’s diesel date contradicts the Euro 6 date (High)</a></li>
+  <li><a href="#f34---dead-or-unknown-in-a-year-with-a-mileage-medium" id="toc-f34---dead-or-unknown-in-a-year-with-a-mileage-medium" class="nav-link" data-scroll-target="#f34---dead-or-unknown-in-a-year-with-a-mileage-medium">F34 - <code>dead</code> or <code>unknown</code> in a year with a mileage (Medium)</a></li>
+  <li><a href="#f35---the-set-4-explainer-is-out-of-date-medium" id="toc-f35---the-set-4-explainer-is-out-of-date-medium" class="nav-link" data-scroll-target="#f35---the-set-4-explainer-is-out-of-date-medium">F35 - The Set 4 explainer is out of date (Medium)</a></li>
+  <li><a href="#f36---unknown-against-unknown-counts-as-same-low" id="toc-f36---unknown-against-unknown-counts-as-same-low" class="nav-link" data-scroll-target="#f36---unknown-against-unknown-counts-as-same-low">F36 - <code>unknown</code> against <code>unknown</code> counts as <code>same</code> (Low)</a></li>
+  <li><a href="#f37---life-path-labels-for-vehicles-that-become-unknown-low" id="toc-f37---life-path-labels-for-vehicles-that-become-unknown-low" class="nav-link" data-scroll-target="#f37---life-path-labels-for-vehicles-that-become-unknown-low">F37 - Life path labels for vehicles that become unknown (Low)</a></li>
+  <li><a href="#f38---past-the-age-of-a-first-mot-low" id="toc-f38---past-the-age-of-a-first-mot-low" class="nav-link" data-scroll-target="#f38---past-the-age-of-a-first-mot-low">F38 - “Past the age of a first MOT” (Low)</a></li>
+  <li><a href="#f39---chargeable-category-low" id="toc-f39---chargeable-category-low" class="nav-link" data-scroll-target="#f39---chargeable-category-low">F39 - “Chargeable category” (Low)</a></li>
+  <li><a href="#f40---a-stale-9.2-gb-parquet-in-outputs-low" id="toc-f40---a-stale-9.2-gb-parquet-in-outputs-low" class="nav-link" data-scroll-target="#f40---a-stale-9.2-gb-parquet-in-outputs-low">F40 - A stale 9.2 GB parquet in <code>outputs/</code> (Low)</a></li>
+  </ul></li>
+  <li><a href="#code-and-documentation-that-disagree" id="toc-code-and-documentation-that-disagree" class="nav-link" data-scroll-target="#code-and-documentation-that-disagree">5. Code and documentation that disagree</a></li>
+  <li><a href="#checked-no-issue-found" id="toc-checked-no-issue-found" class="nav-link" data-scroll-target="#checked-no-issue-found">6. Checked, no issue found</a></li>
+  <li><a href="#recommendations-in-order" id="toc-recommendations-in-order" class="nav-link" data-scroll-target="#recommendations-in-order">7. Recommendations, in order</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/pipeline_audit_november_2026.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">Analyses and audits</a></li><li class="breadcrumb-item"><a href="../reports/pipeline_audit_november_2026.html">MOT-pipline audit, November 2026</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-audit-november-2026" class="quarto-section-identifier">MOT-pipline audit, November 2026</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Historical record
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This appendix is <code>pipeline_audit_november_2026.md</code> from the MOT-pipline repository, copied into the book by <code>scripts/sync-pipeline.R</code>. Paths such as <code>outputs/...</code> refer to that repository. See <a href="../chapters/maintaining.html" class="quarto-xref"><span>Appendix C — Maintaining this book</span></a>. It records the pipeline as it was at the build it names. Its numbers, findings and line references are never updated; the generated reports describe the current build.</p>
+</div>
+</div>
+<p><em>Follow-up to <a href="../reports/pipeline_audit.html"><code>pipeline_audit.md</code></a> (October 2026, F1-F30). Carried out on 22 November 2026 against the working tree on <code>main</code> at <code>418fc95</code> plus the uncommitted changes (the <code>XX</code> recode, the <code>pca_unknown_by_year</code> table and the documentation edits that go with them), and against the build in <code>outputs/</code> dated 19-20 November 2026 from <code>annualised_with_ves_4.parquet</code>. Findings are numbered from F31 so they continue the October series. Two sets of changes were made after the audit: the DVSA-DVLA match rule now requires the year to agree (F32), and the documentation statements D1-D12 were corrected (Section 5). Every other finding is reported, not fixed. All numbers are from the 19-20 November build, before that change. This document is a fixed record, not regenerated by the pipeline.</em></p>
+<section id="contents" class="level2">
+<h2 class="anchored" data-anchor-id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#verdict">Verdict</a></li>
+<li><a href="#how-the-audit-was-done">How the audit was done</a></li>
+<li><a href="#findings-at-a-glance">Findings at a glance</a></li>
+<li><a href="#findings-in-detail">Findings in detail</a></li>
+<li><a href="#code-and-documentation-that-disagree">Code and documentation that disagree</a></li>
+<li><a href="#checked-no-issue-found">Checked, no issue found</a></li>
+<li><a href="#recommendations-in-order">Recommendations, in order</a></li>
+</ol>
+<hr>
+</section>
+<section id="verdict" class="level2">
+<h2 class="anchored" data-anchor-id="verdict">1. Verdict</h2>
+<p><strong>The engineering remains sound; three findings change published numbers.</strong> All unit tests pass (0 failures, 0 errors), and 1,347 of the 1,358 cross-checks pass, with the 11 warnings all being the known cars-aged-3+ against DfT comparison. The uncommitted <code>XX</code> change is consistent with the code around it.</p>
+<p>The three findings that matter for anyone using the outputs:</p>
+<ol type="1">
+<li><strong>The 2017 registration cohort is missing from 2017-2019 (F31).</strong> About 650,000 class 4 vehicles first registered March-July 2017 have no postcode area until 2020. These are the vehicles whose first MOT fell due during the 2020 COVID MOT extension. The input annualisation did not copy their first area back to registration, as it does for every other cohort. 2017 is the reference year of Sets 1a, 2, 3, 5 and 6.</li>
+<li><strong>Backfilled Euro statuses include impossible values, and Set 7 relies on them (F32).</strong> A group’s Euro status can be set by 5 recorded vehicles out of 41,000. 371,000 vehicles born before 2013 are given Euro 6. In the 2018 Set 7 cohort, 259,000 vehicles move out of the non-compliant category on such values.</li>
+<li><strong>Set 7’s date rule disagrees with the pipeline’s own Euro schedule (F33).</strong> Diesels count as non-compliant only if first used before 2015, but Euro 6 became compulsory on 1 September 2015 (cars) and 1 September 2016 (vans). 628,000 diesels in the 2018 cohort whose own Euro standard is below 6 are classed as compliant, 260,000 of them on the schedule’s own Euro 5.</li>
+</ol>
+</section>
+<section id="how-the-audit-was-done" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-audit-was-done">2. How the audit was done</h2>
+<ul>
+<li><strong>Review of the work since the October audit:</strong> the Set 7 rework and Set 7D, the RACF join fix, the new mileage graphs, the deterministic CSV order, and the uncommitted <code>XX</code> recode. The rest of the code base was spot-checked rather than re-read line by line, as <code>pipeline_audit.md</code> Section 15 records a full read in October.</li>
+<li><strong>Queries against the built tables</strong> (<code>outputs/vehicles_enhanced_maximal.parquet</code>, <code>outputs/intermediate/churn_base.parquet</code> and the backfill references) with DuckDB, to test the code’s assumptions and the documents’ claims against the data.</li>
+<li><strong>The documentation</strong> (<code>methodology.md</code>, <code>reports/*.qmd</code>, the published reports, <code>README.md</code>, <code>inputs/README.md</code>, <code>config.yml</code> comments and the hand-written explainer in <code>outputs/tables/churn/</code>) compared with the code and with the current outputs. Numbers computed inside the Quarto templates are current; numbers typed into them were checked one by one.</li>
+<li><strong>The test suite</strong> (<code>tests/testthat</code>, every file) was run: all tests pass.</li>
+<li><strong><code>outputs/quality/cross_checks.csv</code></strong> was read: 1,347 pass, 11 warn, 0 fail.</li>
+</ul>
+</section>
+<section id="findings-at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="findings-at-a-glance">3. Findings at a glance</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 28%">
+<col style="width: 31%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Finding</th>
+<th>Severity</th>
+<th>Affects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F31</td>
+<td>2017 registration cohort (first MOT in the COVID extension) has no area 2017-2019</td>
+<td>High</td>
+<td>Sets 1-6 and the life path charts for 2017-2021; stock counts; DfT comparison</td>
+</tr>
+<tr class="even">
+<td>F32</td>
+<td>Euro backfill from tiny support gives impossible standards, which Set 7 uses</td>
+<td>High</td>
+<td><code>euro_status</code>, Set 7, profile <code>euro_standard</code></td>
+</tr>
+<tr class="odd">
+<td>F33</td>
+<td>Set 7 diesel date (<code>&lt; 2015</code>) contradicts the Euro 6 date (Sep 2015 / Sep 2016)</td>
+<td>High</td>
+<td>Set 7A-7D</td>
+</tr>
+<tr class="even">
+<td>F34</td>
+<td>Vehicles are <code>dead</code> or <code>unknown</code> in years where they have a mileage</td>
+<td>Medium</td>
+<td>Area stock in late years, mileage tables, <code>dead</code> counts</td>
+</tr>
+<tr class="odd">
+<td>F35</td>
+<td>Hand-written Set 4 explainer is out of date throughout</td>
+<td>Medium</td>
+<td><code>outputs/tables/churn/set4_electric_vehicles_explained.md</code></td>
+</tr>
+<tr class="even">
+<td>F36</td>
+<td><code>unknown</code> vs <code>unknown</code> is counted <code>same</code>, contrary to the documentation</td>
+<td>Low</td>
+<td>Set 1a / 1b non-area rows</td>
+</tr>
+<tr class="odd">
+<td>F37</td>
+<td>Life path charts call a vehicle that becomes <code>unknown</code> a leaver “to elsewhere”</td>
+<td>Low</td>
+<td>Life path charts</td>
+</tr>
+<tr class="even">
+<td>F38</td>
+<td>“Past the age of a first MOT” ignores the month and Northern Ireland’s four years</td>
+<td>Low</td>
+<td><code>pca_unknown_by_year.csv</code>, methodology 3.3</td>
+</tr>
+<tr class="odd">
+<td>F39</td>
+<td>Set 7 says “chargeable” for zones that do not charge cars</td>
+<td>Low</td>
+<td>Methodology 7.3 wording</td>
+</tr>
+<tr class="even">
+<td>F40</td>
+<td>Stale 9.2 GB <code>outputs/vehicles_enhanced.parquet</code> from 17 October</td>
+<td>Low</td>
+<td>Local housekeeping</td>
+</tr>
+<tr class="odd">
+<td>D1-D12</td>
+<td>Statements in the documents that the code or data contradict</td>
+<td>Low</td>
+<td>See Section 5</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="findings-in-detail" class="level2">
+<h2 class="anchored" data-anchor-id="findings-in-detail">4. Findings in detail</h2>
+<section id="f31---the-2017-registration-cohort-is-missing-until-2020-high-input-data" class="level3">
+<h3 class="anchored" data-anchor-id="f31---the-2017-registration-cohort-is-missing-until-2020-high-input-data">F31 - The 2017 registration cohort is missing until 2020 (High, input data)</h3>
+<p>For every birth cohort from 2013 to 2020 except one, about 97% of class 4 vehicles are in a real postcode area at ages 1, 2 and 3. The annualisation copies the first test’s area back to the first registration (methodology 3.3, “back-fill”). The exception is 2017:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 25%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Born</th>
+<th style="text-align: right;">Vehicles</th>
+<th style="text-align: right;">Located at age 1</th>
+<th style="text-align: right;">age 2</th>
+<th style="text-align: right;">age 3</th>
+<th style="text-align: right;">age 4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2015</td>
+<td style="text-align: right;">2,957,372</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">97.0%</td>
+</tr>
+<tr class="even">
+<td>2016</td>
+<td style="text-align: right;">3,006,317</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">96.9%</td>
+</tr>
+<tr class="odd">
+<td><strong>2017</strong></td>
+<td style="text-align: right;"><strong>2,837,579</strong></td>
+<td style="text-align: right;"><strong>75.0%</strong></td>
+<td style="text-align: right;"><strong>75.0%</strong></td>
+<td style="text-align: right;"><strong>84.0%</strong></td>
+<td style="text-align: right;"><strong>96.5%</strong></td>
+</tr>
+<tr class="even">
+<td>2018</td>
+<td style="text-align: right;">2,648,960</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">96.9%</td>
+<td style="text-align: right;">96.8%</td>
+</tr>
+</tbody>
+</table>
+<p>Of the 2017-born vehicles with no area in 2018, 647,638 had their first test in 2020. 644,142 of those were born between March and July 2017, so their first MOT fell due between March and July 2020. That is the window in which the government extended MOT due dates by six months because of COVID-19. Those first tests were pushed later into 2020 or 2021, and for these vehicles the annualisation did not back-fill the years before the first test.</p>
+<p>The effect is visible in the published tables:</p>
+<ul>
+<li><strong>Set 1d.</strong> <code>in_new</code> falls to 2,127,712 in 2017, against 2,911,898 in 2016 and 2,565,975 in 2018. <code>in_reappeared</code> jumps to 283,751 in 2020 and 383,424 in 2021, against 31,000-38,000 in neighbouring years. New vehicles enter the areas three years late, and are counted as reappearing rather than new.</li>
+<li><strong><code>pca_unknown_by_year.csv</code>.</strong> <code>n_area_other_years</code> is 800,428 in 2018 and 790,881 in 2019, against 150,000-180,000 in most years; 667,489 of the 2018 figure were born in 2017. Methodology 3.3 uses 2019 as its worked example of the split, so it describes the defect as if it were the normal pattern.</li>
+<li><strong>2017 is the reference year</strong> of Sets 1a, 2 (stock by year), 3 (the 2017 stock and its <code>unborn16_*</code> cells), 5 (<code>unborn_2016</code>, the vehicles new in
+<ol start="2017" type="1">
+<li>and 6. Set 2 part 2 and Set 6 are restricted to vehicles aged 4+ and are not affected; the others undercount new 2017 vehicles by about a quarter.</li>
+</ol></li>
+<li><strong>Located stock</strong> in 2017-2019 is about 0.65M class 4 vehicles too low, so the DfT ratios in methodology 4.8 for those years are understated.</li>
+<li><strong>Life path charts (2015-2019).</strong> A 2017 vehicle that only appears in 2020 is not in any chart, so “Arrives (new vehicle)” is undercounted.</li>
+</ul>
+<p>None of the documents mention it. This is a defect in the supplied annualisation, in the same category as the Northern Ireland PCA defect of the <code>ves_3</code> delivery. The fix belongs with Bristol. In the meantime, the pipeline could apply the documented back-fill rule itself to vehicles whose first area comes after an <code>unknown</code> run starting at birth. At the least, the reports should say that 2017-2021 flows carry this artefact.</p>
+</section>
+<section id="f32---impossible-backfilled-euro-statuses-used-by-set-7-high" class="level3">
+<h3 class="anchored" data-anchor-id="f32---impossible-backfilled-euro-statuses-used-by-set-7-high">F32 - Impossible backfilled Euro statuses, used by Set 7 (High)</h3>
+<p><code>euro_status</code> takes the recorded DVLA value, else the most common value of the variant (make, model, birth year, fuel, engine size), else of the make/model/birth year/fuel group, else the registration-date schedule (<code>R/backfill.R</code>, <code>R/assemble.R</code>). A group’s mode is used once <code>backfill.min_vehicles</code> (5) vehicles in it have a recorded value. There is no condition on what share of the group that is. DVLA returns a Euro status mostly for vehicles registered from 2018, so in older groups the few recorded values are a small and unrepresentative sample:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group (variant)</th>
+<th style="text-align: right;">Vehicles in group</th>
+<th style="text-align: right;">With a recorded status</th>
+<th>Mode used for all</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MINI COOPER, 2004, petrol, 1598 cc</td>
+<td style="text-align: right;">41,140</td>
+<td style="text-align: right;">5</td>
+<td>EURO 6 AP</td>
+</tr>
+<tr class="even">
+<td>FORD TRANSIT, 2008, diesel, 2198 cc</td>
+<td style="text-align: right;">30,355</td>
+<td style="text-align: right;">5</td>
+<td>EURO 6 CI</td>
+</tr>
+<tr class="odd">
+<td>BMW 3 SERIES, 2009, diesel, 1995 cc</td>
+<td style="text-align: right;">18,312</td>
+<td style="text-align: right;">8</td>
+<td>EURO 6 DG</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where the five values come from.</strong> The DVLA values are not wrong, and the spelling standardisation is not the cause (<code>EURO 6AP</code> correctly becomes <code>EURO 6 AP</code>). The donors are linkage errors. In the MINI group, 14 vehicles have a recorded <code>euroStatus_DVLA</code>, but only the 5 with <code>dvla_match = 'same'</code> donate. Each of the 5 is a DVSA record of a 2004 MINI Cooper (1598 cc) linked to a DVLA record of a MINI first registered in 2019-2023 with a 1499 cc engine: a modern Cooper, correctly recorded as Euro 6. This is most likely a cherished plate moved from the old car to the new one. <code>dvla_match_sql()</code> (<code>R/dvla_match.R</code>) calls a pair different only when two of its three checks disagree. Here the make agrees, the year disagrees by 15-19 years, and the engine counts as agreeing, because 99 cc is inside the tolerance of <code>greatest(100, 10%)</code>. One disagreement gives <code>same</code>. Such donors are rare: only 3,777 of the 13.56M vehicles whose recorded status is used have a DVLA first registration five or more years after the DVSA birth date. The damage comes from a count of 5 being enough to fill a group of any size.</p>
+<p>Euro 6 did not exist before 2014 (cars: new types September 2014). Across the fleet:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>euro_status_src</code></th>
+<th style="text-align: right;">Euro 6 on a vehicle born before 2013</th>
+<th style="text-align: right;">Euro 5 born before 2008</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dvla (recorded)</td>
+<td style="text-align: right;">1,757</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="even">
+<td>variant</td>
+<td style="text-align: right;">228,949</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>model_year_fuel</td>
+<td style="text-align: right;">142,426</td>
+<td style="text-align: right;">2,239</td>
+</tr>
+</tbody>
+</table>
+<p>10,685,768 vehicles take a variant Euro status from a group in which fewer than 5% of vehicles have a recorded one. <code>euro_check = later_than_date</code> covers 15% of variant fills and 19% of model/year/fuel fills, against 0.18% of recorded values. Not every <code>later_than_date</code> value is wrong, since a Euro 4 petrol car from 2001-2005 is common, but Euro 6 on a 2004 car is.</p>
+<p><strong>The Set 7 consequence.</strong> Set 7’s category requires the first-use date <em>and</em> a Euro standard below the threshold, so a backfilled Euro 6 removes a vehicle from the non-compliant category. In the 2018 cohort (real area in 2018), impossible backfilled values do this for 259,493 vehicles: 157,714 diesel (variant), 64,096 diesel (model/year/fuel), 37,618 petrol (variant) and 65 petrol (model/year/fuel). This is why <code>set7_check_caz_proxy_agreement_by_source.csv</code> shows 0 of 175,413 pre-2006 petrol cars with a variant status as non-compliant, against 14% for both recorded values and model/year/fuel values.</p>
+<p>Methodology 5.7 says the problem was fixed by raising <code>min_vehicles</code> from 1 to 5 (“a group’s value needs that many vehicles behind it”). It reduced the problem but did not fix it: five values out of 41,140 still set the group’s value.</p>
+<p><strong>Options for the match rule.</strong> All counts below are on the 19-20 November build. The three checks were recomputed with <code>dvla_comparison_sql()</code> and the build’s make aliases; their sum equals the stored <code>dvla_evidence</code> for every one of the 93,352,241 vehicles.</p>
+<p><em>Requiring all three checks to agree</em> (any one disagreement makes the record <code>different</code>) would reject 526,704 of the 71,725,260 vehicles matched as <code>same</code> (0.73%). Each of them has exactly one disagreement:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Failing check</th>
+<th style="text-align: right;">Vehicles</th>
+<th style="text-align: right;">Euro status</th>
+<th style="text-align: right;">CO2</th>
+<th style="text-align: right;">Revenue weight</th>
+<th style="text-align: right;">Type approval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Engine (more than 100 cc and 10% apart)</td>
+<td style="text-align: right;">385,801</td>
+<td style="text-align: right;">4,392</td>
+<td style="text-align: right;">218,789</td>
+<td style="text-align: right;">122,205</td>
+<td style="text-align: right;">253,638</td>
+</tr>
+<tr class="even">
+<td>Year (more than 1 year apart)</td>
+<td style="text-align: right;">89,284</td>
+<td style="text-align: right;">33,261</td>
+<td style="text-align: right;">52,142</td>
+<td style="text-align: right;">36,373</td>
+<td style="text-align: right;">55,609</td>
+</tr>
+<tr class="odd">
+<td>Make</td>
+<td style="text-align: right;">51,619</td>
+<td style="text-align: right;">6,223</td>
+<td style="text-align: right;">10,539</td>
+<td style="text-align: right;">11,542</td>
+<td style="text-align: right;">14,110</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>526,704</strong></td>
+<td style="text-align: right;"><strong>43,876</strong></td>
+<td style="text-align: right;"><strong>281,470</strong></td>
+<td style="text-align: right;"><strong>170,120</strong></td>
+<td style="text-align: right;"><strong>323,357</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The attribute columns count the recorded DVLA values those vehicles would lose (and have backfilled instead). Three quarters of the loss is engine disagreements, mostly costing CO2 and type approval values on what are probably genuine matches. The year check carries 33,261 of the 43,876 Euro values, including all five MINI donors. If “all three” also meant that every check must be possible, the 12,948,815 <code>same</code> vehicles with a check that cannot be made would be rejected too.</p>
+<p><em>Implemented: the year must pass, with two of three</em> (<code>dvla_match_sql()</code>, <code>R/dvla_match.R</code>, November 2026). A record is <code>same</code> when the year is compared and agrees, and the make or the engine size agrees as well. A make or engine comparison that cannot be made is not a pass, and a missing year is a fail. The one exception is a record where neither the make nor the engine can be compared: these are 545,962 vehicles with no DVSA make and no DVSA engine size (invalid carriages, mobility scooters, plant, new cars never tested), where nothing contradicts the VES record. Applied literally, the rule would also have rejected them (647,100 vehicles in all), removing their only engine size and every VES attribute. With the exception, 101,138 vehicles move from <code>same</code> to <code>different</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reason</th>
+<th style="text-align: right;">Vehicles</th>
+<th style="text-align: right;">Euro status</th>
+<th style="text-align: right;">CO2</th>
+<th style="text-align: right;">Revenue weight</th>
+<th style="text-align: right;">Type approval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Year disagrees</td>
+<td style="text-align: right;">89,284</td>
+<td style="text-align: right;">33,261</td>
+<td style="text-align: right;">52,142</td>
+<td style="text-align: right;">36,373</td>
+<td style="text-align: right;">55,609</td>
+</tr>
+<tr class="even">
+<td>Make differs, no engine to compare</td>
+<td style="text-align: right;">8,482</td>
+<td style="text-align: right;">3,968</td>
+<td style="text-align: right;">4,995</td>
+<td style="text-align: right;">4,281</td>
+<td style="text-align: right;">5,718</td>
+</tr>
+<tr class="odd">
+<td>No year to compare</td>
+<td style="text-align: right;">2,793</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">139</td>
+</tr>
+<tr class="even">
+<td>Engine differs, no make to compare</td>
+<td style="text-align: right;">579</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">251</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>101,138</strong></td>
+<td style="text-align: right;"><strong>37,250</strong></td>
+<td style="text-align: right;"><strong>57,255</strong></td>
+<td style="text-align: right;"><strong>41,162</strong></td>
+<td style="text-align: right;"><strong>61,717</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The year disagreements are not used imports, which was the reason the old rule tolerated them. 87,943 of the 89,284 (98.5%) compare manufacture years, which an import keeps. Where DVLA’s year is the earlier one (63,463), the DVLA first registration year also disagrees for 82%, and the makes are mainstream (BMW, Ford, Land Rover, Mercedes-Benz), so these look like plates moved between cars in both directions. About 21,000 have manufacture years that disagree but first registration years that agree. These may be genuine records with a mis-recorded manufacture year, and the new rule rejects them. Letting the year check pass when either year pair agrees would keep them; that was not done.</p>
+<p>The “no year to compare” vehicles are the 2,792 F18 vehicles with no DVSA date at all (plus one). Their birth date still comes from the DVLA record, the only date they have, but its other values are no longer used.</p>
+<p>The change needs a full rebuild (it changes <code>fuel_refs</code>, the backfill and the enhanced table). The unit tests were updated: two rows of the match test change, a new test covers the missing-year and missing-comparison cases, and the backfill and Euro status fixtures now give their DVLA records a year. All tests pass.</p>
+<p>Recommended, beyond the match rule:</p>
+<ul>
+<li>Do not use recorded values flagged <code>later_than_date</code> as donors.</li>
+<li>Add a support share to the count (for example, at least 10% of the group, or a minimum of 5 and 5%).</li>
+<li>Do not let a backfilled standard exceed the latest standard available for new types at the vehicle’s birth date. Failing either, Set 7 should not let a <code>later_than_date</code> backfilled value override the date.</li>
+</ul>
+</section>
+<section id="f33---set-7s-diesel-date-contradicts-the-euro-6-date-high" class="level3">
+<h3 class="anchored" data-anchor-id="f33---set-7s-diesel-date-contradicts-the-euro-6-date-high">F33 - Set 7’s diesel date contradicts the Euro 6 date (High)</h3>
+<p>Set 7’s <code>caz_status</code> (<code>churn_set7()</code>, <code>R/summary_churn.R</code>) is:</p>
+<ul>
+<li><code>petrol_pre2006_not_euro4</code>: petrol, <code>first_use_year &lt; 2006</code>, not Euro 4+</li>
+<li><code>diesel_pre2015_not_euro6</code>: diesel, <code>first_use_year &lt; 2015</code>, not Euro 6+</li>
+</ul>
+<p>The ULEZ and CAZ rules are the Euro standard itself. TfL’s date guidance is “diesel registered from September 2015”, and the pipeline’s own schedule (<code>euro_schedules</code>, <code>R/euro_status.R</code>) makes Euro 6 compulsory on 1 September 2015 for cars and 1 September 2016 for vans, and Euro 4 on 1 January 2007 for vans. A diesel car registered January-August 2015, or a diesel van registered from 2015 to August 2016, is assigned Euro 5 by the schedule, yet Set 7 calls it compliant, because both conditions must hold.</p>
+<p>From <code>set7_check_caz_proxy_agreement_by_source.csv</code>, vehicles in Set 7’s <code>other</code> category whose own Euro standard says non-compliant:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">dvla</th>
+<th style="text-align: right;">variant</th>
+<th style="text-align: right;">model_year_fuel</th>
+<th style="text-align: right;">euro_schedule</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Diesel</td>
+<td style="text-align: right;">933</td>
+<td style="text-align: right;">269,927</td>
+<td style="text-align: right;">96,961</td>
+<td style="text-align: right;">259,945</td>
+<td style="text-align: right;">627,766</td>
+</tr>
+<tr class="even">
+<td>Petrol</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">22,138</td>
+<td style="text-align: right;">22,151</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>euro_schedule</code> column is the clearest case: the pipeline assigns these vehicles a non-compliant standard from their date and then classes them as compliant by a different date. Methodology 7.3 describes the two-condition rule but not this effect.</p>
+<p>Recommended: classify by <code>euro_standard</code> where it is recorded or plausibly backfilled (after F32), and use the date only where there is no standard. Alternatively, take the date thresholds from <code>euro_schedules</code> by body type rather than fixed years.</p>
+</section>
+<section id="f34---dead-or-unknown-in-a-year-with-a-mileage-medium" class="level3">
+<h3 class="anchored" data-anchor-id="f34---dead-or-unknown-in-a-year-with-a-mileage-medium">F34 - <code>dead</code> or <code>unknown</code> in a year with a mileage (Medium)</h3>
+<p>The status infill (<code>core_select_sql()</code>, <code>R/stage_core.R</code>) makes a year <code>dead</code> after <code>last_mot_year</code>, and <code>unknown</code> when the vehicle is alive but has no area. Mileage is not consulted, so some vehicles are given a status that their mileage contradicts:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th style="text-align: right;"><code>dead</code> with a mileage</th>
+<th style="text-align: right;"><code>unknown</code> with a mileage</th>
+<th style="text-align: right;">of which no last MOT year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2010</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">868,791</td>
+<td style="text-align: right;">55,751</td>
+</tr>
+<tr class="even">
+<td>2019</td>
+<td style="text-align: right;">5,428</td>
+<td style="text-align: right;">260,775</td>
+<td style="text-align: right;">122,843</td>
+</tr>
+<tr class="odd">
+<td>2024</td>
+<td style="text-align: right;">141,430</td>
+<td style="text-align: right;">1,151,944</td>
+<td style="text-align: right;">1,070,632</td>
+</tr>
+<tr class="even">
+<td>2025</td>
+<td style="text-align: right;">138,618</td>
+<td style="text-align: right;">1,707,867</td>
+<td style="text-align: right;">1,706,549</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>dead</code> with a mileage.</strong> About 280,000 vehicle-years in 2024-2025 are labelled “past the last MOT, assumed off the road” while being driven. These are vehicles whose <code>is_end_use</code> flag precedes a year that has an annualised mileage.</li>
+<li><strong><code>unknown</code> with a mileage in 2024-2025.</strong> These are vehicles still in service (no end-of-use flag) that are being driven but are placed in no area. They add to the fall of the MOT/DfT ratio to 0.79 in 2025, which methodology 4.8 attributes to the partial year alone. In the mileage tables their miles are in the <code>unknown</code> rows, not in any area.</li>
+</ul>
+<p>The mileage report counts them (<code>n_mileage_not_observed</code>) but does not say that some are <code>dead</code>. Recommended: never make a year with a mileage <code>dead</code> (take <code>last_mot_year</code> as at least the last year with a mileage). Also ask Bristol why 2025 mileage often comes without a 2025 area. A small related case: 11,000-16,000 vehicles a year are <code>unborn</code> in a year in which they have a mileage, because birth is compared by calendar year.</p>
+</section>
+<section id="f35---the-set-4-explainer-is-out-of-date-medium" class="level3">
+<h3 class="anchored" data-anchor-id="f35---the-set-4-explainer-is-out-of-date-medium">F35 - The Set 4 explainer is out of date (Medium)</h3>
+<p><code>outputs/tables/churn/set4_electric_vehicles_explained.md</code> is hand-written, last updated in commit <code>802557f</code> (16 October), and not regenerated by the pipeline. It sits beside the CSV it describes, so readers will trust it. It now contradicts the table and the code:</p>
+<ul>
+<li><strong>Row count.</strong> It says “120 rows”; the table has 119, because <code>XX</code> is gone.</li>
+<li><strong>Northern Ireland.</strong> It says Northern Ireland is “coded <code>NI</code>”; it is <code>BT</code>.</li>
+<li><strong>A defect that has been fixed.</strong> It says the NI row’s movement figures “are all exactly zero … a known defect”; that was fixed in <code>ves_4</code> (BT now has non-zero movement).</li>
+<li><strong><code>XX</code> row.</strong> It describes an <code>XX</code> row that no longer exists.</li>
+<li><strong>Every worked number.</strong> National 2017 EVs 41,305, 2022 EVs 510,657, and the whole Birmingham example (900 / 12,175 / 5,776 …) come from an older build. The current <code>B</code> row is 1,016 / 15,657 / 6,357.</li>
+</ul>
+<p>Recommended: regenerate it from a template like the other reports, or remove it and point to <code>churn_tables_report.md</code>.</p>
+</section>
+<section id="f36---unknown-against-unknown-counts-as-same-low" class="level3">
+<h3 class="anchored" data-anchor-id="f36---unknown-against-unknown-counts-as-same-low">F36 - <code>unknown</code> against <code>unknown</code> counts as <code>same</code> (Low)</h3>
+<p><code>sql_status()</code> returns <code>same</code> whenever the two PCA values are equal, and <code>'unknown' = 'unknown'</code> is true. Its own documentation, and the status table in methodology 7.1, say <code>unknown</code> is <code>different</code>. In Set 1a the <code>unknown</code> row (vehicles unknown in 2017) shows 2,130,573 <code>same_2006</code>; in Set 1b the <code>unknown</code> rows behave the same way. Real-area rows are unaffected. Either exclude the special statuses from <code>same</code> or document the behaviour.</p>
+</section>
+<section id="f37---life-path-labels-for-vehicles-that-become-unknown-low" class="level3">
+<h3 class="anchored" data-anchor-id="f37---life-path-labels-for-vehicles-that-become-unknown-low">F37 - Life path labels for vehicles that become unknown (Low)</h3>
+<p><code>lifepath_types()</code> labels a vehicle that is in the area at the start and <code>unknown</code> at the end as “Leaves … (to elsewhere)”. It also labels a vehicle that is <code>unknown</code> at the start and in the area at the end as “Arrives … (from elsewhere)”. Neither has been seen elsewhere. With F31 this is a visible group in 2015-2019. A separate “not observed” type, or a footnote, would be accurate.</p>
+</section>
+<section id="f38---past-the-age-of-a-first-mot-low" class="level3">
+<h3 class="anchored" data-anchor-id="f38---past-the-age-of-a-first-mot-low">F38 - “Past the age of a first MOT” (Low)</h3>
+<p><code>pca_unknown_by_year.n_no_area_3_plus</code> uses <code>year - year(first_use_date) &gt;= 3</code>, a calendar-year difference. A car first used in December 2016 is “3+” in 2019 although its first MOT is not due until December 2019, and Northern Ireland vehicles have their first test at four years. Methodology 3.3 says these vehicles were “three or more years old, so past the age of a first MOT”. Either use <code>sql_age()</code> (as the churn tables do) with four years for <code>BT</code>, or soften the wording.</p>
+</section>
+<section id="f39---chargeable-category-low" class="level3">
+<h3 class="anchored" data-anchor-id="f39---chargeable-category-low">F39 - “Chargeable category” (Low)</h3>
+<p>Methodology 7.3 describes the Set 7D vehicles as “in a chargeable category”. Class B and C zones (Portsmouth, Bath, Bradford, Tyneside, Sheffield) do not charge private cars, and class C does charge vans, which are in test class 4. The churn tables report states this; the methodology should say “an emissions category” or add the same caveat.</p>
+</section>
+<section id="f40---a-stale-9.2-gb-parquet-in-outputs-low" class="level3">
+<h3 class="anchored" data-anchor-id="f40---a-stale-9.2-gb-parquet-in-outputs-low">F40 - A stale 9.2 GB parquet in <code>outputs/</code> (Low)</h3>
+<p><code>outputs/vehicles_enhanced.parquet</code> dates from 17 October and is no longer written by the pipeline: it was replaced by <code>vehicles_enhanced_maximal.parquet</code> and <code>vehicles_enhanced_simplified.parquet</code>. It is git-ignored, so only local users see it, but its name is the most natural one to open. Delete it, or move it outside <code>outputs/</code>.</p>
+</section>
+</section>
+<section id="code-and-documentation-that-disagree" class="level2">
+<h2 class="anchored" data-anchor-id="code-and-documentation-that-disagree">5. Code and documentation that disagree</h2>
+<p>Numbers that the Quarto templates compute from the build are current. These are statements typed into the templates, or comments, that the code or the current data contradicted.</p>
+<p><strong>All twelve are fixed</strong> in <code>reports/methodology.qmd</code> and <code>config.yml</code> (the source of <code>methodology.md</code> and its PDF, which update at the next rebuild). Where a number was typed in, it is now computed from a build output, so it cannot drift again. Two outputs gained columns for this: <code>quality/churn_profile/attribute_coverage.csv</code> (new, <code>build_churn_profile()</code>) and <code>n_not_assessed</code> in <code>quality/mileage_checks.csv</code>. The methodology target now also depends on the churn profile and Set 6 tables. The template was rendered against the current build to check it.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 19%">
+<col style="width: 16%">
+<col style="width: 38%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Where</th>
+<th>Said</th>
+<th>Code or data</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>Methodology 3.3</td>
+<td>NI is recoded by <code>pca_bt_sql()</code></td>
+<td>Renamed <code>pca_recode_sql()</code></td>
+<td>Names <code>pca_recode_sql()</code> once, for both recodes</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>Methodology 7.1</td>
+<td>“NI (Northern Ireland) is a real PCA”</td>
+<td>It is <code>BT</code></td>
+<td>“Northern Ireland is the real PCA <code>BT</code>”</td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td>Methodology end of 5.9</td>
+<td>Churn uses “the recorded DVSA fuel, engine size and test class columns by default”</td>
+<td>It uses the harmonised columns</td>
+<td>Says so, and points to the <code>churn.*_column</code> settings</td>
+</tr>
+<tr class="even">
+<td>D4</td>
+<td>Methodology 7.3, coverage table</td>
+<td>Test class 86.4%, engine 88.7%, Euro 14.1% / <strong>59.1%</strong></td>
+<td>84.9%, 87.9%, 14.6% / 37.3% recorded or backfilled, 95.2% with the schedule (class 4)</td>
+<td>Computed from <code>attribute_coverage.csv</code>; the Euro row shows both harmonised figures. The fuel row counts corrections only (0.3%), not DfT plug-in relabelling. The 13.6% in 7.1 is computed the same way (now 15.1%)</td>
+</tr>
+<tr class="odd">
+<td>D5</td>
+<td><code>config.yml</code> comment under <code>churn</code></td>
+<td>Missing for 13.6%, 11.3%, 85.9%</td>
+<td>15.1%, 12.1%, 85.4%</td>
+<td>Approximate wording, pointing to <code>attribute_coverage.csv</code></td>
+</tr>
+<tr class="even">
+<td>D6</td>
+<td><code>config.yml</code> comment under <code>lifepath</code></td>
+<td>“not test_class_ANON as the churn tables use”</td>
+<td>Churn uses <code>test_class</code></td>
+<td>Corrected</td>
+</tr>
+<tr class="odd">
+<td>D7</td>
+<td>Methodology 7.3</td>
+<td>Churn v2 rate “from 0.47 at age 4 to 0.04 at 25+”, windowed “between 0.10 and 0.20”</td>
+<td>Correct for the 2017 cohort (Set 6): 0.47 at age 4, 0.05 at 20+ (the table’s last band; there is no 25+), windowed 0.10-0.20. <em>The audit’s first version of D7 used every churn vehicle rather than the 2017 cohort and was wrong; only the 25+ endpoint was unsupported</em></td>
+<td>Computed from <code>set6_moverate_by_ageband.csv</code></td>
+</tr>
+<tr class="even">
+<td>D8</td>
+<td>Methodology 7.3</td>
+<td>Electric class 4 vehicles “1.66M”</td>
+<td>1,762,739</td>
+<td>Computed from <code>engine_bands.csv</code>. The churn v2 reproduction figures (48,800 diesel …) are now dated “on the October 2026 build”, as that mode is not part of a normal build</td>
+</tr>
+<tr class="odd">
+<td>D9</td>
+<td>Methodology 8</td>
+<td>Unassessed mileage “up to about 5% of recorded mileage a year”</td>
+<td>At most 0.30% (2008)</td>
+<td>Computed from <code>mileage_checks.csv</code> (<code>n_not_assessed</code>)</td>
+</tr>
+<tr class="even">
+<td>D10</td>
+<td>Methodology 5.7</td>
+<td><code>min_vehicles</code> 5 means “a group’s value needs that many vehicles behind it”</td>
+<td>A count, not a share; see F32</td>
+<td>States that it is a count, gives the MINI example, notes the new match rule and the fixes still to do</td>
+</tr>
+<tr class="odd">
+<td>D11</td>
+<td>Methodology 3.3</td>
+<td>2019 split of <code>unknown</code> as the example</td>
+<td>2019 is a peak caused by F31</td>
+<td>Example moved to 2016. A new bullet explains 2018-2020 (F31), with the peak and the typical figure computed</td>
+</tr>
+<tr class="even">
+<td>D12</td>
+<td>Methodology 7.1, status table</td>
+<td><code>different</code> includes <code>unknown</code></td>
+<td><code>unknown</code> vs <code>unknown</code> is <code>same</code> (F36)</td>
+<td>Table documents the behaviour and that real-area rows are unaffected</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="checked-no-issue-found" class="level2">
+<h2 class="anchored" data-anchor-id="checked-no-issue-found">6. Checked, no issue found</h2>
+<ul>
+<li><strong>The uncommitted <code>XX</code> recode.</strong> <code>pca_recode_sql()</code> recodes <code>XX</code> to <code>unknown</code> only in the year columns. <code>scope_pca</code> and <code>last_pca_year</code> are computed on the values as supplied, so a vehicle seen only as <code>XX</code> stays in scope and gets a last MOT year. That is deliberate and matches the comment on <code>n_area_other_years</code>. <code>rest_exclude</code>, the Set 7D manifest text, the life path area list, the mileage report filters, the new test and the new cross-check are all updated consistently, and the cross-check passes in every year.</li>
+<li><strong>Set 7D partition.</strong> <code>left_fleet + same_area + five moved_into + moved_within_kind + unknown = n_vehicles_2018</code> holds by construction: every real area maps to exactly one class, and <code>same</code> is judged at the row’s own geography. Like-for-like mileage uses the same filter in both years.</li>
+<li><strong>Clean air zone dates in <code>config.yml</code>.</strong> Bath (March 2021), Birmingham (June 2021), Portsmouth (November 2021), Oxford ZEZ (February 2022), Bradford (September 2022), Bristol (November 2022), Tyneside (January 2023), Sheffield (February 2023) and Glasgow (June 2023) match the schemes’ start dates. <code>set7_check_config()</code> catches a bare <code>N</code> and overlapping lists.</li>
+<li><strong>Euro schedules.</strong> The car, van, heavy-duty and motorcycle dates match the regulations for all new registrations.</li>
+<li><strong>The legit mileage flag.</strong> Where <code>legit_mileage_YYYY</code> is FALSE, <code>mileage_YYYY</code> is always empty (checked for 2010, 2019, 2024 and 2025), as <code>R/summary_mileage.R</code> assumes.</li>
+<li><strong>Fleet profile bands.</strong> Engine bands per body type and the post-2017 VED CO2 bands are as stated.</li>
+<li><strong>Cross-checks.</strong> All internal identities pass. The 11 warnings are the cars aged 3+ against DfT (ratios 1.06-1.19), explained by the carry-forward (October F8).</li>
+<li><strong>Unit tests.</strong> Every test file passes.</li>
+<li><strong>File paths named in <code>README.md</code>, <code>methodology.md</code> and <code>inputs/README.md</code></strong> all exist.</li>
+</ul>
+</section>
+<section id="recommendations-in-order" class="level2">
+<h2 class="anchored" data-anchor-id="recommendations-in-order">7. Recommendations, in order</h2>
+<ol type="1">
+<li><strong>Report F31 to Bristol</strong> with the cohort table above, and ask for the back-fill to cover vehicles whose first MOT was delayed by the 2020 extension. Until a corrected delivery arrives, state the artefact in the churn tables report and the methodology, and consider back-filling those years in <code>R/stage_core.R</code>. Add a cohort-coverage check (share located at ages 1-2 by birth year) to the quality report, so a future delivery with the same defect is caught.</li>
+<li><strong>Fix the Euro backfill (F32).</strong> The DVLA match now requires the year to agree (done; needs a full rebuild). Still to do: stop <code>later_than_date</code> recorded values from donating, require a support share as well as a count, and cap backfilled standards at what existed at the birth date. Then rebuild Set 7.</li>
+<li><strong>Rebase Set 7 on the Euro standard (F33)</strong>, using the date only where no standard is known, or take the thresholds from <code>euro_schedules</code> by body type.</li>
+<li><strong>Stop <code>dead</code> years that carry a mileage (F34)</strong>, and ask Bristol about 2025 mileage without a 2025 area.</li>
+<li><strong>Regenerate or retire the Set 4 explainer (F35).</strong> D1-D12 are corrected (Section 5).</li>
+<li>Tidy the low findings (F36-F40) when those files are next touched.</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cars-project\.github\.io\/documentation\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../reports/pipeline_audit.html" class="pagination-link" aria-label="MOT-pipline audit, October 2026">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">MOT-pipline audit, October 2026</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>The CARS Project: Connecting Administrative vehicle data for Research on Sustainable transport</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/pipeline_audit_november_2026.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://cars-project.github.io/">cars-project.github.io</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

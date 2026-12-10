@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Audit of the make and model cleaning – Using the CARS vehicle data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../reports/pipeline_audit.html" rel="next">
+<link href="../reports/impossible_combinations_report.html" rel="prev">
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">Analyses and audits</a></li><li class="breadcrumb-item"><a href="../reports/make_model_cleaning_audit.html">Audit of the make and model cleaning</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Using the CARS vehicle data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/CARS-Project/documentation" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/find.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find what you need</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Background</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/mot-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The MOT test</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-landscape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Who holds vehicle data in the UK</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classifying vehicles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/fuels-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fuels, emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The life of a vehicle</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Geography: postcode areas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sources-linkage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Source data and linkage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From linked data to research-ready data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/aggregate-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Using the data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pitfalls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-spreadsheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/methodology/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Methodology</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Methodology">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/data-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Description and acquisition of the primary data sources</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-anon-dvsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Linking the anonymous and DVSA data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-ves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Linking the VES data set</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/annualising.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Annualising the data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cleaning and enhancing the vehicle data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/dictionary/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Data dictionary</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Data dictionary">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/registration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/wheelplan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dvla-status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/table-catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Catalogue of aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methodology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/data_quality_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data quality report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/mileage_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vehicles and mileage by postcode area</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/registration_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Does the MOT data hold every registered vehicle?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/churn_tables_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Churn tables: what each one contains and exactly how it was made</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/fleet_profile_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fleet profile tables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/racf_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/reference_inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/eol_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How long do cars stay registered after their last MOT test?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/impossible_combinations_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impossible vehicle-type combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/make_model_cleaning_audit.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Audit of the make and model cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, October 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit_november_2026.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, November 2026</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#contents" id="toc-contents" class="nav-link active" data-scroll-target="#contents">Contents</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">1. Summary</a></li>
+  <li><a href="#how-the-method-works" id="toc-how-the-method-works" class="nav-link" data-scroll-target="#how-the-method-works">2. How the method works</a>
+  <ul class="collapse">
+  <li><a href="#rules-this-repo-now-rmake_model_legacy.r" id="toc-rules-this-repo-now-rmake_model_legacy.r" class="nav-link" data-scroll-target="#rules-this-repo-now-rmake_model_legacy.r">2.1 Rules (this repo, now <code>R/make_model_legacy.R</code>)</a></li>
+  <li><a href="#ai-stage-mot-data-analysis" id="toc-ai-stage-mot-data-analysis" class="nav-link" data-scroll-target="#ai-stage-mot-data-analysis">2.2 AI stage (MOT-data-analysis)</a></li>
+  <li><a href="#use-in-the-pipeline" id="toc-use-in-the-pipeline" class="nav-link" data-scroll-target="#use-in-the-pipeline">2.3 Use in the pipeline</a></li>
+  </ul></li>
+  <li><a href="#how-well-it-works" id="toc-how-well-it-works" class="nav-link" data-scroll-target="#how-well-it-works">3. How well it works</a>
+  <ul class="collapse">
+  <li><a href="#coverage" id="toc-coverage" class="nav-link" data-scroll-target="#coverage">3.1 Coverage</a></li>
+  <li><a href="#accuracy" id="toc-accuracy" class="nav-link" data-scroll-target="#accuracy">3.2 Accuracy</a></li>
+  <li><a href="#is-the-scoring-and-routing-effective" id="toc-is-the-scoring-and-routing-effective" class="nav-link" data-scroll-target="#is-the-scoring-and-routing-effective">3.3 Is the scoring and routing effective?</a></li>
+  <li><a href="#consistency-of-the-final-names" id="toc-consistency-of-the-final-names" class="nav-link" data-scroll-target="#consistency-of-the-final-names">3.4 Consistency of the final names</a></li>
+  </ul></li>
+  <li><a href="#detailed-audit-of-the-ai-lookup-file" id="toc-detailed-audit-of-the-ai-lookup-file" class="nav-link" data-scroll-target="#detailed-audit-of-the-ai-lookup-file">4. Detailed audit of the AI lookup file</a>
+  <ul class="collapse">
+  <li><a href="#provenance-and-reproducibility" id="toc-provenance-and-reproducibility" class="nav-link" data-scroll-target="#provenance-and-reproducibility">4.1 Provenance and reproducibility</a></li>
+  <li><a href="#structure" id="toc-structure" class="nav-link" data-scroll-target="#structure">4.2 Structure</a></li>
+  <li><a href="#staleness-against-pass-2" id="toc-staleness-against-pass-2" class="nav-link" data-scroll-target="#staleness-against-pass-2">4.3 Staleness against Pass 2</a></li>
+  <li><a href="#values" id="toc-values" class="nav-link" data-scroll-target="#values">4.4 Values</a></li>
+  <li><a href="#notable-accepted-errors" id="toc-notable-accepted-errors" class="nav-link" data-scroll-target="#notable-accepted-errors">4.5 Notable accepted errors</a></li>
+  <li><a href="#how-the-pipeline-uses-the-lookup" id="toc-how-the-pipeline-uses-the-lookup" class="nav-link" data-scroll-target="#how-the-pipeline-uses-the-lookup">4.6 How the pipeline uses the lookup</a></li>
+  </ul></li>
+  <li><a href="#limitations-of-the-rule-based-layer" id="toc-limitations-of-the-rule-based-layer" class="nav-link" data-scroll-target="#limitations-of-the-rule-based-layer">5. Limitations of the rule-based layer</a></li>
+  <li><a href="#recommended-improvements" id="toc-recommended-improvements" class="nav-link" data-scroll-target="#recommended-improvements">6. Recommended improvements</a>
+  <ul class="collapse">
+  <li><a href="#quick-fixes-in-this-pipeline-no-ai-re-run" id="toc-quick-fixes-in-this-pipeline-no-ai-re-run" class="nav-link" data-scroll-target="#quick-fixes-in-this-pipeline-no-ai-re-run">6.1 Quick fixes in this pipeline (no AI re-run)</a></li>
+  <li><a href="#refresh-the-lookup" id="toc-refresh-the-lookup" class="nav-link" data-scroll-target="#refresh-the-lookup">6.2 Refresh the lookup</a></li>
+  <li><a href="#changes-to-the-ai-method" id="toc-changes-to-the-ai-method" class="nav-link" data-scroll-target="#changes-to-the-ai-method">6.3 Changes to the AI method</a></li>
+  <li><a href="#validation-and-governance" id="toc-validation-and-governance" class="nav-link" data-scroll-target="#validation-and-governance">6.4 Validation and governance</a></li>
+  </ul></li>
+  <li><a href="#appendix-evidence-and-method" id="toc-appendix-evidence-and-method" class="nav-link" data-scroll-target="#appendix-evidence-and-method">7. Appendix: evidence and method</a></li>
+  <li><a href="#since-the-audit" id="toc-since-the-audit" class="nav-link" data-scroll-target="#since-the-audit">8. Since the audit</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/make_model_cleaning_audit.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">Analyses and audits</a></li><li class="breadcrumb-item"><a href="../reports/make_model_cleaning_audit.html">Audit of the make and model cleaning</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-make-model-audit" class="quarto-section-identifier">Audit of the make and model cleaning</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Generated by the pipeline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This appendix is <code>make_model_cleaning_audit.md</code> from the MOT-pipline repository, copied into the book by <code>scripts/sync-pipeline.R</code>. Paths such as <code>outputs/...</code> refer to that repository. See <a href="../chapters/maintaining.html" class="quarto-xref"><span>Appendix C — Maintaining this book</span></a>. It is rendered from the latest pipeline build, so its numbers, tables and figures update when the pipeline is rerun.</p>
+</div>
+</div>
+<p><em>Audit of 15 September 2026, of the make/model cleaning in this repo (now retired to <code>R/make_model_legacy.R</code>), the AI cleaning scripts in <code>CARS-Project/MOT-data-analysis</code>, and <code>inputs/mot_make_model_cleaned_final_lookup.csv</code> (version 1 of the AI lookup). Generated from <code>reports/make_model_cleaning_audit.qmd</code> by the MOT-pipline <code>make_model_audit_doc</code> target: every count is recomputed on each build, by applying version 1 to the current raw make/model pairs. The manual sample reviews and the provenance history are fixed records of the audit. Section 8 compares version 1 with version 2. The pipeline has since replaced both with the DfT vehicle licensing naming scheme (see <code>methodology.md</code>).</em></p>
+<section id="contents" class="level2">
+<h2 class="anchored" data-anchor-id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#summary">Summary</a></li>
+<li><a href="#how-the-method-works">How the method works</a></li>
+<li><a href="#how-well-it-works">How well it works</a></li>
+<li><a href="#detailed-audit-of-the-ai-lookup-file">Detailed audit of the AI lookup file</a></li>
+<li><a href="#limitations-of-the-rule-based-layer">Limitations of the rule-based layer</a></li>
+<li><a href="#recommended-improvements">Recommended improvements</a></li>
+<li><a href="#appendix-evidence-and-method">Appendix: evidence and method</a></li>
+<li><a href="#since-the-audit">Since the audit</a></li>
+</ol>
+<p>Counts marked <strong>vehicles</strong> are from the pipeline’s current raw make/model pairs (267,384 pairs, 93.4 million vehicles) with version 1 applied. Counts marked <strong>AI-stage vehicles</strong> are from the MOT-data-analysis summary that the AI was run on. That summary came from an earlier copy of the input file, so its totals differ.</p>
+<hr>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">1. Summary</h2>
+<p><strong>Overall, the cleaning works well for the vehicles that matter most, but version 1 of the AI lookup has systematic problems that affect over a million vehicles and are easy to fix.</strong></p>
+<ul>
+<li><strong>Most vehicles never need the AI.</strong> 66.8% of vehicles have a raw make and model that the rules already clean to an AutoTrader reference name (Ford Fiesta, Vauxhall Astra and so on). These are reliable.</li>
+<li><strong>The AI lookup supplies the result for 30.4% of vehicles</strong> (55.7% of raw pairs). It adds real value:
+<ul>
+<li>it decodes BMW badges to a series (1.58 million vehicles)</li>
+<li>it removes trim and engine text from modern DVSA model strings (<code>PUMA ST-LINE MHEV</code> becomes Puma)</li>
+<li>it sets placeholder models such as <code>UNKNOWN</code> to missing (3.1 million vehicles)</li>
+<li>it fixes a number of rule errors.</li>
+</ul></li>
+<li><strong>Accuracy of the AI results was roughly 94% by vehicle</strong> in the audit’s manual review.
+<ul>
+<li>In a vehicle-weighted sample of 150 lookup rows, 9 had a clearly wrong or unsupported make or model (6%; 95% interval about 3–11%).</li>
+<li>A uniform sample, which mostly picks rare spellings, had 5 clear errors (3%) and around 15 formatting or granularity issues.</li>
+<li>On the 151-row hand-labelled benchmark, lookup rows agree on make and model 83% of the time. The prompt was tuned on this benchmark, so the figure is optimistic.</li>
+</ul></li>
+</ul>
+<p>The main problems, in order of impact:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Problem</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>The lookup was frozen before Pass 2 (the web-evidence pass) had run.</strong> It was written at 19:00 on 07 July 2026; Pass 2 then processed 60,474 rows until 22:43 on 10 July 2026. Re-scoring the finished Pass 2 file adds 20,868 raw pairs to the lookup.</td>
+<td>~451k AI-stage vehicles fall back to the rules</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Some high-volume errors were accepted.</strong> Examples: Audi A6 became “A6 Allroad”; MINI/MINI became “Cooper”; Mercedes GLA became “CLA Class”; Volvo 400 Series became “440”; Rover 618/211 became “1/2 Series”; Dacia Logan became “Logan MCV”.</td>
+<td>~902k vehicles in the examples in 4.5 alone</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>The routing accepts repeated mistakes.</strong> “Strong support” counts how many raw spellings the AI mapped to the same answer, so a consistent error supports itself. 96,641 accepted rows rest on this rule alone.</td>
+<td>552 off-reference make/model pairs accepted this way</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>The rules and the AI name the same model differently.</strong> Examples: C Class / C-Class, Daily / DAILY, Combo / COMBO, Case IH / Case Ih, BYD / Byd. Rover 214 is “214” from the rules but “200” from the AI.</td>
+<td>10,909 make/model pairs have more than one spelling; 446k vehicles use a minority spelling</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Missing values are handled inconsistently.</strong> The AI leaves <code>UNKNOWN</code> models blank but the rules keep “Unknown”. An <code>UNKNOWN</code> make stays “UNKNOWN” because the pipeline falls back to the rules. Empty-string models never match the lookup.</td>
+<td>365k vehicles with a placeholder model; 565k with make “UNKNOWN”; 539k with model “”</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Derivatives are partial and sometimes invented.</strong> Casing is mixed, and 5,552 accepted derivatives contain words that are not in the raw text. For example, every Land Rover Defender gets derivative “110”.</td>
+<td>339k AI-stage vehicles</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>The lookup’s provenance can’t be reproduced.</strong> The lookup, the pass files and the benchmark are not in git. The scripts were committed after the run, and resumed runs mixed prompt versions.</td>
+<td>Whole lookup</td>
+</tr>
+</tbody>
+</table>
+<p>Problems 1, 4 and 5 and most of 2 can be fixed without re-running any AI (see <a href="#recommended-improvements">section 6</a>); <a href="#since-the-audit">section 8</a> shows how far version 2 of the lookup did so.</p>
+<hr>
+</section>
+<section id="how-the-method-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-method-works">2. How the method works</h2>
+<pre class="mermaid"><code>flowchart TD
+    R[Raw DVSA make + model] --&gt; RU[Rules: approved makes and models lists&lt;br/&gt;exact match, then longest word-boundary prefix]
+    RU --&gt; SK{Raw text already equals&lt;br/&gt;a reference make and model?}
+    SK -- yes --&gt; RULES[Not sent to the AI&lt;br/&gt;source = rules]
+    SK -- no --&gt; PF[Pre-filter, no AI:&lt;br/&gt;placeholders, exact reference hits]
+    PF --&gt; P1[Pass 1: qwen2.5-14b in LM Studio&lt;br/&gt;batches of 8, 6 reference candidates each]
+    P1 --&gt; PP[Post-process: canonical make casing,&lt;br/&gt;reference check, support, raw-text fidelity&lt;br/&gt;= trust score and route]
+    PP -- accept --&gt; FIN
+    PP -- web_search / recheck_web / hallucination_flag --&gt; P2[Pass 2: Wikipedia snippets&lt;br/&gt;fetched in R, same model]
+    P2 --&gt; FIN[Finalise: re-score, status&lt;br/&gt;final / final_no_model / review / unresolved]
+    FIN -- final rows only --&gt; LK[mot_make_model_cleaned_final_lookup.csv]
+    LK --&gt; PIPE[MOT-pipline: exact join on raw make + model&lt;br/&gt;AI result overrides rules]
+    RULES --&gt; PIPE</code></pre>
+<section id="rules-this-repo-now-rmake_model_legacy.r" class="level3">
+<h3 class="anchored" data-anchor-id="rules-this-repo-now-rmake_model_legacy.r">2.1 Rules (this repo, now <code>R/make_model_legacy.R</code>)</h3>
+<ul>
+<li>Makes and models are upper-cased and stripped of punctuation.</li>
+<li>An exact match in <code>approved_makes_at_ai_filled.csv</code> or <code>approved_models_at.csv</code> gives the canonical name. Otherwise the value is title-cased.</li>
+<li>A value that starts with an approved name, ending at a word boundary, takes that name. The longest match wins. Models only match within their own make.</li>
+<li>The port from MOT-data-analysis is faithful. It is faster (a join instead of per-value regex) and fixes the <code>KA+</code> regex bug.</li>
+</ul>
+</section>
+<section id="ai-stage-mot-data-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="ai-stage-mot-data-analysis">2.2 AI stage (MOT-data-analysis)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Input</td>
+<td><code>ai_make_model_cleaning_pass1.R</code></td>
+<td>Distinct raw pairs with the rule result. Pairs whose raw text already equals a reference make and model are skipped. 240,899 pairs remain.</td>
+</tr>
+<tr class="even">
+<td>Pre-filter</td>
+<td><code>prefilter_records()</code></td>
+<td>Placeholder models are set to missing. Exact reference hits get the reference name plus a derivative extracted by string removal.</td>
+</tr>
+<tr class="odd">
+<td>Pass 1</td>
+<td><code>clean_vehicle_batch()</code></td>
+<td>Local qwen2.5-14b with the “v4” prompt (<code>R/cleaning_prompt_v4.txt</code>), temperature 0, and up to 6 AutoTrader reference candidates per record.</td>
+</tr>
+<tr class="even">
+<td>Post-process</td>
+<td><code>annotate_and_route()</code></td>
+<td>Scores each answer: <strong>in reference</strong> (0.40), <strong>support</strong> = number of raw pairs given the same answer (0.25), <strong>raw-text fidelity</strong> (0.25), <strong>make known</strong> (0.10), minus a homoglyph penalty. It then routes the row.</td>
+</tr>
+<tr class="odd">
+<td>Pass 2</td>
+<td><code>clean_vehicle_batch_evidence()</code></td>
+<td>Re-runs the routed rows with Wikipedia search snippets as evidence.</td>
+</tr>
+<tr class="even">
+<td>Finalise</td>
+<td><code>ai_finalise.R</code></td>
+<td>Re-scores the rows. <code>accept</code> becomes <strong>final</strong>, <code>accept_placeholder</code> becomes <strong>final_no_model</strong>, and everything else is <strong>review</strong> or <strong>unresolved</strong>. Only final rows are written to the lookup.</td>
+</tr>
+</tbody>
+</table>
+<p>The routing order matters for several findings below:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Condition</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Pre-filter placeholder</td>
+<td>accept_placeholder</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Homoglyph, or fidelity &lt; 0.30 with no reference match and fewer than 3 variants</td>
+<td>hallucination_flag</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>n_variants ≥ 10</strong></td>
+<td><strong>accept</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>In reference and fidelity ≥ 0.5</td>
+<td>accept</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>In reference (or source reference) and fidelity &lt; 0.5</td>
+<td>recheck_web</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Source “uncertain” or no model</td>
+<td>web_search</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Fidelity ≥ 0.8 and make known</td>
+<td>accept</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>n_variants ≥ 3</td>
+<td>accept</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Otherwise</td>
+<td>review</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="use-in-the-pipeline" class="level3">
+<h3 class="anchored" data-anchor-id="use-in-the-pipeline">2.3 Use in the pipeline</h3>
+<p><code>build_make_model_lookup()</code> matches the lookup on the exact raw <code>make_DVSA</code>/<code>model_DVSA</code> strings:</p>
+<ul>
+<li><strong>A lookup row supplies <code>make_final</code>, <code>model_final</code> and <code>derivative_final</code>.</strong> <code>make_model_source</code> is then <code>ai_lookup</code>.</li>
+<li><strong>Without a lookup row, the rule result is used,</strong> and the source is <code>rules</code>.</li>
+<li><strong>When the AI make is missing, the rule make is used</strong> instead.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="how-well-it-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-well-it-works">3. How well it works</h2>
+<section id="coverage" class="level3">
+<h3 class="anchored" data-anchor-id="coverage">3.1 Coverage</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source in the pipeline</th>
+<th style="text-align: left;">What happened at the AI stage</th>
+<th style="text-align: right;">Pairs</th>
+<th style="text-align: right;">Vehicles</th>
+<th style="text-align: right;">% vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">rules</td>
+<td style="text-align: left;">Skipped: raw text already clean</td>
+<td style="text-align: right;">11,801</td>
+<td style="text-align: right;">62,389,877</td>
+<td style="text-align: right;">66.83</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: left;">Accepted (final / final_no_model)</td>
+<td style="text-align: right;">148,836</td>
+<td style="text-align: right;">28,366,006</td>
+<td style="text-align: right;">30.39</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rules</td>
+<td style="text-align: left;">AI answer <strong>unresolved</strong> (rules used)</td>
+<td style="text-align: right;">48,705</td>
+<td style="text-align: right;">1,278,171</td>
+<td style="text-align: right;">1.37</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rules</td>
+<td style="text-align: left;">Pair <strong>not in the AI input</strong> (new spelling or empty-string model)</td>
+<td style="text-align: right;">37,353</td>
+<td style="text-align: right;">1,068,496</td>
+<td style="text-align: right;">1.14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rules</td>
+<td style="text-align: left;">AI answer sent to <strong>review</strong> (rules used)</td>
+<td style="text-align: right;">20,196</td>
+<td style="text-align: right;">221,362</td>
+<td style="text-align: right;">0.24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">No make</td>
+<td style="text-align: right;">493</td>
+<td style="text-align: right;">28,329</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+</tbody>
+</table>
+<p>About 2.6 million vehicles (2.8%) are labelled <code>rules</code> but only because the AI result was rejected or never produced. These are the least reliable rows. Many AI results are rejected simply because the lookup was frozen too early (4.3).</p>
+</section>
+<section id="accuracy" class="level3">
+<h3 class="anchored" data-anchor-id="accuracy">3.2 Accuracy</h3>
+<p><strong>Benchmark (151 hand-labelled pairs, 150 present in the pipeline):</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pipeline result</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: left;">Make</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Make + model</th>
+<th style="text-align: left;">Derivative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">From the AI lookup</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: left;">97.3%</td>
+<td style="text-align: left;">84.7%</td>
+<td style="text-align: left;">82.9%</td>
+<td style="text-align: left;">73.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rules fallback</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: left;">84.6%</td>
+<td style="text-align: left;">56.4%</td>
+<td style="text-align: left;">56.4%</td>
+<td style="text-align: left;">71.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">All</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: left;">94.0%</td>
+<td style="text-align: left;">77.3%</td>
+<td style="text-align: left;">76.0%</td>
+<td style="text-align: left;">73.3%</td>
+</tr>
+</tbody>
+</table>
+<p>Weighted by vehicles, make and model agree for 94.9% of the benchmark. There are two caveats:</p>
+<ul>
+<li><strong>The prompt was tuned on this benchmark,</strong> so these figures are an upper bound.</li>
+<li><strong>Some benchmark labels break the prompt’s own rules.</strong> VW <code>MOTOR CARAVAN</code> is labelled Transporter (the prompt says missing), and MINI <code>JOHN COOPER WORKS</code> is labelled Hatch (the prompt forbids invented models). The benchmark needs a label review before it can serve as a test set.</li>
+</ul>
+<p><strong>Manual review of samples from the lookup</strong> (a fixed record of the audit):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sample</th>
+<th style="text-align: right;">Rows</th>
+<th style="text-align: right;">Clear errors</th>
+<th style="text-align: right;">Minor issues</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weighted by vehicles</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">9 (6%)</td>
+<td style="text-align: right;">4</td>
+<td>Errors: MINI/MINI→Cooper, A6→A6 Allroad, GLA→CLA Class, 400 Series→440, Rover 618→1 Series, MG HS→GS, KLE→KLE500, Rover 420→4 Series, CBR 1000 RA-B kept whole</td>
+</tr>
+<tr class="even">
+<td>Uniform over pairs</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">5 (3%)</td>
+<td style="text-align: right;">~15</td>
+<td>Errors: KLE 650→KLE500, R1300→K 1300, Fiat “Dethleffs” as a model, Scania “P-SRS C-CLASS”. Minor issues are mostly model codes left whole, derivatives repeating the make, and casing.</td>
+</tr>
+<tr class="odd">
+<td>Rules, weighted</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td>Minor issues: empty-string models, and “Auto-Trail” (a motorhome converter) as a Fiat model</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where the AI clearly improves on the rules:</strong></p>
+<ul>
+<li><strong>BMW numeric badges become series</strong> (<code>118I M SPORT AUTO</code> → 1 Series). This covers 1.58 million vehicles.</li>
+<li><strong>Rover 216/416/620 become the 200/400/600 lines</strong> (439k vehicles), though see 3.4.</li>
+<li><strong>Trim, engine and body text is stripped from modern DVSA model strings</strong> (<code>TRANSIT CUSTOM 280LIMITD EBLUE</code>, <code>YARIS CROSS EXCEL HEV AUTO</code>).</li>
+<li><strong>Placeholder models (<code>UNKNOWN</code>, <code>N/A</code>, <code>NOT STATED</code>) become missing,</strong> for 3.1 million vehicles.</li>
+<li><strong>It corrects some rule errors:</strong>
+<ul>
+<li>Suzuki GSF600 (rules: GS600)</li>
+<li>Yamaha YZF (rules: YZF-R1)</li>
+<li>LAMBRETA LI125 (rules make: Lamborghini)</li>
+<li>LAYLAND LEOPARD → Leyland</li>
+<li>CHRYSLER-JEEP → Jeep</li>
+<li>Morgan 4/4 (rules: “04-Apr”, an Excel date artefact)</li>
+</ul></li>
+</ul>
+<p><strong>How the AI result compares with the rule result</strong> (AI-lookup pairs only):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model comparison</th>
+<th style="text-align: right;">Pairs</th>
+<th style="text-align: right;">Vehicles</th>
+<th style="text-align: right;">% vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Same</td>
+<td style="text-align: right;">75,183</td>
+<td style="text-align: right;">21,417,730</td>
+<td style="text-align: right;">75.50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AI missing, rules had a value</td>
+<td style="text-align: right;">2,131</td>
+<td style="text-align: right;">3,076,994</td>
+<td style="text-align: right;">10.85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Different</td>
+<td style="text-align: right;">44,271</td>
+<td style="text-align: right;">2,833,628</td>
+<td style="text-align: right;">9.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Same except case or punctuation</td>
+<td style="text-align: right;">27,251</td>
+<td style="text-align: right;">1,037,654</td>
+<td style="text-align: right;">3.66</td>
+</tr>
+</tbody>
+</table>
+<p>The AI changed the make for 3,382 pairs (85k vehicles). Most changes are sensible, such as LEYLAND DAF, CHRYSLER-JEEP → Jeep and ENFIELD → Royal Enfield. A few swap a brand for its importer (PULSE → Wellhouse).</p>
+<p><strong>Reference membership (normalised make + model found in the AutoTrader list):</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 26%">
+<col style="width: 37%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Make in reference</th>
+<th style="text-align: left;">Make + model in reference</th>
+<th style="text-align: left;">Model missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: left;">97.2%</td>
+<td style="text-align: left;">78.7%</td>
+<td style="text-align: left;">10.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rules</td>
+<td style="text-align: left;">99.7%</td>
+<td style="text-align: left;">96.0%</td>
+<td style="text-align: left;">0.0%</td>
+</tr>
+</tbody>
+</table>
+<p>A lower match rate is expected for the AI rows. They include motorcycles, HGVs, tractors and old vehicles that AutoTrader does not list, plus the deliberate blank models. The 62,969 accepted lookup rows that are off-reference (2.87 million AI-stage vehicles) carry most of the risk.</p>
+</section>
+<section id="is-the-scoring-and-routing-effective" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-scoring-and-routing-effective">3.3 Is the scoring and routing effective?</h3>
+<p><strong>It catches blatant errors.</strong> The review queue (<code>mot_make_model_review_candidates.csv</code>) holds many true positives that never reached the lookup, for example:</p>
+<ul>
+<li>BMW 325 → R1250</li>
+<li>Nissan 250Z → NV250</li>
+<li>MINI TAHITI → Aceman</li>
+<li>Honda 50 CC → NC50 Express</li>
+</ul>
+<p><strong>It is weak against systematic errors.</strong> The final rows were accepted for these reasons:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Why.accepted</th>
+<th style="text-align: right;">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">n_variants ≥ 10 (“strong support”)</td>
+<td style="text-align: right;">96,641</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fidelity ≥ 0.8 and make known</td>
+<td style="text-align: right;">47,901</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">In reference and fidelity ≥ 0.5</td>
+<td style="text-align: right;">7,854</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">n_variants ≥ 3</td>
+<td style="text-align: right;">2,833</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Support is not independent evidence.</strong> <code>n_variants</code> counts raw pairs that received the same answer, so a mistake the model repeats confirms itself. The same rule accepted:
+<ul>
+<li>Rover “1 Series”: 19 variants, 19 with low fidelity</li>
+<li>Mercedes-Benz “C-Class”: 906 variants, 901 with low fidelity; this one is correct but spelt differently from the rules</li>
+<li>Chrysler “Cherokee”</li>
+<li>BMW “520D”</li>
+</ul>
+12,235 accepted rows (552 distinct pairs) are off-reference and rest on this rule alone.</li>
+<li><strong>Token fidelity rewards partial copying.</strong> “A6 Allroad” and “Logan MCV” score 0.5 because half their words appear in the raw text. Being in the reference is then enough to accept them, even though the prompt’s first rule forbids adding a sub-model.</li>
+<li><strong>Answers are not compared with the rules.</strong> When <code>model_clean</code> is already a valid reference model and the AI replaces it with a different reference model (A6 → A6 Allroad, ZX-6R → Ninja ZX-6R, Mentor → Mentor II), nothing flags the disagreement.</li>
+<li><strong>The model’s own uncertainty is ignored.</strong> 3,899 rows the model labelled <code>uncertain</code> were accepted via “fidelity ≥ 0.8 and make known”.</li>
+<li><strong>The benchmark shows the effect.</strong> Errors that survive into the lookup mostly come from rows the AI prompt had explicit examples against (Logan, ZX-6R, Rover badges). The prompt alone does not stop them.</li>
+</ul>
+</section>
+<section id="consistency-of-the-final-names" class="level3">
+<h3 class="anchored" data-anchor-id="consistency-of-the-final-names">3.4 Consistency of the final names</h3>
+<ul>
+<li><p><strong>Distinct names:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th style="text-align: right;">Make + model pairs</th>
+<th style="text-align: right;">Makes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raw</td>
+<td style="text-align: right;">267,384</td>
+<td style="text-align: right;">31,671</td>
+</tr>
+<tr class="even">
+<td>Rules</td>
+<td style="text-align: right;">168,503</td>
+<td style="text-align: right;">17,140</td>
+</tr>
+<tr class="odd">
+<td>Final</td>
+<td style="text-align: right;">136,015</td>
+<td style="text-align: right;">16,603</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Spelling variants:</strong> 10,909 final make/model pairs have more than one spelling that differs only in case, spacing or punctuation. That is 25,378 spellings, with 446k vehicles on a minority spelling. 4,692 of these groups mix spellings from the rules and the AI. The largest:</p></li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Make</th>
+<th style="text-align: left;">Spellings (vehicles)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ford</td>
+<td style="text-align: left;">Transit (1,712,313) / Tran Sit (2)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mercedes-Benz</td>
+<td style="text-align: left;">C Class (716,459) / C-Class (39,138)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ford</td>
+<td style="text-align: left;">Ka (675,480) / Ka+ (5,546) / k a (1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mercedes-Benz</td>
+<td style="text-align: left;">A Class (558,653) / A-Class (7,299)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mercedes-Benz</td>
+<td style="text-align: left;">E Class (462,501) / E-Class (37,855) / Eclass (1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Honda</td>
+<td style="text-align: left;">CR-V (325,523) / CRV (121)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hyundai</td>
+<td style="text-align: left;">i10 (320,726) / I10 (7)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vauxhall</td>
+<td style="text-align: left;">Combo (263,580) / COMBO (55,521)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hyundai</td>
+<td style="text-align: left;">TUCSON (308,440) / Tucson (305)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Toyota</td>
+<td style="text-align: left;">AYGO (287,652) / Aygo (4)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Makes:</strong> 899 makes have spelling variants, including Case IH / Case Ih, BYD / Byd and Austin-Healey / Austin Healey. Make casing is only canonicalised within the AI stage, and model casing not at all.</li>
+<li><strong>Different granularity for the same vehicles.</strong> <strong>Rover:</strong> the 200, 400 and 600 lines are split between the rules’ specific badge and the AI’s family name (largest names in each family):</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Family</th>
+<th style="text-align: left;">Model name</th>
+<th style="text-align: left;">Source</th>
+<th style="text-align: right;">Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">214</td>
+<td style="text-align: left;">rules</td>
+<td style="text-align: right;">185,773</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: right;">161,594</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">214</td>
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: right;">14,413</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">2 Series</td>
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: right;">13,662</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">400</td>
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: right;">195,890</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">420</td>
+<td style="text-align: left;">rules</td>
+<td style="text-align: right;">62,019</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">416</td>
+<td style="text-align: left;">rules</td>
+<td style="text-align: right;">9,444</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">4 Series</td>
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: right;">1,568</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">600</td>
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: right;">76,265</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">1 Series</td>
+<td style="text-align: left;">ai_lookup</td>
+<td style="text-align: right;">15,472</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">620</td>
+<td style="text-align: left;">rules</td>
+<td style="text-align: right;">498</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">623 Sli</td>
+<td style="text-align: left;">rules</td>
+<td style="text-align: right;">134</td>
+</tr>
+</tbody>
+</table>
+<p><strong>BMW:</strong> badges usually become a series, but 65k AI vehicles keep a badge as the model (“520D”, “320i”, “M340I”, “320D M Sport”). <strong>Land Rover:</strong> “Velar” and “Range Rover Velar” both appear. Any analysis by model for these makes will split one model across two names. - <strong>“N Series” on non-BMW makes:</strong> the BMW badge rule in the prompt leaks to other makes. Rover has 1/2/4 Series (32k vehicles), Mercedes-Benz has 1–8 Series (5,327), and there are small numbers for Volvo, Ford, Fiat and VW.</p>
+<hr>
+</section>
+</section>
+<section id="detailed-audit-of-the-ai-lookup-file" class="level2">
+<h2 class="anchored" data-anchor-id="detailed-audit-of-the-ai-lookup-file">4. Detailed audit of the AI lookup file</h2>
+<section id="provenance-and-reproducibility" class="level3">
+<h3 class="anchored" data-anchor-id="provenance-and-reproducibility">4.1 Provenance and reproducibility</h3>
+<ul>
+<li><strong>The pipeline copy no longer matches the source.</strong> The MD5 of <code>inputs/mot_make_model_cleaned_final_lookup.csv</code> differs from that of <code>MOT-data-analysis/data/mot_make_model_cleaned_final_lookup.csv</code>.</li>
+<li><strong>The lookup is not version-controlled.</strong> In MOT-data-analysis, the lookup, <code>mot_make_model_cleaned_final.csv</code>, the pass 1/2 files and the benchmark were all untracked at the audit. Only the approved lists are committed.</li>
+<li><strong>The scripts were committed after the run.</strong> The AI scripts were committed on 22 July 2026 (<code>47fdc12</code>, <code>b5efe92</code>), while the answers are stamped 2–10 July. The prompt file was committed on 2 July (<code>642070a</code>), just before Pass
+<ol type="1">
+<li></li>
+</ol>
+<ul>
+<li>The code that produced the lookup is therefore not exactly identified.</li>
+</ul></li>
+<li><strong>Earlier prompt versions may have leaked into the results.</strong> The runs are resumable, so rows answered under earlier prompt versions are kept. Backups named <code>..._old_qwen.csv</code> and <code>..._second_attempt.csv</code> show there were earlier attempts. When the lookup was built, 60,120 rows (almost all the model’s <code>uncertain</code> answers) had been reset for re-running but still held their old answers.</li>
+<li><strong>The pipeline does not record the prompt, model or AI-stage input.</strong></li>
+</ul>
+</section>
+<section id="structure" class="level3">
+<h3 class="anchored" data-anchor-id="structure">4.2 Structure</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rows / columns</td>
+<td>164,508 rows; <code>make, model, make_clean, model_clean, make_final, model_final, derivative_final</code></td>
+</tr>
+<tr class="even">
+<td>Duplicate raw (make, model) keys</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Missing values</td>
+<td>make 43; model 9,022; make_clean 13,028; model_clean 94,037; make_final 35; model_final 9,114; derivative_final 59,879</td>
+</tr>
+<tr class="even">
+<td>Raw keys with leading/trailing spaces</td>
+<td>make 420; model 1,553 (kept deliberately, as the join is exact)</td>
+</tr>
+<tr class="odd">
+<td>Raw keys with control characters</td>
+<td>make 4; model 12 (may not survive a CSV round trip)</td>
+</tr>
+<tr class="even">
+<td>Non-ASCII</td>
+<td>raw 9; finals 5</td>
+</tr>
+<tr class="odd">
+<td>Rows usable by the pipeline</td>
+<td>148,836 of 164,508. <strong>9,022 of the 15,672 unused rows have a missing model</strong> (see 4.6).</td>
+</tr>
+<tr class="even">
+<td>Status mix at the AI stage</td>
+<td>final 155,229 (source: reference 86,531, knowledge 64,215, uncertain 3,899, blank 584); final_no_model 9,284</td>
+</tr>
+</tbody>
+</table>
+<p><code>make_clean</code>/<code>model_clean</code> in the file are the AI stage’s copies, blanked wherever they were not reference names. The pipeline does not use them.</p>
+</section>
+<section id="staleness-against-pass-2" class="level3">
+<h3 class="anchored" data-anchor-id="staleness-against-pass-2">4.3 Staleness against Pass 2</h3>
+<p>The finalise step prefers the Pass 2 file when it exists. It ran at 19:00 on 07 July 2026, when the Pass 2 file had been seeded but not yet processed. All 60,474 reopened rows were processed later (21:36 on 07 July to 22:43 on 10 July 2026). 22,636 of them got a different answer. Re-running the same finalise logic on the finished file gives:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 14%">
+<col style="width: 26%">
+<col style="width: 16%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frozen status</th>
+<th style="text-align: right;">Now final</th>
+<th style="text-align: right;">Now final_no_model</th>
+<th style="text-align: right;">Now review</th>
+<th style="text-align: right;">Now unresolved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">final</td>
+<td style="text-align: right;">154,809</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">305</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">final_no_model</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9,284</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">review</td>
+<td style="text-align: right;">1,350</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18,683</td>
+<td style="text-align: right;">695</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">unresolved</td>
+<td style="text-align: right;">19,518</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,051</td>
+<td style="text-align: right;">31,089</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>20,868 rows would join the lookup</strong> (450,688 AI-stage vehicles). Examples: Yamaha MT, Daewoo Leganza, Renault Extra, Mazda E-Series, MG ZS EV derivatives and Kia Shuma.</li>
+<li><strong>420 rows would leave</strong> (5,499 vehicles). The largest group is Kawasaki <code>ZX 1002 K…</code>, mapped to ZX-10R.</li>
+<li><strong>624 rows would change value.</strong> Some changes are improvements (BMW 320D → 3 Series, Suzuki GSXR → GSX-R); others go backwards (Kawasaki ZR 900 → Z900 and back).</li>
+</ul>
+<p>The Pass 2 answers should still be checked before use. Pass 2 returned <code>uncertain</code> for 32,409 of the 60,474 rows.</p>
+</section>
+<section id="values" class="level3">
+<h3 class="anchored" data-anchor-id="values">4.4 Values</h3>
+<p><strong><code>make_final</code></strong> (7,767 distinct values):</p>
+<ul>
+<li><strong>351 makes have spelling variants,</strong> for example Armstrong Siddeley / Armstrong-Siddeley / Armstrong.siddeley, Aston Martin / Aston-Martin, Auto-Trail / Autotrail, and AEC / a e c / Aec.</li>
+<li><strong>Placeholder strings remain:</strong> 5 rows (“n/a”, “None”, “Not Known”, “Not Stated”).</li>
+<li><strong>35 rows have no make.</strong> All are <code>UNKNOWN</code>-type raw makes. The pipeline falls back to the rules for these, so 565,352 vehicles keep make “UNKNOWN”.</li>
+<li><strong>722 rows change the make</strong> compared with <code>make_clean</code>.</li>
+</ul>
+<p><strong><code>model_final</code></strong> (38,874 distinct values):</p>
+<ul>
+<li><strong>4,367 spelling groups within a make,</strong> for example AJS “Model 18 / Model-18 / Model18” and Aixam “Superlux 500 / Superlux500”.</li>
+<li><strong>171 rows repeat the make as the model</strong> (AJS/“Ajs”, BAILEY/“BAILEY”, CHRYSLER-JEEP JEEP → “JEEP” with make Jeep).</li>
+<li><strong>526 single-character models.</strong> Most are genuine (Renault 5, Tesla S), but “i”, “Z” and similar need checking.</li>
+<li><strong>8,245 all-digit models.</strong> These are expected (Peugeot 206, Rover 214).</li>
+<li><strong>No placeholder strings.</strong> Blanks are used correctly.</li>
+</ul>
+<p><strong><code>derivative_final</code></strong> (60,496 distinct values):</p>
+<ul>
+<li><strong>Casing depends on how the row was produced.</strong> 76% of derivatives on reference-hit rows are all upper case, copied from the raw text (<code>350 LEADER ECOBLUE</code>). AI-written derivatives are title-cased and expanded (<code>350 Leader EcoBlue</code>).</li>
+<li><strong>646 derivatives repeat the model</strong> (<code>CBR 1000 RA-B</code> / <code>RA-B</code>).</li>
+<li><strong>5,552 accepted derivatives are less than half made of words from the raw text</strong> (339k AI-stage vehicles). Some are reasonable expansions (<code>S-A</code> → S tronic). Others are invented:
+<ul>
+<li>LAND ROVER <code>DEFENDER</code> → derivative “110” (180,804 vehicles)</li>
+<li>ROVER <code>CITYROVER</code> → “Select”</li>
+<li>MERCEDES-BENZ <code>312</code> → model “320”, derivative “CE Cabriolet 2dr Petrol Automatic (217 bhp)”</li>
+</ul></li>
+<li><strong>613 derivatives look like AutoTrader strings</strong> (“4dr”, “bhp”) copied from reference candidates.</li>
+</ul>
+</section>
+<section id="notable-accepted-errors" class="level3">
+<h3 class="anchored" data-anchor-id="notable-accepted-errors">4.5 Notable accepted errors</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Raw make / model</th>
+<th style="text-align: left;">Pipeline vehicles</th>
+<th style="text-align: left;">v1 result</th>
+<th style="text-align: left;">Should be</th>
+<th style="text-align: left;">Why it got through</th>
+<th style="text-align: left;">Version 2 result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">MINI / MINI</td>
+<td style="text-align: left;">426,749</td>
+<td style="text-align: left;">Cooper</td>
+<td style="text-align: left;">missing model or “Mini”</td>
+<td style="text-align: left;">Rules list maps MINI to Cooper; exact reference hit; 426 variants</td>
+<td style="text-align: left;">Mini</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AUDI / A6</td>
+<td style="text-align: left;">245,907</td>
+<td style="text-align: left;">A6 Allroad</td>
+<td style="text-align: left;">A6</td>
+<td style="text-align: left;">In reference, fidelity 0.5</td>
+<td style="text-align: left;">A6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MERCEDES-BENZ / GLA</td>
+<td style="text-align: left;">67,074</td>
+<td style="text-align: left;">GLA</td>
+<td style="text-align: left;">GLA Class</td>
+<td style="text-align: left;">Rules list error; reference hit; 349 variants</td>
+<td style="text-align: left;">GLA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VOLVO / 400 SERIES</td>
+<td style="text-align: left;">64,370</td>
+<td style="text-align: left;">440</td>
+<td style="text-align: left;">400 Series</td>
+<td style="text-align: left;">Rules list error; reference hit</td>
+<td style="text-align: left;">400 Series</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DACIA / LOGAN</td>
+<td style="text-align: left;">16,110</td>
+<td style="text-align: left;">Logan MCV</td>
+<td style="text-align: left;">Logan</td>
+<td style="text-align: left;">In reference, fidelity 0.5 (the prompt’s own counter-example)</td>
+<td style="text-align: left;">Logan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KAWASAKI / ZX-6R</td>
+<td style="text-align: left;">18,579</td>
+<td style="text-align: left;">Ninja ZX-6R</td>
+<td style="text-align: left;">ZX-6R</td>
+<td style="text-align: left;">In reference, fidelity 0.67</td>
+<td style="text-align: left;">ZX6R</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROVER / 618</td>
+<td style="text-align: left;">14,859</td>
+<td style="text-align: left;">1 Series</td>
+<td style="text-align: left;">600</td>
+<td style="text-align: left;">19 variants (strong support)</td>
+<td style="text-align: left;">600</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MERCEDES-BENZ / 308 D</td>
+<td style="text-align: left;">12,930</td>
+<td style="text-align: left;">380</td>
+<td style="text-align: left;">308</td>
+<td style="text-align: left;">Rules list error; AI answer sent to review</td>
+<td style="text-align: left;">308D</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ROVER / 211</td>
+<td style="text-align: left;">10,591</td>
+<td style="text-align: left;">2 Series</td>
+<td style="text-align: left;">200</td>
+<td style="text-align: left;">8 variants, make known</td>
+<td style="text-align: left;">200</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MG / HS EXCITE S-A</td>
+<td style="text-align: left;">5,778</td>
+<td style="text-align: left;">GS</td>
+<td style="text-align: left;">HS</td>
+<td style="text-align: left;">Rules prefix error carried through</td>
+<td style="text-align: left;">HS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KIA / MENTOR</td>
+<td style="text-align: left;">5,355</td>
+<td style="text-align: left;">Mentor II</td>
+<td style="text-align: left;">Mentor</td>
+<td style="text-align: left;">In reference, fidelity 0.5</td>
+<td style="text-align: left;">Mentor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BMW / 520D SE AUTO</td>
+<td style="text-align: left;">4,059</td>
+<td style="text-align: left;">520D</td>
+<td style="text-align: left;">5 Series</td>
+<td style="text-align: left;">Knowledge answer; 31 variants</td>
+<td style="text-align: left;">5 Series</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BMW / M340I XDRIVE MHEV AUTO</td>
+<td style="text-align: left;">6,536</td>
+<td style="text-align: left;">M340I</td>
+<td style="text-align: left;">3 Series</td>
+<td style="text-align: left;">Knowledge answer; 4 variants</td>
+<td style="text-align: left;">3 Series</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MERCEDES-BENZ / 312</td>
+<td style="text-align: left;">2,825</td>
+<td style="text-align: left;">320</td>
+<td style="text-align: left;">312 (Sprinter / T1)</td>
+<td style="text-align: left;">33 variants</td>
+<td style="text-align: left;">312</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KAWASAKI / KLE 650 A9F</td>
+<td style="text-align: left;">342</td>
+<td style="text-align: left;">KLE500</td>
+<td style="text-align: left;">KLE650</td>
+<td style="text-align: left;">Rules prefix error carried through</td>
+<td style="text-align: left;">KLE650</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BMW / R1300</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">K 1300</td>
+<td style="text-align: left;">R 1300</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">K 1300</td>
+</tr>
+</tbody>
+</table>
+<p>These alone mislabel about 902k vehicles. Several (MINI, GLA, Volvo 400, 308 D) come from the approved models list and were <strong>confirmed</strong> by the AI rather than introduced by it. For those, the AI’s “reference” answer copied the rule value. The last column shows version 2 of the lookup (Section 8).</p>
+</section>
+<section id="how-the-pipeline-uses-the-lookup" class="level3">
+<h3 class="anchored" data-anchor-id="how-the-pipeline-uses-the-lookup">4.6 How the pipeline uses the lookup</h3>
+<ul>
+<li><strong>Empty-string models never match.</strong> The AI stage read <code>""</code> as missing and wrote the lookup with a missing model, while the pipeline keeps <code>""</code> and missing apart when it joins. As a result:
+<ul>
+<li>9,022 unused lookup rows have a missing model</li>
+<li>17,751 raw pairs (533k vehicles) keep <code>model_final = ""</code> from the rules</li>
+<li>for 9,013 of these pairs (61k vehicles) the lookup has an answer that is never used.</li>
+</ul></li>
+<li><strong>Missing AI makes fall back to the rules.</strong> <code>make_final</code> takes the rules value when the AI make is missing, which turns a deliberate “no make” back into “UNKNOWN” (565k vehicles).</li>
+<li><strong>Placeholders depend on the source.</strong> Pairs that miss the lookup keep the rules’ “Unknown”, “-”, “Na” and “Not Stated” (365k vehicles, 1,004 pairs of “Unknown” alone), while lookup pairs have a blank model.</li>
+<li><strong><code>derivative_final</code> exists only for lookup rows.</strong> It is always missing for <code>rules</code> rows, so any trim text in raw models that fall back to the rules (rejected or unseen by the AI) is lost.</li>
+<li><strong><code>make_model_source = rules</code> covers several situations:</strong> clean raw text, rejected AI answers, and pairs the AI never saw. Users cannot tell which applies from the output.</li>
+<li><strong>What works well:</strong> the exact match on raw values (spaces and case kept) is correct and fast, and the NULL-safe key handles true NULLs.</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="limitations-of-the-rule-based-layer" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-of-the-rule-based-layer">5. Limitations of the rule-based layer</h2>
+<p>The rules produce the result for most vehicles and feed the AI stage, so their weaknesses matter as much as the AI’s.</p>
+<ul>
+<li><strong>The approved lists are largely unreviewed.</strong>
+<ul>
+<li><code>approved_makes_at_ai_filled.csv</code>: 18,598 of 63,970 rows have a <code>should_be</code>, but only 256 are marked approved (<code>y</code>). The rest were filled by an earlier AI pass (qwen3.5-9b) with no scoring.</li>
+<li>2,131 make mappings start with different letters. Most are genuine (DATSUN → Nissan, LTI → London Taxis International). Some are wrong:
+<ul>
+<li>DI-BLASI → Daihatsu</li>
+<li>SABO ROBERINE → Saab</li>
+<li>FURGUSON → Fordson</li>
+<li>GALAXY → Ford</li>
+<li>QUAD → Generic</li>
+</ul></li>
+<li><code>approved_models_at.csv</code>: 8,310 of 49,948 rows have a <code>should_be</code>; 8,103 are approved.</li>
+</ul></li>
+<li><strong>Excel damage.</strong> 5 <code>should_be</code> values are Excel dates: Saab “09-Mar”/“09-May”, Morgan “04-Apr”, Alvis “Dec-50”/“Dec-60”. They reach 2 vehicles, but the list has passed through Excel and other damage may be less visible.</li>
+<li><strong>Prefix matching collapses distinct models.</strong> Honda <code>CB 750 A-P</code>, <code>CB 500 XA-N</code> and <code>CB 650 RA-N</code> all become “CB”, as do <code>CBF 500 A-6</code> and <code>VFR 750 F-G</code>. Honda “CB” alone covers 28k vehicles, and the loss is silent.</li>
+<li><strong>Placeholders are not recognised.</strong> “Unknown”, “N/A”, “-” and “Not Stated” pass through as models.</li>
+<li><strong>Values the lists don’t cover are just title-cased.</strong> 2.58 million rules vehicles (4.0%) end with a make/model not in the reference, for example “Cb1100sf-y”, “Zx600-J1” and “Sv 650 Sk3”. <code>toTitleCase</code> also produces artefacts such as “b Mw”, “n Issan”, “Ya Ma Ha” and “l t” (small numbers).</li>
+<li><strong>Motorhome converters are treated as models.</strong> FIAT / AUTO TRAIL → “Auto-Trail”, and Peugeot “Auto-Sleepers”.</li>
+</ul>
+<hr>
+</section>
+<section id="recommended-improvements" class="level2">
+<h2 class="anchored" data-anchor-id="recommended-improvements">6. Recommended improvements</h2>
+<p>The recommendations are grouped by cost. Every rule change should be checked against the full input before it is adopted. Where the evidence is weak, the row should be flagged rather than overwritten. Section 8 tracks which have been done.</p>
+<section id="quick-fixes-in-this-pipeline-no-ai-re-run" class="level3">
+<h3 class="anchored" data-anchor-id="quick-fixes-in-this-pipeline-no-ai-re-run">6.1 Quick fixes in this pipeline (no AI re-run)</h3>
+<ol type="1">
+<li><strong>Normalise blanks before cleaning and joining.</strong>
+<ul>
+<li>Trim make and model, and set empty or punctuation-only values to NULL, in both <code>make_model_distinct()</code> and the vehicle join.</li>
+<li>This recovers the unused lookup rows and removes the 539k vehicles with <code>model_final = ""</code>.</li>
+</ul></li>
+<li><strong>Handle placeholders in one place, after both sources.</strong>
+<ul>
+<li>Map models in {Unknown, N/A, Na, Not Stated, Not Known, None, -, .} to NULL.</li>
+<li>Map makes in {UNKNOWN, Not Known, None, n/a, Not Stated} to NULL.</li>
+<li>Stop falling back to the rules make when the AI make is missing.</li>
+</ul></li>
+<li><strong>Choose one spelling per model.</strong>
+<ul>
+<li>Within each make, group <code>model_final</code> by a normalised key (lower case, letters and digits only).</li>
+<li>Use the approved-list spelling where one exists, otherwise the most common spelling by vehicles.</li>
+<li>Do the same for makes, and keep a short list of initialisms (IH, BYD, DAF…).</li>
+<li>This merges 10,909 groups (e.g.&nbsp;C Class / C-Class, Daily / DAILY).</li>
+</ul></li>
+<li><strong>Add an overrides file</strong> (<code>inputs/make_model_overrides.csv</code>, keyed on raw make and model, tracked by <code>targets</code>).
+<ul>
+<li>Apply it last.</li>
+<li>Seed it with the errors in 4.5.</li>
+<li>It becomes the record of human decisions and survives future lookup refreshes.</li>
+</ul></li>
+<li><strong>Make the source column informative.</strong>
+<ul>
+<li>Split <code>rules</code> into <code>rules_clean</code>, <code>rules_ai_rejected</code> and <code>rules_ai_not_seen</code>, using the AI stage’s status file.</li>
+<li>Rewrite the quality report’s “top unmatched” table to list only the last two, by vehicles.</li>
+</ul></li>
+<li><strong>Correct <code>inputs/README.md</code>.</strong>
+<ul>
+<li>State that the lookup is untracked.</li>
+<li>Record its MD5, file date (19:00 on 07 July 2026), model (qwen2.5-14b-instruct) and prompt (v4).</li>
+</ul></li>
+</ol>
+</section>
+<section id="refresh-the-lookup" class="level3">
+<h3 class="anchored" data-anchor-id="refresh-the-lookup">6.2 Refresh the lookup</h3>
+<ol start="7" type="1">
+<li><strong>Re-run <code>ai_finalise.R</code> on the completed Pass 2 file.</strong>
+<ul>
+<li>Review the 20,868 new rows by vehicle count before accepting them; many Pass 2 answers are <code>uncertain</code>.</li>
+<li>Then copy the lookup and record its hash.</li>
+</ul></li>
+<li><strong>Clean the pairs the AI never saw.</strong> After fix 1, run the AI on the remaining new spellings (at most 37,714 pairs, 1.1 million vehicles) so the AI input matches the current parquet.</li>
+</ol>
+</section>
+<section id="changes-to-the-ai-method" class="level3">
+<h3 class="anchored" data-anchor-id="changes-to-the-ai-method">6.3 Changes to the AI method</h3>
+<ol start="9" type="1">
+<li><strong>Tighten routing.</strong>
+<ul>
+<li>Don’t let <code>n_variants ≥ 10</code> override low fidelity or an off-reference answer. Measure support from <em>independent</em> evidence: different raw model words, or DVLA/VES agreement.</li>
+<li>Add a guard for the prompt’s second rule: if the raw model (normalised) is already a reference model for the make, keep it.</li>
+<li>Send any answer that replaces a valid reference <code>model_clean</code> with a different reference model to review. This alone catches A6, Logan, GLA, ZX-6R, Mentor and Volvo 400.</li>
+<li>Never accept a row the model itself marked <code>uncertain</code>.</li>
+</ul></li>
+<li><strong>Decode badge families with rules, not the LLM.</strong>
+<ul>
+<li>Use make-specific regex rules: BMW 1xx→1 Series, Rover 2xx→200, Mercedes-Benz letter badges → A/B/C/E/S Class.</li>
+<li>Apply them in the rules layer so both sources agree.</li>
+<li>Decide one convention for Rover (family or badge) and apply it everywhere.</li>
+</ul></li>
+<li><strong>Constrain derivatives.</strong>
+<ul>
+<li>Only keep derivative words that are in the raw text, or that expand a known abbreviation from the prompt’s list.</li>
+<li>Apply one casing rule.</li>
+<li>Drop derivatives on placeholder-model rows.</li>
+<li>Document <code>derivative_final</code> as best-effort.</li>
+</ul></li>
+<li><strong>Write down the target granularity</strong> and share it between the rules, prompt and reference. For example:
+<ul>
+<li>C4 vs C4 Grand Picasso</li>
+<li>Velar vs Range Rover Velar</li>
+<li>Honda CB vs CB500X</li>
+<li>motorhome converters (a converter field, not a model)</li>
+</ul></li>
+<li><strong>Use DVLA as an independent check.</strong> The DVLA make (<code>make_DVLA</code>, with <code>dvla_make_aliases.csv</code>) is independent of the DVSA text. Flag AI make changes that disagree with DVLA for most vehicles of the pair (e.g.&nbsp;PULSE → Wellhouse).</li>
+<li><strong>Fix the approved lists at the source.</strong>
+<ul>
+<li>Correct the errors in 4.5 and section 5 (GLA, Volvo 400 Series, MINI, MG HS, 308 D, Fieldman, Excel dates).</li>
+<li>Stop editing the lists in Excel.</li>
+<li>Keep AI-filled <code>should_be</code> values separate from reviewed ones.</li>
+</ul></li>
+</ol>
+</section>
+<section id="validation-and-governance" class="level3">
+<h3 class="anchored" data-anchor-id="validation-and-governance">6.4 Validation and governance</h3>
+<ol start="15" type="1">
+<li><strong>Build a proper test set.</strong>
+<ul>
+<li>Correct the benchmark labels to match the written rules.</li>
+<li>Add a held-out sample stratified by vehicle volume and type (car, van, motorcycle, HGV, agricultural, classic).</li>
+<li>Report vehicle-weighted and pair-weighted accuracy for each release of the lookup.</li>
+</ul></li>
+<li><strong>Add regression tests</strong> in <code>tests/testthat/test-make-model.R</code> for:
+<ul>
+<li>the empty-string join</li>
+<li>placeholder handling</li>
+<li>spelling canonicalisation</li>
+<li>the override file</li>
+<li>known cases (A6, Logan, Rover 618, GLA, UNKNOWN make).</li>
+</ul></li>
+<li><strong>Make the AI stage reproducible.</strong>
+<ul>
+<li>Commit or archive the lookup, the final status file and the benchmark with a hash.</li>
+<li>Store the prompt hash and model ID on every answer row.</li>
+<li>Clear, rather than resume, rows answered under a different prompt.</li>
+</ul></li>
+<li><strong>Carry confidence into the output.</strong> Add <code>trust_score</code> and the AI <code>route</code>/<code>status</code> to the lookup and the vehicle table, so analyses can exclude low-confidence make/models rather than trusting every value equally.</li>
+</ol>
+<p><strong>Suggested order:</strong> 1–6 (a day’s work, large and safe gains), then 7 and 14, then 9–11 before the next AI run.</p>
+<hr>
+</section>
+</section>
+<section id="appendix-evidence-and-method" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-evidence-and-method">7. Appendix: evidence and method</h2>
+<p><strong>Sources:</strong></p>
+<ul>
+<li>This repo: <code>R/make_model.R</code> (now <code>R/make_model_legacy.R</code>), <code>tests/testthat/test-make-model.R</code>, <code>inputs/*.csv</code>, and the pipeline’s raw make/model pairs.</li>
+<li>MOT-data-analysis: <code>R/make_model_cleaning.R</code>, <code>R/ai_cleaning_functions.R</code>, <code>R/cleaning_prompt_v4.txt</code>, <code>Rscripts/ai_make_model_cleaning.R</code> (list filling), <code>ai_make_model_cleaning_pass1.R</code>, <code>ai_postprocess_pass1.R</code>, <code>ai_make_model_cleaning_pass2.R</code>, <code>ai_finalise.R</code>, <code>ai_cloud_tail.R</code>, and <code>data/mot_make_model_*</code> (summary, post-processed, pass 2, final, benchmark).</li>
+<li>AutoTrader reference: <code>AT-Analysis/data/make_model_derivative_summary_v2.csv</code> (100,481 rows).</li>
+</ul>
+<p><strong>Analyses</strong> (in <code>R/audit_make_model.R</code>, run by the pipeline):</p>
+<ol type="1">
+<li>Profile the lookup’s structure and values.</li>
+<li>Apply version 1 to the pipeline’s raw pairs to measure coverage, and classify every pair by its AI-stage status.</li>
+<li>Compare AI with rule results, and final names with the reference.</li>
+<li>Group final names by a normalised key to find spelling variants.</li>
+<li>Re-run <code>annotate_and_route()</code> and the finalise status logic, unchanged, on the finished Pass 2 file, and compare the result with the frozen file.</li>
+<li>Score the result against the benchmark.</li>
+</ol>
+<p>The manual reviews of a vehicle-weighted sample (150), a uniform sample (150) and rules samples (200) of pairs were made once, for the audit. The vehicle-weighted sample was drawn in proportion to vehicle count without replacement, so its error rate is an approximate vehicle-weighted estimate.</p>
+<p><strong>Not covered:</strong></p>
+<ul>
+<li>The accuracy of vehicles cleaned only by the rules beyond the samples.</li>
+<li>Whether DVSA and DVLA makes agree, pair by pair.</li>
+<li>The cloud-tail script (<code>ai_cloud_tail.R</code>); there is no sign it was run.</li>
+<li>Re-running any language model.</li>
+</ul>
+<hr>
+</section>
+<section id="since-the-audit" class="level2">
+<h2 class="anchored" data-anchor-id="since-the-audit">8. Since the audit</h2>
+<p>After the audit, version 2 of the lookup (<code>inputs/mot_make_model_cleaned_final_lookup_v2.csv</code>, built by <code>data-raw/build_ai_lookup_v2.R</code>) applied the fixes that need no new AI run. The pipeline has since retired the AI lookup: make and model now follow the DfT vehicle licensing naming scheme (see <code>methodology.md</code>). On the same raw pairs, version 1 against version 2:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: right;">Version 1</th>
+<th style="text-align: right;">Version 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vehicles from the AI lookup or an override (%)</td>
+<td style="text-align: right;">30.4</td>
+<td style="text-align: right;">38.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Model names with more than one spelling</td>
+<td style="text-align: right;">10,909</td>
+<td style="text-align: right;">440</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vehicles on a minority spelling</td>
+<td style="text-align: right;">445,770</td>
+<td style="text-align: right;">43,123</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vehicles with make “UNKNOWN”</td>
+<td style="text-align: right;">565,352</td>
+<td style="text-align: right;">565,340</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vehicles with a placeholder model (“Unknown”, “N/A”, …)</td>
+<td style="text-align: right;">365,318</td>
+<td style="text-align: right;">1,244</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vehicles with an empty-string model</td>
+<td style="text-align: right;">538,514</td>
+<td style="text-align: right;">538,487</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vehicles with “N Series” on a non-BMW make</td>
+<td style="text-align: right;">37,184</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BMW numeric badges not decoded to a series (vehicles)</td>
+<td style="text-align: right;">82,702</td>
+<td style="text-align: right;">2,122</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Benchmark make + model agreement (%)</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">80.7</td>
+</tr>
+</tbody>
+</table>
+<p>Of the 16 notable errors in Section 4.5 present in the current data, 14 have the expected model in version 2. Spelling variants are counted with letters and digits only, so pairs that version 2 keeps apart on purpose, such as Ka / Ka+ and Prius / Prius+, still count.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cars-project\.github\.io\/documentation\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../reports/impossible_combinations_report.html" class="pagination-link" aria-label="Impossible vehicle-type combinations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Impossible vehicle-type combinations</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../reports/pipeline_audit.html" class="pagination-link" aria-label="MOT-pipline audit, October 2026">
+        <span class="nav-page-text">MOT-pipline audit, October 2026</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>The CARS Project: Connecting Administrative vehicle data for Research on Sustainable transport</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/make_model_cleaning_audit.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://cars-project.github.io/">cars-project.github.io</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

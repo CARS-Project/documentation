@@ -163,6 +163,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Preface</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/find.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find what you need</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
@@ -503,6 +509,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/reference_inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/eol_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How long do cars stay registered after their last MOT test?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/impossible_combinations_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impossible vehicle-type combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/make_model_cleaning_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Audit of the make and model cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, October 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit_november_2026.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, November 2026</span></a>
+  </div>
+</li>
       </ul>
   </li>
       </ul>
@@ -572,11 +628,11 @@ Table&nbsp;C.1: The pipeline build behind this edition.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">pipeline_commit</td>
-<td style="text-align: left;">1c7798f</td>
+<td style="text-align: left;">4e10e84</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">pipeline_commit_date</td>
-<td style="text-align: left;">2026-12-08</td>
+<td style="text-align: left;">2026-12-10</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">pipeline_branch</td>
@@ -600,7 +656,7 @@ Table&nbsp;C.1: The pipeline build behind this edition.
 </tr>
 <tr class="even">
 <td style="text-align: left;">synced_at</td>
-<td style="text-align: left;">2026-12-08 15:22</td>
+<td style="text-align: left;">2026-12-10 15:34</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">examples_run_at</td>
@@ -718,7 +774,7 @@ Table&nbsp;C.2: Software versions of the pipeline build.
 <p>Nothing in the book reads the pipeline repository directly. Instead:</p>
 <ol type="1">
 <li><strong><code>data/manifest.yml</code></strong> lists every file the book uses from <a href="https://github.com/CARS-Project/MOT-pipline">MOT-pipline</a>.</li>
-<li><strong><code>scripts/sync-pipeline.R</code></strong> copies those files into <code>data/pipeline/</code> (data) and <code>reports/</code> (the pipeline’s reports, shown as appendices), and records the pipeline’s commit in <code>data/pipeline/provenance.csv</code>.</li>
+<li><strong><code>scripts/sync-pipeline.R</code></strong> copies those files into <code>data/pipeline/</code> (data) and <code>reports/</code> (the pipeline’s reports, analyses and audits, shown as appendices), and records the pipeline’s commit in <code>data/pipeline/provenance.csv</code>. Each report’s <code>kind</code> in the manifest sets the note at the top of its chapter: generated reports update with every build, while one-off analyses and audits describe the build they name. Links in a report to another synced report point to its chapter, and links to the pipeline’s code point to that file on GitHub at the synced commit.</li>
 <li><strong><code>scripts/run-examples.R</code></strong> runs each query in <code>sql/</code> against the vehicle table and saves the result in <code>data/examples/</code>. The worked examples display the same <code>.sql</code> files, so the code shown is exactly the code that produced the results.</li>
 <li><strong><code>scripts/run-coverage.R</code></strong> counts, for every column of the vehicle table, how many vehicles have a value, by year of first use and by year, and saves the counts in <code>data/coverage/</code> for the coverage sections of the data <a href="../chapters/dictionary/index.html">dictionary</a>. <strong><code>scripts/run-values.R</code></strong> likewise summarises each column’s values over time, in <code>data/values/</code>, for the dictionary’s Values sections, and <strong><code>scripts/run-dates.R</code></strong> summarises the date columns, in <code>data/dates/</code>, for the date pattern charts on the dates page.</li>
 <li><strong>Chapters</strong> read the copies with <code>read_pipeline()</code> and <code>read_example()</code> from <code>R/book.R</code>, and compute every number, table and chart from them when the book is rendered.</li>

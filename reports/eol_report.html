@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>How long do cars stay registered after their last MOT test? – Using the CARS vehicle data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../reports/impossible_combinations_report.html" rel="next">
+<link href="../reports/reference_inputs.html" rel="prev">
+<link href="../images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">Analyses and audits</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">How long do cars stay registered after their last MOT test?</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../images/CARS_logo.webp" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Using the CARS vehicle data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/CARS-Project/documentation" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/find.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find what you need</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Background</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/mot-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The MOT test</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-landscape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Who holds vehicle data in the UK</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classifying vehicles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/fuels-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fuels, emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The life of a vehicle</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Geography: postcode areas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/sources-linkage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Source data and linkage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From linked data to research-ready data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vehicle-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/aggregate-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Using the data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/pitfalls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-spreadsheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/examples-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/methodology/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Methodology</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Methodology">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/data-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Description and acquisition of the primary data sources</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-anon-dvsa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Linking the anonymous and DVSA data sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/linking-ves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Linking the VES data set</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/annualising.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Annualising the data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/methodology/cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cleaning and enhancing the vehicle data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/dictionary/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Data dictionary</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Data dictionary">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/registration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/wheelplan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/dictionary/dvla-status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/table-catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Catalogue of aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methodology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/data_quality_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data quality report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/mileage_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vehicles and mileage by postcode area</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/registration_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Does the MOT data hold every registered vehicle?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/churn_tables_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Churn tables: what each one contains and exactly how it was made</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/fleet_profile_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fleet profile tables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/racf_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/reference_inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/eol_report.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">How long do cars stay registered after their last MOT test?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/impossible_combinations_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impossible vehicle-type combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/make_model_cleaning_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Audit of the make and model cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, October 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reports/pipeline_audit_november_2026.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, November 2026</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">1. Method</a></li>
+  <li><a href="#the-overall-fit" id="toc-the-overall-fit" class="nav-link" data-scroll-target="#the-overall-fit">2. The overall fit</a>
+  <ul class="collapse">
+  <li><a href="#cars-aged-4-39-at-the-end-of-each-year-mot-counts-against-dft" id="toc-cars-aged-4-39-at-the-end-of-each-year-mot-counts-against-dft" class="nav-link" data-scroll-target="#cars-aged-4-39-at-the-end-of-each-year-mot-counts-against-dft">Cars aged 4-39 at the end of each year: MOT counts against DfT</a></li>
+  </ul></li>
+  <li><a href="#by-age" id="toc-by-age" class="nav-link" data-scroll-target="#by-age">3. By age</a>
+  <ul class="collapse">
+  <li><a href="#best-x-by-age-2022-2024" id="toc-best-x-by-age-2022-2024" class="nav-link" data-scroll-target="#best-x-by-age-2022-2024">Best X by age, 2022-2024</a></li>
+  </ul></li>
+  <li><a href="#checks" id="toc-checks" class="nav-link" data-scroll-target="#checks">4. Checks</a>
+  <ul class="collapse">
+  <li><a href="#quarterly-check-generic-models-no-longer-sold-veh0120" id="toc-quarterly-check-generic-models-no-longer-sold-veh0120" class="nav-link" data-scroll-target="#quarterly-check-generic-models-no-longer-sold-veh0120">Quarterly check: generic models no longer sold (VEH0120)</a></li>
+  <li><a href="#best-x-by-make-cars-aged-4-39-2022-2024" id="toc-best-x-by-make-cars-aged-4-39-2022-2024" class="nav-link" data-scroll-target="#best-x-by-make-cars-aged-4-39-2022-2024">Best X by make, cars aged 4-39, 2022-2024</a></li>
+  </ul></li>
+  <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">5. Limits</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/eol_report.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">Analyses and audits</a></li><li class="breadcrumb-item"><a href="../reports/eol_report.html">How long do cars stay registered after their last MOT test?</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-eol-report" class="quarto-section-identifier">How long do cars stay registered after their last MOT test?</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>One-off analysis
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This appendix is <code>analysis/end_of_life/eol_report.md</code> from the MOT-pipline repository, copied into the book by <code>scripts/sync-pipeline.R</code>. Paths such as <code>outputs/...</code> refer to that repository. See <a href="../chapters/maintaining.html" class="quarto-xref"><span>Appendix C — Maintaining this book</span></a>. It was run by hand on the build it names, and is not yet rebuilt automatically with the pipeline.</p>
+</div>
+</div>
+<p><em>A side investigation for the CARS project and the linkage team, October 2026. Code: <code>analysis/end_of_life/eol_analysis.R</code> (tables in <code>tables/</code>); this report: <code>eol_report.qmd</code>. Aggregate counts only: no vehicle details.</em></p>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>The annualisation keeps a vehicle in its postcode area for two years after its last MOT year. We asked how long after the last MOT test the MOT data needs to keep a car for its counts to match DfT’s licensing statistics (licensed and SORN cars, VEH0124), and compared that with the current rule.</p>
+<ul>
+<li><strong>The current rule keeps cars about a year too long.</strong> It is equivalent to keeping a car for 34 months after its last test (cars aged 4-39, end of 2024). The MOT data matches DfT’s licensed and SORN count at 18-21 months in the three latest years. Under the current rule the MOT data counts 5.2% more cars aged 4-39 than DfT in 2024; with about 21 months it would match.</li>
+<li><strong>The right period depends strongly on age.</strong> Cars under 13 years old almost never stay registered once they stop being tested (best fit 0-1 months: they keep being tested until they leave). The period lengthens with age: about 10 months at 13-15 years, 20 at 16-19, 48 at 20-29, and more than 10 years for cars over 30, many of which are kept on SORN as classics. The current rule is too long for every age under 20 and too short for older cars.</li>
+<li><strong>The MOT data cannot be matched to licensed cars alone.</strong> Even counting only cars tested again after the snapshot, the MOT data holds more cars than DfT counts as licensed. Some cars that will be tested again are on SORN, in the motor trade or simply unlicensed at the time. Any rule based on the last test describes the <em>registered</em> fleet (licensed or SORN), not the licensed one.</li>
+<li><strong>Recommendation for the linkage stage.</strong> Replace the fixed two-year carry-forward with an age-dependent period after the last test date (not the last test year): roughly 0-3 months under 13 years, 10 months at 13-15, 20 at 16-19, and about 4 years from 20. If one period is needed, about 21 months reproduces DfT’s count of registered cars aged 4-39. Better still, use each vehicle’s full test history, which would also catch cars that leave and come back (Section 5).</li>
+</ul>
+</section>
+<section id="method" class="level2">
+<h2 class="anchored" data-anchor-id="method">1. Method</h2>
+<p><strong>The MOT side.</strong> For a snapshot date D (31 December of each year, and the end of each quarter), a car counts when it was first used by D and either was tested again after D, or its last MOT test was no more than X months before D. X runs from 0 (only cars tested again) to 120 months. The MOT test dates run to 2026-09-27; only snapshots at least 12 months earlier are used, so a car still in use always has a later test in the data. A car’s last test is <code>final_test_date_DVSA</code> in the pipeline’s enhanced table; the car counts by its <code>first_use_date</code>.</p>
+<p><strong>The DfT side.</strong> VEH0124 gives licensed and SORN cars at the end of each year by year of first use (about 0.8M cars a year have no year of first use; their year of manufacture stands in).</p>
+<p><strong>Keeping out cars too young for a test.</strong> A car has its first MOT at three years (four in Northern Ireland), so younger cars are missing from the MOT data for a reason that has nothing to do with leaving. The annual comparison uses cohorts first used 4 to 39 years before D; at 40 years cars become exempt from the MOT. The quarterly comparison (VEH0120, which has no year of first use) uses only generic models whose last car was first used at least four years before D, so every car of them has had a first test.</p>
+<p><strong>The best X</strong> is the X at which the MOT count equals the DfT count, interpolated between whole months. The current rule’s equivalent X is the X at which the MOT count equals the number of cars the annualisation places in a real postcode area that year.</p>
+</section>
+<section id="the-overall-fit" class="level2">
+<h2 class="anchored" data-anchor-id="the-overall-fit">2. The overall fit</h2>
+<section id="cars-aged-4-39-at-the-end-of-each-year-mot-counts-against-dft" class="level3">
+<h3 class="anchored" data-anchor-id="cars-aged-4-39-at-the-end-of-each-year-mot-counts-against-dft">Cars aged 4-39 at the end of each year: MOT counts against DfT</h3>
+<p>The best X (<code>x_total</code>) rises over the years: the earlier the snapshot, the longer the time to the end of the MOT data, and the more cars that were off the register at the snapshot but tested again later are counted as present (Section 5). The latest years are the least affected. <code>x_licensed</code> is 0 in every year (not shown): the cars tested again alone outnumber DfT’s licensed cars.</p>
+<ul>
+<li><code>dft_licensed</code>: DfT licensed cars</li>
+<li><code>dft_total</code>: DfT licensed + SORN cars</li>
+<li><code>mot_tested_after</code>: MOT cars tested again after the snapshot (X = 0)</li>
+<li><code>mot_x12</code>: MOT cars with X = 12 months</li>
+<li><code>mot_x24</code>: MOT cars with X = 24 months</li>
+<li><code>mot_current_rule</code>: cars the annualisation places in a real postcode area (the current rule)</li>
+<li><code>x_total</code>: months after the last test at which the MOT count equals DfT licensed + SORN</li>
+<li><code>x_current_rule</code>: the current rule as months after the last test</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">year</th>
+<th style="text-align: right;">dft_licensed</th>
+<th style="text-align: right;">dft_total</th>
+<th style="text-align: right;">mot_tested_after</th>
+<th style="text-align: right;">mot_x12</th>
+<th style="text-align: right;">mot_x24</th>
+<th style="text-align: right;">mot_current_rule</th>
+<th style="text-align: right;">x_total</th>
+<th style="text-align: right;">x_current_rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2014</td>
+<td style="text-align: right;">21,834,269</td>
+<td style="text-align: right;">23,273,991</td>
+<td style="text-align: right;">22,487,163</td>
+<td style="text-align: right;">24,151,765</td>
+<td style="text-align: right;">25,877,480</td>
+<td style="text-align: right;">27,064,255</td>
+<td style="text-align: right;">5.84</td>
+<td style="text-align: right;">32.17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2015</td>
+<td style="text-align: right;">21,847,631</td>
+<td style="text-align: right;">23,616,075</td>
+<td style="text-align: right;">22,595,911</td>
+<td style="text-align: right;">24,373,866</td>
+<td style="text-align: right;">26,059,839</td>
+<td style="text-align: right;">27,260,154</td>
+<td style="text-align: right;">6.82</td>
+<td style="text-align: right;">32.39</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016</td>
+<td style="text-align: right;">21,992,232</td>
+<td style="text-align: right;">24,094,531</td>
+<td style="text-align: right;">22,628,065</td>
+<td style="text-align: right;">24,598,480</td>
+<td style="text-align: right;">26,396,931</td>
+<td style="text-align: right;">27,608,779</td>
+<td style="text-align: right;">8.88</td>
+<td style="text-align: right;">32.66</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017</td>
+<td style="text-align: right;">22,143,709</td>
+<td style="text-align: right;">24,485,552</td>
+<td style="text-align: right;">22,820,978</td>
+<td style="text-align: right;">24,860,980</td>
+<td style="text-align: right;">26,859,600</td>
+<td style="text-align: right;">28,226,959</td>
+<td style="text-align: right;">9.76</td>
+<td style="text-align: right;">33.03</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018</td>
+<td style="text-align: right;">22,550,397</td>
+<td style="text-align: right;">25,076,725</td>
+<td style="text-align: right;">23,337,649</td>
+<td style="text-align: right;">25,255,971</td>
+<td style="text-align: right;">27,329,987</td>
+<td style="text-align: right;">28,937,777</td>
+<td style="text-align: right;">10.84</td>
+<td style="text-align: right;">33.53</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019</td>
+<td style="text-align: right;">23,229,276</td>
+<td style="text-align: right;">25,972,730</td>
+<td style="text-align: right;">23,926,851</td>
+<td style="text-align: right;">25,912,805</td>
+<td style="text-align: right;">27,864,777</td>
+<td style="text-align: right;">29,588,164</td>
+<td style="text-align: right;">12.55</td>
+<td style="text-align: right;">33.91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2020</td>
+<td style="text-align: right;">24,116,932</td>
+<td style="text-align: right;">27,115,540</td>
+<td style="text-align: right;">25,080,321</td>
+<td style="text-align: right;">26,542,783</td>
+<td style="text-align: right;">28,564,085</td>
+<td style="text-align: right;">30,211,298</td>
+<td style="text-align: right;">16.17</td>
+<td style="text-align: right;">34.12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021</td>
+<td style="text-align: right;">25,029,225</td>
+<td style="text-align: right;">28,100,313</td>
+<td style="text-align: right;">26,061,124</td>
+<td style="text-align: right;">27,541,594</td>
+<td style="text-align: right;">29,061,040</td>
+<td style="text-align: right;">30,763,977</td>
+<td style="text-align: right;">15.08</td>
+<td style="text-align: right;">34.05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022</td>
+<td style="text-align: right;">25,978,874</td>
+<td style="text-align: right;">29,150,315</td>
+<td style="text-align: right;">26,913,249</td>
+<td style="text-align: right;">28,367,341</td>
+<td style="text-align: right;">29,863,307</td>
+<td style="text-align: right;">31,030,663</td>
+<td style="text-align: right;">18.00</td>
+<td style="text-align: right;">33.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: right;">26,763,335</td>
+<td style="text-align: right;">30,133,009</td>
+<td style="text-align: right;">27,599,936</td>
+<td style="text-align: right;">29,176,775</td>
+<td style="text-align: right;">30,645,270</td>
+<td style="text-align: right;">31,831,661</td>
+<td style="text-align: right;">19.86</td>
+<td style="text-align: right;">34.02</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: right;">26,836,398</td>
+<td style="text-align: right;">30,347,092</td>
+<td style="text-align: right;">27,448,434</td>
+<td style="text-align: right;">29,193,306</td>
+<td style="text-align: right;">30,780,199</td>
+<td style="text-align: right;">31,919,384</td>
+<td style="text-align: right;">20.96</td>
+<td style="text-align: right;">33.63</td>
+</tr>
+</tbody>
+</table>
+<p><img src="eol_report_figures/curves-1.png" class="img-fluid"></p>
+<p><strong>Figure 1.</strong> How many cars aged 4-39 the MOT data holds at the end of 2019 and 2024 (blue) as X, the months a car is kept after its last MOT test, runs from 0 to 60. The dashed red line is DfT’s licensed + SORN count and the dotted orange line its licensed count (VEH0124); the red vertical line is the best X, where blue meets dashed red, and the grey one the current two-year rule expressed as months. The MOT count for each X is the cars first used by the year end that were either tested again afterwards or last tested no more than X months before it (<code>curve_annual.csv</code>).</p>
+<p><img src="eol_report_figures/trend-1.png" class="img-fluid"></p>
+<p><strong>Figure 2.</strong> The best X for cars aged 4-39 at each year end (red), against the current rule expressed as months after the last test (grey): the <code>x_total</code> and <code>x_current_rule</code> columns of the table above (<code>fit_annual.csv</code>). Each best X is interpolated between whole months. It rises towards the latest years because cars that leave and come back inflate the early snapshots (Section 5), so the latest values are the most reliable.</p>
+</section>
+</section>
+<section id="by-age" class="level2">
+<h2 class="anchored" data-anchor-id="by-age">3. By age</h2>
+<section id="best-x-by-age-2022-2024" class="level3">
+<h3 class="anchored" data-anchor-id="best-x-by-age-2022-2024">Best X by age, 2022-2024</h3>
+<p>The median over the three latest year ends, and its range. Young cars keep being tested until they leave the register, so almost none of them is registered without a recent test; old cars are often kept on SORN (<code>sorn_share</code>) without being tested. For cars aged 30-39 no X up to 120 months reaches DfT’s count. For cars under 10 the MOT count exceeds DfT’s even at X = 0, which is why the best X is 0: cars in the motor trade or unlicensed at the snapshot are tested again later.</p>
+<ul>
+<li><code>age_band</code>: years since first use at the snapshot</li>
+<li><code>dft_total</code>: DfT licensed + SORN cars (mean)</li>
+<li><code>sorn_share</code>: share on SORN</li>
+<li><code>best_x</code>: best X (months)</li>
+<li><code>best_x_range</code>: its range over the three years</li>
+<li><code>current_rule_x</code>: the current rule as months after the last test</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 15%">
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 19%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">age_band</th>
+<th style="text-align: right;">dft_total</th>
+<th style="text-align: right;">sorn_share</th>
+<th style="text-align: right;">best_x</th>
+<th style="text-align: left;">best_x_range</th>
+<th style="text-align: right;">current_rule_x</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">4-6</td>
+<td style="text-align: right;">6,590,683</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.0 - 0.0</td>
+<td style="text-align: right;">26.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7-9</td>
+<td style="text-align: right;">7,016,475</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: left;">0.0 - 0.0</td>
+<td style="text-align: right;">25.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10-12</td>
+<td style="text-align: right;">5,415,859</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1.1</td>
+<td style="text-align: left;">0.9 - 1.9</td>
+<td style="text-align: right;">29.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">13-15</td>
+<td style="text-align: right;">4,271,607</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: left;">9.8 - 10.3</td>
+<td style="text-align: right;">34.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">16-19</td>
+<td style="text-align: right;">3,719,467</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">19.5</td>
+<td style="text-align: left;">17.1 - 21.1</td>
+<td style="text-align: right;">34.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">20-29</td>
+<td style="text-align: right;">2,424,501</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">48.1</td>
+<td style="text-align: left;">46.0 - 49.5</td>
+<td style="text-align: right;">34.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">30-39</td>
+<td style="text-align: right;">438,213</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: left;">over 120</td>
+<td style="text-align: right;">21.8</td>
+</tr>
+</tbody>
+</table>
+<p><img src="eol_report_figures/age-1.png" class="img-fluid"></p>
+<p><strong>Figure 3.</strong> The best X for each age band (red dots, one for each of the year ends 2022-2024) against the current rule expressed as months after the last test (grey crosses), from <code>fit_annual.csv</code>. Each best X is found as in the figures of Section 2, but counting only the cars of that age band on both sides. A dot at 120 means no X up to ten years reaches DfT’s count, as for every car aged 30-39.</p>
+</section>
+</section>
+<section id="checks" class="level2">
+<h2 class="anchored" data-anchor-id="checks">4. Checks</h2>
+<section id="quarterly-check-generic-models-no-longer-sold-veh0120" class="level3">
+<h3 class="anchored" data-anchor-id="quarterly-check-generic-models-no-longer-sold-veh0120">Quarterly check: generic models no longer sold (VEH0120)</h3>
+<p>Generic models whose last car was first used at least four years earlier, so every car of them has had a first MOT. Their cars are older than the fleet’s (the set grows each first quarter as more models qualify, which causes the steps), so the best X is longer, in line with the age gradient of Section 3, and it rises through each year as the same cars age.</p>
+<ul>
+<li><code>quarter</code>: end of quarter</li>
+<li><code>n_models</code>: generic models in the set</li>
+<li><code>dft_total</code>: DfT licensed + SORN cars</li>
+<li><code>mot_tested_after</code>: MOT cars tested again after the quarter end</li>
+<li><code>x_total</code>: best X (months)</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">quarter</th>
+<th style="text-align: right;">n_models</th>
+<th style="text-align: right;">dft_total</th>
+<th style="text-align: right;">mot_tested_after</th>
+<th style="text-align: right;">x_total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2015 Q4</td>
+<td style="text-align: right;">775</td>
+<td style="text-align: right;">1,118,986</td>
+<td style="text-align: right;">1,032,407</td>
+<td style="text-align: right;">7.42</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2016 Q1</td>
+<td style="text-align: right;">802</td>
+<td style="text-align: right;">1,232,346</td>
+<td style="text-align: right;">1,128,399</td>
+<td style="text-align: right;">8.48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016 Q2</td>
+<td style="text-align: right;">802</td>
+<td style="text-align: right;">1,198,484</td>
+<td style="text-align: right;">1,087,616</td>
+<td style="text-align: right;">8.88</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2016 Q3</td>
+<td style="text-align: right;">802</td>
+<td style="text-align: right;">1,167,064</td>
+<td style="text-align: right;">1,048,499</td>
+<td style="text-align: right;">9.14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016 Q4</td>
+<td style="text-align: right;">802</td>
+<td style="text-align: right;">1,150,326</td>
+<td style="text-align: right;">1,015,218</td>
+<td style="text-align: right;">10.63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017 Q1</td>
+<td style="text-align: right;">834</td>
+<td style="text-align: right;">1,243,856</td>
+<td style="text-align: right;">1,075,076</td>
+<td style="text-align: right;">12.53</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2017 Q2</td>
+<td style="text-align: right;">834</td>
+<td style="text-align: right;">1,220,063</td>
+<td style="text-align: right;">1,034,425</td>
+<td style="text-align: right;">13.92</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017 Q3</td>
+<td style="text-align: right;">834</td>
+<td style="text-align: right;">1,188,366</td>
+<td style="text-align: right;">995,564</td>
+<td style="text-align: right;">14.72</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2017 Q4</td>
+<td style="text-align: right;">834</td>
+<td style="text-align: right;">1,159,982</td>
+<td style="text-align: right;">963,373</td>
+<td style="text-align: right;">15.67</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2018 Q1</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: right;">2,194,905</td>
+<td style="text-align: right;">1,941,457</td>
+<td style="text-align: right;">12.40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018 Q2</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: right;">2,146,373</td>
+<td style="text-align: right;">1,880,824</td>
+<td style="text-align: right;">13.23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2018 Q3</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: right;">2,101,600</td>
+<td style="text-align: right;">1,825,095</td>
+<td style="text-align: right;">14.22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018 Q4</td>
+<td style="text-align: right;">869</td>
+<td style="text-align: right;">2,063,159</td>
+<td style="text-align: right;">1,774,880</td>
+<td style="text-align: right;">15.44</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019 Q1</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">2,429,268</td>
+<td style="text-align: right;">2,116,285</td>
+<td style="text-align: right;">13.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2019 Q2</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">2,378,882</td>
+<td style="text-align: right;">2,034,489</td>
+<td style="text-align: right;">14.82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019 Q3</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">2,330,687</td>
+<td style="text-align: right;">1,970,992</td>
+<td style="text-align: right;">15.87</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2019 Q4</td>
+<td style="text-align: right;">886</td>
+<td style="text-align: right;">2,284,626</td>
+<td style="text-align: right;">1,919,510</td>
+<td style="text-align: right;">16.87</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2020 Q1</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">2,510,176</td>
+<td style="text-align: right;">2,136,591</td>
+<td style="text-align: right;">16.96</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2020 Q2</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">2,463,782</td>
+<td style="text-align: right;">2,113,095</td>
+<td style="text-align: right;">17.62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2020 Q3</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">2,423,982</td>
+<td style="text-align: right;">2,059,077</td>
+<td style="text-align: right;">18.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2020 Q4</td>
+<td style="text-align: right;">900</td>
+<td style="text-align: right;">2,377,209</td>
+<td style="text-align: right;">1,984,664</td>
+<td style="text-align: right;">20.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021 Q1</td>
+<td style="text-align: right;">917</td>
+<td style="text-align: right;">2,675,284</td>
+<td style="text-align: right;">2,293,083</td>
+<td style="text-align: right;">20.19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2021 Q2</td>
+<td style="text-align: right;">917</td>
+<td style="text-align: right;">2,629,133</td>
+<td style="text-align: right;">2,256,079</td>
+<td style="text-align: right;">21.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021 Q3</td>
+<td style="text-align: right;">917</td>
+<td style="text-align: right;">2,573,396</td>
+<td style="text-align: right;">2,206,243</td>
+<td style="text-align: right;">21.24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2021 Q4</td>
+<td style="text-align: right;">917</td>
+<td style="text-align: right;">2,534,157</td>
+<td style="text-align: right;">2,145,862</td>
+<td style="text-align: right;">22.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2022 Q1</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">3,063,446</td>
+<td style="text-align: right;">2,666,223</td>
+<td style="text-align: right;">17.59</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022 Q2</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">3,015,234</td>
+<td style="text-align: right;">2,622,555</td>
+<td style="text-align: right;">19.17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2022 Q3</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">2,966,238</td>
+<td style="text-align: right;">2,567,376</td>
+<td style="text-align: right;">20.38</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022 Q4</td>
+<td style="text-align: right;">921</td>
+<td style="text-align: right;">2,928,280</td>
+<td style="text-align: right;">2,500,988</td>
+<td style="text-align: right;">21.91</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023 Q1</td>
+<td style="text-align: right;">951</td>
+<td style="text-align: right;">3,884,308</td>
+<td style="text-align: right;">3,399,213</td>
+<td style="text-align: right;">18.73</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023 Q2</td>
+<td style="text-align: right;">951</td>
+<td style="text-align: right;">3,839,188</td>
+<td style="text-align: right;">3,338,219</td>
+<td style="text-align: right;">20.27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023 Q3</td>
+<td style="text-align: right;">951</td>
+<td style="text-align: right;">3,781,848</td>
+<td style="text-align: right;">3,263,898</td>
+<td style="text-align: right;">21.38</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023 Q4</td>
+<td style="text-align: right;">951</td>
+<td style="text-align: right;">3,730,834</td>
+<td style="text-align: right;">3,179,457</td>
+<td style="text-align: right;">22.53</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024 Q1</td>
+<td style="text-align: right;">958</td>
+<td style="text-align: right;">3,916,107</td>
+<td style="text-align: right;">3,277,468</td>
+<td style="text-align: right;">24.34</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024 Q2</td>
+<td style="text-align: right;">958</td>
+<td style="text-align: right;">3,859,562</td>
+<td style="text-align: right;">3,208,235</td>
+<td style="text-align: right;">24.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024 Q3</td>
+<td style="text-align: right;">958</td>
+<td style="text-align: right;">3,790,611</td>
+<td style="text-align: right;">3,127,649</td>
+<td style="text-align: right;">24.65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024 Q4</td>
+<td style="text-align: right;">958</td>
+<td style="text-align: right;">3,711,774</td>
+<td style="text-align: right;">3,036,391</td>
+<td style="text-align: right;">25.20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025 Q1</td>
+<td style="text-align: right;">978</td>
+<td style="text-align: right;">4,037,909</td>
+<td style="text-align: right;">3,364,100</td>
+<td style="text-align: right;">23.22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025 Q2</td>
+<td style="text-align: right;">978</td>
+<td style="text-align: right;">3,972,071</td>
+<td style="text-align: right;">3,270,969</td>
+<td style="text-align: right;">23.43</td>
+</tr>
+</tbody>
+</table>
+<p><img src="eol_report_figures/quarterly-1.png" class="img-fluid"></p>
+<p><strong>Figure 4.</strong> The best X at the end of each quarter, for the cars of generic models whose last car was first used at least four years earlier, matched to DfT’s quarterly licensed + SORN counts (VEH0120) by generic model (<code>fit_quarterly.csv</code>; the <code>x_total</code> column of the table above). The steps at each first quarter are models joining the set as they pass the four-year mark.</p>
+</section>
+<section id="best-x-by-make-cars-aged-4-39-2022-2024" class="level3">
+<h3 class="anchored" data-anchor-id="best-x-by-make-cars-aged-4-39-2022-2024">Best X by make, cars aged 4-39, 2022-2024</h3>
+<p>The twelve makes with most cars. Audi, Volkswagen and Toyota have the shortest periods, Renault, Peugeot and Citroen the longest; the spread (about 12 to 25 months) shows that a single X is a compromise across makes as well as across ages.</p>
+<ul>
+<li><code>make</code>: make</li>
+<li><code>dft_total</code>: DfT licensed + SORN cars aged 4-39 (median)</li>
+<li><code>x_total</code>: best X (months, median)</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">make</th>
+<th style="text-align: right;">dft_total</th>
+<th style="text-align: right;">x_total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AUDI</td>
+<td style="text-align: right;">1,663,775</td>
+<td style="text-align: right;">12.47</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VOLKSWAGEN</td>
+<td style="text-align: right;">2,628,049</td>
+<td style="text-align: right;">15.37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TOYOTA</td>
+<td style="text-align: right;">1,510,551</td>
+<td style="text-align: right;">16.22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HONDA</td>
+<td style="text-align: right;">961,532</td>
+<td style="text-align: right;">16.27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VAUXHALL</td>
+<td style="text-align: right;">2,803,686</td>
+<td style="text-align: right;">16.82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MERCEDES</td>
+<td style="text-align: right;">1,549,687</td>
+<td style="text-align: right;">17.77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BMW</td>
+<td style="text-align: right;">1,844,184</td>
+<td style="text-align: right;">18.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FORD</td>
+<td style="text-align: right;">3,713,070</td>
+<td style="text-align: right;">18.05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NISSAN</td>
+<td style="text-align: right;">1,494,858</td>
+<td style="text-align: right;">18.66</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CITROEN</td>
+<td style="text-align: right;">854,924</td>
+<td style="text-align: right;">20.80</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PEUGEOT</td>
+<td style="text-align: right;">1,262,452</td>
+<td style="text-align: right;">23.55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RENAULT</td>
+<td style="text-align: right;">912,174</td>
+<td style="text-align: right;">25.01</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="limits" class="level2">
+<h2 class="anchored" data-anchor-id="limits">5. Limits</h2>
+<ul>
+<li><strong>Cars that leave and come back.</strong> Only each car’s last test date is available here, not its full history. A car off the register at a snapshot (SORN, unlicensed, in the trade, being restored) but tested again later counts as present at the snapshot. The earlier the snapshot, the longer the window for such returns, which is why the best X rises from 2014 to
+<ol start="2024" type="1">
+<li>The latest snapshots are the least affected, and even they are slightly biased towards a shorter X. The linkage team, who hold each test, could remove this by counting a car as present only between tests no more than a year or so apart.</li>
+</ol></li>
+<li><strong>Registered, not licensed.</strong> DfT’s licensed + SORN count is the target because the MOT data cannot be matched to licensed cars alone (Section 2).</li>
+<li><strong>Unlicensed cars.</strong> Cars that are neither licensed nor SORN (an expired licence with no declaration, or in the motor trade) are in neither DfT count, but many are tested again. This is why young cohorts’ MOT counts exceed DfT’s even at X = 0, and it pushes every best X slightly down.</li>
+<li><strong>Year of first use.</strong> The MOT and DfT years of first use can differ for imports; aggregated over ages 4-39 this matters little, but it blurs the age bands’ edges.</li>
+<li><strong>Cars only.</strong> Vans and motorcycles have different test and SORN patterns; the same method would work for them with VEH0124’s other body types.</li>
+<li><strong>Years and last test.</strong> The current rule works on the last MOT <em>year</em>, so its period after the last test date is 24-35 months depending on the month of that test, about 33-34 months on average here.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cars-project\.github\.io\/documentation\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../reports/reference_inputs.html" class="pagination-link" aria-label="Reference inputs">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Reference inputs</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../reports/impossible_combinations_report.html" class="pagination-link" aria-label="Impossible vehicle-type combinations">
+        <span class="nav-page-text">Impossible vehicle-type combinations</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>The CARS Project: Connecting Administrative vehicle data for Research on Sustainable transport</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/reports/eol_report.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://cars-project.github.io/">cars-project.github.io</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
