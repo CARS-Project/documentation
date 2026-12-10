@@ -47,6 +47,8 @@ book:
         - chapters/examples-code.qmd
     - part: chapters/topics/index.qmd
       chapters:
+        - chapters/topics/pipeline.qmd
+        - chapters/topics/sources.qmd
         - chapters/topics/coverage.qmd
         - chapters/topics/identifiers.qmd
         - chapters/topics/dates.qmd
@@ -79,6 +81,7 @@ book:
         - chapters/dictionary/dvla-status.qmd
     - part: "The tables"
       chapters:
+        - chapters/topics/churn.qmd
         - reports/churn_tables_report.md
         - reports/mileage_report.md
         - reports/fleet_profile_report.md

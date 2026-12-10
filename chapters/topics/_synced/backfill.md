@@ -288,7 +288,7 @@ For analysis sensitive to these assumptions, filter to recorded values
 with `*_src IN ('dvsa', 'dvla')`, or to `fuel_check = 'ok'`. The churn
 tables use the harmonised fuel, engine size, test class and Euro status
 by default; the `churn.*_column` settings switch them to the columns as
-supplied ([Assumptions](../../reports/methodology.md#caveats-churn)).
+supplied ([Assumptions](churn.qmd#caveats-churn)).
 
 <a id="caveats-means-mix"></a>
 

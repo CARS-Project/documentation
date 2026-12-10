@@ -1,0 +1,22 @@
+# How the pipeline works {#sec-topic-pipeline}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+This chapter is the pipeline's own overview of how it works: a summary of the
+method in plain language, how to read the methodology, and a map from each
+stage to the code that runs it. It sits before the topic chapters because
+it shows how they fit together: each one covers a stage, or part of a
+stage, of the work outlined here. For a gentler introduction, read
+@sec-pipeline first.
+
+{{< include _synced/pipeline.md >}}
+
+## Further detail
+
+- @sec-pipeline: the same stages, written for readers new to the data.
+- @sec-topic-sources: the input data the pipeline reads.
+- @sec-topic-validation: how the pipeline checks its results.

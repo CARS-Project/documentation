@@ -234,7 +234,7 @@ Nothing else is overwritten: a full hybrid that DfT confirms as a full
 hybrid keeps the fuel it already had, and `fuel_check` ([Fuel check against the make/model](#method-fuel-check)) still describes the fuel as it was before this
 step. `fuel_simple` gains a sixth group, `Plug-in Hybrid Electric`, so
 the distinction is visible in every summary that uses it; the churn
-tables use the same six groups ([Population and definitions](../../reports/methodology.md#method-churn-population)).
+tables use the same six groups ([Population and definitions](churn.qmd#method-churn-population)).
 
 **What this does not do.** The DfT fuel is a property of the make, model
 and variant, not of the individual vehicle, so a vehicle whose model

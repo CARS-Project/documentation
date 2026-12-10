@@ -1,0 +1,22 @@
+# Input data {#sec-topic-sources}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+The pipeline starts from one file made by the linkage stage. It has a row
+for each vehicle, joining the anonymised MOT test data, the DVSA MOT history
+and the DVLA vehicle register. This chapter describes that file, the
+reference files the pipeline reads alongside it, and what to keep in mind
+about them. @sec-sources-linkage explains how the linkage stage built it.
+
+{{< include _synced/sources.md >}}
+
+## Further detail
+
+- @sec-sources-linkage: the three sources and how they are linked.
+- The [reference inputs](../../reports/reference_inputs.md): every reference file in the pipeline's `inputs/`
+  folder.
+- @sec-topic-pipeline: what the pipeline does with the input.

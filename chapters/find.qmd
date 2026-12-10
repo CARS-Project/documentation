@@ -111,7 +111,7 @@ Every column of the vehicle table is described in
 
 | Question | Where to look |
 |---|---|
-| What does each churn set count? | [Churn tables report: the short version](../reports/churn_tables_report.md#the-short-version) |
+| What does each churn set count? | [Churn tables report: the short version](../reports/churn_tables_report.md#the-short-version); [how the sets are made](topics/churn.qmd#method-churn) |
 | Which tables cover Clean Air Zones? | [Churn tables report: Set 7](../reports/churn_tables_report.md#set-7---clean-air-zone-categories-and-where-the-non-compliant-vehicles-went) |
 | What is in the mileage tables? | [Mileage report](../reports/mileage_report.md#summary) |
 | What is in the fleet profile tables? | [Fleet profile report](../reports/fleet_profile_report.md#what-is-counted) |
@@ -122,8 +122,8 @@ Every column of the vehicle table is described in
 
 | Question | Where to look |
 |---|---|
-| Where does the data come from? | @sec-sources-linkage; @sec-data-landscape |
-| What does the pipeline do, in brief? | @sec-pipeline; [methodology: the method in plain language](../reports/methodology.md#method-plain-language) |
+| Where does the data come from? | @sec-sources-linkage; @sec-data-landscape; [the input file](topics/sources.qmd#method-input-data) |
+| What does the pipeline do, in brief? | @sec-pipeline; [the method in plain language](topics/pipeline.qmd#method-plain-language) |
 | How good is the data overall? | @sec-data-quality; the [data quality report](../reports/data_quality_report.md#summary) |
 | Do the published numbers agree with each other? | [How good it is: cross-checks](topics/validation.qmd#quality-cross-checks) |
 | Where do the reference files come from, and under what licence? | [the reference inputs](../reports/reference_inputs.md) |

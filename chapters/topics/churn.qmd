@@ -1,0 +1,24 @@
+# How the churn tables are made {#sec-topic-churn}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+The churn tables count how cars enter, move between and leave postcode
+areas, year by year. This chapter covers how they are made: which cars are
+counted, what counts as a car joining, moving or leaving an area, and the
+sets of tables. It also lists the assumptions behind them. The next chapter, the
+[churn tables report](../../reports/churn_tables_report.md), documents the tables themselves, file by file and column
+by column.
+
+{{< include _synced/churn.md >}}
+
+## Further detail
+
+- The [churn tables report](../../reports/churn_tables_report.md): every churn table, its columns and how complete each
+  variable is.
+- @sec-topic-location: the postcode area of each vehicle in each year, which
+  the churn tables are built from.
+- @sec-topic-coverage: which vehicles are in the data at all.

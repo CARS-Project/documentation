@@ -33,7 +33,7 @@ sums and counts, so any grouping can be rebuilt from them:
   mileage the annualisation removed; total and plausible mileage;
   negative and over-50,000 mileages; and the total and count of ages
   (whole years at 1 June since first use, as in the churn tables,
-  [Population and definitions](../../reports/methodology.md#method-churn-population)), with negative ages (first
+  [Population and definitions](churn.qmd#method-churn-population)), with negative ages (first
   used after 1 June) counted apart.
 - `mileage_by_age_year_body_fuel.csv`: observed vehicles (a real PCA) by
   year, body type, fuel and age (capped at 40; -1 for a negative age),
