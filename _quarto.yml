@@ -21,6 +21,7 @@ book:
     right: "[cars-project.github.io](https://cars-project.github.io/)"
   chapters:
     - index.qmd
+    - chapters/find.qmd
     - part: "Background"
       chapters:
         - chapters/mot-test.qmd
@@ -81,6 +82,15 @@ book:
         - reports/fleet_profile_report.md
         - reports/racf_linked_report.md
         - reports/vca_linked_report.md
+        - reports/suspected_dvla_mismatches.md
+        - reports/reference_inputs.md
+    - part: "Analyses and audits"
+      chapters:
+        - reports/eol_report.md
+        - reports/impossible_combinations_report.md
+        - reports/make_model_cleaning_audit.md
+        - reports/pipeline_audit.md
+        - reports/pipeline_audit_november_2026.md
 
 bibliography: references.bib
 lang: en-GB

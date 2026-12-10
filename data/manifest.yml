@@ -7,9 +7,18 @@
 #
 # - data:    copied unchanged to data/pipeline/<same relative path>.
 #            Globs are allowed.
-# - reports: Markdown reports rendered by the pipeline, copied to reports/ and
-#            included in the book as appendix chapters. `figures` is a folder
-#            of images the report links to, copied alongside it.
+# - reports: Markdown documents from the pipeline repository, copied to
+#            reports/ and included in the book as appendix chapters.
+#            `figures` is a folder of images the document links to, copied
+#            alongside it. `kind` sets the note at the top of the chapter:
+#            generated (default: rendered by the pipeline from the latest
+#            build), copied (written by hand), analysis (a one-off analysis,
+#            run by hand) or audit (a historical record of one build, whose
+#            numbers are never updated). `id` overrides the cross-reference
+#            id, which is otherwise made from the file name
+#            (mileage_report.md -> sec-mileage-report). `code_commit` pins
+#            the commit that links to the pipeline's code point at (default:
+#            the synced commit).
 #
 # To use a new pipeline file in a chapter: add it here, run
 # scripts/sync-pipeline.R, then read it with read_pipeline() (R/book.R).
@@ -63,6 +72,7 @@ reports:
     dest: reports/methodology.md
   - source: outputs/quality/data_quality_report.md
     dest: reports/data_quality_report.md
+    figures: outputs/quality/data_quality_report_figures
   - source: outputs/reports/mileage_report.md
     dest: reports/mileage_report.md
     figures: outputs/reports/mileage_report_figures
@@ -74,9 +84,39 @@ reports:
     figures: outputs/reports/churn_tables_report_figures
   - source: outputs/reports/fleet_profile_report.md
     dest: reports/fleet_profile_report.md
+    figures: outputs/reports/fleet_profile_report_figures
   - source: outputs/reports/racf_linked_report.md
     dest: reports/racf_linked_report.md
     figures: outputs/reports/racf_linked_report_figures
   - source: outputs/reports/vca_linked_report.md
     dest: reports/vca_linked_report.md
     figures: outputs/reports/vca_linked_report_figures
+  - source: outputs/quality/suspected_dvla_mismatches_README.md
+    dest: reports/suspected_dvla_mismatches.md
+    figures: outputs/quality/suspected_dvla_mismatches_README_figures
+    id: sec-dvla-mismatches
+  - source: make_model_cleaning_audit.md
+    dest: reports/make_model_cleaning_audit.md
+    id: sec-make-model-audit
+  - source: inputs/README.md
+    dest: reports/reference_inputs.md
+    kind: copied
+    id: sec-reference-inputs
+  - source: analysis/end_of_life/eol_report.md
+    dest: reports/eol_report.md
+    figures: analysis/end_of_life/eol_report_figures
+    kind: analysis
+    id: sec-eol-report
+  - source: analysis/impossible_combinations/impossible_combinations_report.md
+    dest: reports/impossible_combinations_report.md
+    kind: analysis
+    id: sec-impossible-combinations
+  - source: pipeline_audit.md
+    dest: reports/pipeline_audit.md
+    kind: audit
+    id: sec-audit-october-2026
+    code_commit: 766edf6
+  - source: pipeline_audit_november_2026.md
+    dest: reports/pipeline_audit_november_2026.md
+    kind: audit
+    id: sec-audit-november-2026

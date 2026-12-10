@@ -93,8 +93,11 @@ know before analysing the data (@sec-pitfalls), shows how to get started
 code.
 
 The **appendices** hold a glossary, the full data dictionary, a catalogue of
-the aggregate tables, notes on how this book is maintained, and the technical
-reports produced by the data pipeline.
+the aggregate tables, notes on how this book is maintained, the technical
+reports produced by the data pipeline, and its one-off analyses and audits.
+
+Not sure where to look? [Find what you need](chapters/find.qmd) lists common questions and where each is
+answered.
 
 ::: {.callout-important title="Read this before you start"}
 If you read only one chapter, read @sec-pitfalls. The most common mistakes

@@ -11,7 +11,7 @@ Published at <https://cars-project.github.io/documentation/>.
 | Path | Contents |
 |---|---|
 | `index.qmd`, `chapters/` | The chapters |
-| `reports/` | Reports copied from MOT-pipline, shown as appendices (do not edit) |
+| `reports/` | Reports, analyses and audits copied from MOT-pipline, shown as appendices (do not edit) |
 | `data/manifest.yml` | Which MOT-pipline files the book uses |
 | `data/pipeline/` | Snapshot of those files (do not edit) |
 | `sql/` | Worked-example queries, shown in the book and run by `scripts/run-examples.R` |
@@ -36,6 +36,7 @@ repository (or `MOT_PIPELINE_DIR` set):
 Rscript scripts/sync-pipeline.R   # copy outputs into data/ and reports/
 Rscript scripts/run-examples.R    # rerun the example queries (needs the parquet)
 Rscript scripts/rebuild.R         # re-execute every chapter and render
+python scripts/check-links.py     # every internal link and anchor resolves
 ```
 
 Commit `data/`, `reports/` and `_freeze/`, then push. Pushing to `main`

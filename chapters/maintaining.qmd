@@ -35,8 +35,14 @@ Nothing in the book reads the pipeline repository directly. Instead:
 1. **`data/manifest.yml`** lists every file the book uses from
    [MOT-pipline](https://github.com/CARS-Project/MOT-pipline).
 2. **`scripts/sync-pipeline.R`** copies those files into `data/pipeline/`
-   (data) and `reports/` (the pipeline's reports, shown as appendices), and
-   records the pipeline's commit in `data/pipeline/provenance.csv`.
+   (data) and `reports/` (the pipeline's reports, analyses and audits, shown
+   as appendices), and records the pipeline's commit in
+   `data/pipeline/provenance.csv`. Each report's `kind` in the manifest sets
+   the note at the top of its chapter: generated reports update with every
+   build, while one-off analyses and audits describe the build they name.
+   Links in a report to another synced report point to its chapter, and
+   links to the pipeline's code point to that file on GitHub at the synced
+   commit.
 3. **`scripts/run-examples.R`** runs each query in `sql/` against the vehicle
    table and saves the result in `data/examples/`. The worked examples display
    the same `.sql` files, so the code shown is exactly the code that produced
