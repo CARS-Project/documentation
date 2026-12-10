@@ -1,0 +1,34 @@
+# RACF / SMMT car fleet data {#sec-topic-racf}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+The RACF data is DfT's car fleet by model, year of first use and fuel,
+enriched with the SMMT market segment and with model attributes from EU and
+Dutch (RDW) data: mass, dimensions, footprint, CO2 on both test cycles,
+energy use and electric range. The pipeline links each car to it by make,
+model, year and fuel, and gives it the fleet-weighted average values
+(`smmt_type`, `mass_kg`, `footprint_m2` and the others listed below).
+`racf_link_level` says how closely a car was matched.
+
+Like the VCA values, these describe the model, not the individual car, and
+they are for cars only. The checks of the linked values are in the
+[RACF linked report](../../reports/racf_linked_report.md#validation).
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("racf")
+```
+
+{{< include _synced/racf.md >}}
+
+## Further detail
+
+- The [RACF / SMMT linked fleet report](../../reports/racf_linked_report.md#summary).

@@ -1,0 +1,32 @@
+# How gaps are filled {#sec-topic-backfill}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+Many attributes are missing from a vehicle's own records. For engine size,
+revenue weight, CO2, Euro status, type approval, wheel plan and test class,
+the pipeline fills a gap with the most common value among similar vehicles:
+the same make, model, year and fuel, and never across fuels. Fuel itself is
+never filled this way.
+
+Every harmonised attribute has a `*_src` column saying whether its value was
+recorded, borrowed or assumed, so an analysis can use only recorded values.
+Each `*_src` column is listed in the chapter of its attribute.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("backfill")
+```
+
+{{< include _synced/backfill.md >}}
+
+## Further detail
+
+- [Pitfalls: recorded, filled and assumed values](../pitfalls.qmd#recorded-filled-and-assumed-values).

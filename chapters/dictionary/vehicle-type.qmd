@@ -18,7 +18,7 @@ classifications and how they relate.
   the usual way to select, for example, cars only. `body_type_src` records
   whether it came from the DfT model, the DVLA type approval, the generic model
   or the MOT test class (methodology,
-  [section 4.6](../../reports/methodology.md#body-type)).
+  [section 4.6](../../reports/methodology.md#method-body-type)).
 - **`test_class`** is the MOT test class (1 to 7) and **`type_approval`** the
   European type approval category (M1, N1, L3 and so on). Both take the
   recorded value where there is one (`test_class_ANON` and the DVLA type
@@ -27,7 +27,7 @@ classifications and how they relate.
   engine size, then of the same make, model, birth year and fuel. A borrowed
   value that contradicts the other classifications, the wheel plan or the
   engine size is not used. Each has a `_src` column saying which (methodology,
-  [section 5.6](../../reports/methodology.md#other-attributes)).
+  [section 5.6](../../reports/methodology.md#method-other-attributes)).
 - **The DVLA type approval is cleaned before it is used or copied.** Case and
   spacing are corrected. Codes that are not categories are blanked, and so
   are categories that two or more of the vehicle's other records contradict.
@@ -51,6 +51,11 @@ The vehicle's colour, wheel plan, mass and size are described in
 #| label: tbl-dd-vehicle-type
 #| tbl-cap: "Vehicle type columns."
 dict_table("vehicle_type")
+```
+
+```{r}
+#| output: asis
+read_more("vehicle_type")
 ```
 
 ## Coverage

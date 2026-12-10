@@ -1,0 +1,34 @@
+# Emissions and Euro standards {#sec-topic-emissions}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+A vehicle's CO2 comes from its DVLA record, filled from similar vehicles
+where it is missing. Its Euro emission standard is recorded for only a
+minority of vehicles, mostly recent ones, so for most vehicles it is assumed
+from the date the vehicle was first registered: the standard that was
+compulsory for new vehicles of its type at that date. `euro_status_src` says
+which, and `euro_check` flags a recorded status naming a standard that did
+not yet exist when the vehicle was made.
+
+For cars, the [VCA](vca.qmd) and [RACF](racf.qmd) data add laboratory
+figures for the model, such as NOx, particulates and CO2 on both test cycles.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("emissions")
+```
+
+{{< include _synced/emissions.md >}}
+
+## Further detail
+
+- @sec-fuels-emissions: Euro standards, and the NEDC and WLTP test cycles.
+- [Pitfalls: recorded, filled and assumed values](../pitfalls.qmd#recorded-filled-and-assumed-values).

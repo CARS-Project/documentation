@@ -1,0 +1,54 @@
+# Location (postcode areas) {#sec-topic-location}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+The `pca_YYYY` columns give each vehicle's postcode area in each year. The
+area comes from the MOT tests, so it is where the vehicle was tested, which is
+usually but not always near where it is kept. Where the vehicle has no area in
+a year, the blank is replaced with a status that says why:
+
+- **`unborn`**: the vehicle had not yet been made or registered.
+- **`dead` means no longer observed, not necessarily scrapped.** The DVLA and
+  DVSA data do not say clearly when a vehicle stops being used, so a vehicle
+  is marked `dead` after its last MOT. Most of these vehicles will have been
+  scrapped, but some will have been exported, or declared off the road (SORN)
+  and not tested again. Some may still be on the road and being driven
+  illegally.
+- **`unknown` means the vehicle existed but cannot be placed.** Sometimes we
+  lose track of a vehicle, either because it did not have an MOT test in a
+  particular year or because its DVSA MOT record could not be matched to the
+  anonymised MOT record. We know the vehicle existed that year, and may have
+  its mileage, but cannot give it a location. `unknown` rises steeply in the
+  last few years because of vehicles too new for a first MOT: we know they
+  exist from the DVLA and DVSA data, but they do not appear in the anonymised
+  MOT data.
+
+The area is not always an observation: it is copied back from a vehicle's
+first test to its first registration, and carried forward for two years after
+its last test. Vehicles first registered between March and July 2017 are a
+special case, because the COVID-19 extension delayed their first MOT to 2020.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("location")
+```
+
+{{< include _synced/location.md >}}
+
+## Further detail
+
+- @sec-geography: postcode areas, and how they relate to other geographies.
+- [Pitfalls: location is where the vehicle was tested](../pitfalls.qmd#location-is-where-the-vehicle-was-tested)
+  and [dead is not scrapped, and unknown is not missing at random](../pitfalls.qmd#dead-is-not-scrapped-and-unknown-is-not-missing-at-random).
+- The [churn tables report](../../reports/churn_tables_report.md#the-short-version):
+  vehicles moving between areas.
+- The [mileage report](../../reports/mileage_report.md#possible-problems-in-the-data):
+  checks on the counts for each area.

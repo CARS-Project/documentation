@@ -11,6 +11,8 @@ Published at <https://cars-project.github.io/documentation/>.
 | Path | Contents |
 |---|---|
 | `index.qmd`, `chapters/` | The chapters |
+| `chapters/topics/` | The topic chapters: plain-language introductions written here, then the pipeline's sections for the topic, copied into `chapters/topics/_synced/` (do not edit) |
+| `data/variable_links.csv` | Each dictionary column's topic chapter, and the sections that explain how it is made and how good it is |
 | `reports/` | Reports, analyses and audits copied from MOT-pipline, shown as appendices (do not edit) |
 | `data/manifest.yml` | Which MOT-pipline files the book uses |
 | `data/pipeline/` | Snapshot of those files (do not edit) |
@@ -33,7 +35,7 @@ After a new MOT-pipline build, with MOT-pipline checked out alongside this
 repository (or `MOT_PIPELINE_DIR` set):
 
 ```sh
-Rscript scripts/sync-pipeline.R   # copy outputs into data/ and reports/
+Rscript scripts/sync-pipeline.R   # copy outputs into data/, reports/ and chapters/topics/_synced/
 Rscript scripts/run-examples.R    # rerun the example queries (needs the parquet)
 Rscript scripts/rebuild.R         # re-execute every chapter and render
 python scripts/check-links.py     # every internal link and anchor resolves

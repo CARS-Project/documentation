@@ -19,6 +19,11 @@
 #            (mileage_report.md -> sec-mileage-report). `code_commit` pins
 #            the commit that links to the pipeline's code point at (default:
 #            the synced commit).
+# - topics:  the topic documents (outputs/docs/topics/<topic>.md, made by the
+#            pipeline's topic_docs target), copied to `dest` without their
+#            title, with links re-pointed for the book. Each topic chapter in
+#            chapters/topics/ includes its copy. `source` and `dest` are
+#            folders.
 #
 # To use a new pipeline file in a chapter: add it here, run
 # scripts/sync-pipeline.R, then read it with read_pipeline() (R/book.R).
@@ -120,3 +125,7 @@ reports:
     dest: reports/pipeline_audit_november_2026.md
     kind: audit
     id: sec-audit-november-2026
+
+topics:
+  source: outputs/docs/topics
+  dest: chapters/topics/_synced

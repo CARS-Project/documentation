@@ -20,16 +20,26 @@ writes. The pipeline was audited end to end in October 2026;
 `pipeline_audit.md` records what was checked, what was found and what
 changed.
 
+<!-- fragment pipeline/method-how-to-read -->
+
+<a id="method-how-to-read"></a>
+
 ### How to read this document
 
 It is written for two readers. **If you use the outputs but not the
 code**, read the plain-language summary below, then the *Assumptions*
-paragraph at the end of each section and the summary table in Section
-12: they say what each column and table can and cannot support. You do
-not need to read SQL. **If you maintain the code**, each section starts
-with the file that implements it, and the table below maps every stage
-to its code and its `targets` target, so you can go from a sentence here
-to the function that does it.
+paragraph at the end of each section and the summary table in [Section
+12](#caveats-key-assumptions): they say what each column and table can
+and cannot support. You do not need to read SQL. **If you maintain the
+code**, each section starts with the file that implements it, and the
+table below maps every stage to its code and its `targets` target, so
+you can go from a sentence here to the function that does it.
+
+<!-- /fragment -->
+
+<!-- fragment pipeline/method-plain-language -->
+
+<a id="method-plain-language"></a>
 
 ### The method in plain language
 
@@ -39,23 +49,26 @@ recorded at its tests, a postcode area and annual mileage for every
 year, and the matching record from the DVLA vehicle register. The
 pipeline:
 
-1.  **keeps every vehicle that existed from 2005** (Section 3), and
-    marks each year in which the vehicle has no postcode area as not yet
-    born, gone (`dead`) or simply not located (`unknown`);
+1.  **keeps every vehicle that existed from 2005** ([Section
+    3](#method-stage-core)), and marks each year in which the vehicle
+    has no postcode area as not yet born, gone (`dead`) or simply not
+    located (`unknown`);
 2.  **gives every vehicle a standard make and model**, the names DfT
     uses in its vehicle licensing statistics, so the data can be
-    compared with and joined to official tables (Section 4);
+    compared with and joined to official tables ([Section
+    4](#method-make-model));
 3.  **checks the DVLA record belongs to the same vehicle**, because a
-    moved number plate can attach another vehicle’s record (Section
-    5.1);
+    moved number plate can attach another vehicle’s record ([Section
+    5.1](#method-dvla-match));
 4.  **fills gaps** in engine size, CO2, revenue weight, Euro status and
     other attributes from similar vehicles (same make, model, year and
     fuel), always recording that the value was borrowed, and never
-    borrowing across fuels (Section 5);
+    borrowing across fuels ([Section 5](#method-stage-records));
 5.  **builds the published tables**: where vehicles are and how they
-    move between postcode areas (the churn tables, Section 7), mileage
-    (Section 8), fleet profiles, and quality checks, then **cross-checks
-    every pair of tables that should agree** (Section 9.1).
+    move between postcode areas (the churn tables, [Section
+    7](#method-churn)), mileage ([Section 8](#method-mileage)), fleet
+    profiles, and quality checks, then **cross-checks every pair of
+    tables that should agree** ([Section 9.1](#method-cross-checks)).
 
 Three facts about the source data matter for every result and are easy
 to miss:
@@ -63,55 +76,67 @@ to miss:
 - **A postcode area in a year is not always a test in that year.** The
   annualisation copies a vehicle’s first-test area back to its first
   registration, and carries its last-test area forward for two years
-  after its last test (Section 3.3). Young vehicles therefore cannot be
-  seen to move before their first test, and a scrapped vehicle stays in
-  its area’s counts for about two years. As a result, more cars aged 3+
-  are placed in a postcode area than DfT counts as licensed or SORN.
+  after its last test ([Section 3.3](#method-pca-status)). Young
+  vehicles therefore cannot be seen to move before their first test, and
+  a scrapped vehicle stays in its area’s counts for about two years. As
+  a result, more cars aged 3+ are placed in a postcode area than DfT
+  counts as licensed or SORN.
 - **Most Euro statuses, revenue weights and many CO2 values are borrowed
-  or assumed, not recorded** on the vehicle’s own record (Sections 5.6
-  and 5.7).
+  or assumed, not recorded** on the vehicle’s own record (Sections
+  [5.6](#method-other-attributes) and [5.7](#method-euro-status)).
 - **The old churn “movement rate” falls with age by construction**
-  (Section 7.3); the windowed rate is the one to compare.
+  ([Section 7.3](#caveats-churn)); the windowed rate is the one to
+  compare.
+
+<!-- /fragment -->
+
+<!-- fragment pipeline/method-code-map -->
+
+<a id="method-code-map"></a>
 
 ### Code map
 
 | Stage | What it does | Code | Main targets |
 |----|----|----|----|
-| Configuration | Settings, profiles | [`R/config.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/config.R), [`config.yml`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/config.yml) | `cfg`, `cfg_*` |
-| 1 Core table | Scope, dates, PCA status | [`R/stage_core.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/stage_core.R) | `core_parquet` |
-| 2 Make / model | DfT naming, body type | [`R/make_model.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/make_model.R) | `dft_reference`, `make_model_lookup` |
-| 3a Record match | DVSA vs DVLA record | [`R/dvla_match.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/dvla_match.R) | `dvla_make_aliases`, `dvla_mismatch_file` |
-| 3b Fuel, engine | Harmonised fuel and engine size | [`R/fuel_engine.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/fuel_engine.R), [`R/fuel_dft.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/fuel_dft.R) | `fuel_refs` |
-| 3c Backfill | Gaps from similar vehicles | [`R/backfill.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/backfill.R), [`R/euro_status.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/euro_status.R) | `backfill_refs` |
-| 4 Enhanced tables | Joins, derived fields, plates | [`R/assemble.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/assemble.R), [`R/plates.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/plates.R) | `enhanced_parquet` (maximal), `simplified_parquet`, `data_dictionary` |
-| 5 Churn | Sets 0-7, life paths | [`R/summary_churn.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/summary_churn.R), [`R/report_churn.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/report_churn.R), [`R/lifepath_alluvial.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/lifepath_alluvial.R) | `churn_*`, `lifepath_figures` |
-| 6 Mileage, profile | Mileage and fleet profile tables | [`R/summary_mileage.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/summary_mileage.R), [`R/report_mileage.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/report_mileage.R), [`R/summary_profile.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/summary_profile.R), [`R/racf_fleet.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/racf_fleet.R) | `mileage_*`, `profile_*` |
-| 6b RACF linked fleet | SMMT segment and EU / RDW model attributes linked to the MOT cars | [`R/racf_linked.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/racf_linked.R) | `racf_reference`, `racf_linked_tables` |
-| 6c VCA linked fleet | VCA type-approval fuel use, pollutants, engine and gearbox linked to the MOT cars | [`R/vca.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/vca.R), [`R/vca_linked.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/vca_linked.R) | `vca_names`, `vca_reference`, `vca_linked_tables` |
-| 7 Quality | Quality tables, DfT comparison, cross-checks | [`R/report_quality.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/report_quality.R), [`R/dft_compare.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/dft_compare.R), [`R/report_inputs.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/report_inputs.R), [`R/cross_checks.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/cross_checks.R) | `quality_tables`, `dft_comparison`, `cross_checks` |
-| Reports | Quarto templates rendered to Markdown | [`R/reports.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/reports.R), [`reports/`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/reports) | `*_report`, `methodology_doc` |
-| Shared | DuckDB helpers, CSV writer | [`R/utils_duckdb.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/R/utils_duckdb.R) | \- |
-| Pipeline | Every target and its inputs | [`_targets.R`](https://github.com/CARS-Project/MOT-pipline/blob/4e10e84/_targets.R) | \- |
+| Configuration | Settings, profiles | [`R/config.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/config.R), [`config.yml`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/config.yml) | `cfg`, `cfg_*` |
+| 1 Core table | Scope, dates, PCA status | [`R/stage_core.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/stage_core.R) | `core_parquet` |
+| 2 Make / model | DfT naming, body type | [`R/make_model.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/make_model.R) | `dft_reference`, `make_model_lookup` |
+| 3a Record match | DVSA vs DVLA record | [`R/dvla_match.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/dvla_match.R) | `dvla_make_aliases`, `dvla_mismatch_file` |
+| 3b Fuel, engine | Harmonised fuel and engine size | [`R/fuel_engine.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/fuel_engine.R), [`R/fuel_dft.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/fuel_dft.R) | `fuel_refs` |
+| 3c Backfill | Gaps from similar vehicles | [`R/backfill.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/backfill.R), [`R/euro_status.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/euro_status.R) | `backfill_refs` |
+| 4 Enhanced tables | Joins, derived fields, plates | [`R/assemble.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/assemble.R), [`R/plates.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/plates.R) | `enhanced_parquet` (maximal), `simplified_parquet`, `data_dictionary` |
+| 5 Churn | Sets 0-7, life paths | [`R/summary_churn.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/summary_churn.R), [`R/report_churn.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/report_churn.R), [`R/lifepath_alluvial.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/lifepath_alluvial.R) | `churn_*`, `lifepath_figures` |
+| 6 Mileage, profile | Mileage and fleet profile tables | [`R/summary_mileage.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/summary_mileage.R), [`R/report_mileage.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/report_mileage.R), [`R/summary_profile.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/summary_profile.R), [`R/racf_fleet.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/racf_fleet.R) | `mileage_*`, `profile_*` |
+| 6b RACF linked fleet | SMMT segment and EU / RDW model attributes linked to the MOT cars | [`R/racf_linked.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/racf_linked.R) | `racf_reference`, `racf_linked_tables` |
+| 6c VCA linked fleet | VCA type-approval fuel use, pollutants, engine and gearbox linked to the MOT cars | [`R/vca.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/vca.R), [`R/vca_linked.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/vca_linked.R) | `vca_names`, `vca_reference`, `vca_linked_tables` |
+| 7 Quality | Quality tables, DfT comparison, cross-checks | [`R/report_quality.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/report_quality.R), [`R/dft_compare.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/dft_compare.R), [`R/report_inputs.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/report_inputs.R), [`R/cross_checks.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/cross_checks.R) | `quality_tables`, `dft_comparison`, `cross_checks` |
+| Reports | Quarto templates rendered to Markdown | [`R/reports.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/reports.R), [`reports/`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/reports) | `*_report`, `methodology_doc` |
+| Shared | DuckDB helpers, CSV writer | [`R/utils_duckdb.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/R/utils_duckdb.R) | \- |
+| Pipeline | Every target and its inputs | [`_targets.R`](https://github.com/CARS-Project/MOT-pipline/blob/67c6b8d/_targets.R) | \- |
+
+<!-- /fragment -->
 
 ## Contents
 
-1.  [Overview](#overview)
-2.  [Input data](#input-data)
-3.  [Stage 1: Core vehicle table](#stage-1-core-vehicle-table)
-4.  [Stage 2: Make and model](#stage-2-make-and-model)
+1.  [Overview](#method-overview)
+2.  [Input data](#method-input-data)
+3.  [Stage 1: Core vehicle table](#method-stage-core)
+4.  [Stage 2: Make and model](#method-make-model)
 5.  [Stage 3: Record matching, fuel and engine checks, and
-    backfill](#stage-3-record-matching-fuel-and-engine-checks-and-backfill)
-6.  [Stage 4: Derived fields and number
-    plates](#stage-4-derived-fields-and-number-plates)
-7.  [Stage 5: Churn tables](#stage-5-churn-tables)
-8.  [Stage 6: Mileage summaries](#stage-6-mileage-summaries)
-9.  [Stage 7: Data quality report and
-    documents](#stage-7-data-quality-report-and-documents)
-10. [Reproducibility](#reproducibility)
-11. [Validation](#validation)
-12. [Summary of key assumptions](#summary-of-key-assumptions)
+    backfill](#method-stage-records)
+6.  [Stage 4: Derived fields and number plates](#method-stage-derived)
+7.  [Stage 5: Churn tables](#method-churn)
+8.  [Stage 6: Mileage summaries](#method-mileage)
+9.  [Stage 7: Data quality report and documents](#method-quality-checks)
+10. [Reproducibility](#method-reproducibility)
+11. [Validation](#method-validation)
+12. [Summary of key assumptions](#caveats-key-assumptions)
 
 ------------------------------------------------------------------------
+
+<!-- fragment pipeline/method-overview -->
+
+<a id="method-overview"></a>
 
 ## 1. Overview
 
@@ -152,6 +177,12 @@ Principles applied throughout:
   it.
 - **Results are deterministic.** Ties are broken by explicit rules, and
   random sampling (sample project only) uses a fixed seed.
+
+<!-- /fragment -->
+
+<!-- fragment sources/method-input-data -->
+
+<a id="method-input-data"></a>
 
 ## 2. Input data
 
@@ -201,6 +232,10 @@ The file has one row per vehicle, with:
   `v5C_issue_date_ever_changed`, `change_in_other_VES_field` and
   `ever_export_marked` (a count, not a flag).
 
+<!-- /fragment -->
+
+<!-- fragment sources/caveats-input-data -->
+
 Assumptions about the input:
 
 - **The annualisation is taken as given.** The pipeline does not
@@ -210,17 +245,26 @@ Assumptions about the input:
   in 2018) and are not rescaled.
 - **The VES record is not always the same vehicle.** Because VES is
   attached by registration, a registration that has moved to another
-  vehicle brings that vehicle’s record. Section 5.1 detects these.
+  vehicle brings that vehicle’s record. [Section
+  5.1](#method-dvla-match) detects these.
 - **Gaps are common.**
   - `test_class_ANON` is missing for 64.2M rows.
   - `firstUsedDate_DVSA` is missing for 61.4M rows.
   - VES columns are missing wherever no VES record was found (23.9% of
     rows).
 
+<!-- /fragment -->
+
+<a id="method-stage-core"></a>
+
 ## 3. Stage 1: Core vehicle table
 
 *Code: `R/stage_core.R` · Output:
 `outputs/intermediate/01_core.parquet`*
+
+<!-- fragment identifiers/method-identifiers -->
+
+<a id="method-identifiers"></a>
 
 ### 3.1 Identifiers and duplicates
 
@@ -230,6 +274,12 @@ Assumptions about the input:
   one row. No registration appears more than once in this input (earlier
   deliveries had duplicates). Duplicates are **kept and flagged**, not
   removed, because it is not known which row is correct.
+
+<!-- /fragment -->
+
+<!-- fragment dates/method-dates -->
+
+<a id="method-dates"></a>
 
 ### 3.2 Dates
 
@@ -259,6 +309,10 @@ postcode area year for 99.9% of vehicles. A vehicle last seen in the
 final two years may simply not be due a test yet, so it keeps no last
 MOT year and stays `unknown`.
 
+<!-- /fragment -->
+
+<!-- fragment dates/caveats-dates -->
+
 Assumptions:
 
 - **Birth date is the earliest recorded DVSA date.** For vehicles that
@@ -272,6 +326,12 @@ Assumptions:
   assigned 2000-01-01 to such vehicles; that placeholder has been
   removed. Only a vehicle with no DVSA and no DVLA date has no birth
   date.
+
+<!-- /fragment -->
+
+<!-- fragment location/method-pca-status -->
+
+<a id="method-pca-status"></a>
 
 ### 3.3 Postcode area status infill
 
@@ -292,9 +352,9 @@ built on `pca_YYYY`:
   have a postcode area in 2016 and 2017, with no mileage, and become
   `dead` in 2018. In 2019, 4,643,901 of the 45,683,344 vehicles in a
   postcode area (10.2%) were past their last MOT year. This is why the
-  MOT stock of cars aged 3+ exceeds DfT’s licensed + SORN count (Section
-  4.8), and why every `dead` and “leaver” count lags the end of testing
-  by about two years.
+  MOT stock of cars aged 3+ exceeds DfT’s licensed + SORN count
+  ([Section 4.8](#method-dft-comparison)), and why every `dead` and
+  “leaver” count lags the end of testing by about two years.
 
 `quality/pca_observation_by_year.csv` measures both every build. Where
 the annualisation supplies no area, the blank is replaced with a status:
@@ -305,6 +365,10 @@ the annualisation supplies no area, the blank is replaced with a status:
 | Birth year is **the same as or later than** year YYYY | `unborn` |
 | The last MOT year (`last_mot_year`) is earlier than YYYY | `dead` |
 | Otherwise | `unknown` |
+
+<!-- /fragment -->
+
+<!-- fragment location/caveats-pca-status -->
 
 Assumptions:
 
@@ -319,18 +383,18 @@ Assumptions:
 - **Most `unknown` vehicles were never MOT tested.** A vehicle with no
   postcode area in any year has no last MOT year, so it is never `dead`:
   it is `unknown` in every year from birth to the end of the data. These
-  vehicles are in scope through DVLA records (Section 3.4), not MOT
-  tests, so `unknown` is a large group, not a rare one. In 2016,
-  6,238,658 vehicles were unknown, against 44,038,527 in a postcode
-  area. Of them, 5,571,128 (89.3%) had no area in any year and were
-  three or more years old, so past the age of a first MOT; 505,012 had
-  no area and were under three, with no MOT due yet; and 162,518 had an
-  area in another year (a gap inside a tested life, years before the
-  first area or after one last recorded at the end of the data, or the
-  code XX). `quality/pca_unknown_by_year.csv` gives the split every
-  year. The vehicles never tested at three or more years old may have
-  been exported, scrapped or kept off the road before a first MOT, or be
-  exempt from it; the data cannot tell which.
+  vehicles are in scope through DVLA records ([Section
+  3.4](#method-scope)), not MOT tests, so `unknown` is a large group,
+  not a rare one. In 2016, 6,238,658 vehicles were unknown, against
+  44,038,527 in a postcode area. Of them, 5,571,128 (89.3%) had no area
+  in any year and were three or more years old, so past the age of a
+  first MOT; 505,012 had no area and were under three, with no MOT due
+  yet; and 162,518 had an area in another year (a gap inside a tested
+  life, years before the first area or after one last recorded at the
+  end of the data, or the code XX). `quality/pca_unknown_by_year.csv`
+  gives the split every year. The vehicles never tested at three or more
+  years old may have been exported, scrapped or kept off the road before
+  a first MOT, or be exempt from it; the data cannot tell which.
 - **2018 to 2020 are exceptional.** Vehicles first registered between
   March and July 2017 had their first MOT due in March to July 2020,
   when MOT due dates were extended by six months because of COVID-19.
@@ -357,6 +421,12 @@ Assumptions:
   value for a year with no area. Both recodes are in `pca_recode_sql()`
   (`R/stage_core.R`).
 
+<!-- /fragment -->
+
+<!-- fragment coverage/method-scope -->
+
+<a id="method-scope"></a>
+
 ### 3.4 Scope: which vehicles are kept
 
 The output aims to include every vehicle that **existed at some point
@@ -378,6 +448,10 @@ Vehicles kept under each rule:
 | Previous code: mileage OR born since 2005 | 89,014,270     |
 | This pipeline: any of the four flags      | **93,352,241** |
 
+<!-- /fragment -->
+
+<!-- fragment coverage/caveats-scope -->
+
 Assumptions:
 
 - **A DVLA record dated 2005 or later is evidence the vehicle existed
@@ -386,6 +460,12 @@ Assumptions:
   fleet before 2005.** This includes every vehicle with no dates at all.
 - **Total mileage is a plain sum across years,** so a small negative
   value can offset a positive one. This is rare.
+
+<!-- /fragment -->
+
+<!-- fragment identifiers/method-tidying -->
+
+<a id="method-tidying"></a>
 
 ### 3.5 Tidying
 
@@ -412,6 +492,12 @@ Assumptions:
   `legit_mileage_YYYY` (for the mileage summaries). Mileage,
   plausibility and PCA columns for years outside `years` in `config.yml`
   are dropped.
+
+<!-- /fragment -->
+
+<!-- fragment make-model/method-make-model -->
+
+<a id="method-make-model"></a>
 
 ## 4. Stage 2: Make and model
 
@@ -441,6 +527,12 @@ Of 93,352,241 in-scope vehicles, 94.9% have a DfT generic model, 4.3%
 have a placeholder model such as `UNKNOWN` (so no model), and 0.8% keep
 their normalised raw model because nothing matched.
 
+<!-- /fragment -->
+
+<!-- fragment make-model/method-dft-reference -->
+
+<a id="method-dft-reference"></a>
+
 ### 4.1 The DfT reference
 
 `inputs/df_VEH0220.csv` and `inputs/df_VEH0124_AM.csv` / `_NZ.csv` are
@@ -467,10 +559,17 @@ DfT’s coding has some quirks, which are tidied before matching:
 
 Four reference tables come out of this
 (`outputs/intermediate/dft_*.parquet`): model names and body types, fuel
-group by engine band (used to settle ambiguous models, Section 4.4),
-year of first use, and the **fuel as DfT records it**, which is the only
-source that separates plug-in hybrids from other hybrids and is used in
-Section 5.5.
+group by engine band (used to settle ambiguous models, [Section
+4.4](#method-model-choices)), year of first use, and the **fuel as DfT
+records it**, which is the only source that separates plug-in hybrids
+from other hybrids and is used in [Section
+5.5](#method-plug-in-hybrids).
+
+<!-- /fragment -->
+
+<!-- fragment make-model/method-makes -->
+
+<a id="method-makes"></a>
 
 ### 4.2 Makes
 
@@ -487,8 +586,14 @@ wins:
 | `prefix` | Starts with a DfT make as whole words (DODGE (USA) → DODGE) | 29,148 |
 | `fuzzy` | One letter from a DfT make (two for 8+ letters) with at least 100 times the vehicles, and not contradicted by the DVLA make | 3,216 |
 | `dvla_vehicle` | A placeholder or unmatched DVSA make, where this vehicle’s own DVLA make is a DfT make | 113,922 |
-| `override` | `inputs/make_model_overrides.csv` (Section 4.7) | 101 |
+| `override` | `inputs/make_model_overrides.csv` ([Section 4.7](#method-reviewed-decisions)) | 101 |
 | `unmatched` | Kept as recorded, upper case. Many are trailer makers, or old makes DfT groups as OTHER BRITISH | 130,079 |
+
+<!-- /fragment -->
+
+<!-- fragment make-model/method-models -->
+
+<a id="method-models"></a>
 
 ### 4.3 Models
 
@@ -503,7 +608,7 @@ that matches wins:
 | `prefix` | The longest start of the text, in whole words, that begins DfT model strings of the make or is a generic model name; character prefixes of 3+ characters also count. At least 90% of the DfT vehicles under it must share one generic model | 118 → 1 SERIES; C200 → C CLASS | 3,036,563 |
 | `words` | Every word of the text appears in DfT model strings of the make that are at least 90% one generic model, and at least one word is used by fewer than three makes and is not a body style word such as PICKUP or MOTOR HOME | LDV CONVOY → 400 SERIES | 85,265 |
 | `fuzzy` | A spelling fix, then the steps above: a leading letter that repeats the make’s initial is dropped, or a first word of 5+ letters is one letter (two for 8+) from a single word that starts DfT model strings and has at least 20 times the DfT vehicles | RENAULT R19 → 19; MOMDEO → MONDEO | 67,398 |
-| `ambiguous` | The longest prefix is split between generic models, or the text is a series: chosen per vehicle (Section 4.4) | LEXUS NX → NX 300 / NX 350; VOLVO 400 SERIES → 440 / 480 | 500,689 |
+| `ambiguous` | The longest prefix is split between generic models, or the text is a series: chosen per vehicle ([Section 4.4](#method-model-choices)) | LEXUS NX → NX 300 / NX 350; VOLVO 400 SERIES → 440 / 480 | 500,689 |
 | `make_only` | The text only repeats the make: every generic model of the make is a candidate, chosen per vehicle | MINI MINI | 435,384 |
 | `placeholder` | `UNKNOWN`, `N/A`, `NOT STATED` and similar: no model |  | 3,986,494 |
 | `override` | `inputs/make_model_overrides.csv` | PORSCHE TARGA → 911 | 101 |
@@ -519,6 +624,12 @@ car.
 `model_confidence` is the share of the DfT vehicles under the matched
 text that have the chosen generic model: 1 for `exact` and `generic`, at
 least 0.9 for `prefix` and `words`.
+
+<!-- /fragment -->
+
+<!-- fragment make-model/method-model-choices -->
+
+<a id="method-model-choices"></a>
 
 ### 4.4 Choices made per vehicle
 
@@ -536,6 +647,12 @@ Engine size bands follow DfT: up to 50cc, 51–125cc, 126–200cc, then
 100cc steps. Fuel groups are petrol, diesel, electric, hybrid (including
 plug-in and range extended), gas and other.
 
+<!-- /fragment -->
+
+<!-- fragment make-model/method-derivative -->
+
+<a id="method-derivative"></a>
+
 ### 4.5 Derivative
 
 `derivative_final` is the raw model text after the words that gave the
@@ -546,6 +663,12 @@ not standardised: it keeps the detail the DfT scheme drops (Discovery
 SPORT, C4 GRAND PICASSO) for analyses that need it. A derivative that
 only repeats the start of the model name (E for E CLASS) is dropped.
 
+<!-- /fragment -->
+
+<!-- fragment vehicle-type/method-body-type -->
+
+<a id="method-body-type"></a>
+
 ### 4.6 Body type
 
 `body_type` uses the DfT body types. The first source that gives one
@@ -554,13 +677,19 @@ wins (`body_type_src`):
 | `body_type_src` | Rule | Vehicles |
 |----|----|---:|
 | `model` | The DfT model string’s body type, where at least 90% of its vehicles have one | 44,568,625 |
-| `type_approval` | The type approval (L1–L3 Motorcycles; L5–L7 and T Other vehicles; M1 Cars; M2–M3 Buses and coaches; N1 Light goods vehicles; N2–N3 Heavy goods vehicles), where DfT has vehicles of the generic model with that body type and the type approval is allowed with the test class (Section 9.2) | 38,712,504 |
+| `type_approval` | The type approval (L1–L3 Motorcycles; L5–L7 and T Other vehicles; M1 Cars; M2–M3 Buses and coaches; N1 Light goods vehicles; N2–N3 Heavy goods vehicles), where DfT has vehicles of the generic model with that body type and the type approval is allowed with the test class ([Section 9.2](#method-consistency)) | 38,712,504 |
 | `genmodel` | The generic model’s most common body type | 6,299,903 |
 | `test_class` | The MOT test class (1–2 Motorcycles, 3 Other vehicles, 4 Cars, 5 Buses and coaches, 7 Light goods vehicles) | 843,769 |
 
 The type approval mapping was checked against vehicles whose DfT model
 string has a single body type: 94% of N1 vehicles and over 99% of M1 and
 L3 vehicles agree.
+
+<!-- /fragment -->
+
+<!-- fragment make-model/method-reviewed-decisions -->
+
+<a id="method-reviewed-decisions"></a>
 
 ### 4.7 Reviewed decisions and the review list
 
@@ -570,10 +699,12 @@ L3 vehicles agree.
   checked when read: a make is required, each raw pair may appear once,
   every row needs a reason, and a model must be a DfT generic model of
   the make. It has 15 rows. The first came from the fuel checks in
-  Section 5.3, which caught an earlier lookup giving electric models to
-  old petrol vehicles (PORSCHE TARGA as a Taycan).
-- **`inputs/make_aliases.csv`** merges make spellings (Sections 4.1 and
-  4.2), with a reason for each.
+  [Section 5.3](#method-fuel-check), which caught an earlier lookup
+  giving electric models to old petrol vehicles (PORSCHE TARGA as a
+  Taycan).
+- **`inputs/make_aliases.csv`** merges make spellings (Sections
+  [4.1](#method-dft-reference) and [4.2](#method-makes)), with a reason
+  for each.
 - **`outputs/quality/make_model_review.csv`** lists the raw pairs most
   worth reviewing, by vehicles: those matched by spelling fixes, word
   sets or vehicle attributes, or not matched at all, with the three
@@ -583,6 +714,12 @@ L3 vehicles agree.
 Edit these files in R or a text editor. A spreadsheet re-saves numbers
 in its own format (`45.160` becomes `45.16`, `130E18` becomes
 `1.3E+020`), which changes the raw keys.
+
+<!-- /fragment -->
+
+<!-- fragment make-model/method-dft-comparison -->
+
+<a id="method-dft-comparison"></a>
 
 ### 4.8 Comparison with the DfT counts
 
@@ -611,6 +748,10 @@ compare only vehicles first used at least three years earlier.
 | 2024 | 41,573,424 | 48,347,774 |  0.86 |     39,598,083 |     39,961,014 |           0.99 |
 | 2025 | 39,127,049 | 49,363,856 |  0.79 |     38,993,854 |     40,519,427 |           0.96 |
 
+<!-- /fragment -->
+
+<!-- fragment make-model/caveats-dft-comparison -->
+
 Assumptions:
 
 - **The DfT scheme is the target.** Its generic models are sometimes
@@ -618,14 +759,19 @@ Assumptions:
   Sport; ZX covers Kawasaki’s ZX-6R and ZX-10R) and sometimes finer
   (Lexus NX 300 and NX 450). The derivative keeps the raw detail.
 - **A raw spelling means the same vehicle wherever it appears.**
-  Matching is per raw make/model pair, except where Section 4.4 uses
-  each vehicle’s own fuel, engine size and year.
+  Matching is per raw make/model pair, except where [Section
+  4.4](#method-model-choices) uses each vehicle’s own fuel, engine size
+  and year.
 - **Prefixes and word sets are trusted at 90%.** Raw text whose DfT
   vehicles are split more evenly is chosen per vehicle, or left
   unmatched.
 - **Spelling fixes need a clear target.** A misspelling must be rare
   next to the word it is corrected to, so real models DfT barely records
   (Toyota Sienna, Norton Commander) are left alone.
+
+<!-- /fragment -->
+
+<a id="method-stage-records"></a>
 
 ## 5. Stage 3: Record matching, fuel and engine checks, and backfill
 
@@ -648,6 +794,10 @@ stage runs in four steps:
 4.  Fill remaining gaps from vehicles with the same fuel (5.5, 5.6).
 
 Figures below are for the 93,352,241 in-scope vehicles.
+
+<!-- fragment dvla-record/method-dvla-match -->
+
+<a id="method-dvla-match"></a>
 
 ### 5.1 DVSA–DVLA record match
 
@@ -719,6 +869,12 @@ Every such row of the input file (226,280, including out-of-scope
 vehicles) is listed with its evidence in
 `suspected_dvla_mismatches.csv`, for checking at the linkage stage.
 
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/method-fuel -->
+
+<a id="method-fuel"></a>
+
 ### 5.2 Fuel
 
 Fuel is taken from the records and is **never backfilled**. VES fuel is
@@ -771,6 +927,12 @@ The Electric and Fuel Cells changes are mostly Toyota, Lexus, Hyundai
 and Honda hybrids. DVSA fuel is never missing; 129,768 vehicles (0.14%)
 are “Other” in both sources.
 
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/method-fuel-check -->
+
+<a id="method-fuel-check"></a>
+
 ### 5.3 Fuel check against the make/model
 
 Each vehicle’s fuel is compared with the fuels of all vehicles of its
@@ -805,11 +967,18 @@ The most common make/models behind each outcome in this build (from
   E-TRON: vehicles recorded by DVSA as Electric whose VES record, for
   another vehicle of the same make and year, said petrol or diesel.
 - **`implausible_for_model`:** usually make/model cleaning errors, which
-  go into the overrides file once reviewed (Section 4.7). The largest in
-  this build are NISSAN LEAF recorded as Hybrid Electric (Clean) (10
-  vehicles, born 2011–2018), AUDI Q4 recorded as Hybrid Electric (Clean)
-  (8 vehicles, born 2023–2024) and MERCEDES EQC CLASS recorded as Diesel
-  (3 vehicles, born 2021–2021).
+  go into the overrides file once reviewed ([Section
+  4.7](#method-reviewed-decisions)). The largest in this build are
+  NISSAN LEAF recorded as Hybrid Electric (Clean) (10 vehicles, born
+  2011–2018), AUDI Q4 recorded as Hybrid Electric (Clean) (8 vehicles,
+  born 2023–2024) and MERCEDES EQC CLASS recorded as Diesel (3 vehicles,
+  born 2021–2021).
+
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/method-engine-size -->
+
+<a id="method-engine-size"></a>
 
 ### 5.4 Engine size
 
@@ -848,6 +1017,12 @@ I-MIEV, PEUGEOT PARTNER, BMW IX and AUDI Q4. Of the vehicles still
 `missing`, 655,237 are diesel; these are mostly tractors and plant with
 no model, so there is nothing to backfill from.
 
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/method-plug-in-hybrids -->
+
+<a id="method-plug-in-hybrids"></a>
+
 ### 5.5 Plug-in hybrids: the DfT fuel detail
 
 Neither source distinguishes a plug-in hybrid from any other hybrid.
@@ -855,9 +1030,9 @@ DVSA records `Hybrid Electric (Clean)` for a mild hybrid, a full hybrid
 and a plug-in alike, and `Electric Diesel` for both kinds of diesel
 hybrid; the VES fuel types map onto the same two labels. The DfT vehicle
 licensing statistics do distinguish them: table VEH0220, already read
-for the make/model naming scheme (Section 4.1), records eleven fuels,
-among them PLUG-IN HYBRID ELECTRIC (PETROL), PLUG-IN HYBRID ELECTRIC
-(DIESEL) and RANGE EXTENDED ELECTRIC.
+for the make/model naming scheme ([Section 4.1](#method-dft-reference)),
+records eleven fuels, among them PLUG-IN HYBRID ELECTRIC (PETROL),
+PLUG-IN HYBRID ELECTRIC (DIESEL) and RANGE EXTENDED ELECTRIC.
 
 VEH0220 counts vehicles rather than naming them, so the detail is
 attached by make and model (`R/fuel_dft.R`). Every DfT fuel and every
@@ -886,7 +1061,7 @@ and are matched in no group at all.
 Within its group a vehicle takes the most common DfT fuel for:
 
 1.  **its DfT model string** (`fuel_DFT_src` = `dft_model`), the value
-    of `dft_model` from Section 4.3
+    of `dft_model` from [Section 4.3](#method-models)
 2.  **its generic model** (`dft_genmodel`), when the raw model text gave
     no DfT model string
 
@@ -936,20 +1111,28 @@ becomes `dft` where the replacement was made.
 | plug-in in DfT but no engine size, so not replaced | 170       |
 
 Nothing else is overwritten: a full hybrid that DfT confirms as a full
-hybrid keeps the fuel it already had, and `fuel_check` (Section 5.3)
-still describes the fuel as it was before this step. `fuel_simple` gains
-a sixth group, `Plug-in Hybrid Electric`, so the distinction is visible
-in every summary that uses it; the churn tables use the same six groups
-(Section 7.1).
+hybrid keeps the fuel it already had, and `fuel_check` ([Section
+5.3](#method-fuel-check)) still describes the fuel as it was before this
+step. `fuel_simple` gains a sixth group, `Plug-in Hybrid Electric`, so
+the distinction is visible in every summary that uses it; the churn
+tables use the same six groups ([Section
+7.1](#method-churn-population)).
 
 **What this does not do.** The DfT fuel is a property of the make, model
 and variant, not of the individual vehicle, so a vehicle whose model
 text was matched to the wrong model string takes the wrong fuel with it.
-The match is only as good as Section 4, and `model_confidence` is the
-guide to that. Nor can it find a plug-in hybrid whose make/model DfT
-does not record at all (`no_reference`), or one of an ambiguous generic
-model: those vehicles are undercounted as ordinary hybrids, which makes
-1,089,873 a lower bound on the plug-in fleet.
+The match is only as good as [Section 4](#method-make-model), and
+`model_confidence` is the guide to that. Nor can it find a plug-in
+hybrid whose make/model DfT does not record at all (`no_reference`), or
+one of an ambiguous generic model: those vehicles are undercounted as
+ordinary hybrids, which makes 1,089,873 a lower bound on the plug-in
+fleet.
+
+<!-- /fragment -->
+
+<!-- fragment backfill/method-other-attributes -->
+
+<a id="method-other-attributes"></a>
 
 ### 5.6 Other attributes
 
@@ -1010,8 +1193,8 @@ Revenue weight, CO2 and Euro status each take the first available of:
 3.  **the most common value for the same make, model, birth year and
     fuel** (`model_year_fuel`)
 4.  **for `euro_status` only, the standard that was compulsory for new
-    registrations when the vehicle was made** (`euro_schedule`, Section
-    5.7)
+    registrations when the vehicle was made** (`euro_schedule`, [Section
+    5.7](#method-euro-status))
 5.  **otherwise missing** (`*_src` empty)
 
 **Type approval, wheel plan and test class are filled together**,
@@ -1024,9 +1207,9 @@ motorcycle) filled whole groups (`pipeline_audit.md`, F26). The rules
 
 - **Donors must be consistent.** A vehicle gives its recorded type
   approval, wheel plan or test class to others only if its own recorded
-  values break no consistency rule involving it (Section 9.2): a
-  recorded M1 on a class 2 motorcycle, or an L1 (moped) approval on a
-  600cc bike, gives nothing.
+  values break no consistency rule involving it ([Section
+  9.2](#method-consistency)): a recorded M1 on a class 2 motorcycle, or
+  an L1 (moped) approval on a 600cc bike, gives nothing.
 - **Test class first.** From vehicles with the same recorded type
   approval (variant, then model-year-fuel), else from the group as a
   whole. Minibuses (class 5) have their first MOT at one year and cars
@@ -1039,15 +1222,15 @@ motorcycle) filled whole groups (`pipeline_audit.md`, F26). The rules
 - **Then type approval and wheel plan,** from vehicles with the same
   final test class, else from the group.
 - **A borrowed value must fit the vehicle’s other values.** One that
-  would make a pair the rules do not allow (Section 9.2) is skipped and
-  the next candidate tried; if none fits, the value stays missing and
-  its `*_src` is `conflict`.
+  would make a pair the rules do not allow ([Section
+  9.2](#method-consistency)) is skipped and the next candidate tried; if
+  none fits, the value stays missing and its `*_src` is `conflict`.
 - `*_src` is `variant` or `model_year_fuel` by the level the value came
   from, whether it was matched on the other attribute or taken from the
   group.
-- **The DfT body type** (Section 4.6) uses the type approval only when
-  it is allowed with the test class, so a recorded M1 on a class 2
-  motorcycle no longer makes it a car.
+- **The DfT body type** ([Section 4.6](#method-body-type)) uses the type
+  approval only when it is allowed with the test class, so a recorded M1
+  on a class 2 motorcycle no longer makes it a car.
 
 For vehicles with a mismatched VES record, recorded VES values are
 ignored and filled as if missing. This affects the CO2 value of 186,640
@@ -1071,12 +1254,18 @@ its zero goes too. `co2Emissions_DVLA` keeps the value as supplied, and
 | `zero_removed` | The same, but no backfill value was available, so CO2 is missing |
 | `missing` | No CO2 recorded or backfilled |
 
+<!-- /fragment -->
+
+<!-- fragment emissions/method-euro-status -->
+
+<a id="method-euro-status"></a>
+
 ### 5.7 Euro status from the registration date
 
 A Euro status is recorded for only a minority of vehicles. The VES
 returns one mostly for vehicles first registered from 2018 onwards, so
-after the variant backfill of Section 5.6 66.5% of in-scope vehicles
-still had none.
+after the variant backfill of [Section 5.6](#method-other-attributes)
+66.5% of in-scope vehicles still had none.
 
 The standards were phased in on fixed dates, though, and a vehicle
 cannot have been registered new in Great Britain after the date a
@@ -1094,13 +1283,13 @@ Three decisions make that assumption as weak as the rules allow:
   cannot meet an older one.
 - **The date the vehicle was made, not its British registration date.**
   `birth_date` is the earliest of the DVSA first-used, registration and
-  manufacture dates (Section 3.2), which for an import is the
-  manufacture date rather than the later British first registration.
-  Tested against the 11.3 million vehicles whose `birth_date` is more
-  than a year before their `first_use_date`, `birth_date` errs towards
-  an older standard and `first_use_date` towards a newer one, so
-  `birth_date` is used (`first_use_date` only where `birth_date` is
-  missing).
+  manufacture dates ([Section 3.2](#method-dates)), which for an import
+  is the manufacture date rather than the later British first
+  registration. Tested against the 11.3 million vehicles whose
+  `birth_date` is more than a year before their `first_use_date`,
+  `birth_date` errs towards an older standard and `first_use_date`
+  towards a newer one, so `birth_date` is used (`first_use_date` only
+  where `birth_date` is missing).
 
 The percentages in the rest of this section were measured once, against
 the full build, by comparing the schedule with the vehicles that do have
@@ -1167,11 +1356,11 @@ it is usually one standard out, and most of those are used imports and
 rebuilt vehicles, which take a British registration long after they were
 built.
 
-| Euro status                          | Vehicles   |
-|--------------------------------------|------------|
-| recorded or backfilled (Section 5.6) | 31,314,253 |
-| assumed from the schedule            | 53,786,804 |
-| still missing                        | 8,251,184  |
+| Euro status | Vehicles |
+|----|----|
+| recorded or backfilled ([Section 5.6](#method-other-attributes)) | 31,314,253 |
+| assumed from the schedule | 53,786,804 |
+| still missing | 8,251,184 |
 
 `euro_check` records how each vehicle’s Euro status stands against its
 age. Nothing is overwritten, so a value that contradicts the vehicle’s
@@ -1201,10 +1390,16 @@ groups, where DVLA rarely returns a Euro status, the few recorded values
 are often linkage errors. On the November 2026 build, five 2004 MINI
 Coopers linked to the VES records of 2019-2023 MINIs gave `EURO 6 AP` to
 41,135 others. The DVSA-DVLA match now requires the years to agree
-(Section 5.1), which removes those donors. A minimum share of the group,
-and capping backfilled Euro statuses at what existed when the vehicle
-was made, would reduce the problem further; neither is done yet
-(`pipeline_audit_november_2026.md`, F32).
+([Section 5.1](#method-dvla-match)), which removes those donors. A
+minimum share of the group, and capping backfilled Euro statuses at what
+existed when the vehicle was made, would reduce the problem further;
+neither is done yet (`pipeline_audit_november_2026.md`, F32).
+
+<!-- /fragment -->
+
+<!-- fragment backfill/method-most-common -->
+
+<a id="method-most-common"></a>
 
 ### 5.8 How “most common” is calculated
 
@@ -1234,6 +1429,12 @@ vehicles with a value in the group).
 - **Vehicles without a make, model or fuel** contribute to no table and
   receive no backfilled values. Vehicles without a birth year are used
   only for the model-fuel table.
+
+<!-- /fragment -->
+
+<!-- fragment backfill/caveats-backfill -->
+
+<a id="caveats-backfill"></a>
 
 ### 5.9 Assumptions and limitations
 
@@ -1267,16 +1468,16 @@ vehicles with a value in the group).
     make/models (under 100 vehicles) are not checked, and on the 1%
     sample most make/models are `no_reference`.
 7.  **A model’s DfT fuel is its vehicles’ fuel.** The plug-in
-    distinction of Section 5.5 is a property of the model string, not of
-    the individual vehicle, so it is only as good as the make/model
-    match and cannot find a plug-in hybrid of a model DfT records both
-    ways. The plug-in counts are a lower bound.
+    distinction of [Section 5.5](#method-plug-in-hybrids) is a property
+    of the model string, not of the individual vehicle, so it is only as
+    good as the make/model match and cannot find a plug-in hybrid of a
+    model DfT records both ways. The plug-in counts are a lower bound.
 8.  **A vehicle registered new after a standard became compulsory meets
-    it.** The Euro status of Section 5.7 is an assumption about the
-    rules, not an observation of the vehicle. It is wrong for used
-    imports and rebuilt vehicles, which take a British registration long
-    after they were built; `birth_date` limits that, and
-    `euro_status_src` separates assumed values from recorded ones so
+    it.** The Euro status of [Section 5.7](#method-euro-status) is an
+    assumption about the rules, not an observation of the vehicle. It is
+    wrong for used imports and rebuilt vehicles, which take a British
+    registration long after they were built; `birth_date` limits that,
+    and `euro_status_src` separates assumed values from recorded ones so
     they can be dropped.
 9.  **Vehicles of the same make, model, birth year and fuel share
     attributes.** This is reasonable for wheel plan, type approval and
@@ -1302,20 +1503,26 @@ vehicles with a value in the group).
     letter and the emission code cannot be told apart once the spacing
     varies: “EURO 6D AR” and “EURO 6 DAR” are both “EURO 6 DAR”, and
     stay separate from “EURO 6 AR”. Other misspellings still count as
-    separate values. The derived `euro_standard` column (Section 6.1) is
-    more robust.
+    separate values. The derived `euro_standard` column ([Section
+    6.1](#method-derived-fields)) is more robust.
 
 For analysis sensitive to these assumptions, filter to recorded values
 with `*_src IN ('dvsa', 'dvla')`, or to `fuel_check = 'ok'`. The churn
 tables use the harmonised fuel, engine size, test class and Euro status
 by default; the `churn.*_column` settings switch them to the columns as
-supplied (Section 7.3).
+supplied ([Section 7.3](#caveats-churn)).
+
+<!-- /fragment -->
+
+<a id="method-stage-derived"></a>
 
 ## 6. Stage 4: Derived fields and number plates
 
 *Code: `R/assemble.R`, `R/plates.R` · Outputs:
 `outputs/vehicles_enhanced_maximal.parquet`,
 `outputs/vehicles_enhanced_simplified.parquet`*
+
+<!-- fragment pipeline/method-enhanced-tables -->
 
 The enhanced table is written twice. The **maximal** table has every
 column of the input and every column the pipeline makes, including each
@@ -1330,6 +1537,10 @@ the vehicle id and cleaned registration, `make_final`, `model_final`,
 `first_use_date`, `last_mot_year`, `total_mileage`, and the
 `mileage_YYYY`, `legit_mileage_YYYY` and `pca_YYYY` columns.
 `in_simplified` in the data dictionary marks them.
+
+<!-- /fragment -->
+
+<!-- fragment racf/method-vehicle-columns -->
 
 **RACF / SMMT attributes.** Each car (`body_type` Cars) is linked to the
 RACF enriched DfT car fleet as in the RACF linked report
@@ -1349,6 +1560,12 @@ so they are used only in the RACF linked tables. `co2_nedc` and
 DVLA `co2`. They describe the model, not the individual car. The RACF
 fleet counts are not carried.
 
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/method-derived-fields -->
+
+<a id="method-derived-fields"></a>
+
 ### 6.1 Derived fields
 
 - **`fuel_simple`** groups the harmonised fuel into six categories:
@@ -1359,7 +1576,7 @@ fleet counts are not carried.
   | Diesel | Diesel |
   | Electric | Electric |
   | Hybrid Electric | Hybrid Electric (Clean), Electric Diesel |
-  | Plug-in Hybrid Electric | Plug-in Hybrid Electric (Petrol), Plug-in Hybrid Electric (Diesel), Range Extended Electric (all from the DfT fuel detail, Section 5.5) |
+  | Plug-in Hybrid Electric | Plug-in Hybrid Electric (Petrol), Plug-in Hybrid Electric (Diesel), Range Extended Electric (all from the DfT fuel detail, [Section 5.5](#method-plug-in-hybrids)) |
   | Other | everything else (LPG, gas, steam, fuel cells, other) |
 
 - **`euro_standard`** is the Euro emission standard number taken from
@@ -1367,6 +1584,12 @@ fleet counts are not carried.
   “EURO 6 AP” gives 6 and “EURO VI E” gives 6. Heavy-duty (Roman) and
   light-duty (Arabic) standards share one scale, although they are
   different regulations.
+
+<!-- /fragment -->
+
+<!-- fragment number-plates/method-plates -->
+
+<a id="method-plates"></a>
 
 ### 6.2 Number plate decoding
 
@@ -1403,6 +1626,10 @@ strings that look like a VIN.
 - **`vanity_plate` is missing** when the plate has no dated period, or
   the vehicle has no birth date.
 
+<!-- /fragment -->
+
+<!-- fragment number-plates/caveats-plates -->
+
 Assumptions and limitations:
 
 - **The DVSA registration is the plate the vehicle carries.**
@@ -1421,6 +1648,12 @@ Assumptions and limitations:
   registered is still flagged; that, not cherished plates, is the
   commonest reason for a flag on a current-format plate.
 
+<!-- /fragment -->
+
+<!-- fragment churn/method-churn -->
+
+<a id="method-churn"></a>
+
 ## 7. Stage 5: Churn tables
 
 *Code: `R/summary_churn.R` · Outputs: `outputs/tables/churn/` (file list
@@ -1437,18 +1670,24 @@ by table, which vehicles are counted, how each variable is grouped, what
 every column means, and how complete and how distributed each underlying
 variable is.
 
+<!-- /fragment -->
+
+<!-- fragment churn/method-churn-population -->
+
+<a id="method-churn-population"></a>
+
 ### 7.1 Population and definitions
 
 - **Population:** cars, by the pipeline’s body type (`churn.body_type`;
-  Section 5), which comes from the make and model, else the type
-  approval, else the test class. Until December 2026 the population was
-  MOT test class 4 (`churn.test_class`), which also holds light vans:
-  about 3.3 million vans in 2017, 2.5 million of them diesels in the Set
-  7 non-compliant category. Of the churn vehicles, the anonymised
-  `test_class_ANON` the churn v2 tables used is missing for 16.0%; it is
-  missing for every Northern Ireland vehicle. The Set 1 tables carry the
-  class in a `test_class` column (cars are almost all class 4); churn v2
-  named it `test_class_ANON`.
+  [Section 5](#method-stage-records)), which comes from the make and
+  model, else the type approval, else the test class. Until December
+  2026 the population was MOT test class 4 (`churn.test_class`), which
+  also holds light vans: about 3.3 million vans in 2017, 2.5 million of
+  them diesels in the Set 7 non-compliant category. Of the churn
+  vehicles, the anonymised `test_class_ANON` the churn v2 tables used is
+  missing for 16.0%; it is missing for every Northern Ireland vehicle.
+  The Set 1 tables carry the class in a `test_class` column (cars are
+  almost all class 4); churn v2 named it `test_class_ANON`.
 
 - **Real PCA:** any `pca_YYYY` value other than `dead`, `unborn` or
   `unknown`. Northern Ireland is the real PCA `BT`;
@@ -1477,9 +1716,15 @@ variable is.
 
 - **Fuel groups:**
 
-  - `fuel_simple`, as in Section 6.1.
+  - `fuel_simple`, as in [Section 6.1](#method-derived-fields).
   - `fuel3`: Petrol, Diesel, Other.
   - An **EV** is Electric only. Electric Diesel is counted as a hybrid.
+
+<!-- /fragment -->
+
+<!-- fragment churn/method-churn-measures -->
+
+<a id="method-churn-measures"></a>
 
 ### 7.2 Movement measures
 
@@ -1488,8 +1733,8 @@ variable is.
   unknown → BD therefore counts no moves.
 - **`movement_rate`** (churn v2) is the number of moves between 2007 and
   2017 divided by (age in 2017 − 3). It is only calculated for vehicles
-  aged 4 or more in 2017. See Section 7.3 before comparing it across
-  groups.
+  aged 4 or more in 2017. See [Section 7.3](#caveats-churn) before
+  comparing it across groups.
 - **`movement_rate_window`** is the same number of moves divided by the
   number of consecutive-year pairs in which the vehicle was in a real
   PCA in both years.
@@ -1506,6 +1751,12 @@ variable is.
   - `diesel_pre2015`: diesel, first used before 2015, a proxy for
     pre-Euro 6.
   - `other`: everything else.
+
+<!-- /fragment -->
+
+<!-- fragment churn/caveats-churn -->
+
+<a id="caveats-churn"></a>
 
 ### 7.3 Assumptions
 
@@ -1532,41 +1783,41 @@ variable is.
   standard**: petrol first used before 2006 and not Euro 4+, diesel
   first used before 2015 and not Euro 6+. A vehicle with no standard is
   placed by its date. Most standards are themselves assumed from the
-  date (Section 5.7), so for those vehicles the Euro condition only
-  repeats the date test. Only a recorded or borrowed standard moves a
-  vehicle out of a chargeable category, so the categories partly reflect
-  which vehicles have one (`set7_check_caz_status_change.csv`). Set 7’s
-  rows add seven groups that between them hold every area (config
-  `set7`): Inner London, Outer London, Partial London (partly in London
-  or on the ULEZ boundary, with SL), Clean air zones (the English zones
-  charging cars: B, BS), Scottish LEZ (G, EH, AB, DD), Northern Ireland
-  (BT, partial in some years) and All other; the Partial London, clean
-  air zone and Scottish LEZ areas are also listed after their group. A
-  vehicle stays if it is still in the same row, so a move from E to N
-  stays in Inner London. The base year is 2016 (`set7.base_year`),
-  before the London T-charge of October 2017; 7A runs to 2022
-  (`set7.compare_year`) and adds the non-compliant categories in 2024
-  (`set7.end_year`), the last complete year. Set 7D follows the 2016
-  vehicles in a chargeable category to 2024: those `dead`, those still
-  in the row, those that moved into each group from outside it, those
-  that moved within the kind of area they were in, and those not located
-  (alive, but with no area that year), which together add up to the row;
-  with an All row. Because an area is carried forward two years after
-  the last MOT, `dead` lags the end of testing; 7D’s `n_no_mileage_YYYY`
-  columns count the vehicles still located in the end year with no
-  mileage, most of them past their last test. Mileage is given both over
-  the vehicles with a mileage in each year and, like for like, over
-  those with a mileage in both years. Set 7E is Sets 1b and 1d for the
-  non-compliant vehicles at the Set 7 rows. The leaver and stayer tables
-  7B and 7C were dropped in December 2026.
+  date ([Section 5.7](#method-euro-status)), so for those vehicles the
+  Euro condition only repeats the date test. Only a recorded or borrowed
+  standard moves a vehicle out of a chargeable category, so the
+  categories partly reflect which vehicles have one
+  (`set7_check_caz_status_change.csv`). Set 7’s rows add seven groups
+  that between them hold every area (config `set7`): Inner London, Outer
+  London, Partial London (partly in London or on the ULEZ boundary, with
+  SL), Clean air zones (the English zones charging cars: B, BS),
+  Scottish LEZ (G, EH, AB, DD), Northern Ireland (BT, partial in some
+  years) and All other; the Partial London, clean air zone and Scottish
+  LEZ areas are also listed after their group. A vehicle stays if it is
+  still in the same row, so a move from E to N stays in Inner London.
+  The base year is 2016 (`set7.base_year`), before the London T-charge
+  of October 2017; 7A runs to 2022 (`set7.compare_year`) and adds the
+  non-compliant categories in 2024 (`set7.end_year`), the last complete
+  year. Set 7D follows the 2016 vehicles in a chargeable category to
+  2024: those `dead`, those still in the row, those that moved into each
+  group from outside it, those that moved within the kind of area they
+  were in, and those not located (alive, but with no area that year),
+  which together add up to the row; with an All row. Because an area is
+  carried forward two years after the last MOT, `dead` lags the end of
+  testing; 7D’s `n_no_mileage_YYYY` columns count the vehicles still
+  located in the end year with no mileage, most of them past their last
+  test. Mileage is given both over the vehicles with a mileage in each
+  year and, like for like, over those with a mileage in both years. Set
+  7E is Sets 1b and 1d for the non-compliant vehicles at the Set 7 rows.
+  The leaver and stayer tables 7B and 7C were dropped in December 2026.
 
 - **The date-only proxy (`caz_cat`) is kept for checking.** Set 7
   includes a cross-check of the proxy against the harmonised
   `euro_status`, which now covers 91.2% of in-scope vehicles against
-  14.5% with a VES value. Read that cross-check with care: since Section
-  5.7 fills a missing Euro status from the date the vehicle was made,
-  most of the Euro statuses it compares are themselves derived from a
-  date, so agreement is partly built in.
+  14.5% with a VES value. Read that cross-check with care: since
+  [Section 5.7](#method-euro-status) fills a missing Euro status from
+  the date the vehicle was made, most of the Euro statuses it compares
+  are themselves derived from a date, so agreement is partly built in.
   `set7_check_caz_proxy_agreement_by_source.csv` splits the agreement by
   `euro_status_src`; only `dvla`, `variant` and `model_year_fuel` values
   are an independent test.
@@ -1580,11 +1831,11 @@ variable is.
   (`churn.test_class_column`, `churn.fuel_column`,
   `churn.engine_column`, `churn.euro_column`), so they cover more
   vehicles than the values as supplied and carry the corrections of
-  Section 5. Each setting takes the churn v2 column instead
-  (`test_class_ANON`, `fuel_DVSA`, `engineSize_DVSA`, `euroStatus_DVLA`)
-  to reproduce the old tables (with `churn.test_class: 4` and no body
-  type). What this changes, for the churn vehicles
-  (`quality/churn_profile/attribute_coverage.csv`):
+  [Section 5](#method-stage-records). Each setting takes the churn v2
+  column instead (`test_class_ANON`, `fuel_DVSA`, `engineSize_DVSA`,
+  `euroStatus_DVLA`) to reproduce the old tables (with
+  `churn.test_class: 4` and no body type). What this changes, for the
+  churn vehicles (`quality/churn_profile/attribute_coverage.csv`):
 
   | Attribute | As supplied | Harmonised |
   |----|---:|---:|
@@ -1612,6 +1863,12 @@ variable is.
   2026 build was 48,800 diesel and 294 petrol vehicles as well as 11,550
   electric ones.
 
+<!-- /fragment -->
+
+<!-- fragment churn/method-churn-sets -->
+
+<a id="method-churn-sets"></a>
+
 ### 7.4 The sets
 
 | Set | Contents |
@@ -1624,6 +1881,12 @@ variable is.
 | 5 | Mileage of vehicles that stayed, arrived or were new in 2016–2017 |
 | 6 | Mean movement rate by characteristic, and pairwise |
 | 7 | CAZ categories by PCA and year, and vehicles present in 2018 but gone by 2023, by characteristic; the proxy’s agreement with the Euro standard, by source |
+
+<!-- /fragment -->
+
+<!-- fragment location/method-life-paths -->
+
+<a id="method-life-paths"></a>
 
 ### 7.5 Life path charts
 
@@ -1642,8 +1905,8 @@ the first year or still `unborn` in the last.
 - **The states** are the area itself, split into vehicles in it every
   year (stable) and in it in only some years (transient), any other
   postcode area, and the `unborn`, `unknown` and `dead` statuses of
-  Section 3.3. Those statuses are what keep every year’s total the same,
-  so nothing enters or leaves the chart.
+  [Section 3.3](#method-pca-status). Those statuses are what keep every
+  year’s total the same, so nothing enters or leaves the chart.
 - **Colour** is the trajectory type: always in the area, there at the
   start and end, arriving (new or from elsewhere), leaving (scrapped or
   to elsewhere), or passing through. Flows that only carry a vehicle
@@ -1656,16 +1919,27 @@ the first year or still `unborn` in the last.
 - **Area names** in the titles come from
   `inputs/postcode_area_names.csv`.
 
+<!-- /fragment -->
+
+<!-- fragment location/caveats-life-paths -->
+
 Assumptions:
 
 - **“Scrapped” means the trajectory ends `dead`,** which is the end of
   MOT testing and not necessarily scrapping, and arrives about two years
   after the last test because the annualisation carries the area forward
-  (Section 3.3).
+  ([Section 3.3](#method-pca-status)).
 - **“New vehicle” arrivals are placed in the area from their first
-  registration,** using the area of their first test (Section 3.3).
+  registration,** using the area of their first test ([Section
+  3.3](#method-pca-status)).
 - **A vehicle counted as stable is stable only within the chart years.**
   It may have moved before or after them.
+
+<!-- /fragment -->
+
+<!-- fragment mileage/method-mileage -->
+
+<a id="method-mileage"></a>
 
 ## 8. Stage 6: Mileage summaries
 
@@ -1694,8 +1968,8 @@ sums and counts, so any grouping can be rebuilt from them:
   mileage the annualisation removed; total and plausible mileage;
   negative and over-50,000 mileages; and the total and count of ages
   (whole years at 1 June since first use, as in the churn tables,
-  Section 7.1), with negative ages (first used after 1 June) counted
-  apart.
+  [Section 7.1](#method-churn-population)), with negative ages (first
+  used after 1 June) counted apart.
 - `mileage_by_age_year_body_fuel.csv`: observed vehicles (a real PCA) by
   year, body type, fuel and age (capped at 40; -1 for a negative age),
   with their plausible mileage.
@@ -1703,12 +1977,16 @@ sums and counts, so any grouping can be rebuilt from them:
   1,000-mile bands up to 50,000, then wider bands, by year, body type
   and flag.
 
-These feed `outputs/reports/mileage_report.md` (Section 9), which also
-uses postcode area boundaries (`inputs/postcode_areas_100m.gpkg`). The
-DfT small-area vehicle counts added up to postcode areas
-(`inputs/dft_lsoa_vehicles_by_pca.csv`) are compared with the MOT data
-in `outputs/reports/registration_report.md`; `inputs/README.md`
-describes how both were built.
+These feed `outputs/reports/mileage_report.md` ([Section
+9](#method-quality-checks)), which also uses postcode area boundaries
+(`inputs/postcode_areas_100m.gpkg`). The DfT small-area vehicle counts
+added up to postcode areas (`inputs/dft_lsoa_vehicles_by_pca.csv`) are
+compared with the MOT data in `outputs/reports/registration_report.md`;
+`inputs/README.md` describes how both were built.
+
+<!-- /fragment -->
+
+<!-- fragment mileage/caveats-mileage -->
 
 Assumptions:
 
@@ -1724,6 +2002,12 @@ Assumptions:
 - **Vehicles are grouped by their status in that year.** A vehicle
   recorded as `unknown` in a year that still has mileage appears under
   `unknown`.
+
+<!-- /fragment -->
+
+<!-- fragment validation/method-quality-checks -->
+
+<a id="method-quality-checks"></a>
 
 ## 9. Stage 7: Data quality report and documents
 
@@ -1797,6 +2081,12 @@ the PATH, through `QUARTO_PATH`, through `quarto_path` in `config.yml`,
 or in the usual install locations. Set `MOT_QUARTO_VERBOSE=1` to see
 Quarto’s messages when a report fails.
 
+<!-- /fragment -->
+
+<!-- fragment validation/method-cross-checks -->
+
+<a id="method-cross-checks"></a>
+
 ### 9.1 Cross-checks between tables
 
 `R/cross_checks.R` (target `cross_checks`) compares every pair of
@@ -1828,6 +2118,12 @@ published numbers that must agree, reading only the published CSVs:
 
 In this build 1,614 of 1,625 checks pass, 0 fail and 11 warn. The data
 quality report lists every check that does not pass.
+
+<!-- /fragment -->
+
+<!-- fragment validation/method-consistency -->
+
+<a id="method-consistency"></a>
 
 ### 9.2 Consistency across variables
 
@@ -1865,19 +2161,25 @@ Other categories (tractors, special purpose, non-standard codes) are not
 checked.
 
 Four rules are *enforced*: the backfill never fills a value that breaks
-them (Section 5.6), and the cross-checks fail if it does: type approval
-against test class, wheel plan against test class, wheel plan against
-type approval, and engine size against fuel. The others describe the
-data and show where a register cannot be relied on alone; the widest is
-revenue weight against test class, where many 3,500 kg vans are recorded
-in class 4 although class 4 goods vehicles must weigh no more than 3,000
-kg.
+them ([Section 5.6](#method-other-attributes)), and the cross-checks
+fail if it does: type approval against test class, wheel plan against
+test class, wheel plan against type approval, and engine size against
+fuel. The others describe the data and show where a register cannot be
+relied on alone; the widest is revenue weight against test class, where
+many 3,500 kg vans are recorded in class 4 although class 4 goods
+vehicles must weigh no more than 3,000 kg.
 
 In this build, 2,323,887 rule violations were found on 17 rules, 946,291
 of them wholly in the recorded data; the enforced rules have 0
 violations involving a filled value. The data quality report
 (*Consistency across variables*) lists every rule with its counts and
 the largest combinations behind each.
+
+<!-- /fragment -->
+
+<!-- fragment racf/method-racf -->
+
+<a id="method-racf"></a>
 
 ### 9.3 The RACF / SMMT linked fleet
 
@@ -1902,6 +2204,12 @@ size, mass, CO2 and SUV share by year, cohort and area, and its mileage
 by size. Every table’s car count is cross-checked against the DfT
 comparison and the fleet profile, and the RACF totals against VEH0124.
 
+<!-- /fragment -->
+
+<!-- fragment vca/method-vca -->
+
+<a id="method-vca"></a>
+
 ### 9.4 The VCA linked fleet
 
 *Code: `R/vca.R`, `R/vca_linked.R`; targets `vca_names`,
@@ -1924,13 +2232,13 @@ table: values of the car’s model variant, not measurements of the car.
   is MG or ROVER; SsangYong (KGM) is SSANGYONG or KGM). The model text
   loses its model-year and launch-date tags (“XC40, MY21”, “i30, from
   March 2012”), accents and a “New” prefix (`vca_model_text()`), and is
-  matched to a DfT generic model with `match_models()` (Section 4.3).
-  Text that fits several generic models is tried again on the listing’s
-  description (“Cooper S”); where that does not settle it (two-letter
-  Lexus names, which DfT splits by engine), the listing is kept for
-  every candidate and the engine size and fuel decide at the link.
-  Reviewed decisions are in `inputs/vca_model_overrides.csv`. 99.8% of
-  listings are named.
+  matched to a DfT generic model with `match_models()` ([Section
+  4.3](#method-models)). Text that fits several generic models is tried
+  again on the listing’s description (“Cooper S”); where that does not
+  settle it (two-letter Lexus names, which DfT splits by engine), the
+  listing is kept for every candidate and the engine size and fuel
+  decide at the link. Reviewed decisions are in
+  `inputs/vca_model_overrides.csv`. 99.8% of listings are named.
 - **Groups.** Listings are grouped by make, generic model, fuel group
   (petrol, diesel, petrol or diesel hybrid, plug-in, battery electric)
   and engine size rounded to `vca.engine_band_cc` (`variant`); by make,
@@ -1962,6 +2270,12 @@ table: values of the car’s model variant, not measurements of the car.
   lists only as plug-in. The pipeline’s own `euro_status` and `fuel` are
   not changed by the VCA data.
 
+<!-- /fragment -->
+
+<!-- fragment validation/method-reproducibility -->
+
+<a id="method-reproducibility"></a>
+
 ## 10. Reproducibility
 
 - **The whole pipeline is defined in `_targets.R`.** It runs with
@@ -1991,6 +2305,12 @@ table: values of the car’s model variant, not measurements of the car.
   inspection.
 - **`vehicle_id` depends on row order in the input file.** Join to
   external data on `registration_DVSA`, not `vehicle_id`.
+
+<!-- /fragment -->
+
+<!-- fragment validation/method-validation -->
+
+<a id="method-validation"></a>
 
 ## 11. Validation
 
@@ -2029,26 +2349,29 @@ that validation and are not recomputed.
   on the full input before being added.** The schedule was compared with
   every vehicle that has a recorded Euro status, one body type at a
   time, and the choice of date, of schedule and of which body types to
-  leave alone all come from that comparison (Section 5.7). The DfT fuel
-  detail was checked for how often a model string and a generic model
-  settle the plug-in question before the 0.9 threshold was set (Section
-  5.5).
+  leave alone all come from that comparison ([Section
+  5.7](#method-euro-status)). The DfT fuel detail was checked for how
+  often a model string and a generic model settle the plug-in question
+  before the 0.9 threshold was set ([Section
+  5.5](#method-plug-in-hybrids)).
 - **DVSA–DVLA matching** was profiled on the full input before choosing
   the rule. Year agreement was 99.95% for vehicles with the same make,
   96–100% for naming pairs, and about 20% for genuinely different makes.
-  Section 5.1 gives the current figures.
+  [Section 5.1](#method-dvla-match) gives the current figures.
 - **Plate decoding** returned identical plate type, date and location to
   `DVLAAPI::registration_analysis()` for 40,038 registrations, and
   identical vanity flags. Since the October 2026 audit the issue periods
-  deliberately differ from DVLAAPI where its dates are wrong (Section
-  6.2); the plate types and locations still match it, and the unit tests
-  check both.
-- **Cross-checks** (Section 9.1) run with every build; their result is
-  in `quality/cross_checks.csv` and the data quality report.
+  deliberately differ from DVLAAPI where its dates are wrong ([Section
+  6.2](#method-plates)); the plate types and locations still match it,
+  and the unit tests check both.
+- **Cross-checks** ([Section 9.1](#method-cross-checks)) run with every
+  build; their result is in `quality/cross_checks.csv` and the data
+  quality report.
 - **Make/model cleaning** was first a port of the legacy rules plus an
   AI lookup, audited in `make_model_cleaning_audit.md`. It has been
-  replaced by the DfT naming in Section 4, whose comparison with DfT
-  counts (Section 4.8) is rebuilt with every run.
+  replaced by the DfT naming in [Section 4](#method-make-model), whose
+  comparison with DfT counts ([Section 4.8](#method-dft-comparison)) is
+  rebuilt with every run.
 - **Enhanced table against the legacy enhanced parquet** on a 1% sample:
   for all 874,629 vehicles present in both, `pca_YYYY` in every year,
   plate type, date and location, the vanity flag and birth date were
@@ -2074,6 +2397,12 @@ that validation and are not recomputed.
     and 1, where the added vehicles fall. Large relative differences
     only occurred in cells that were near zero.
 
+<!-- /fragment -->
+
+<!-- fragment validation/caveats-key-assumptions -->
+
+<a id="caveats-key-assumptions"></a>
+
 ## 12. Summary of key assumptions
 
 | Area | Assumption | Where to check or relax it |
@@ -2096,3 +2425,5 @@ that validation and are not recomputed.
 | `legit_mileage` grouping |  |  |
 | Consistency | Every pair of published numbers that must agree is compared each build | `quality/cross_checks.csv` |
 | Every table | Counts are exact; means and proportions are rounded to 5 dp when written, because DuckDB’s parallel sums differ by ~1e-15 between runs | `csv_decimal_places` |
+
+<!-- /fragment -->

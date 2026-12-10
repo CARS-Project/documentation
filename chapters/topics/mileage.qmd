@@ -1,0 +1,32 @@
+# Mileage {#sec-topic-mileage}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+Annual mileage comes from the odometer readings at successive MOT tests,
+spread over the years between them by the linkage stage. A vehicle needs a
+test at each end of a period to have a mileage for it, so vehicles before
+their first MOT, and the latest year, have fewer mileages. Readings that look
+implausible are flagged (`legit_mileage_YYYY`). The pipeline adds the
+mileages up into the mileage tables.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("mileage")
+```
+
+{{< include _synced/mileage.md >}}
+
+## Further detail
+
+- [Pitfalls: mileage needs a test at each end](../pitfalls.qmd#mileage-needs-a-test-at-each-end).
+- The [mileage report](../../reports/mileage_report.md#summary): the mileage tables, and
+  annual mileage by area, with maps.
+- @sec-sources-linkage: how the annual mileage was made.

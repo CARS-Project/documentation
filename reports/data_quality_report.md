@@ -53,6 +53,10 @@ file.*
   `dft_stock_by_year.csv`, `dft_stock_by_age.csv` and
   `dft_stock_by_make_model.csv` are still written here.
 
+<!-- fragment coverage/quality-scope -->
+
+<a id="quality-scope"></a>
+
 ## Scope
 
 Which of the four scope tests each in-scope vehicle passed, one row per
@@ -93,6 +97,12 @@ all-FALSE row.
 scope tests they pass. A bar labelled `mileage + PCA + born` is the
 vehicles that pass those three tests and not the DVLA activity test.
 
+<!-- /fragment -->
+
+<!-- fragment dates/quality-first-use -->
+
+<a id="quality-first-use"></a>
+
 ## First use date source
 
 Where `first_use_date` came from: the first available of the DVSA first
@@ -112,6 +122,12 @@ used date, the DVLA month of first registration, then `birth_date`
 | monthOfFirstRegistration_DVLA | 13,210,475 |                11,601,612 |
 | birth_date                    |  3,306,250 |                         0 |
 | NA                            |        123 |                        NA |
+
+<!-- /fragment -->
+
+<!-- fragment validation/quality-cross-checks -->
+
+<a id="quality-cross-checks"></a>
 
 ## Cross-checks
 
@@ -160,6 +176,12 @@ did not pass:
 counted in the table above. Each check compares the same quantity
 computed by two different tables; the ones that did not pass are listed
 above.
+
+<!-- /fragment -->
+
+<!-- fragment location/quality-pca-status -->
+
+<a id="quality-pca-status"></a>
 
 ## PCA status by year
 
@@ -212,6 +234,12 @@ in those years are not yet in the data.
 year’s stack is the whole in-scope fleet. `pca` is a postcode area
 supplied by the annualisation, not necessarily a test that year.
 
+<!-- /fragment -->
+
+<!-- fragment location/quality-observation -->
+
+<a id="quality-observation"></a>
+
 ## Observation behind the postcode areas
 
 How many of each year’s vehicles in a real postcode area were not tested
@@ -262,6 +290,12 @@ past their last MOT year (`n_after_last_mot`), first used fewer than
 three years earlier (`n_age_under_3`) and with no mileage for the year
 (`n_without_mileage`). The groups overlap, so the shares do not add up.
 
+<!-- /fragment -->
+
+<!-- fragment location/quality-pca-sequence -->
+
+<a id="quality-pca-sequence"></a>
+
 ## PCA sequence checks
 
 Status sequences that the infill rules should make impossible. Both
@@ -275,6 +309,12 @@ counts should be 0; anything else points to a bug in the status infill.
 | n_dead_then_pca | n_pca_then_unborn |
 |----------------:|------------------:|
 |               0 |                 0 |
+
+<!-- /fragment -->
+
+<!-- fragment make-model/quality-make-model -->
+
+<a id="quality-make-model"></a>
 
 ## Make and model
 
@@ -368,6 +408,12 @@ DfT names (`model_method` in the table above, `make_model_method.csv`,
 summed over the make methods), split by whether the vehicle has a DfT
 generic model (`n_with_dft_genmodel`). Methods are ordered by vehicles.
 
+<!-- /fragment -->
+
+<!-- fragment make-model/quality-unmatched -->
+
+<a id="quality-unmatched"></a>
+
 ## Largest unmatched make/models
 
 The raw DVSA make/model pairs with the most vehicles whose make or model
@@ -411,6 +457,12 @@ lists suggestions.
 | SCHMITZ | N/A | SCHMITZ | unmatched | NA | placeholder | 2,600 |
 | NA | TIGGO 8 ASPIRE PHEV AUTO | NA | placeholder | TIGGO 8 ASPIRE PHEV AUTO | unmatched | 2,490 |
 | CATERHAM | SEVEN (S3) | CATERHAM | exact | SEVEN S3 | unmatched | 2,440 |
+
+<!-- /fragment -->
+
+<!-- fragment vehicle-type/quality-body-type -->
+
+<a id="quality-body-type"></a>
 
 ## Body type
 
@@ -459,6 +511,12 @@ empty `body_type` means no source gave one.
 type, coloured by the source that gave it (`body_type.csv`). The scale
 is square-root so that the small body types show; `(none)` is vehicles
 that no source gave a body type.
+
+<!-- /fragment -->
+
+<!-- fragment vehicle-type/quality-type-approval -->
+
+<a id="quality-type-approval"></a>
 
 ## Type approval against test class
 
@@ -512,6 +570,12 @@ approval family (the harmonised `type_approval` grouped by its leading
 code) and each cell the share of the family’s in-scope vehicles in a
 harmonised MOT test class, from `type_approval_by_test_class.csv`. Each
 row adds up to 100%; cells under 0.5% are not labelled.
+
+<!-- /fragment -->
+
+<!-- fragment vehicle-type/quality-consistency -->
+
+<a id="quality-consistency"></a>
 
 ## Consistency across variables
 
@@ -619,6 +683,12 @@ breaking the rule and their percentage of the vehicles it applies to
 (`pct_violations`). The rules the backfill enforces (`enforced`) can
 only have recorded violations.
 
+<!-- /fragment -->
+
+<!-- fragment number-plates/quality-plates -->
+
+<a id="quality-plates"></a>
+
 ## Number plates
 
 Vehicles by the format of their registration, decoded by pattern
@@ -666,6 +736,12 @@ vehicles in the table above (`plate_types.csv`), the share flagged as a
 vanity plate among the vehicles that could be checked: `n_vanity` /
 (`n_vehicles` - `n_vanity_unknown`). Labels give the vehicles with the
 format, and the formats are ordered by them.
+
+<!-- /fragment -->
+
+<!-- fragment dvla-record/quality-ves-match -->
+
+<a id="quality-ves-match"></a>
 
 ## VES match
 
@@ -720,6 +796,12 @@ returns means no VES values are available for the vehicle.
 the combinations of `has_ves_record` and `ves_error` in the table above
 (`ves_match.csv`), summed over the numbers of checks and returns.
 
+<!-- /fragment -->
+
+<!-- fragment dvla-record/quality-ves-changes -->
+
+<a id="quality-ves-changes"></a>
+
 ## VES changes between checks
 
 Flags set at the linkage stage when repeated VES checks returned
@@ -746,6 +828,12 @@ a different vehicle.
 | change_in_other_VES_field | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 90,283,739 | 2,743,929 | 324,573 |
 | ever_export_marked | 67,839,282 | 339,515 | 1,683,713 | 1,426,572 | 559,218 | 109 | 4 | 1 | 1 | 0 | 21,503,826 | 0 |
 
+<!-- /fragment -->
+
+<!-- fragment number-plates/quality-plate-changes -->
+
+<a id="quality-plate-changes"></a>
+
 ## Plate changes against the record match
 
 Whether the vehicles whose VES record looks like another vehicle
@@ -765,6 +853,12 @@ the plate-transfer explanation.
 | no_dvla    | true                   |     57,322 |
 | same       | false                  | 69,905,695 |
 | same       | true                   |  1,718,427 |
+
+<!-- /fragment -->
+
+<!-- fragment backfill/quality-sources -->
+
+<a id="quality-sources"></a>
 
 ## Harmonised attribute sources
 
@@ -819,6 +913,12 @@ brown are borrowed from similar vehicles; grey is a Euro status assumed
 from the date, red a value left missing because of a conflict, and light
 grey no value.
 
+<!-- /fragment -->
+
+<!-- fragment dvla-record/quality-dvla-match -->
+
+<a id="quality-dvla-match"></a>
+
 ## DVSA-DVLA record match
 
 Whether each vehicle’s VES record describes the same vehicle as its MOT
@@ -852,6 +952,12 @@ year and engine comparisons that disagree (`dvla_evidence`), from
 `dvla_match.csv`. The scale is square-root so that the small groups
 show.
 
+<!-- /fragment -->
+
+<!-- fragment dvla-record/quality-ves-ignored -->
+
+<a id="quality-ves-ignored"></a>
+
 ## VES values not used
 
 For vehicles whose VES record describes another vehicle, how many had a
@@ -870,6 +976,12 @@ filled as if it were missing.
 | euroStatus_DVLA     |     79,645 |
 | typeApproval_DVLA   |    174,762 |
 | wheelplan_DVLA      |    224,293 |
+
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/quality-fuel-changes -->
+
+<a id="quality-fuel-changes"></a>
 
 ## Fuel changes
 
@@ -931,6 +1043,12 @@ fuel, or DVSA `Electric` corrected to a hybrid.
 | Fuel Cells | LPG | dvla | 1 |
 | Fuel Cells | Range Extended Electric | dft | 1 |
 
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/quality-fuel-checks -->
+
+<a id="quality-fuel-checks"></a>
+
 ## Fuel checks
 
 Each vehicle’s fuel compared with other vehicles of the same make/model
@@ -975,6 +1093,12 @@ harmonised fuel, labelled `DVSA fuel -> harmonised fuel (source)`, from
 `fuel_changes.csv`. Bottom: the result of the make/model fuel check as a
 share of each harmonised fuel, from the table above (`fuel_check.csv`).
 
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/quality-plug-in-coverage -->
+
+<a id="quality-plug-in-coverage"></a>
+
 ## Plug-in hybrids: coverage of the DfT fuel detail
 
 How many vehicles got a `fuel_DFT` from the DfT vehicle licensing
@@ -1004,6 +1128,12 @@ from other hybrids, so this is the coverage of that distinction.
 their DfT fuel detail was found (`fuel_DFT_src` in
 `fuel_dft_coverage.csv`). Labels give the vehicles whose harmonised fuel
 was replaced by a plug-in hybrid value (`n_fuel_replaced`).
+
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/quality-plug-in-fuel -->
+
+<a id="quality-plug-in-fuel"></a>
 
 ## Plug-in hybrids: the DfT fuel against the harmonised fuel
 
@@ -1048,6 +1178,12 @@ is refused and the vehicle keeps its recorded fuel.
 | Range Extended Electric | RANGE EXTENDED ELECTRIC | dft_genmodel | 10,310 |
 | Range Extended Electric | RANGE EXTENDED ELECTRIC | dft_model | 5,500 |
 
+<!-- /fragment -->
+
+<!-- fragment emissions/quality-euro-coverage -->
+
+<a id="quality-euro-coverage"></a>
+
 ## Euro status coverage
 
 How each body type’s Euro status was arrived at (methodology.md, Section
@@ -1077,6 +1213,12 @@ has the reason in `euro_status` (`pre_euro`, `no_schedule` or
 | Heavy goods vehicles | 798,344 | 312,960 | 473,452 | 11,932 | 660 |
 | Other vehicles | 570,224 | 55,863 | 0 | 514,361 | 0 |
 | Buses and coaches | 152,513 | 69,818 | 77,612 | 5,083 | 104 |
+
+<!-- /fragment -->
+
+<!-- fragment emissions/quality-euro-check -->
+
+<a id="quality-euro-check"></a>
 
 ## Euro status against the registration date
 
@@ -1111,6 +1253,12 @@ has a wrong VES value and `backfill.min_vehicles` is 1.
 status was arrived at, from the Euro status coverage table
 (`euro_status_fill.csv`). Bottom: the `euro_check` result by the source
 of the Euro status, from the table above (`euro_check.csv`).
+
+<!-- /fragment -->
+
+<!-- fragment emissions/quality-euro-schedule -->
+
+<a id="quality-euro-schedule"></a>
 
 ## When each Euro standard became compulsory
 
@@ -1157,6 +1305,12 @@ Roman numerals, as the register does for them.
 | Motorcycles          | motorcycles |        4 | EURO 4      | 2017-01-01 |
 | Motorcycles          | motorcycles |        5 | EURO 5      | 2021-01-01 |
 
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/quality-engine-check -->
+
+<a id="quality-engine-check"></a>
+
 ## Engine size checks
 
 Vehicles whose engine size needed attention, by harmonised fuel
@@ -1187,6 +1341,12 @@ Vehicles whose engine size needed attention, by harmonised fuel
 | Plug-in Hybrid Electric (Petrol) | 0 | 0 | 1,062,951 | 32 |
 | Range Extended Electric | 0 | 0 | 15,807 | 3 |
 | Steam | 0 | 0 | 3,764 | 0 |
+
+<!-- /fragment -->
+
+<!-- fragment fuel-engine/quality-engine-size -->
+
+<a id="quality-engine-size"></a>
 
 ## Engine size by fuel
 
@@ -1219,6 +1379,12 @@ bands as a share of each simplified fuel group
 (`engine_size_by_fuel.csv`). Only Electric should be at 0cc; the engine
 size checks table (`engine_check.csv`) gives the reasons for the
 changes.
+
+<!-- /fragment -->
+
+<!-- fragment mileage/quality-mileage -->
+
+<a id="quality-mileage"></a>
 
 ## Mileage checks
 
@@ -1268,6 +1434,12 @@ of every type: the vehicles with an annual mileage recorded for each
 year (left), and the mean and median of those mileages (right). The
 recorded mileages are the ones the annualisation flagged plausible plus
 a few it never assessed.
+
+<!-- /fragment -->
+
+<!-- fragment validation/quality-missingness -->
+
+<a id="quality-missingness"></a>
 
 ## Column missingness (year columns omitted)
 
@@ -1440,3 +1612,5 @@ is missing. Descriptions are in `outputs/data_dictionary.csv`.
 share of in-scope vehicles with no value (`pct_missing` in
 `data_dictionary.csv`), year columns omitted. Columns never missing are
 not drawn.
+
+<!-- /fragment -->

@@ -29,14 +29,19 @@ vehicle is in it.
   and a vehicle often meets several.
 
 How identifiers are assigned is set out in the methodology,
-[section 3.1](../../reports/methodology.md#identifiers-and-duplicates), and the
-scope rules in [section 3.4](../../reports/methodology.md#scope-which-vehicles-are-kept).
+[section 3.1](../../reports/methodology.md#method-identifiers), and the
+scope rules in [section 3.4](../../reports/methodology.md#method-scope).
 @sec-pipeline explains why the table keeps vehicles for which little is known.
 
 ```{r}
 #| label: tbl-dd-identifiers
 #| tbl-cap: "Identifier and scope columns."
 dict_table("identifiers")
+```
+
+```{r}
+#| output: asis
+read_more("identifiers")
 ```
 
 ## Coverage

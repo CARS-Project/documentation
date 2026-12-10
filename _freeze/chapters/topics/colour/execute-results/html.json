@@ -1,0 +1,15 @@
+{
+  "hash": "065b3fba58a0bc2e3fcd3b303d0f238f",
+  "result": {
+    "engine": "knitr",
+    "markdown": "# Colour {#sec-topic-colour}\n\n\n::: {.cell}\n\n:::\n\n\n## In brief\n\nThe colour columns are passed through as supplied: the primary and secondary\ncolour from the DVSA MOT record, and the colour on the DVLA register. The\npipeline does not clean, harmonise or fill them, so the two sources keep\ntheir own lists of colours and may disagree, for example after a respray. No\nsection of the methodology or the data quality report covers colour; the\nvalues and coverage of each column are shown in @sec-dd-colour.\n\n## Variables\n\nThe columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.\n\n\n::: {.cell layout-align=\"center\"}\n- [Colour](../dictionary/colour.qmd): `primaryColour_DVSA`, `secondaryColour_DVSA`, `colour_DVLA`\n:::\n\n\n## Further detail\n\n- @sec-dd-colour: the values of each colour column.\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

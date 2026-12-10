@@ -1,0 +1,36 @@
+# DVLA record and status {#sec-topic-dvla-record}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+Each vehicle's MOT record was linked to the DVLA register through the
+Vehicle Enquiry Service (VES), using the registration number. Number plates
+move between vehicles, so a VES record can describe a different vehicle from
+the one that was tested. The pipeline compares the two records (make, year
+and engine size) and uses the VES values only when they agree
+(`dvla_match` is `same`). Records that look like another vehicle are listed
+for checking.
+
+The VES also gives each vehicle's tax and MOT status, SORN and export
+markers, and the bookkeeping of the lookups themselves. These are kept as
+supplied.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("dvla-record")
+```
+
+{{< include _synced/dvla-record.md >}}
+
+## Further detail
+
+- The [suspected DVSA–DVLA mismatch list](../../reports/suspected_dvla_mismatches.md).
+- @sec-sources-linkage: how the DVLA records were linked.
+- @sec-data-landscape: who holds which vehicle data.

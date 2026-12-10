@@ -22,12 +22,17 @@ lorries from articulated ones, and two-wheeled from three-wheeled motorcycles
 - **`wheelplan_DVLA`** is the value as supplied.
 
 The backfill is described in the methodology,
-[section 5.6](../../reports/methodology.md#other-attributes).
+[section 5.6](../../reports/methodology.md#method-other-attributes).
 
 ```{r}
 #| label: tbl-dd-wheelplan
 #| tbl-cap: "Wheel plan columns."
 dict_table("wheelplan")
+```
+
+```{r}
+#| output: asis
+read_more("wheelplan")
 ```
 
 ## Coverage

@@ -1,0 +1,37 @@
+# Dates {#sec-topic-dates}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+<!-- From the earlier methodology chapter (cleaning.qmd), a note by its
+author: "Standardised birth/dead dates needed. Perhaps this should be moved to
+the linkage stage?" -->
+
+Each vehicle has two summary dates. `birth_date` is the earliest date the
+records give for it (first use, registration or manufacture), and is what the
+pipeline uses to decide when a vehicle exists. `first_use_date` is the date it
+was first used on the road, which is what most official statistics count
+from; `first_use_source` says which record it came from. `last_mot_year` is
+the last year the vehicle was seen at an MOT, and marks the end of its
+observed life. The dates as DVSA and DVLA supplied them are kept alongside.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("dates")
+```
+
+{{< include _synced/dates.md >}}
+
+## Further detail
+
+- @sec-lifecycle: the stages of a vehicle's life, and what the data sees of
+  each.
+- @sec-mot-test: when vehicles are first tested.
+- The [end-of-life analysis](../../reports/eol_report.md).

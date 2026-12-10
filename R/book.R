@@ -230,13 +230,139 @@ dict_table <- function(group) {
          ". Update dict_groups in R/book.R")
   }
   d <- d[match(cols, d$column_name), ]
+  d$see <- see_links(cols)
   d$column_name <- paste0("`", d$column_name, "`")
   d$in_simplified <- ifelse(d$in_simplified, "Yes", "No")
   d <- d[c("column_name", "in_simplified", "column_type", "source",
-           "description", "missing")]
+           "description", "missing", "see")]
   kable(d, row.names = FALSE,
         col.names = c("Column", "Simplified", "Type", "Source", "Description",
-                      "Missing"))
+                      "Missing", "See"))
+}
+
+# ---- Links from the dictionary to the topic chapters ----------------------
+# data/variable_links.csv gives each dictionary column its topic chapter
+# (chapters/topics/<topic>.qmd) and the anchors of the sections that explain
+# how it is made (method_anchor) and how good it is (quality_anchor). The
+# anchors are the pipeline's (`<a id="method-fuel"></a>`), so the links
+# survive sections being renumbered or moved.
+
+variable_links <- function() {
+  utils::read.csv("data/variable_links.csv", stringsAsFactors = FALSE,
+                  colClasses = "character", na.strings = character())
+}
+
+topic_chapter <- function(topic) {
+  file.path("chapters", "topics", paste0(topic, ".qmd"))
+}
+
+# Every section anchor and the book page that holds it: the topic chapter
+# that includes the section, else the stage-ordered pipeline report
+anchor_pages <- function() {
+  ids_in <- function(f) {
+    x <- readLines(f, warn = FALSE, encoding = "UTF-8")
+    sub('^<a id="([^"]+)"></a>$', "\\1", grep('^<a id="[^"]+"></a>$', x, value = TRUE))
+  }
+  pages <- character()
+  for (f in list.files("chapters/topics/_synced", "\\.md$", full.names = TRUE)) {
+    chapter <- topic_chapter(sub("\\.md$", "", basename(f)))
+    if (file.exists(chapter)) pages[ids_in(f)] <- chapter
+  }
+  for (f in c("reports/methodology.md", "reports/data_quality_report.md")) {
+    ids <- setdiff(ids_in(f), names(pages))
+    pages[ids] <- f
+  }
+  pages
+}
+
+# Path of `page` from the folder `from` (both relative to the book's root)
+page_link <- function(page, from) {
+  a <- strsplit(page, "/")[[1]]
+  b <- strsplit(from, "/")[[1]]
+  n <- 0
+  while (n < min(length(a) - 1, length(b)) && a[n + 1] == b[n + 1]) n <- n + 1
+  paste(c(rep("..", length(b) - n), a[(n + 1):length(a)]), collapse = "/")
+}
+
+# The "See" cell for each column: Method and Quality links, or a link to the
+# topic chapter for a column with neither. Stops when a column has no row in
+# variable_links.csv or names an anchor the book does not have, so a new
+# pipeline column cannot go unlinked.
+see_links <- function(cols, from = "chapters/dictionary") {
+  links <- variable_links()
+  missing <- setdiff(cols, links$column_name)
+  if (length(missing) > 0) {
+    stop("No row in data/variable_links.csv for: ", paste(missing, collapse = ", "))
+  }
+  pages <- anchor_pages()
+  vapply(cols, function(k) {
+    l <- links[links$column_name == k, ]
+    out <- character()
+    for (kind in c("method", "quality")) {
+      a <- l[[paste0(kind, "_anchor")]]
+      if (!nzchar(a)) next
+      if (!a %in% names(pages)) {
+        stop("data/variable_links.csv: ", k, " names the anchor ", a,
+             ", which no topic chapter or pipeline report has")
+      }
+      label <- if (kind == "method") "Method" else "Quality"
+      out <- c(out, paste0("[", label, "](", page_link(pages[[a]], from), "#", a, ")"))
+    }
+    if (length(out) == 0) {
+      chapter <- topic_chapter(l$topic)
+      if (!file.exists(chapter)) stop("No topic chapter ", chapter, " for ", k)
+      out <- paste0("[Topic](", page_link(chapter, from), ")")
+    }
+    paste(out, collapse = " · ")
+  }, character(1), USE.NAMES = FALSE)
+}
+
+# A topic chapter's title, from its first heading
+topic_title <- function(topic) {
+  h <- grep("^# ", readLines(topic_chapter(topic), warn = FALSE, encoding = "UTF-8"),
+            value = TRUE)[1]
+  trimws(sub("\\{.*\\}\\s*$", "", sub("^# ", "", h)))
+}
+
+# The "Variables" list of a topic chapter: its columns, by dictionary chapter
+# (in an `output: asis` chunk)
+topic_variables <- function(topic) {
+  links <- variable_links()
+  cols <- links$column_name[links$topic == topic]
+  if (length(cols) == 0) {
+    cat("No column of the vehicle table belongs to this topic.\n")
+    return(invisible(NULL))
+  }
+  for (g in names(dict_groups)) {
+    mine <- intersect(dict_groups[[g]], cols)
+    if (length(mine) == 0) next
+    page <- file.path("chapters", "dictionary", paste0(gsub("_", "-", g), ".qmd"))
+    title <- grep("^# ", readLines(page, warn = FALSE, encoding = "UTF-8"), value = TRUE)[1]
+    title <- trimws(sub("\\{.*\\}\\s*$", "", sub("^# ", "", title)))
+    cat("- [", title, "](", page_link(page, "chapters/topics"), "): ",
+        paste0("`", mine, "`", collapse = ", "), "\n", sep = "")
+  }
+  cat("\n")
+  invisible(NULL)
+}
+
+# The "Read more" box of a dictionary chapter: the topic chapters that
+# explain its columns (in an `output: asis` chunk)
+read_more <- function(group, from = "chapters/dictionary") {
+  links <- variable_links()
+  topics <- unique(links$topic[match(dict_groups[[group]], links$column_name)])
+  topics <- topics[file.exists(topic_chapter(topics))]
+  refs <- vapply(topics, function(t) {
+    paste0("[", topic_title(t), "](", page_link(topic_chapter(t), from), ")")
+  }, character(1))
+  cat("::: {.callout-tip title=\"Read more\"}\n",
+      "How these columns are made, how good they are and what to be careful ",
+      "about, with the evidence: ",
+      if (length(refs) > 1) paste0(paste(refs[-length(refs)], collapse = ", "), " and ",
+                                   refs[length(refs)]) else refs,
+      ". The *See* column of the table below links each column to its own ",
+      "sections.\n:::\n\n", sep = "")
+  invisible(NULL)
 }
 
 read_coverage <- function(name) {

@@ -1,0 +1,41 @@
+# Make and model {#sec-topic-make-model}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+DVSA and DVLA record makes and models as free text, with many spellings for
+the same car. The pipeline gives every vehicle a standard make (`make_final`)
+and model (`model_final`), using the names DfT uses in its vehicle licensing
+statistics, so the data can be compared with and joined to the official
+tables (`dft_genmodel`). It does this with rules, not a language model: exact
+matches first, then progressively looser ones. Each vehicle records how its
+make and model were found (`make_method`, `model_method`,
+`model_confidence`). Reviewed corrections, kept in a file in the pipeline
+repository, win over every rule.
+
+The rest of the model text, such as trim, engine and body style, is kept as
+`derivative_final`. Some vehicles, mostly classic, imported or rare models,
+match nothing and keep their own spelling.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("make-model")
+```
+
+{{< include _synced/make-model.md >}}
+
+## Further detail
+
+- The [make and model audit](../../reports/make_model_cleaning_audit.md): how well the
+  earlier, AI-assisted lookup did, and why it was replaced.
+- The [reference inputs](../../reports/reference_inputs.md): the DfT tables, the
+  reviewed overrides and the make aliases.
+- [Vehicle type](vehicle-type.qmd): body type comes from the make and model
+  where it can.

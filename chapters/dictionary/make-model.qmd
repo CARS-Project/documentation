@@ -27,10 +27,10 @@ can be compared with and joined to the official figures.
   supplied, kept for checking.
 
 The matching is summarised in @sec-pipeline and set out in full in the
-methodology, [section 4](../../reports/methodology.md#stage-2-make-and-model),
-including how makes ([4.2](../../reports/methodology.md#makes)) and models
-([4.3](../../reports/methodology.md#models)) are matched and
-[how the result compares with the DfT counts](../../reports/methodology.md#comparison-with-the-dft-counts).
+methodology, [section 4](../../reports/methodology.md#method-make-model),
+including how makes ([4.2](../../reports/methodology.md#method-makes)) and models
+([4.3](../../reports/methodology.md#method-models)) are matched and
+[how the result compares with the DfT counts](../../reports/methodology.md#method-dft-comparison).
 The vehicle's body type, found from the matched model, is described with the
 other classifications in @sec-dd-vehicle-type.
 
@@ -68,8 +68,8 @@ the share of a model that is an SUV, describe the fleet rather than a car, so
 they are not in the vehicle table; they are used in the car size and model
 tables (@sec-aggregate-tables). How the link is made is set out in the
 methodology,
-[section 6](../../reports/methodology.md#stage-4-derived-fields-and-number-plates)
-and [section 9.3](../../reports/methodology.md#the-racf-smmt-linked-fleet).
+[section 6](../../reports/methodology.md#method-stage-derived)
+and [section 9.3](../../reports/methodology.md#method-racf).
 
 ::: {.callout-important title="Model values, not measurements"}
 A car's `co2_nedc` is the average for its model, year and fuel, not its own
@@ -117,7 +117,7 @@ listing is a model on sale, not a car sold. A figure that VCA did not publish
 for the car's own group in that guide comes from the next, wider group. How
 the link is made and checked is set out in the
 [VCA linked report](../../reports/vca_linked_report.md) and the methodology,
-[section 9.4](../../reports/methodology.md#the-vca-linked-fleet).
+[section 9.4](../../reports/methodology.md#method-vca).
 
 ::: {.callout-important title="Laboratory values for the model"}
 The VCA figures are the type-approval results of the car's model variant,
@@ -130,6 +130,11 @@ test cycle.
 #| label: tbl-dd-make-model
 #| tbl-cap: "Make and model columns."
 dict_table("make_model")
+```
+
+```{r}
+#| output: asis
+read_more("make_model")
 ```
 
 ## Coverage

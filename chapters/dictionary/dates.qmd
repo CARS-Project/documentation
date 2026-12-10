@@ -43,8 +43,8 @@ of a vehicle's life and how the data records them.
   month of first registration is accurate to the month only.
 
 How these dates are built is set out in the methodology,
-[section 3.2](../../reports/methodology.md#dates), and how the last MOT test
-date is read in [section 3.5](../../reports/methodology.md#tidying). Other
+[section 3.2](../../reports/methodology.md#method-dates), and how the last MOT test
+date is read in [section 3.5](../../reports/methodology.md#method-tidying). Other
 DVLA dates, such as tax due and MOT expiry, are described with the licensing
 status in @sec-dd-dvla-status.
 
@@ -52,6 +52,11 @@ status in @sec-dd-dvla-status.
 #| label: tbl-dd-dates
 #| tbl-cap: "Date columns."
 dict_table("dates")
+```
+
+```{r}
+#| output: asis
+read_more("dates")
 ```
 
 ## Coverage

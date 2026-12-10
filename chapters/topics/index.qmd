@@ -1,0 +1,26 @@
+---
+aliases:
+  - ../methodology/index.html
+  - ../methodology/cleaning.html
+---
+
+# Topics {#sec-topics}
+
+After the three datasets have been joined and annualised, the pipeline cleans
+and enhances the data to make it more consistent and easier to use. This part
+explains that work one subject at a time. Each chapter has the same sections:
+
+- **In brief**: the subject in plain language.
+- **Variables**: the columns of the vehicle table it explains, with links to
+  the data dictionary.
+- **How it is made**, **How good it is** and **Things to be careful about**:
+  written in the pipeline and rendered from its latest build, so their
+  numbers, tables and figures are always current.
+- **Further detail**: background chapters, reports and analyses.
+
+The [data dictionary](../dictionary/index.qmd) describes every column, and
+links each one to the sections here that explain it. The same sections, in
+the order the pipeline runs, make up the
+[methodology](../../reports/methodology.md) and the
+[data quality report](../../reports/data_quality_report.md) in the
+appendices.

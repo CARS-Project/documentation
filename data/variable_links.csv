@@ -1,0 +1,160 @@
+column_name,topic,method_anchor,quality_anchor,note
+vehicle_id,identifiers,method-identifiers,,
+dup_vrm,identifiers,method-identifiers,,
+scope_mileage,coverage,method-scope,quality-scope,
+scope_pca,coverage,method-scope,quality-scope,
+scope_born,coverage,method-scope,quality-scope,
+scope_dvla_activity,coverage,method-scope,quality-scope,
+registration_DVSA,number-plates,method-plates,quality-plates,
+registration_DVLA,number-plates,method-plates,quality-plates,
+registration_clean,number-plates,method-plates,quality-plates,
+registration_at_first_test,number-plates,method-plates,quality-plates,
+plate_type,number-plates,method-plates,quality-plates,
+plate_date,number-plates,method-plates,quality-plates,
+plate_date_from,number-plates,method-plates,quality-plates,
+plate_date_to,number-plates,method-plates,quality-plates,
+plate_location,number-plates,method-plates,quality-plates,
+vanity_plate,number-plates,method-plates,quality-plates,
+plate_ever_changed_VES,dvla-record,method-input-data,quality-plate-changes,
+make_final,make-model,method-make-model,quality-make-model,
+model_final,make-model,method-make-model,quality-make-model,
+dft_genmodel,make-model,method-make-model,quality-make-model,
+dft_model,make-model,method-make-model,quality-make-model,
+make_method,make-model,method-makes,quality-make-model,
+model_method,make-model,method-models,quality-make-model,
+model_confidence,make-model,method-model-choices,quality-make-model,
+derivative_final,make-model,method-derivative,,
+make_DVSA,make-model,method-make-model,quality-unmatched,as supplied
+model_DVSA,make-model,method-make-model,quality-unmatched,as supplied
+make_DVLA,dvla-record,method-dvla-match,quality-dvla-match,as supplied
+racf_link_level,racf,method-racf,,
+smmt_type,racf,method-racf,,
+mass_kg,racf,method-racf,,
+kerb_weight_kg,racf,method-racf,,
+length_mm,racf,method-racf,,
+width_mm,racf,method-racf,,
+height_mm,racf,method-racf,,
+wheelbase_mm,racf,method-racf,,
+footprint_m2,racf,method-racf,,
+co2_nedc,racf,method-racf,,
+co2_wltp,racf,method-racf,,
+e_consumption_wh_km,racf,method-racf,,
+e_range_km,racf,method-racf,,
+vca_link_level,vca,method-vca,,
+vca_guide_year,vca,method-vca,,
+vca_n_listings,vca,method-vca,,
+vca_powertrain,vca,method-vca,,
+vca_engine_kw,vca,method-vca,,
+vca_gearbox,vca,method-vca,,
+vca_share_automatic,vca,method-vca,,
+vca_share_awd,vca,method-vca,,
+vca_nedc_urban_l_100km,vca,method-vca,,
+vca_nedc_extra_urban_l_100km,vca,method-vca,,
+vca_nedc_comb_l_100km,vca,method-vca,,
+vca_wltp_low_l_100km,vca,method-vca,,
+vca_wltp_medium_l_100km,vca,method-vca,,
+vca_wltp_high_l_100km,vca,method-vca,,
+vca_wltp_extra_high_l_100km,vca,method-vca,,
+vca_wltp_comb_l_100km,vca,method-vca,,
+vca_wltp_comb_weighted_l_100km,vca,method-vca,,
+vca_euro_substandard,vca,method-vca,,
+vca_nox_mg_km,vca,method-vca,,
+vca_nox_from,vca,method-vca,,
+vca_nox_iqr_mg_km,vca,method-vca,,
+vca_co_mg_km,vca,method-vca,,
+vca_thc_mg_km,vca,method-vca,,
+vca_thc_nox_mg_km,vca,method-vca,,
+vca_pm_mg_km,vca,method-vca,,
+vca_rde_nox_mg_km,vca,method-vca,,
+vca_rde_nox_urban_mg_km,vca,method-vca,,
+vca_noise_db,vca,method-vca,,
+body_type,vehicle-type,method-body-type,quality-body-type,
+body_type_src,vehicle-type,method-body-type,quality-body-type,
+test_class,vehicle-type,method-other-attributes,quality-type-approval,
+test_class_src,vehicle-type,method-other-attributes,quality-type-approval,
+type_approval,vehicle-type,method-other-attributes,quality-type-approval,
+type_approval_src,vehicle-type,method-other-attributes,quality-type-approval,
+type_approval_check,vehicle-type,method-other-attributes,quality-type-approval,
+typeApproval_DVLA,vehicle-type,method-other-attributes,,as supplied
+test_class_ANON,vehicle-type,method-input-data,quality-type-approval,as supplied
+automatedVehicle_DVLA,dvla-record,,,as supplied
+primaryColour_DVSA,colour,,,as supplied
+secondaryColour_DVSA,colour,,,as supplied
+colour_DVLA,colour,,,as supplied
+wheelplan,vehicle-type,method-other-attributes,quality-sources,
+wheelplan_src,vehicle-type,method-other-attributes,quality-sources,
+wheelplan_DVLA,vehicle-type,method-other-attributes,,as supplied
+revenue_weight,backfill,method-other-attributes,quality-sources,
+revenue_weight_src,backfill,method-other-attributes,quality-sources,
+revenueWeight_DVLA,backfill,method-other-attributes,,as supplied
+fuel,fuel-engine,method-fuel,quality-fuel-changes,
+fuel_src,fuel-engine,method-fuel,quality-sources,
+fuel_check,fuel-engine,method-fuel-check,quality-fuel-checks,
+fuel_simple,fuel-engine,method-derived-fields,,
+fuel_DFT,fuel-engine,method-plug-in-hybrids,quality-plug-in-coverage,
+fuel_DFT_src,fuel-engine,method-plug-in-hybrids,quality-plug-in-coverage,
+fuel_DVSA,fuel-engine,method-fuel,quality-fuel-changes,as supplied
+fuelType_DVLA,fuel-engine,method-fuel,quality-fuel-changes,as supplied
+engine_cc,fuel-engine,method-engine-size,quality-engine-size,
+engine_cc_src,fuel-engine,method-engine-size,quality-sources,
+engine_check,fuel-engine,method-engine-size,quality-engine-check,
+engineSize_DVSA,fuel-engine,method-engine-size,,as supplied
+engineCapacity_DVLA,fuel-engine,method-engine-size,,as supplied
+co2,emissions,method-other-attributes,quality-sources,
+co2_src,emissions,method-other-attributes,quality-sources,
+co2_check,emissions,method-other-attributes,quality-sources,
+co2Emissions_DVLA,emissions,method-other-attributes,quality-ves-ignored,as supplied
+euro_status,emissions,method-euro-status,quality-euro-coverage,
+euro_status_src,emissions,method-euro-status,quality-euro-coverage,
+euro_standard,emissions,method-derived-fields,quality-euro-coverage,
+euro_check,emissions,method-euro-status,quality-euro-check,
+euroStatus_DVLA,emissions,method-euro-status,,as supplied
+realDrivingEmissions_DVLA,emissions,,,as supplied
+birth_date,dates,method-dates,,
+birth_date_source,dates,method-dates,,
+first_use_date,dates,method-dates,quality-first-use,
+first_use_source,dates,method-dates,quality-first-use,
+firstUsedDate_DVSA,dates,method-dates,,as supplied
+registrationDate_DVSA,dates,method-dates,,as supplied
+manufactureDate_DVSA,dates,method-dates,,as supplied
+monthOfFirstRegistration_DVLA,dates,method-dates,,as supplied
+monthOfFirstDvlaRegistration_DVLA,dates,method-dates,,as supplied
+yearOfManufacture_DVLA,dates,method-dates,,as supplied
+first_test_date_DVSA,dates,method-dates,,as supplied
+first_test_year_DVSA,dates,method-dates,,as supplied
+final_test_date_DVSA,dates,method-dates,,as supplied
+lastMotTestDate_DVSA,dates,method-dates,,as supplied
+final_test_year_DVSA,dates,method-dates,,as supplied
+last_mot_year,dates,method-dates,,
+mileage_YYYY,mileage,method-mileage,quality-mileage,
+legit_mileage_YYYY,mileage,method-mileage,quality-mileage,
+total_mileage,mileage,method-mileage,quality-mileage,
+odometer_est_YYYY,mileage,method-mileage,quality-mileage,
+pca_YYYY,location,method-pca-status,quality-pca-status,
+is_new_vehicle_YYYY,location,method-input-data,quality-observation,as supplied
+is_intertest_YYYY,location,method-input-data,quality-observation,as supplied
+is_end_use_YYYY,location,method-input-data,quality-observation,as supplied
+dvla_match,dvla-record,method-dvla-match,quality-dvla-match,
+dvla_evidence,dvla-record,method-dvla-match,quality-dvla-match,
+n_DVLA_makes,dvla-record,method-dvla-match,quality-dvla-match,
+ever_export_marked,dvla-record,method-input-data,quality-ves-changes,as supplied
+ever_SORN,dvla-record,method-input-data,quality-ves-changes,as supplied
+v5C_issue_date_ever_changed,dvla-record,method-input-data,quality-ves-changes,as supplied
+change_in_other_VES_field,dvla-record,method-input-data,quality-ves-changes,as supplied
+taxStatus_DVLA,dvla-record,method-input-data,,as supplied
+taxDueDate_DVLA,dvla-record,method-input-data,,as supplied
+motStatus_DVLA,dvla-record,method-input-data,,as supplied
+motExpiryDate_DVLA,dvla-record,method-input-data,,as supplied
+markedForExport_DVLA,dvla-record,method-input-data,,as supplied
+artEndDate_DVLA,dvla-record,method-input-data,,as supplied
+dateOfLastV5CIssued_DVLA,dvla-record,method-input-data,,as supplied
+collectionDate_DVLA,dvla-record,method-input-data,,as supplied
+is_error,dvla-record,method-input-data,,as supplied
+error,dvla-record,method-input-data,,as supplied
+n_VES_checks_to_linked_DVSA_regs,dvla-record,method-input-data,,as supplied
+n_VES_checks_for_DVLA_reg,dvla-record,method-input-data,,as supplied
+n_VES_returns,dvla-record,method-input-data,,as supplied
+first_VES_check,dvla-record,method-input-data,,as supplied
+first_VES_return,dvla-record,method-input-data,,as supplied
+last_VES_check,dvla-record,method-input-data,,as supplied
+last_VES_return,dvla-record,method-input-data,,as supplied

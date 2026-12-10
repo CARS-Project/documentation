@@ -26,12 +26,12 @@ fuel data. @sec-fuels-emissions explains what the figures mean and their limits.
   recorded 0 g/km is kept only for vehicles with no engine; anywhere else it is
   cleared and filled from similar vehicles. `co2_src` and `co2_check` record
   what was done (methodology,
-  [section 5.6](../../reports/methodology.md#other-attributes)).
+  [section 5.6](../../reports/methodology.md#method-other-attributes)).
 - **`euro_status`** is the Euro standard as text (`EURO 6 AP`), standardised
   from the DVLA's many spellings, backfilled from similar vehicles, and
   otherwise assumed to be the standard compulsory for new vehicles of that type
   when the vehicle was made
-  ([section 5.7](../../reports/methodology.md#euro-status-from-the-registration-date)).
+  ([section 5.7](../../reports/methodology.md#method-euro-status)).
   **`euro_standard`** is its number (1 to 6), and `euro_status_src` and
   `euro_check` record where it came from and whether it fits the vehicle's
   age.
@@ -72,6 +72,11 @@ how, and @sec-pitfalls explains why.
 #| label: tbl-dd-emissions
 #| tbl-cap: "Emissions columns."
 dict_table("emissions")
+```
+
+```{r}
+#| output: asis
+read_more("emissions")
 ```
 
 ## Coverage

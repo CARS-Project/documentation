@@ -123,10 +123,30 @@ The data dictionary chapters (`chapters/dictionary/`) each describe a group of
 columns, defined once in `dict_groups` in `R/book.R`. A column that has been
 removed stops the render with an error naming it. A new column is listed in a
 warning on the part's opening page until it is added to a group, and to that
-chapter's overview text. Rerun `scripts/run-coverage.R` and
+chapter's overview text, and given a row in `data/variable_links.csv`. Rerun `scripts/run-coverage.R` and
 `scripts/run-values.R` after either change. A column whose values should be
 charted as categories although it is stored as a number belongs in
 `dict_coded`.
+
+## Topic chapters and the dictionary's links
+
+Each chapter of the Topics part (`chapters/topics/`) has two halves. The
+*In brief* and *Further detail* sections are written here, in plain language.
+The sections in between (how it is made, how good it is, things to be careful
+about) are written in the pipeline repository, in `reports/topics/<topic>/`,
+and rendered with the methodology and the data quality report from the latest
+build; `scripts/sync-pipeline.R` copies the result into
+`chapters/topics/_synced/`, and the chapter includes it. To change those
+sections, edit the pipeline's files, not the copies.
+
+The pipeline gives each of its sections a fixed anchor, such as
+`method-fuel-check` or `quality-fuel-checks`, that stays the same when
+sections are renumbered or moved. `data/variable_links.csv` gives every
+column of the data dictionary its topic and the anchors of its *Method* and
+*Quality* sections, which `dict_table()` turns into the dictionary's *See*
+column. The build stops if a dictionary column has no row in that file, or
+names an anchor that no topic chapter or pipeline report has, so add a row
+whenever the vehicle table gains a column.
 
 ## Pictures of vehicle types
 

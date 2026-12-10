@@ -1,0 +1,37 @@
+# Vehicle type {#sec-topic-vehicle-type}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+Several columns say what kind of vehicle this is, each from a different
+angle: `body_type` (DfT's body types: cars, vans, motorcycles and so on),
+`test_class` (the MOT test class), `type_approval` (the European approval
+category, such as M1 for cars and N1 for vans) and `wheelplan`. They come
+from different sources and do not always agree; an MOT class 4, for example,
+covers cars and light vans alike.
+
+Body type is taken from the make and model where DfT gives the model one,
+else from the type approval, else from the test class. Type approval, wheel
+plan and test class are filled from similar vehicles where missing (see
+[How gaps are filled](backfill.qmd)). The quality sections below show how
+often the columns agree, and the combinations that cannot be right.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("vehicle-type")
+```
+
+{{< include _synced/vehicle-type.md >}}
+
+## Further detail
+
+- @sec-vehicle-types: the classifications, and how they relate.
+- [Pitfalls: classifications differ between sources](../pitfalls.qmd#classifications-differ-between-sources).
+- The [impossible combinations analysis](../../reports/impossible_combinations_report.md).

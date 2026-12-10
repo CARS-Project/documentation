@@ -32,9 +32,9 @@ made, and @sec-mot-test what the MOT records.
   the next. It is in the maximal table only.
 
 The pipeline takes the annual mileages as supplied (methodology,
-[section 2](../../reports/methodology.md#input-data)), and summarises them in
+[section 2](../../reports/methodology.md#method-input-data)), and summarises them in
 the mileage tables
-([section 8](../../reports/methodology.md#stage-6-mileage-summaries);
+([section 8](../../reports/methodology.md#method-mileage);
 @sec-aggregate-tables). The table is wide, with one mileage column per year:
 @sec-examples-code shows how to reshape it to one row per vehicle per year.
 
@@ -49,6 +49,11 @@ are incomplete because many vehicles have not yet had their next test
 #| label: tbl-dd-mileage
 #| tbl-cap: "Mileage columns."
 dict_table("mileage")
+```
+
+```{r}
+#| output: asis
+read_more("mileage")
 ```
 
 ## Coverage

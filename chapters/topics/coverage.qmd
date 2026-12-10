@@ -1,0 +1,49 @@
+# Which vehicles are included {#sec-topic-coverage}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+The vehicle table aims to hold every vehicle that existed at some point from
+2005 onwards, not only the vehicles that took an MOT test. A vehicle is kept
+if any one of four tests is true: it has a recorded mileage, it was located
+in a postcode area in some year, it was first registered from 2005, or its
+DVLA record shows activity (a tax due date, a logbook, an MOT expiry or a
+registration date) from 2005. The `scope_*` columns record which tests each
+vehicle passed.
+
+Casting the net this wide means the table includes vehicles too new to have
+had an MOT, and vehicles that were never tested at all. Many of those have no
+postcode area in any year: see [Location](location.qmd).
+
+Comparing the data with the official vehicle counts needs care. Counting
+every vehicle with a postcode area against DfT's licensed plus SORN vehicles
+overstates both: a postcode area is carried forward for two years after a
+vehicle's last MOT, and DfT's SORN count includes long-scrapped vehicles.
+Counting only vehicles with a later MOT, and comparing with DfT's licensed
+vehicles, the two sources agree within a few per cent for cars and vans. The
+[registration report](../../reports/registration_report.md) makes that comparison, and
+@sec-data-quality summarises it.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("coverage")
+```
+
+{{< include _synced/coverage.md >}}
+
+## Further detail
+
+- [Pitfalls: observed is not the same as the fleet](../pitfalls.qmd#observed-is-not-the-same-as-the-fleet)
+  and [the last three years are incomplete](../pitfalls.qmd#the-last-three-years-are-incomplete).
+- The [registration report](../../reports/registration_report.md#summary): what each
+  source counts, which vehicles never reach an MOT, and why motorcycles seem
+  undercounted.
+- The [end-of-life analysis](../../reports/eol_report.md): how long cars stay registered
+  after their last MOT.

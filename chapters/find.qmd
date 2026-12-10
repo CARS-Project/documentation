@@ -6,6 +6,10 @@ the variable, and a pipeline report with the detail and the evidence. This
 page lists common questions and where to find each answer, starting with the
 plainest.
 
+For any subject, the [Topics](topics/index.qmd) part has one chapter that
+says, in plain language and then in detail, how the values are made, how good
+they are and what to be careful about.
+
 If your question is not here, try the search box at the top of the sidebar,
 the [glossary](glossary.qmd), or [open an issue](https://github.com/CARS-Project/documentation/issues).
 
@@ -50,7 +54,7 @@ Every column of the vehicle table is described in
 | Why does the data seem to undercount motorcycles? | [Registration report, section 8](../reports/registration_report.md#why-the-mot-data-seems-to-undercount-motorcycles) |
 | Which vehicles never reach an MOT? | [Registration report, section 7](../reports/registration_report.md#which-vehicles-never-reach-an-mot) |
 | Why are some cars first registered in 2017 missing until 2020? | [How good is the data: known issues](data-quality.qmd#known-issues); @sec-mot-test |
-| Which vehicles are kept, and why? | @sec-dd-identifiers; [methodology: scope](../reports/methodology.md#scope-which-vehicles-are-kept); [data quality report: scope](../reports/data_quality_report.md#scope) |
+| Which vehicles are kept, and why? | @sec-dd-identifiers; [how it is made: scope](topics/coverage.qmd#method-scope); [how good it is: scope](topics/coverage.qmd#quality-scope) |
 | Is Northern Ireland included? | [Pitfalls: Northern Ireland is different](pitfalls.qmd#northern-ireland-is-different) |
 | How long do cars stay registered after their last MOT? | [the end-of-life analysis](../reports/eol_report.md) |
 
@@ -59,30 +63,30 @@ Every column of the vehicle table is described in
 | Question | Where to look |
 |---|---|
 | Is the postcode area where the vehicle is kept? | [Pitfalls: location is where the vehicle was tested](pitfalls.qmd#location-is-where-the-vehicle-was-tested); @sec-geography |
-| What do `dead`, `unborn` and `unknown` mean? | @sec-dd-location; [methodology: postcode area status](../reports/methodology.md#postcode-area-status-infill); [pitfalls](pitfalls.qmd#dead-is-not-scrapped-and-unknown-is-not-missing-at-random) |
-| How reliable are the counts for my area? | [Registration report: by postcode area](../reports/registration_report.md#by-postcode-area); [mileage report: possible problems](../reports/mileage_report.md#possible-problems-in-the-data); [data quality report: observation behind the postcode areas](../reports/data_quality_report.md#observation-behind-the-postcode-areas) |
+| What do `dead`, `unborn` and `unknown` mean? | @sec-dd-location; [how it is made: postcode area status](topics/location.qmd#method-pca-status); [pitfalls](pitfalls.qmd#dead-is-not-scrapped-and-unknown-is-not-missing-at-random) |
+| How reliable are the counts for my area? | [Registration report: by postcode area](../reports/registration_report.md#by-postcode-area); [mileage report: possible problems](../reports/mileage_report.md#possible-problems-in-the-data); [how good it is: observation behind the postcode areas](topics/location.qmd#quality-observation) |
 | Where do vehicles go when they leave an area? | [Churn tables report](../reports/churn_tables_report.md#the-short-version) |
 
 ## Make, model and vehicle type
 
 | Question | Where to look |
 |---|---|
-| How were the makes and models cleaned? | @sec-dd-make-model; [methodology: make and model](../reports/methodology.md#stage-2-make-and-model) |
-| How well does the make and model cleaning work? | [Data quality report: make and model](../reports/data_quality_report.md#make-and-model); [the make and model audit](../reports/make_model_cleaning_audit.md) |
-| Is a class 4 vehicle a car? How is body type decided? | @sec-vehicle-types; @sec-dd-vehicle-type; [methodology: body type](../reports/methodology.md#body-type) |
-| Which vehicles have type, class or wheel plan values that cannot go together? | [Data quality report: consistency across variables](../reports/data_quality_report.md#consistency-across-variables); [the impossible combinations analysis](../reports/impossible_combinations_report.md) |
+| How were the makes and models cleaned? | @sec-dd-make-model; [how it is made: make and model](topics/make-model.qmd#method-make-model) |
+| How well does the make and model cleaning work? | [How good it is: make and model](topics/make-model.qmd#quality-make-model); [the make and model audit](../reports/make_model_cleaning_audit.md) |
+| Is a class 4 vehicle a car? How is body type decided? | @sec-vehicle-types; @sec-dd-vehicle-type; [how it is made: body type](topics/vehicle-type.qmd#method-body-type) |
+| Which vehicles have type, class or wheel plan values that cannot go together? | [How good it is: consistency across variables](topics/vehicle-type.qmd#quality-consistency); [the impossible combinations analysis](../reports/impossible_combinations_report.md) |
 | How big or heavy is a car, and which SMMT segment is it? | @sec-dd-mass; the [RACF / SMMT linked fleet report](../reports/racf_linked_report.md#summary) |
 
 ## Fuel, engine and emissions
 
 | Question | Where to look |
 |---|---|
-| What does `fuel_simple` mean, and how is fuel decided? | @sec-dd-fuel-engine; [methodology: fuel](../reports/methodology.md#fuel) |
-| What does `fuel_check` mean? | @sec-dd-fuel-engine; [methodology: fuel check](../reports/methodology.md#fuel-check-against-the-makemodel); [data quality report: fuel checks](../reports/data_quality_report.md#fuel-checks) |
-| How are plug-in hybrids found, and why are they undercounted? | [Pitfalls: plug-in hybrids are a lower bound](pitfalls.qmd#plug-in-hybrids-are-a-lower-bound); [methodology](../reports/methodology.md#plug-in-hybrids-the-dft-fuel-detail); [data quality report](../reports/data_quality_report.md#plug-in-hybrids-coverage-of-the-dft-fuel-detail) |
-| Is the Euro standard recorded or assumed? | @sec-fuels-emissions; [methodology: Euro status](../reports/methodology.md#euro-status-from-the-registration-date); [data quality report: Euro status coverage](../reports/data_quality_report.md#euro-status-coverage) |
+| What does `fuel_simple` mean, and how is fuel decided? | @sec-dd-fuel-engine; [how it is made: fuel](topics/fuel-engine.qmd#method-fuel) |
+| What does `fuel_check` mean? | @sec-dd-fuel-engine; [how it is made: fuel check](topics/fuel-engine.qmd#method-fuel-check); [how good it is: fuel checks](topics/fuel-engine.qmd#quality-fuel-checks) |
+| How are plug-in hybrids found, and why are they undercounted? | [Pitfalls: plug-in hybrids are a lower bound](pitfalls.qmd#plug-in-hybrids-are-a-lower-bound); [how it is made](topics/fuel-engine.qmd#method-plug-in-hybrids); [how good it is](topics/fuel-engine.qmd#quality-plug-in-coverage) |
+| Is the Euro standard recorded or assumed? | @sec-fuels-emissions; [how it is made: Euro status](topics/emissions.qmd#method-euro-status); [how good it is: Euro status coverage](topics/emissions.qmd#quality-euro-coverage) |
 | Can I get NOx, particulates or real-driving emissions for a car? | @sec-dd-emissions; the [VCA linked report](../reports/vca_linked_report.md#summary) |
-| What are the VCA values based on? Do they describe my car? | [VCA linked report: the VCA data](../reports/vca_linked_report.md#the-vca-data); [methodology: the VCA linked fleet](../reports/methodology.md#the-vca-linked-fleet) |
+| What are the VCA values based on? Do they describe my car? | [VCA linked report: the VCA data](../reports/vca_linked_report.md#the-vca-data); [how it is made: the VCA linked fleet](topics/vca.qmd#method-vca) |
 | Why don't the VCA values for a car match its VES CO2? | [VCA linked report: validation](../reports/vca_linked_report.md#validation); [limitations](../reports/vca_linked_report.md#limitations) |
 | What do `vca_link_level` and `vca_nox_from` mean? | @sec-dd-emissions; [VCA linked report: linking the MOT cars](../reports/vca_linked_report.md#linking-the-mot-cars) |
 
@@ -90,17 +94,17 @@ Every column of the vehicle table is described in
 
 | Question | Where to look |
 |---|---|
-| Which values were recorded and which were filled in? | [Pitfalls: recorded, filled and assumed values](pitfalls.qmd#recorded-filled-and-assumed-values); [data quality report: harmonised attribute sources](../reports/data_quality_report.md#harmonised-attribute-sources) |
-| How are gaps filled? | [Methodology: other attributes](../reports/methodology.md#other-attributes) and [how "most common" is calculated](../reports/methodology.md#how-most-common-is-calculated) |
-| DVSA and DVLA disagree about a vehicle. Which wins? | [Methodology: DVSA–DVLA record match](../reports/methodology.md#dvsadvla-record-match); [the suspected mismatch list](../reports/suspected_dvla_mismatches.md) |
-| How are number plates decoded, and what is a vanity plate? | @sec-number-plates; @sec-dd-registration; [methodology](../reports/methodology.md#number-plate-decoding) |
+| Which values were recorded and which were filled in? | [Pitfalls: recorded, filled and assumed values](pitfalls.qmd#recorded-filled-and-assumed-values); [how good it is: harmonised attribute sources](topics/backfill.qmd#quality-sources) |
+| How are gaps filled? | [How it is made: other attributes](topics/backfill.qmd#method-other-attributes) and [how "most common" is calculated](topics/backfill.qmd#method-most-common) |
+| DVSA and DVLA disagree about a vehicle. Which wins? | [How it is made: DVSA–DVLA record match](topics/dvla-record.qmd#method-dvla-match); [the suspected mismatch list](../reports/suspected_dvla_mismatches.md) |
+| How are number plates decoded, and what is a vanity plate? | @sec-number-plates; @sec-dd-registration; [how it is made](topics/number-plates.qmd#method-plates) |
 
 ## Mileage
 
 | Question | Where to look |
 |---|---|
-| How is annual mileage worked out? | @sec-dd-mileage; [pitfalls: mileage needs a test at each end](pitfalls.qmd#mileage-needs-a-test-at-each-end); [methodology](../reports/methodology.md#stage-6-mileage-summaries) |
-| Some mileages look wrong. How are they handled? | [Data quality report: mileage checks](../reports/data_quality_report.md#mileage-checks); [mileage report: possible problems](../reports/mileage_report.md#possible-problems-in-the-data) |
+| How is annual mileage worked out? | @sec-dd-mileage; [pitfalls: mileage needs a test at each end](pitfalls.qmd#mileage-needs-a-test-at-each-end); [how it is made](topics/mileage.qmd#method-mileage) |
+| Some mileages look wrong. How are they handled? | [How good it is: mileage checks](topics/mileage.qmd#quality-mileage); [mileage report: possible problems](../reports/mileage_report.md#possible-problems-in-the-data) |
 | How far are vehicles driven in each area? | [Mileage report: annual mileage](../reports/mileage_report.md#annual-mileage) and [maps](../reports/mileage_report.md#maps) |
 
 ## The tables
@@ -119,8 +123,8 @@ Every column of the vehicle table is described in
 | Question | Where to look |
 |---|---|
 | Where does the data come from? | @sec-sources-linkage; @sec-data-landscape |
-| What does the pipeline do, in brief? | @sec-pipeline; [methodology: the method in plain language](../reports/methodology.md#the-method-in-plain-language) |
+| What does the pipeline do, in brief? | @sec-pipeline; [methodology: the method in plain language](../reports/methodology.md#method-plain-language) |
 | How good is the data overall? | @sec-data-quality; the [data quality report](../reports/data_quality_report.md#summary) |
-| Do the published numbers agree with each other? | [Data quality report: cross-checks](../reports/data_quality_report.md#cross-checks) |
+| Do the published numbers agree with each other? | [How good it is: cross-checks](topics/validation.qmd#quality-cross-checks) |
 | Where do the reference files come from, and under what licence? | [the reference inputs](../reports/reference_inputs.md) |
 | Has the pipeline been independently checked? | [the October 2026 audit](../reports/pipeline_audit.md); [the November 2026 audit](../reports/pipeline_audit_november_2026.md) |

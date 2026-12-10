@@ -24,7 +24,7 @@ for goods vehicles and buses, which are classed by mass.
 - **`revenueWeight_DVLA`** is the value as supplied.
 
 The backfill is described in the methodology,
-[section 5.6](../../reports/methodology.md#other-attributes).
+[section 5.6](../../reports/methodology.md#method-other-attributes).
 
 For cars, the mass and dimensions of the car's model are also linked from
 the RACF car fleet (@sec-dd-racf). They are averages for the model, year and
@@ -43,6 +43,11 @@ cars.
 #| label: tbl-dd-mass
 #| tbl-cap: "Mass and size columns."
 dict_table("mass")
+```
+
+```{r}
+#| output: asis
+read_more("mass")
 ```
 
 ## Coverage

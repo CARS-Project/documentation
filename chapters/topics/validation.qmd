@@ -1,0 +1,20 @@
+# Quality and validation {#sec-topic-validation}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+How the pipeline checks its own results: the cross-checks that every pair of
+published numbers that should agree does agree, the consistency rules across
+variables, reproducibility, the validation against the earlier analysis, how
+much of each column is missing, and the summary of the key assumptions.
+
+{{< include _synced/validation.md >}}
+
+## Further detail
+
+- @sec-data-quality: a plain-language summary of the data's quality.
+- The [October 2026 audit](../../reports/pipeline_audit.md) and the
+  [November 2026 audit](../../reports/pipeline_audit_november_2026.md).

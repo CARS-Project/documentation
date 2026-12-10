@@ -1,0 +1,36 @@
+# Fuel and engine {#sec-topic-fuel-engine}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+Fuel is never borrowed from similar vehicles. It comes from the vehicle's own
+DVSA and DVLA records, and is then checked against the fuels of other
+vehicles of the same make and model (`fuel_check`). Neither source separates
+plug-in hybrids from other hybrids, so plug-in hybrids are found from DfT's
+statistics for the vehicle's model (`fuel_DFT`), and only where the model is
+clearly one. Plug-in hybrids are therefore a lower bound. `fuel_simple`
+groups the fuels into the six categories most analyses need.
+
+Engine size (`engine_cc`) is the recorded size, filled from similar vehicles
+where it is missing, and 0 for electric vehicles.
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("fuel-engine")
+```
+
+{{< include _synced/fuel-engine.md >}}
+
+## Further detail
+
+- @sec-fuels-emissions: the fuel types, and why they matter.
+- [Pitfalls: plug-in hybrids are a lower bound](../pitfalls.qmd#plug-in-hybrids-are-a-lower-bound).
+- [VCA car fuel and emissions data](vca.qmd): laboratory fuel use and
+  powertrain for cars.

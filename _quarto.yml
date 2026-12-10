@@ -45,13 +45,23 @@ book:
         - chapters/getting-started.qmd
         - chapters/examples-spreadsheet.qmd
         - chapters/examples-code.qmd
-    - part: chapters/methodology/index.qmd
+    - part: chapters/topics/index.qmd
       chapters:
-        - chapters/methodology/data-sources.qmd
-        - chapters/methodology/linking-anon-dvsa.qmd
-        - chapters/methodology/linking-ves.qmd
-        - chapters/methodology/annualising.qmd
-        - chapters/methodology/cleaning.qmd
+        - chapters/topics/coverage.qmd
+        - chapters/topics/identifiers.qmd
+        - chapters/topics/dates.qmd
+        - chapters/topics/location.qmd
+        - chapters/topics/make-model.qmd
+        - chapters/topics/vehicle-type.qmd
+        - chapters/topics/fuel-engine.qmd
+        - chapters/topics/emissions.qmd
+        - chapters/topics/vca.qmd
+        - chapters/topics/racf.qmd
+        - chapters/topics/dvla-record.qmd
+        - chapters/topics/number-plates.qmd
+        - chapters/topics/mileage.qmd
+        - chapters/topics/colour.qmd
+        - chapters/topics/backfill.qmd
     - part: chapters/dictionary/index.qmd
       chapters:
         - chapters/dictionary/identifiers.qmd
@@ -71,6 +81,7 @@ book:
   appendices:
     - chapters/glossary.qmd
     - chapters/table-catalogue.qmd
+    - chapters/topics/validation.qmd
     - chapters/maintaining.qmd
     - part: "Pipeline reports"
       chapters:

@@ -1,3 +1,11 @@
+---
+aliases:
+  - methodology/data-sources.html
+  - methodology/linking-anon-dvsa.html
+  - methodology/linking-ves.html
+  - methodology/annualising.html
+---
+
 # Source data and linkage {#sec-sources-linkage}
 
 ```{r}
@@ -17,7 +25,7 @@ description of the data processing and the database built to carry it out will b
 second webinar, *Under the bonnet* (January 2027).
 :::
 
-## The three sources
+## The three sources {#sec-meth-data-sources}
 
 All three are published under the Open Government Licence (@sec-data-landscape).
 
@@ -60,7 +68,7 @@ whether it is marked for export, and the date of the latest V5C.
 hold, and evidence of whether and when the vehicle was taxed, declared SORN or
 exported.
 
-## Linking the anonymised MOT data to the MOT history
+## Linking the anonymised MOT data to the MOT history {#sec-meth-linking-anon-dvsa}
 
 The anonymised test data has the location but no registration number; the MOT
 history has the registration number but no location. The two are linked
@@ -73,7 +81,7 @@ The fingerprint matching method: which fields are used, how ties and partial
 matches are resolved, and the match rate.
 :::
 
-## Linking the DVLA records
+## Linking the DVLA records {#sec-meth-linking-ves}
 
 DVLA details were collected by querying the Vehicle Enquiry Service for every
 registration number in the DVSA download, many of them several times between
@@ -104,7 +112,7 @@ vehicle not found, assumed to have left the register long ago; vehicle not
 found now but found at some point; never queried.
 :::
 
-## Annualisation
+## Annualisation {#sec-meth-annualising}
 
 The tests of a vehicle happen on whatever dates they happen. For analysis it
 is far more useful to have one figure per vehicle per calendar year. The

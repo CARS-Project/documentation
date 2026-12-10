@@ -1,0 +1,34 @@
+# Identifiers and duplicates {#sec-topic-identifiers}
+
+```{r}
+source("R/book.R")
+```
+
+## In brief
+
+Each row of the vehicle table is one vehicle, identified by `vehicle_id`, its
+row number in the linked input file. It is stable only within one delivery
+of the data: a new delivery numbers the vehicles afresh, so `vehicle_id`
+cannot join tables from different versions. `dup_vrm` marks a registration
+number that appears on more than one row.
+
+Before anything else the pipeline tidies the input: it gives the DVLA
+columns a `_DVLA` suffix and makes the small corrections listed under
+*Tidying* below. Registration numbers and number plates have their own
+chapter, [Number plates](number-plates.qmd).
+
+## Variables
+
+The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.
+
+```{r}
+#| output: asis
+topic_variables("identifiers")
+```
+
+{{< include _synced/identifiers.md >}}
+
+## Further detail
+
+- [Pitfalls: identifiers change between versions](../pitfalls.qmd#identifiers-change-between-versions).
+- @sec-vehicle-table: what one row of the table holds.

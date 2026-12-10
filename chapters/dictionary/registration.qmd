@@ -42,7 +42,7 @@ share, and the key used to link them (@sec-sources-linkage).
 
 The plate formats and their meaning are explained in @sec-number-plates, and
 the decoding rules in the methodology,
-[section 6.2](../../reports/methodology.md#number-plate-decoding).
+[section 6.2](../../reports/methodology.md#method-plates).
 
 ::: {.callout-important title="Registrations are personal data"}
 Registration marks can identify a vehicle's keeper when combined with other
@@ -53,6 +53,11 @@ information. The conditions for using them are set out in @sec-data-products.
 #| label: tbl-dd-registration
 #| tbl-cap: "Registration and number plate columns."
 dict_table("registration")
+```
+
+```{r}
+#| output: asis
+read_more("registration")
 ```
 
 ## Coverage
