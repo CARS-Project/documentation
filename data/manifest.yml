@@ -18,7 +18,11 @@
 #            id, which is otherwise made from the file name
 #            (mileage_report.md -> sec-mileage-report). `code_commit` pins
 #            the commit that links to the pipeline's code point at (default:
-#            the synced commit).
+#            the synced commit). `numbered: true` is for a report in a
+#            numbered part of the book (The tables): its chapter gets a
+#            number like its neighbours, and its own headings, which the
+#            report numbers itself, are left unnumbered. Otherwise the whole
+#            chapter is unnumbered, as appendices are.
 # - topics:  the topic documents (outputs/docs/topics/<topic>.md, made by the
 #            pipeline's topic_docs target), copied to `dest` without their
 #            title, with links re-pointed for the book. Each topic chapter in
@@ -81,21 +85,27 @@ reports:
   - source: outputs/reports/mileage_report.md
     dest: reports/mileage_report.md
     figures: outputs/reports/mileage_report_figures
+    numbered: true
   - source: outputs/reports/registration_report.md
     dest: reports/registration_report.md
     figures: outputs/reports/registration_report_figures
+    numbered: true
   - source: outputs/reports/churn_tables_report.md
     dest: reports/churn_tables_report.md
     figures: outputs/reports/churn_tables_report_figures
+    numbered: true
   - source: outputs/reports/fleet_profile_report.md
     dest: reports/fleet_profile_report.md
     figures: outputs/reports/fleet_profile_report_figures
+    numbered: true
   - source: outputs/reports/racf_linked_report.md
     dest: reports/racf_linked_report.md
     figures: outputs/reports/racf_linked_report_figures
+    numbered: true
   - source: outputs/reports/vca_linked_report.md
     dest: reports/vca_linked_report.md
     figures: outputs/reports/vca_linked_report_figures
+    numbered: true
   - source: outputs/quality/suspected_dvla_mismatches_README.md
     dest: reports/suspected_dvla_mismatches.md
     figures: outputs/quality/suspected_dvla_mismatches_README_figures

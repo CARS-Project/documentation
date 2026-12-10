@@ -118,7 +118,9 @@ rewrite_links <- function(lines, source, url = code_url) {
 }
 
 # Reports: the first heading is marked unnumbered, because the reports number
-# their own sections, and given an id for cross-references
+# their own sections (or, with `numbered: true` in the manifest, the chapter
+# is numbered and its other headings are not), and given an id for
+# cross-references
 # (reports/mileage_report.md -> #sec-mileage-report, unless the manifest
 # gives an id). A note says where the chapter comes from.
 for (r in manifest$reports) {
@@ -132,7 +134,16 @@ for (r in manifest$reports) {
   id <- if (!is.null(r$id)) r$id else paste0("sec-",
     sub("-report$", "", gsub("_", "-", sub("\\.md$", "", basename(r$dest)))),
     "-report")
-  lines[h1] <- paste0(lines[h1], " {#", id, " .unnumbered}")
+  if (isTRUE(r$numbered)) {
+    # A chapter in a numbered part: number the chapter like its neighbours,
+    # but not its headings, which the report numbers itself
+    lines[h1] <- paste0(lines[h1], " {#", id, "}")
+    fence <- cumsum(grepl("^\\s*(```|~~~)", lines)) %% 2 == 1
+    sub_h <- which(grepl("^#{2,6} ", lines) & !fence & !grepl("\\{[^}]*\\}\\s*$", lines))
+    lines[sub_h] <- paste0(lines[sub_h], " {.unnumbered}")
+  } else {
+    lines[h1] <- paste0(lines[h1], " {#", id, " .unnumbered}")
+  }
   lines <- append(lines, c("", report_note(r), ""), after = h1)
   dir.create(dirname(r$dest), recursive = TRUE, showWarnings = FALSE)
   writeLines(lines, r$dest, useBytes = TRUE)
