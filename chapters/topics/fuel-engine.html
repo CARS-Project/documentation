@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>24&nbsp; Fuel and engine – Using the CARS vehicle data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/topics/emissions.html" rel="next">
+<link href="../../chapters/topics/vehicle-type.html" rel="prev">
+<link href="../../images/favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/topics/index.html">Topics</a></li><li class="breadcrumb-item"><a href="../../chapters/topics/fuel-engine.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Fuel and engine</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../images/CARS_logo.webp" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../images/CARS_logo.webp" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Using the CARS vehicle data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/CARS-Project/documentation" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/find.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find what you need</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Background</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/mot-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The MOT test</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/data-landscape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Who holds vehicle data in the UK</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/vehicle-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classifying vehicles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/fuels-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fuels, emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/vehicle-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The life of a vehicle</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/geography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Geography: postcode areas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/sources-linkage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Source data and linkage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From linked data to research-ready data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/data-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/vehicle-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/aggregate-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Using the data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pitfalls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/examples-spreadsheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/examples-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/topics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Topics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Topics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/coverage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Which vehicles are included</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Identifiers and duplicates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Dates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Location (postcode areas)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/fuel-engine.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/vca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">VCA car fuel and emissions data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/racf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">RACF / SMMT car fleet data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/dvla-record.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">DVLA record and status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/backfill.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">How gaps are filled</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/dictionary/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Data dictionary</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Data dictionary">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/registration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/wheelplan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/mass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/dvla-status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/table-catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Catalogue of aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Quality and validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methodology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/data_quality_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data quality report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/mileage_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vehicles and mileage by postcode area</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/registration_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Does the MOT data hold every registered vehicle?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/churn_tables_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Churn tables: what each one contains and exactly how it was made</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/fleet_profile_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fleet profile tables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/racf_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/reference_inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/eol_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How long do cars stay registered after their last MOT test?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/impossible_combinations_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impossible vehicle-type combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/make_model_cleaning_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Audit of the make and model cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/pipeline_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, October 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/pipeline_audit_november_2026.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, November 2026</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#in-brief" id="toc-in-brief" class="nav-link active" data-scroll-target="#in-brief"><span class="header-section-number">24.1</span> In brief</a></li>
+  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables"><span class="header-section-number">24.2</span> Variables</a></li>
+  <li><a href="#how-it-is-made" id="toc-how-it-is-made" class="nav-link" data-scroll-target="#how-it-is-made"><span class="header-section-number">24.3</span> How it is made</a>
+  <ul class="collapse">
+  <li><a href="#fuel" id="toc-fuel" class="nav-link" data-scroll-target="#fuel">Fuel</a></li>
+  <li><a href="#fuel-check-against-the-makemodel" id="toc-fuel-check-against-the-makemodel" class="nav-link" data-scroll-target="#fuel-check-against-the-makemodel">Fuel check against the make/model</a></li>
+  <li><a href="#engine-size" id="toc-engine-size" class="nav-link" data-scroll-target="#engine-size">Engine size</a></li>
+  <li><a href="#plug-in-hybrids-the-dft-fuel-detail" id="toc-plug-in-hybrids-the-dft-fuel-detail" class="nav-link" data-scroll-target="#plug-in-hybrids-the-dft-fuel-detail">Plug-in hybrids: the DfT fuel detail</a></li>
+  <li><a href="#derived-fields" id="toc-derived-fields" class="nav-link" data-scroll-target="#derived-fields">Derived fields</a></li>
+  </ul></li>
+  <li><a href="#how-good-it-is" id="toc-how-good-it-is" class="nav-link" data-scroll-target="#how-good-it-is"><span class="header-section-number">24.4</span> How good it is</a>
+  <ul class="collapse">
+  <li><a href="#fuel-changes" id="toc-fuel-changes" class="nav-link" data-scroll-target="#fuel-changes">Fuel changes</a></li>
+  <li><a href="#fuel-checks" id="toc-fuel-checks" class="nav-link" data-scroll-target="#fuel-checks">Fuel checks</a></li>
+  <li><a href="#plug-in-hybrids-coverage-of-the-dft-fuel-detail" id="toc-plug-in-hybrids-coverage-of-the-dft-fuel-detail" class="nav-link" data-scroll-target="#plug-in-hybrids-coverage-of-the-dft-fuel-detail">Plug-in hybrids: coverage of the DfT fuel detail</a></li>
+  <li><a href="#plug-in-hybrids-the-dft-fuel-against-the-harmonised-fuel" id="toc-plug-in-hybrids-the-dft-fuel-against-the-harmonised-fuel" class="nav-link" data-scroll-target="#plug-in-hybrids-the-dft-fuel-against-the-harmonised-fuel">Plug-in hybrids: the DfT fuel against the harmonised fuel</a></li>
+  <li><a href="#engine-size-checks" id="toc-engine-size-checks" class="nav-link" data-scroll-target="#engine-size-checks">Engine size checks</a></li>
+  <li><a href="#engine-size-by-fuel" id="toc-engine-size-by-fuel" class="nav-link" data-scroll-target="#engine-size-by-fuel">Engine size by fuel</a></li>
+  </ul></li>
+  <li><a href="#further-detail" id="toc-further-detail" class="nav-link" data-scroll-target="#further-detail"><span class="header-section-number">24.5</span> Further detail</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/chapters/topics/fuel-engine.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/topics/index.html">Topics</a></li><li class="breadcrumb-item"><a href="../../chapters/topics/fuel-engine.html"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Fuel and engine</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-topic-fuel-engine" class="quarto-section-identifier"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="in-brief" class="level2" data-number="24.1">
+<h2 data-number="24.1" class="anchored" data-anchor-id="in-brief"><span class="header-section-number">24.1</span> In brief</h2>
+<p>Fuel is never borrowed from similar vehicles. It comes from the vehicle’s own DVSA and DVLA records, and is then checked against the fuels of other vehicles of the same make and model (<code>fuel_check</code>). Neither source separates plug-in hybrids from other hybrids, so plug-in hybrids are found from DfT’s statistics for the vehicle’s model (<code>fuel_DFT</code>), and only where the model is clearly one. Plug-in hybrids are therefore a lower bound. <code>fuel_simple</code> groups the fuels into the six categories most analyses need.</p>
+<p>Engine size (<code>engine_cc</code>) is the recorded size, filled from similar vehicles where it is missing, and 0 for electric vehicles.</p>
+</section>
+<section id="variables" class="level2" data-number="24.2">
+<h2 data-number="24.2" class="anchored" data-anchor-id="variables"><span class="header-section-number">24.2</span> Variables</h2>
+<p>The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column’s <em>See</em> links lead back to the sections below.</p>
+<div class="cell" data-layout-align="center">
+<ul>
+<li><a href="../../chapters/dictionary/fuel-engine.html">Fuel and engine</a>: <code>fuel</code>, <code>fuel_src</code>, <code>fuel_check</code>, <code>fuel_simple</code>, <code>fuel_DFT</code>, <code>fuel_DFT_src</code>, <code>fuel_DVSA</code>, <code>fuelType_DVLA</code>, <code>engine_cc</code>, <code>engine_cc_src</code>, <code>engine_check</code>, <code>engineSize_DVSA</code>, <code>engineCapacity_DVLA</code></li>
+</ul>
+</div>
+</section>
+<section id="how-it-is-made" class="level2" data-number="24.3">
+<h2 data-number="24.3" class="anchored" data-anchor-id="how-it-is-made"><span class="header-section-number">24.3</span> How it is made</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Generated by the pipeline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/fuel-engine/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. The same sections, in pipeline-stage order, are in the <a href="../../reports/methodology.html">methodology</a> and the <a href="../../reports/data_quality_report.html">data quality report</a>.</p>
+</div>
+</div>
+<p><a id="method-fuel"></a></p>
+<section id="fuel" class="level3">
+<h3 class="anchored" data-anchor-id="fuel">Fuel</h3>
+<p>Fuel is taken from the records and is <strong>never backfilled</strong>. VES fuel is mapped to DVSA terms with <code>inputs/fuel_dvla_to_dvsa.csv</code> (e.g.&nbsp;<code>ELECTRICITY</code> becomes <code>Electric</code>, <code>PETROL/GAS</code> becomes <code>LPG</code>), and is used only when <code>dvla_match</code> is <code>same</code>.</p>
+<p><strong>Step 1: recorded fuel.</strong> The first that applies:</p>
+<ol type="1">
+<li><strong>VES hybrid, where DVSA says Electric or Fuel Cells</strong> (<code>HYBRID ELECTRIC</code> or <code>ELECTRIC DIESEL</code>)</li>
+<li><strong>VES fuel with an engine, where DVSA says Electric or Fuel Cells and an engine size is recorded</strong></li>
+<li><strong>DVSA fuel</strong>, unless it is “Other”</li>
+<li><strong>VES fuel</strong></li>
+<li><strong>“Other”</strong></li>
+</ol>
+<p><strong>Step 2: fuel from engine size.</strong> Some vehicles are recorded as Electric or Fuel Cells but have an engine size, and no VES record confirms that fuel. These take the most common fuel of vehicles with an engine and the same make, model, birth year and engine size. At least 10 such vehicles are needed (<code>checks.fuel_from_engine_min_vehicles</code>). For example, a 1798cc Toyota Prius recorded as Electric becomes a hybrid, because other 1798cc Priuses of that year are hybrids.</p>
+<p><strong>Step 3: make/model check.</strong> See 5.3; it can set the fuel back to Electric.</p>
+<p><code>fuel_src</code> records the outcome:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>fuel_src</code></th>
+<th>Meaning</th>
+<th>Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dvsa</code></td>
+<td>DVSA fuel</td>
+<td>91,968,771</td>
+</tr>
+<tr class="even">
+<td><code>dvla</code></td>
+<td>VES fuel (steps 1.1, 1.2 or 1.4)</td>
+<td>288,237</td>
+</tr>
+<tr class="odd">
+<td><code>variant</code></td>
+<td>fuel from engine size (step 2)</td>
+<td>4,908</td>
+</tr>
+<tr class="even">
+<td><code>model</code></td>
+<td>set to Electric by the make/model check</td>
+<td>452</td>
+</tr>
+</tbody>
+</table>
+<p>The main changes from the DVSA fuel are:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>DVSA fuel</th>
+<th>Final fuel</th>
+<th>How</th>
+<th>Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Electric</td>
+<td>Hybrid</td>
+<td>VES says hybrid</td>
+<td>31,454</td>
+</tr>
+<tr class="even">
+<td>Electric</td>
+<td>Hybrid</td>
+<td>engine size</td>
+<td>3,853</td>
+</tr>
+<tr class="odd">
+<td>Electric</td>
+<td>Petrol / Diesel</td>
+<td>VES fuel and engine size</td>
+<td>1,809</td>
+</tr>
+<tr class="even">
+<td>Electric</td>
+<td>Petrol / Diesel</td>
+<td>engine size</td>
+<td>1,022</td>
+</tr>
+<tr class="odd">
+<td>Fuel Cells</td>
+<td>Hybrid</td>
+<td>VES or engine size</td>
+<td>421</td>
+</tr>
+<tr class="even">
+<td>Other</td>
+<td>a recorded fuel</td>
+<td>VES fuel</td>
+<td>254,372</td>
+</tr>
+</tbody>
+</table>
+<p>The Electric and Fuel Cells changes are mostly Toyota, Lexus, Hyundai and Honda hybrids. DVSA fuel is never missing; 129,768 vehicles (0.14%) are “Other” in both sources.</p>
+<p><a id="method-fuel-check"></a></p>
+</section>
+<section id="fuel-check-against-the-makemodel" class="level3">
+<h3 class="anchored" data-anchor-id="fuel-check-against-the-makemodel">Fuel check against the make/model</h3>
+<p>Each vehicle’s fuel is compared with the fuels of all vehicles of its make/model (<code>make_final</code> + <code>model_final</code>). The result is <code>fuel_check</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>fuel_check</code></th>
+<th>Rule</th>
+<th>Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ok</code></td>
+<td>The fuel is at least 1% (<code>checks.rare_fuel_share</code>) of the make/model, or of the make/model in the vehicle’s birth year when that year has at least 100 vehicles</td>
+<td>88,759,067</td>
+</tr>
+<tr class="even">
+<td><code>rare_conversion</code></td>
+<td>Rarer, and a plausible aftermarket change: a gas fuel (LPG, CNG, LNG, Gas, Gas Bi-Fuel, Gas Diesel) or Electric</td>
+<td>47,410</td>
+</tr>
+<tr class="odd">
+<td><code>rare_for_model</code></td>
+<td>Rarer, any other fuel</td>
+<td>13,628</td>
+</tr>
+<tr class="even">
+<td><code>corrected_electric</code></td>
+<td>A fuel with an engine on an electric-only make/model (at least 99% Electric, <code>checks.electric_model_share</code>), where the records disagree. <strong>Fuel is set to Electric</strong> (or back to Fuel Cells)</td>
+<td>452</td>
+</tr>
+<tr class="odd">
+<td><code>implausible_for_model</code></td>
+<td>A fuel with an engine on an electric-only make/model that the records agree on. <strong>Kept</strong></td>
+<td>58</td>
+</tr>
+<tr class="even">
+<td><code>unknown_fuel</code></td>
+<td>Fuel is “Other”</td>
+<td>129,768</td>
+</tr>
+<tr class="odd">
+<td><code>no_reference</code></td>
+<td>No make/model, or fewer than 100 vehicles of it (<code>checks.min_model_vehicles</code>)</td>
+<td>4,401,858</td>
+</tr>
+</tbody>
+</table>
+<p>“The records disagree” means either:</p>
+<ul>
+<li>DVSA said Electric or Fuel Cells and step 1 or 2 changed it, or</li>
+<li>nothing but one fuel label suggests an engine: no engine size is recorded, and VES either has no fuel or says Electric.</li>
+</ul>
+<p>The most common make/models behind each outcome in this build (from <code>fuel_engine_issues.csv</code>):</p>
+<ul>
+<li><strong><code>rare_conversion</code>:</strong> LPG VAUXHALL ASTRA, LPG FORD TRANSIT, LPG VAUXHALL VECTRA and LPG TOYOTA AVENSIS. Many are factory or aftermarket conversions.</li>
+<li><strong><code>rare_for_model</code>:</strong> Petrol MERCEDES SPRINTER, Hybrid Electric (Clean) FORD FIESTA, Diesel FORD KA and Petrol MERCEDES VITO. These are genuine but uncommon variants, or make/model cleaning merges.</li>
+<li><strong><code>corrected_electric</code>:</strong> LEAPMOTOR B10, BMW IX, AUDI Q4 and AUDI E-TRON: vehicles recorded by DVSA as Electric whose VES record, for another vehicle of the same make and year, said petrol or diesel.</li>
+<li><strong><code>implausible_for_model</code>:</strong> usually make/model cleaning errors, which go into the overrides file once reviewed (<a href="../../chapters/topics/make-model.html#method-reviewed-decisions">Reviewed decisions and the review list</a>). The largest in this build are NISSAN LEAF recorded as Hybrid Electric (Clean) (10 vehicles, born 2011–2018), AUDI Q4 recorded as Hybrid Electric (Clean) (8 vehicles, born 2023–2024) and MERCEDES EQC CLASS recorded as Diesel (3 vehicles, born 2021–2021).</li>
+</ul>
+<p><a id="method-engine-size"></a></p>
+</section>
+<section id="engine-size" class="level3">
+<h3 class="anchored" data-anchor-id="engine-size">Engine size</h3>
+<p><code>engine_cc</code> is the first of:</p>
+<ol type="1">
+<li><strong>0 if the fuel is Electric or Fuel Cells</strong> (<code>engine_cc_src</code> = <code>no_engine</code>), whatever engine size is recorded</li>
+<li><strong>DVSA engine size if above 0, otherwise VES engine capacity if above 0</strong> (<code>dvsa</code> or <code>dvla</code>; VES only when <code>dvla_match</code> is <code>same</code>)</li>
+<li><strong>the most common recorded engine size among vehicles with the same make, model, birth year and fuel</strong> (<code>model_year_fuel</code>)</li>
+<li><strong>the most common recorded engine size among vehicles with the same make, model and fuel, any birth year</strong> (<code>model_fuel</code>)</li>
+<li><strong>otherwise missing</strong></li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>engine_cc_src</code></th>
+<th>Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dvsa</code></td>
+<td>77,259,047</td>
+</tr>
+<tr class="even">
+<td><code>dvla</code></td>
+<td>10,153,486</td>
+</tr>
+<tr class="odd">
+<td><code>no_engine</code></td>
+<td>2,743,235</td>
+</tr>
+<tr class="even">
+<td><code>model_year_fuel</code></td>
+<td>2,298,884</td>
+</tr>
+<tr class="odd">
+<td><code>model_fuel</code></td>
+<td>82,990</td>
+</tr>
+<tr class="even">
+<td>missing</td>
+<td>814,599</td>
+</tr>
+</tbody>
+</table>
+<p><code>engine_check</code> flags vehicles where the engine size needed attention:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>engine_check</code></th>
+<th>Meaning</th>
+<th>Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>engine_removed</code></td>
+<td>Electric or Fuel Cells, with a recorded engine size that was replaced by 0</td>
+<td>1,136</td>
+</tr>
+<tr class="even">
+<td><code>zero_replaced</code></td>
+<td>A fuel with an engine, recorded as 0cc, filled by steps 3–4</td>
+<td>10,993</td>
+</tr>
+<tr class="odd">
+<td><code>missing</code></td>
+<td>A fuel with an engine and still no engine size</td>
+<td>774,532</td>
+</tr>
+<tr class="even">
+<td><code>ok</code></td>
+<td>Everything else</td>
+<td>92,565,580</td>
+</tr>
+</tbody>
+</table>
+<p>The most common make/models with a removed engine size are MITSUBISHI I-MIEV, PEUGEOT PARTNER, BMW IX and AUDI Q4. Of the vehicles still <code>missing</code>, 655,237 are diesel; these are mostly tractors and plant with no model, so there is nothing to backfill from.</p>
+<p><a id="method-plug-in-hybrids"></a></p>
+</section>
+<section id="plug-in-hybrids-the-dft-fuel-detail" class="level3">
+<h3 class="anchored" data-anchor-id="plug-in-hybrids-the-dft-fuel-detail">Plug-in hybrids: the DfT fuel detail</h3>
+<p>Neither source distinguishes a plug-in hybrid from any other hybrid. DVSA records <code>Hybrid Electric (Clean)</code> for a mild hybrid, a full hybrid and a plug-in alike, and <code>Electric Diesel</code> for both kinds of diesel hybrid; the VES fuel types map onto the same two labels. The DfT vehicle licensing statistics do distinguish them: table VEH0220, already read for the make/model naming scheme (<a href="../../chapters/topics/make-model.html#method-dft-reference">The DfT reference</a>), records eleven fuels, among them PLUG-IN HYBRID ELECTRIC (PETROL), PLUG-IN HYBRID ELECTRIC (DIESEL) and RANGE EXTENDED ELECTRIC.</p>
+<p>VEH0220 counts vehicles rather than naming them, so the detail is attached by make and model (<code>R/fuel_dft.R</code>). Every DfT fuel and every harmonised fuel is put into the same set of narrow groups, and a vehicle is only ever matched against DfT rows in its own group:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>DfT fuels (VEH0220)</th>
+<th>Harmonised fuels</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hybrid_petrol</code></td>
+<td>HYBRID ELECTRIC (PETROL), PLUG-IN HYBRID ELECTRIC (PETROL), RANGE EXTENDED ELECTRIC</td>
+<td>Hybrid Electric (Clean)</td>
+</tr>
+<tr class="even">
+<td><code>hybrid_diesel</code></td>
+<td>HYBRID ELECTRIC (DIESEL), PLUG-IN HYBRID ELECTRIC (DIESEL)</td>
+<td>Electric Diesel</td>
+</tr>
+<tr class="odd">
+<td><code>electric</code></td>
+<td>BATTERY ELECTRIC</td>
+<td>Electric</td>
+</tr>
+<tr class="even">
+<td><code>fuel_cell</code></td>
+<td>FUEL CELL ELECTRIC</td>
+<td>Fuel Cells</td>
+</tr>
+<tr class="odd">
+<td><code>petrol</code></td>
+<td>PETROL</td>
+<td>Petrol</td>
+</tr>
+<tr class="even">
+<td><code>diesel</code></td>
+<td>DIESEL</td>
+<td>Diesel</td>
+</tr>
+<tr class="odd">
+<td><code>gas</code></td>
+<td>GAS</td>
+<td>LPG, CNG, LNG, Gas, Gas Bi-Fuel, Gas Diesel</td>
+</tr>
+</tbody>
+</table>
+<p>The groups are what makes the replacement safe. A vehicle recorded as Electric can only match BATTERY ELECTRIC, so it can never become a hybrid; a petrol vehicle can only match PETROL, so it can never pick up a diesel fuel; and a petrol hybrid can only become one of the three petrol hybrid fuels. A range extender sits with the petrol hybrids, not with battery electric, because it has a petrol engine and DVSA records those vehicles as hybrids. <code>Other</code> and <code>Steam</code> have no DfT counterpart and are matched in no group at all.</p>
+<p>Within its group a vehicle takes the most common DfT fuel for:</p>
+<ol type="1">
+<li><strong>its DfT model string</strong> (<code>fuel_DFT_src</code> = <code>dft_model</code>), the value of <code>dft_model</code> from <a href="../../chapters/topics/make-model.html#method-models">Models</a></li>
+<li><strong>its generic model</strong> (<code>dft_genmodel</code>), when the raw model text gave no DfT model string</li>
+</ol>
+<p>A level is used only when one DfT fuel holds at least 0.9 of that level’s DfT vehicles in the group. Otherwise the vehicle is left unmatched and recorded as <code>ambiguous_model</code> or <code>ambiguous_genmodel</code>.</p>
+<p>That threshold is the answer to models sold both as a plug-in and not. Model strings are nearly always clear-cut, because the string names the variant: “NIRO 3 PHEV S-A” against “NIRO 3 HEV S-A”, “X1 XDRIVE25E M SPORT AUTO” against “X1 SDRIVE 20I M SPORT MHEV A”, “XC40 + T4 RECHARGE AUTO” against “XC40 + B4 MHEV AUTO”. Of the DfT model strings that carry a petrol hybrid, 3,125 of 3,126 have one fuel above the threshold (measured once against the full build, as are the model shares below). Generic models often are not clear-cut: BMW X1 petrol hybrids are 56% mild hybrid and 44% plug-in, and KIA NIRO petrol hybrids 84% full hybrid and 16% plug-in, so an X1 or a NIRO whose model text gave no model string is left unmatched rather than guessed at. HYUNDAI KONA shows the other case: it is sold as petrol, battery electric and full hybrid but has never been sold as a plug-in, so its petrol hybrids are unambiguous at generic-model level and are matched.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>fuel_DFT_src</code></th>
+<th>Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dft_model</code></td>
+<td>49,216,500</td>
+</tr>
+<tr class="even">
+<td><code>dft_genmodel</code></td>
+<td>38,964,871</td>
+</tr>
+<tr class="odd">
+<td><code>ambiguous_model</code></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td><code>ambiguous_genmodel</code></td>
+<td>244,329</td>
+</tr>
+<tr class="odd">
+<td><code>no_reference</code></td>
+<td>4,793,008</td>
+</tr>
+<tr class="even">
+<td>no fuel group</td>
+<td>133,532</td>
+</tr>
+</tbody>
+</table>
+<p><code>fuel_DFT</code> is written for 94.5% of in-scope vehicles and is kept as DfT writes it, in upper case, so it is always clear which column a value came from.</p>
+<p>The harmonised <code>fuel</code> is then replaced <strong>only</strong> for the three plug-in fuels, and only when the vehicle has an engine size above 0: a plug-in hybrid has both an engine and a plug, so a “plug-in hybrid” with no engine contradicts itself and keeps its recorded fuel. <code>fuel_src</code> becomes <code>dft</code> where the replacement was made.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>New <code>fuel</code> value</th>
+<th>Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Plug-in Hybrid Electric (Petrol)</code></td>
+<td>1,062,983</td>
+</tr>
+<tr class="even">
+<td><code>Plug-in Hybrid Electric (Diesel)</code></td>
+<td>11,080</td>
+</tr>
+<tr class="odd">
+<td><code>Range Extended Electric</code></td>
+<td>15,810</td>
+</tr>
+<tr class="even">
+<td>plug-in in DfT but no engine size, so not replaced</td>
+<td>170</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing else is overwritten: a full hybrid that DfT confirms as a full hybrid keeps the fuel it already had, and <code>fuel_check</code> (<a href="#method-fuel-check">Fuel check against the make/model</a>) still describes the fuel as it was before this step. <code>fuel_simple</code> gains a sixth group, <code>Plug-in Hybrid Electric</code>, so the distinction is visible in every summary that uses it; the churn tables use the same six groups (<a href="../../reports/methodology.html#method-churn-population">Population and definitions</a>).</p>
+<p><strong>What this does not do.</strong> The DfT fuel is a property of the make, model and variant, not of the individual vehicle, so a vehicle whose model text was matched to the wrong model string takes the wrong fuel with it. The match is only as good as <a href="../../chapters/topics/make-model.html#method-make-model">Make and model</a>, and <code>model_confidence</code> is the guide to that. Nor can it find a plug-in hybrid whose make/model DfT does not record at all (<code>no_reference</code>), or one of an ambiguous generic model: those vehicles are undercounted as ordinary hybrids, which makes 1,089,873 a lower bound on the plug-in fleet.</p>
+<p><a id="method-derived-fields"></a></p>
+</section>
+<section id="derived-fields" class="level3">
+<h3 class="anchored" data-anchor-id="derived-fields">Derived fields</h3>
+<ul>
+<li><p><strong><code>fuel_simple</code></strong> groups the harmonised fuel into six categories:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>fuel_simple</code></th>
+<th>Includes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Petrol</td>
+<td>Petrol</td>
+</tr>
+<tr class="even">
+<td>Diesel</td>
+<td>Diesel</td>
+</tr>
+<tr class="odd">
+<td>Electric</td>
+<td>Electric</td>
+</tr>
+<tr class="even">
+<td>Hybrid Electric</td>
+<td>Hybrid Electric (Clean), Electric Diesel</td>
+</tr>
+<tr class="odd">
+<td>Plug-in Hybrid Electric</td>
+<td>Plug-in Hybrid Electric (Petrol), Plug-in Hybrid Electric (Diesel), Range Extended Electric (all from the DfT fuel detail, <a href="#method-plug-in-hybrids">Plug-in hybrids: the DfT fuel detail</a>)</td>
+</tr>
+<tr class="even">
+<td>Other</td>
+<td>everything else (LPG, gas, steam, fuel cells, other)</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong><code>euro_standard</code></strong> is the Euro emission standard number taken from the <code>euro_status</code> text, with Roman numerals converted. For example, “EURO 6 AP” gives 6 and “EURO VI E” gives 6. Heavy-duty (Roman) and light-duty (Arabic) standards share one scale, although they are different regulations.</p></li>
+</ul>
+</section>
+</section>
+<section id="how-good-it-is" class="level2" data-number="24.4">
+<h2 data-number="24.4" class="anchored" data-anchor-id="how-good-it-is"><span class="header-section-number">24.4</span> How good it is</h2>
+<p><a id="quality-fuel-changes"></a></p>
+<section id="fuel-changes" class="level3">
+<h3 class="anchored" data-anchor-id="fuel-changes">Fuel changes</h3>
+<p>In-scope vehicles whose harmonised <code>fuel</code> differs from the DVSA fuel, by the change and its source. Most are DVSA <code>Other</code> replaced by the VES fuel, or DVSA <code>Electric</code> corrected to a hybrid.</p>
+<ul>
+<li><code>fuel_DVSA</code>: fuel in the MOT record</li>
+<li><code>fuel</code>: harmonised fuel</li>
+<li><code>fuel_src</code>: where the harmonised fuel came from (see Harmonised attribute sources)</li>
+<li><code>n_vehicles</code>: vehicles</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">fuel_DVSA</th>
+<th style="text-align: left;">fuel</th>
+<th style="text-align: left;">fuel_src</th>
+<th style="text-align: right;">n_vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">1,055,403</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">232,010</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">31,160</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">19,257</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">15,411</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">10,900</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">6,035</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">3,770</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">2,357</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">1,517</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">1,093</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">716</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">697</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">396</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">387</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">368</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">325</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">294</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Gas Bi-Fuel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">230</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">155</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">83</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Gas</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Gas Bi-Fuel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">LPG</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Gas Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Gas</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">LPG</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Gas Bi-Fuel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Steam</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">model</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Gas Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">LPG</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: left;">dft</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p><a id="quality-fuel-checks"></a></p>
+</section>
+<section id="fuel-checks" class="level3">
+<h3 class="anchored" data-anchor-id="fuel-checks">Fuel checks</h3>
+<p>Each vehicle’s fuel compared with other vehicles of the same make/model (<a href="#method-fuel-check">Fuel check against the make/model</a>), by harmonised fuel. <code>ok</code> should dominate each row. Make/models behind each issue are in <code>fuel_engine_issues.csv</code>.</p>
+<ul>
+<li><code>no_reference</code>: no make/model, or too few vehicles of it to judge</li>
+<li><code>ok</code>: the fuel is common for the make/model</li>
+<li><code>rare_conversion</code>: a rare gas fuel, or rare Electric on a model with an engine: plausible aftermarket conversions</li>
+<li><code>rare_for_model</code>: another fuel that is rare for the make/model</li>
+<li><code>implausible_for_model</code>: a fuel with an engine on an electric-only model, supported by an engine size or DVLA fuel</li>
+<li><code>unknown_fuel</code>: fuel is <code>Other</code> in both sources</li>
+<li><code>corrected_electric</code>: the same as implausible_for_model but with only one fuel label, so set to Electric</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">fuel</th>
+<th style="text-align: right;">corrected_electric</th>
+<th style="text-align: right;">implausible_for_model</th>
+<th style="text-align: right;">no_reference</th>
+<th style="text-align: right;">ok</th>
+<th style="text-align: right;">rare_conversion</th>
+<th style="text-align: right;">rare_for_model</th>
+<th style="text-align: right;">unknown_fuel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CNG</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2,560,324</td>
+<td style="text-align: right;">30,933,613</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,416</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: right;">452</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">304,754</td>
+<td style="text-align: right;">2,434,598</td>
+<td style="text-align: right;">3,328</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">634</td>
+<td style="text-align: right;">142,123</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,308</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gas</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10,209</td>
+<td style="text-align: right;">1,347</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gas Bi-Fuel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,593</td>
+<td style="text-align: right;">10,951</td>
+<td style="text-align: right;">12,043</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gas Diesel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,078</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">36,573</td>
+<td style="text-align: right;">3,513,631</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,142</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LNG</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LPG</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,556</td>
+<td style="text-align: right;">17,784</td>
+<td style="text-align: right;">31,058</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">129,768</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1,478,215</td>
+<td style="text-align: right;">50,615,550</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,315</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">10,970</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">1,062,580</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15,782</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Steam</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,682</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../reports/data_quality_report_figures/fuel-1.png" class="img-fluid"></p>
+<p><strong>Figure 1.</strong> Top: the twelve largest changes from the DVSA fuel to the harmonised fuel, labelled <code>DVSA fuel -&gt; harmonised fuel (source)</code>, from <code>fuel_changes.csv</code>. Bottom: the result of the make/model fuel check as a share of each harmonised fuel, from the table above (<code>fuel_check.csv</code>).</p>
+<p><a id="quality-plug-in-coverage"></a></p>
+</section>
+<section id="plug-in-hybrids-coverage-of-the-dft-fuel-detail" class="level3">
+<h3 class="anchored" data-anchor-id="plug-in-hybrids-coverage-of-the-dft-fuel-detail">Plug-in hybrids: coverage of the DfT fuel detail</h3>
+<p>How many vehicles got a <code>fuel_DFT</code> from the DfT vehicle licensing statistics (VEH0220), by how it was found (<a href="#method-plug-in-hybrids">Plug-in hybrids: the DfT fuel detail</a>). <code>fuel_DFT</code> is the only source in the data that separates plug-in hybrids from other hybrids, so this is the coverage of that distinction.</p>
+<ul>
+<li><code>fuel_DFT_src</code>: how the DfT fuel was found, or <code>(no fuel group)</code> for a fuel with no DfT counterpart</li>
+<li><code>n_vehicles</code>: vehicles</li>
+<li><code>n_with_fuel_DFT</code>: vehicles given a <code>fuel_DFT</code></li>
+<li><code>n_fuel_replaced</code>: vehicles whose harmonised <code>fuel</code> was replaced by the plug-in value</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">fuel_DFT_src</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">n_with_fuel_DFT</th>
+<th style="text-align: right;">n_fuel_replaced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">49,216,500</td>
+<td style="text-align: right;">49,216,500</td>
+<td style="text-align: right;">966,221</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">38,964,871</td>
+<td style="text-align: right;">38,964,871</td>
+<td style="text-align: right;">123,652</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">no_reference</td>
+<td style="text-align: right;">4,793,008</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ambiguous_genmodel</td>
+<td style="text-align: right;">244,329</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(no fuel group)</td>
+<td style="text-align: right;">133,532</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ambiguous_model</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../reports/data_quality_report_figures/fuel-dft-1.png" class="img-fluid"></p>
+<p><strong>Figure 2.</strong> The table above as a chart: in-scope vehicles by how their DfT fuel detail was found (<code>fuel_DFT_src</code> in <code>fuel_dft_coverage.csv</code>). Labels give the vehicles whose harmonised fuel was replaced by a plug-in hybrid value (<code>n_fuel_replaced</code>).</p>
+<p><a id="quality-plug-in-fuel"></a></p>
+</section>
+<section id="plug-in-hybrids-the-dft-fuel-against-the-harmonised-fuel" class="level3">
+<h3 class="anchored" data-anchor-id="plug-in-hybrids-the-dft-fuel-against-the-harmonised-fuel">Plug-in hybrids: the DfT fuel against the harmonised fuel</h3>
+<p>The harmonised <code>fuel</code> against <code>fuel_DFT</code>, for the fuels that can carry a plug-in hybrid. A vehicle is only matched against DfT rows of its own fuel group, so a row here can never pair a petrol fuel with a diesel one, or a battery electric vehicle with a hybrid.</p>
+<p>Rows where <code>fuel_DFT</code> is a plug-in fuel but <code>fuel</code> is not are vehicles with no engine size: a plug-in hybrid has an engine, so the replacement is refused and the vehicle keeps its recorded fuel.</p>
+<ul>
+<li><code>fuel</code>: harmonised fuel, after any plug-in replacement</li>
+<li><code>fuel_DFT</code>: fuel as DfT records it</li>
+<li><code>fuel_DFT_src</code>: how the DfT fuel was found</li>
+<li><code>n_vehicles</code>: vehicles</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">fuel</th>
+<th style="text-align: left;">fuel_DFT</th>
+<th style="text-align: left;">fuel_DFT_src</th>
+<th style="text-align: right;">n_vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">BATTERY ELECTRIC</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">2,271,331</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">no_reference</td>
+<td style="text-align: right;">317,677</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">BATTERY ELECTRIC</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">154,124</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">HYBRID ELECTRIC (DIESEL)</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">127,880</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">ambiguous_genmodel</td>
+<td style="text-align: right;">11,219</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">HYBRID ELECTRIC (DIESEL)</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">4,047</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">no_reference</td>
+<td style="text-align: right;">763</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (DIESEL)</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">129</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (DIESEL)</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">no_reference</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">FUEL CELL ELECTRIC</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">FUEL CELL ELECTRIC</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">HYBRID ELECTRIC (PETROL)</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">2,670,627</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">HYBRID ELECTRIC (PETROL)</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">570,539</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">ambiguous_genmodel</td>
+<td style="text-align: right;">233,110</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">no_reference</td>
+<td style="text-align: right;">78,081</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (PETROL)</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: left;">(none)</td>
+<td style="text-align: left;">ambiguous_model</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
+<td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (DIESEL)</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">10,484</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
+<td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (DIESEL)</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">596</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (PETROL)</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">950,237</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (PETROL)</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">112,746</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: left;">RANGE EXTENDED ELECTRIC</td>
+<td style="text-align: left;">dft_genmodel</td>
+<td style="text-align: right;">10,310</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: left;">RANGE EXTENDED ELECTRIC</td>
+<td style="text-align: left;">dft_model</td>
+<td style="text-align: right;">5,500</td>
+</tr>
+</tbody>
+</table>
+<p><a id="quality-engine-check"></a></p>
+</section>
+<section id="engine-size-checks" class="level3">
+<h3 class="anchored" data-anchor-id="engine-size-checks">Engine size checks</h3>
+<p>Vehicles whose engine size needed attention, by harmonised fuel (<a href="#method-engine-size">Engine size</a>).</p>
+<ul>
+<li><code>ok</code>: engine size recorded or backfilled without issue</li>
+<li><code>missing</code>: a fuel with an engine and no engine size after backfill</li>
+<li><code>engine_removed</code>: an Electric or Fuel Cells vehicle with a recorded engine size, set to 0</li>
+<li><code>zero_replaced</code>: a fuel with an engine recorded as 0cc, backfilled</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">fuel</th>
+<th style="text-align: right;">engine_removed</th>
+<th style="text-align: right;">missing</th>
+<th style="text-align: right;">ok</th>
+<th style="text-align: right;">zero_replaced</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CNG</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">221</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">655,237</td>
+<td style="text-align: right;">32,833,727</td>
+<td style="text-align: right;">10,401</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: right;">1,108</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,742,024</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">578</td>
+<td style="text-align: right;">143,485</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gas</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,568</td>
+<td style="text-align: right;">10,528</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gas Bi-Fuel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">24,367</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gas Diesel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">960</td>
+<td style="text-align: right;">1,334</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric (Clean)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">46,326</td>
+<td style="text-align: right;">3,506,010</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LNG</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LPG</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">521</td>
+<td style="text-align: right;">51,874</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">129,768</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">69,152</td>
+<td style="text-align: right;">52,028,462</td>
+<td style="text-align: right;">486</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11,080</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,062,951</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Range Extended Electric</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15,807</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Steam</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,764</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><a id="quality-engine-size"></a></p>
+</section>
+<section id="engine-size-by-fuel" class="level3">
+<h3 class="anchored" data-anchor-id="engine-size-by-fuel">Engine size by fuel</h3>
+<p>The harmonised <code>engine_cc</code> in bands, by simplified fuel. Use it to spot implausible sizes: only Electric should be at 0cc, sizes under 50cc should be mopeds, and sizes over 7,000cc are plausible only for HGVs, buses and a few large-engined cars, so large counts there for Diesel or Petrol suggest typing errors in the recorded size.</p>
+<ul>
+<li><code>missing</code>: no engine size</li>
+<li><code>cc_0</code>: 0cc</li>
+<li><code>cc_1_49</code>: 1–49cc (mopeds)</li>
+<li><code>cc_50_599</code>: 50–599cc (mostly motorcycles)</li>
+<li><code>cc_600_7000</code>: 600–7,000cc (most cars and vans)</li>
+<li><code>cc_over_7000</code>: over 7,000cc</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">fuel_simple</th>
+<th style="text-align: right;">missing</th>
+<th style="text-align: right;">cc_0</th>
+<th style="text-align: right;">cc_1_49</th>
+<th style="text-align: right;">cc_50_599</th>
+<th style="text-align: right;">cc_600_7000</th>
+<th style="text-align: right;">cc_over_7000</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: right;">655,237</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,608</td>
+<td style="text-align: right;">19,550</td>
+<td style="text-align: right;">31,978,155</td>
+<td style="text-align: right;">839,815</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,743,132</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hybrid Electric</td>
+<td style="text-align: right;">46,904</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">3,649,284</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">43,306</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">2,941</td>
+<td style="text-align: right;">1,693</td>
+<td style="text-align: right;">171,878</td>
+<td style="text-align: right;">5,413</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: right;">69,152</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">429,309</td>
+<td style="text-align: right;">2,418,496</td>
+<td style="text-align: right;">49,167,415</td>
+<td style="text-align: right;">13,728</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plug-in Hybrid Electric</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1,089,859</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../reports/data_quality_report_figures/engine-1.png" class="img-fluid"></p>
+<p><strong>Figure 3.</strong> The table above as shares: the harmonised <code>engine_cc</code> in bands as a share of each simplified fuel group (<code>engine_size_by_fuel.csv</code>). Only Electric should be at 0cc; the engine size checks table (<code>engine_check.csv</code>) gives the reasons for the changes.</p>
+</section>
+</section>
+<section id="further-detail" class="level2" data-number="24.5">
+<h2 data-number="24.5" class="anchored" data-anchor-id="further-detail"><span class="header-section-number">24.5</span> Further detail</h2>
+<ul>
+<li><a href="../fuels-emissions.html" class="quarto-xref"><span>Chapter 4</span></a>: the fuel types, and why they matter.</li>
+<li><a href="../../chapters/pitfalls.html#plug-in-hybrids-are-a-lower-bound">Pitfalls: plug-in hybrids are a lower bound</a>.</li>
+<li><a href="../../chapters/topics/vca.html">VCA car fuel and emissions data</a>: laboratory fuel use and powertrain for cars.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cars-project\.github\.io\/documentation\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/topics/vehicle-type.html" class="pagination-link" aria-label="Vehicle type">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Vehicle type</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/topics/emissions.html" class="pagination-link" aria-label="Emissions and Euro standards">
+        <span class="nav-page-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Emissions and Euro standards</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>The CARS Project: Connecting Administrative vehicle data for Research on Sustainable transport</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/chapters/topics/fuel-engine.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://cars-project.github.io/">cars-project.github.io</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

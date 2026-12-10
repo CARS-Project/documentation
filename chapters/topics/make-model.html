@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>22&nbsp; Make and model – Using the CARS vehicle data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../chapters/topics/vehicle-type.html" rel="next">
+<link href="../../chapters/topics/location.html" rel="prev">
+<link href="../../images/favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/topics/index.html">Topics</a></li><li class="breadcrumb-item"><a href="../../chapters/topics/make-model.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Make and model</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../images/CARS_logo.webp" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../../images/CARS_logo.webp" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Using the CARS vehicle data</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/CARS-Project/documentation" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/find.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find what you need</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Background</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/mot-test.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The MOT test</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/data-landscape.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Who holds vehicle data in the UK</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/vehicle-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Classifying vehicles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/fuels-emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fuels, emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/vehicle-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The life of a vehicle</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/geography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Geography: postcode areas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/sources-linkage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Source data and linkage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From linked data to research-ready data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/data-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/vehicle-table.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/aggregate-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Using the data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pitfalls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/examples-spreadsheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/examples-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/topics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Topics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Topics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/coverage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Which vehicles are included</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Identifiers and duplicates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Dates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Location (postcode areas)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/make-model.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/vca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">VCA car fuel and emissions data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/racf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">RACF / SMMT car fleet data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/dvla-record.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">DVLA record and status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/backfill.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">How gaps are filled</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/dictionary/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Data dictionary</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Data dictionary">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/registration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/wheelplan.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/mass.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/dictionary/dvla-status.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/table-catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Catalogue of aggregate tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/topics/validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Quality and validation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/maintaining.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methodology</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/data_quality_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data quality report</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/mileage_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vehicles and mileage by postcode area</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/registration_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Does the MOT data hold every registered vehicle?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/churn_tables_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Churn tables: what each one contains and exactly how it was made</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/fleet_profile_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fleet profile tables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/racf_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The RACF / SMMT car fleet, linked to the MOT data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The VCA car fuel and emissions data, linked to the MOT cars</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/reference_inputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference inputs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/eol_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How long do cars stay registered after their last MOT test?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/impossible_combinations_report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Impossible vehicle-type combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/make_model_cleaning_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Audit of the make and model cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/pipeline_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, October 2026</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reports/pipeline_audit_november_2026.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MOT-pipline audit, November 2026</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#in-brief" id="toc-in-brief" class="nav-link active" data-scroll-target="#in-brief"><span class="header-section-number">22.1</span> In brief</a></li>
+  <li><a href="#variables" id="toc-variables" class="nav-link" data-scroll-target="#variables"><span class="header-section-number">22.2</span> Variables</a></li>
+  <li><a href="#how-it-is-made" id="toc-how-it-is-made" class="nav-link" data-scroll-target="#how-it-is-made"><span class="header-section-number">22.3</span> How it is made</a>
+  <ul class="collapse">
+  <li><a href="#make-and-model" id="toc-make-and-model" class="nav-link" data-scroll-target="#make-and-model">Make and model</a></li>
+  <li><a href="#the-dft-reference" id="toc-the-dft-reference" class="nav-link" data-scroll-target="#the-dft-reference">The DfT reference</a></li>
+  <li><a href="#makes" id="toc-makes" class="nav-link" data-scroll-target="#makes">Makes</a></li>
+  <li><a href="#models" id="toc-models" class="nav-link" data-scroll-target="#models">Models</a></li>
+  <li><a href="#choices-made-per-vehicle" id="toc-choices-made-per-vehicle" class="nav-link" data-scroll-target="#choices-made-per-vehicle">Choices made per vehicle</a></li>
+  <li><a href="#derivative" id="toc-derivative" class="nav-link" data-scroll-target="#derivative">Derivative</a></li>
+  <li><a href="#reviewed-decisions-and-the-review-list" id="toc-reviewed-decisions-and-the-review-list" class="nav-link" data-scroll-target="#reviewed-decisions-and-the-review-list">Reviewed decisions and the review list</a></li>
+  <li><a href="#comparison-with-the-dft-counts" id="toc-comparison-with-the-dft-counts" class="nav-link" data-scroll-target="#comparison-with-the-dft-counts">Comparison with the DfT counts</a></li>
+  </ul></li>
+  <li><a href="#how-good-it-is" id="toc-how-good-it-is" class="nav-link" data-scroll-target="#how-good-it-is"><span class="header-section-number">22.4</span> How good it is</a>
+  <ul class="collapse">
+  <li><a href="#make-and-model-1" id="toc-make-and-model-1" class="nav-link" data-scroll-target="#make-and-model-1">Make and model</a></li>
+  <li><a href="#largest-unmatched-makemodels" id="toc-largest-unmatched-makemodels" class="nav-link" data-scroll-target="#largest-unmatched-makemodels">Largest unmatched make/models</a></li>
+  </ul></li>
+  <li><a href="#things-to-be-careful-about" id="toc-things-to-be-careful-about" class="nav-link" data-scroll-target="#things-to-be-careful-about"><span class="header-section-number">22.5</span> Things to be careful about</a>
+  <ul class="collapse">
+  <li><a href="#comparison-with-the-dft-counts-1" id="toc-comparison-with-the-dft-counts-1" class="nav-link" data-scroll-target="#comparison-with-the-dft-counts-1">Comparison with the DfT counts</a></li>
+  </ul></li>
+  <li><a href="#further-detail" id="toc-further-detail" class="nav-link" data-scroll-target="#further-detail"><span class="header-section-number">22.6</span> Further detail</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/chapters/topics/make-model.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../chapters/topics/index.html">Topics</a></li><li class="breadcrumb-item"><a href="../../chapters/topics/make-model.html"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Make and model</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-topic-make-model" class="quarto-section-identifier"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Make and model</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="in-brief" class="level2" data-number="22.1">
+<h2 data-number="22.1" class="anchored" data-anchor-id="in-brief"><span class="header-section-number">22.1</span> In brief</h2>
+<p>DVSA and DVLA record makes and models as free text, with many spellings for the same car. The pipeline gives every vehicle a standard make (<code>make_final</code>) and model (<code>model_final</code>), using the names DfT uses in its vehicle licensing statistics, so the data can be compared with and joined to the official tables (<code>dft_genmodel</code>). It does this with rules, not a language model: exact matches first, then progressively looser ones. Each vehicle records how its make and model were found (<code>make_method</code>, <code>model_method</code>, <code>model_confidence</code>). Reviewed corrections, kept in a file in the pipeline repository, win over every rule.</p>
+<p>The rest of the model text, such as trim, engine and body style, is kept as <code>derivative_final</code>. Some vehicles, mostly classic, imported or rare models, match nothing and keep their own spelling.</p>
+</section>
+<section id="variables" class="level2" data-number="22.2">
+<h2 data-number="22.2" class="anchored" data-anchor-id="variables"><span class="header-section-number">22.2</span> Variables</h2>
+<p>The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column’s <em>See</em> links lead back to the sections below.</p>
+<div class="cell" data-layout-align="center">
+<ul>
+<li><a href="../../chapters/dictionary/make-model.html">Make and model</a>: <code>make_final</code>, <code>model_final</code>, <code>derivative_final</code>, <code>dft_genmodel</code>, <code>dft_model</code>, <code>make_method</code>, <code>model_method</code>, <code>model_confidence</code>, <code>make_DVSA</code>, <code>model_DVSA</code></li>
+</ul>
+</div>
+</section>
+<section id="how-it-is-made" class="level2" data-number="22.3">
+<h2 data-number="22.3" class="anchored" data-anchor-id="how-it-is-made"><span class="header-section-number">22.3</span> How it is made</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Generated by the pipeline
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/make-model/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. The same sections, in pipeline-stage order, are in the <a href="../../reports/methodology.html">methodology</a> and the <a href="../../reports/data_quality_report.html">data quality report</a>.</p>
+</div>
+</div>
+<p><a id="method-make-model"></a></p>
+<section id="make-and-model" class="level3">
+<h3 class="anchored" data-anchor-id="make-and-model">Make and model</h3>
+<p><em>Code: <code>R/make_model.R</code> · Outputs: <code>outputs/intermediate/dft_*.parquet</code>, <code>outputs/intermediate/make_model_*.parquet</code>, <code>outputs/quality/make_model_review.csv</code></em></p>
+<p>Makes and models follow the naming of the <strong>DfT vehicle licensing statistics</strong>: tables VEH0220 (vehicles by make, generic model, model, fuel and engine size) and VEH0124 (by make, generic model, model and year of first use), which DfT builds from the DVLA register. Using the same names means MOT results can be joined to, and checked against, the official counts. No language model is used: every step is a rule, and every result records how it was reached.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>make_final</code></td>
+<td>DfT make, upper case (<code>FORD</code>, <code>MERCEDES</code>)</td>
+</tr>
+<tr class="even">
+<td><code>model_final</code></td>
+<td>DfT generic model without the make (<code>FIESTA</code>, <code>C CLASS</code>, <code>1 SERIES</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>dft_genmodel</code></td>
+<td>The DfT GenModel (<code>FORD FIESTA</code>), for joins to DfT tables</td>
+</tr>
+<tr class="even">
+<td><code>dft_model</code></td>
+<td>The DfT model string, when the raw model is exactly one</td>
+</tr>
+<tr class="odd">
+<td><code>derivative_final</code></td>
+<td>The rest of the raw model text: trim, engine, body style</td>
+</tr>
+<tr class="even">
+<td><code>body_type</code></td>
+<td>DfT body type (Cars, Light goods vehicles, Motorcycles, …)</td>
+</tr>
+<tr class="odd">
+<td><code>make_method</code>, <code>model_method</code>, <code>model_confidence</code>, <code>body_type_src</code></td>
+<td>How each was found</td>
+</tr>
+</tbody>
+</table>
+<p>Of 93,352,241 in-scope vehicles, 94.9% have a DfT generic model, 4.3% have a placeholder model such as <code>UNKNOWN</code> (so no model), and 0.8% keep their normalised raw model because nothing matched.</p>
+<p><a id="method-dft-reference"></a></p>
+</section>
+<section id="the-dft-reference" class="level3">
+<h3 class="anchored" data-anchor-id="the-dft-reference">The DfT reference</h3>
+<p><code>inputs/df_VEH0220.csv</code> and <code>inputs/df_VEH0124_AM.csv</code> / <code>_NZ.csv</code> are read as Latin-1 text. Each count is the number of vehicles (licensed plus SORN) at the end of a year, from 2014. To name models, each row is weighted by its largest count in any year, so a model that has since left the fleet still counts.</p>
+<p>DfT’s coding has some quirks, which are tidied before matching:</p>
+<ul>
+<li><strong>Makes spelt two ways are merged.</strong> Makes differing only in punctuation or spaces (IVECO-FORD / IVECO FORD) join the larger. <code>inputs/make_aliases.csv</code> merges others: DfT files most Mercedes-Benz vehicles under MERCEDES, and uses MERCEDES-BENZ for recent registrations whose generic model is just the model text.</li>
+<li><strong>Generic models that are just a model string are recoded.</strong> Some recent registrations have a GenModel of the make plus the model string (HYUNDAI TUCSON ADVANCE PHEV AUTO). These model strings are matched like raw text against the rest of the make (TUCSON).</li>
+<li><strong>A long generic model name that extends a much more common one joins it,</strong> when it adds two or more words and has a tenth of the vehicles or fewer.</li>
+<li><strong><code>MODEL MISSING</code> is no model.</strong></li>
+</ul>
+<p>Four reference tables come out of this (<code>outputs/intermediate/dft_*.parquet</code>): model names and body types, fuel group by engine band (used to settle ambiguous models, <a href="#method-model-choices">Choices made per vehicle</a>), year of first use, and the <strong>fuel as DfT records it</strong>, which is the only source that separates plug-in hybrids from other hybrids and is used in <a href="../../chapters/topics/fuel-engine.html#method-plug-in-hybrids">Plug-in hybrids: the DfT fuel detail</a>.</p>
+<p><a id="method-makes"></a></p>
+</section>
+<section id="makes" class="level3">
+<h3 class="anchored" data-anchor-id="makes">Makes</h3>
+<p>Each distinct raw make is resolved once. The first step that matches wins:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>make_method</code></th>
+<th>Rule</th>
+<th style="text-align: right;">Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>placeholder</code></td>
+<td><code>UNKNOWN</code>, <code>NOT KNOWN</code> and similar: no make</td>
+<td style="text-align: right;">520,947</td>
+</tr>
+<tr class="even">
+<td><code>alias</code></td>
+<td>Listed in <code>inputs/make_aliases.csv</code> (SMART (MCC) → SMART; CHRYSLER-JEEP → JEEP or CHRYSLER, whichever has the model)</td>
+<td style="text-align: right;">4,148,373</td>
+</tr>
+<tr class="odd">
+<td><code>exact</code></td>
+<td>A DfT make, after upper-casing and collapsing spaces</td>
+<td style="text-align: right;">88,368,719</td>
+</tr>
+<tr class="even">
+<td><code>punctuation</code></td>
+<td>A DfT make ignoring punctuation and spaces</td>
+<td style="text-align: right;">12,036</td>
+</tr>
+<tr class="odd">
+<td><code>dvla</code></td>
+<td>At least 80% of the raw make’s vehicles with a recognised DVLA make have the same one (ENFIELD → ROYAL ENFIELD, VOLKSWAGON → VOLKSWAGEN)</td>
+<td style="text-align: right;">25,700</td>
+</tr>
+<tr class="even">
+<td><code>prefix</code></td>
+<td>Starts with a DfT make as whole words (DODGE (USA) → DODGE)</td>
+<td style="text-align: right;">29,148</td>
+</tr>
+<tr class="odd">
+<td><code>fuzzy</code></td>
+<td>One letter from a DfT make (two for 8+ letters) with at least 100 times the vehicles, and not contradicted by the DVLA make</td>
+<td style="text-align: right;">3,216</td>
+</tr>
+<tr class="even">
+<td><code>dvla_vehicle</code></td>
+<td>A placeholder or unmatched DVSA make, where this vehicle’s own DVLA make is a DfT make</td>
+<td style="text-align: right;">113,922</td>
+</tr>
+<tr class="odd">
+<td><code>override</code></td>
+<td><code>inputs/make_model_overrides.csv</code> (<a href="#method-reviewed-decisions">Reviewed decisions and the review list</a>)</td>
+<td style="text-align: right;">101</td>
+</tr>
+<tr class="even">
+<td><code>unmatched</code></td>
+<td>Kept as recorded, upper case. Many are trailer makers, or old makes DfT groups as OTHER BRITISH</td>
+<td style="text-align: right;">130,079</td>
+</tr>
+</tbody>
+</table>
+<p><a id="method-models"></a></p>
+</section>
+<section id="models" class="level3">
+<h3 class="anchored" data-anchor-id="models">Models</h3>
+<p>Each distinct make and model text is matched once, within its make. Text is compared in upper case with punctuation as spaces. The first step that matches wins:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>model_method</code></th>
+<th>Rule</th>
+<th>Example</th>
+<th style="text-align: right;">Vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>exact</code></td>
+<td>A DfT model string of the make</td>
+<td>FIESTA ZETEC CLIMATE → FIESTA</td>
+<td style="text-align: right;">49,339,904</td>
+</tr>
+<tr class="even">
+<td><code>generic</code></td>
+<td>A DfT generic model name, ignoring punctuation, or with CLASS or SERIES added</td>
+<td>A-CLASS → A CLASS; GL → GL CLASS</td>
+<td style="text-align: right;">35,159,622</td>
+</tr>
+<tr class="odd">
+<td><code>prefix</code></td>
+<td>The longest start of the text, in whole words, that begins DfT model strings of the make or is a generic model name; character prefixes of 3+ characters also count. At least 90% of the DfT vehicles under it must share one generic model</td>
+<td>118 → 1 SERIES; C200 → C CLASS</td>
+<td style="text-align: right;">3,036,563</td>
+</tr>
+<tr class="even">
+<td><code>words</code></td>
+<td>Every word of the text appears in DfT model strings of the make that are at least 90% one generic model, and at least one word is used by fewer than three makes and is not a body style word such as PICKUP or MOTOR HOME</td>
+<td>LDV CONVOY → 400 SERIES</td>
+<td style="text-align: right;">85,265</td>
+</tr>
+<tr class="odd">
+<td><code>fuzzy</code></td>
+<td>A spelling fix, then the steps above: a leading letter that repeats the make’s initial is dropped, or a first word of 5+ letters is one letter (two for 8+) from a single word that starts DfT model strings and has at least 20 times the DfT vehicles</td>
+<td>RENAULT R19 → 19; MOMDEO → MONDEO</td>
+<td style="text-align: right;">67,398</td>
+</tr>
+<tr class="even">
+<td><code>ambiguous</code></td>
+<td>The longest prefix is split between generic models, or the text is a series: chosen per vehicle (<a href="#method-model-choices">Choices made per vehicle</a>)</td>
+<td>LEXUS NX → NX 300 / NX 350; VOLVO 400 SERIES → 440 / 480</td>
+<td style="text-align: right;">500,689</td>
+</tr>
+<tr class="odd">
+<td><code>make_only</code></td>
+<td>The text only repeats the make: every generic model of the make is a candidate, chosen per vehicle</td>
+<td>MINI MINI</td>
+<td style="text-align: right;">435,384</td>
+</tr>
+<tr class="even">
+<td><code>placeholder</code></td>
+<td><code>UNKNOWN</code>, <code>N/A</code>, <code>NOT STATED</code> and similar: no model</td>
+<td></td>
+<td style="text-align: right;">3,986,494</td>
+</tr>
+<tr class="odd">
+<td><code>override</code></td>
+<td><code>inputs/make_model_overrides.csv</code></td>
+<td>PORSCHE TARGA → 911</td>
+<td style="text-align: right;">101</td>
+</tr>
+<tr class="even">
+<td><code>unmatched</code></td>
+<td>The normalised text is kept as <code>model_final</code>, with no <code>dft_genmodel</code></td>
+<td>KAWASAKI ZZR600</td>
+<td style="text-align: right;">740,821</td>
+</tr>
+</tbody>
+</table>
+<p>Text that starts with the make’s name (MINI COOPER) is also tried without it. Matches from the <code>prefix</code>, <code>words</code> and <code>fuzzy</code> steps must fit the vehicles’ MOT test class: motorcycles (classes 1 and 2) need a generic model that DfT mostly records as motorcycles, and other classes one it mostly does not. This stops HONDA S-WING 125 becoming the S800 car.</p>
+<p><code>model_confidence</code> is the share of the DfT vehicles under the matched text that have the chosen generic model: 1 for <code>exact</code> and <code>generic</code>, at least 0.9 for <code>prefix</code> and <code>words</code>.</p>
+<p><a id="method-model-choices"></a></p>
+</section>
+<section id="choices-made-per-vehicle" class="level3">
+<h3 class="anchored" data-anchor-id="choices-made-per-vehicle">Choices made per vehicle</h3>
+<p>For <code>ambiguous</code> and <code>make_only</code> text, each candidate generic model starts from its share of the DfT vehicles under the text. That share is multiplied by how common the vehicle’s fuel group and engine size band, and its year of first use, are among DfT vehicles of that generic model (with add-half smoothing, so a combination DfT never records is unlikely but possible). The candidate with the largest weight is chosen, and <code>model_confidence</code> is its share of the total weight. 936,073 vehicles are chosen this way, and 129,941 vehicles have a <code>model_confidence</code> below 0.5.</p>
+<p>Engine size bands follow DfT: up to 50cc, 51–125cc, 126–200cc, then 100cc steps. Fuel groups are petrol, diesel, electric, hybrid (including plug-in and range extended), gas and other.</p>
+<p><a id="method-derivative"></a></p>
+</section>
+<section id="derivative" class="level3">
+<h3 class="anchored" data-anchor-id="derivative">Derivative</h3>
+<p><code>derivative_final</code> is the raw model text after the words that gave the make and model, kept as recorded apart from case and spacing. FIESTA ZETEC CLIMATE gives ZETEC CLIMATE; 118I M SPORT keeps all its words, because the badge is not part of the generic model name 1 SERIES. It is not standardised: it keeps the detail the DfT scheme drops (Discovery SPORT, C4 GRAND PICASSO) for analyses that need it. A derivative that only repeats the start of the model name (E for E CLASS) is dropped.</p>
+<p><a id="method-reviewed-decisions"></a></p>
+</section>
+<section id="reviewed-decisions-and-the-review-list" class="level3">
+<h3 class="anchored" data-anchor-id="reviewed-decisions-and-the-review-list">Reviewed decisions and the review list</h3>
+<ul>
+<li><strong><code>inputs/make_model_overrides.csv</code></strong> is applied last and wins over every step. Each row fixes one raw make/model spelling, gives the DfT make, generic model and derivative, and states the evidence. It is checked when read: a make is required, each raw pair may appear once, every row needs a reason, and a model must be a DfT generic model of the make. It has 15 rows. The first came from the fuel checks in <a href="../../chapters/topics/fuel-engine.html#method-fuel-check">Fuel check against the make/model</a>, which caught an earlier lookup giving electric models to old petrol vehicles (PORSCHE TARGA as a Taycan).</li>
+<li><strong><code>inputs/make_aliases.csv</code></strong> merges make spellings (Sections <a href="#method-dft-reference">4.1</a> and <a href="#method-makes">4.2</a>), with a reason for each.</li>
+<li><strong><code>outputs/quality/make_model_review.csv</code></strong> lists the raw pairs most worth reviewing, by vehicles: those matched by spelling fixes, word sets or vehicle attributes, or not matched at all, with the three nearest generic models of the make. Adding reviewed rows to the overrides file is how the matching improves.</li>
+</ul>
+<p>Edit these files in R or a text editor. A spreadsheet re-saves numbers in its own format (<code>45.160</code> becomes <code>45.16</code>, <code>130E18</code> becomes <code>1.3E+020</code>), which changes the raw keys.</p>
+<p><a id="method-dft-comparison"></a></p>
+</section>
+<section id="comparison-with-the-dft-counts" class="level3">
+<h3 class="anchored" data-anchor-id="comparison-with-the-dft-counts">Comparison with the DfT counts</h3>
+<p><code>R/dft_compare.R</code> counts the in-scope vehicles observed in each year (a real PCA, not <code>unborn</code>, <code>dead</code> or <code>unknown</code>) by body type, age and make/model, and sets them against VEH0124’s licensed plus SORN counts (<code>outputs/quality/dft_stock_*.csv</code>). <code>unknown</code> is left out because it never ends for a vehicle with no last MOT year. Both sources cover the whole UK, Northern Ireland included. They differ by design: vehicles under three years old (four in Northern Ireland) have no MOT, and a SORN vehicle stays in DfT’s count but is not tested. The <code>age3plus</code> columns compare only vehicles first used at least three years earlier.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 8%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">year</th>
+<th style="text-align: right;">n_mot</th>
+<th style="text-align: right;">n_dft</th>
+<th style="text-align: right;">ratio</th>
+<th style="text-align: right;">n_mot_age3plus</th>
+<th style="text-align: right;">n_dft_age3plus</th>
+<th style="text-align: right;">ratio_age3plus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2014</td>
+<td style="text-align: right;">41,736,689</td>
+<td style="text-align: right;">39,343,796</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">33,919,979</td>
+<td style="text-align: right;">30,082,307</td>
+<td style="text-align: right;">1.13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2015</td>
+<td style="text-align: right;">42,823,933</td>
+<td style="text-align: right;">40,733,900</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">34,276,302</td>
+<td style="text-align: right;">30,758,412</td>
+<td style="text-align: right;">1.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016</td>
+<td style="text-align: right;">44,038,527</td>
+<td style="text-align: right;">42,313,138</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">34,961,882</td>
+<td style="text-align: right;">31,744,621</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017</td>
+<td style="text-align: right;">44,437,937</td>
+<td style="text-align: right;">43,312,393</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">35,952,481</td>
+<td style="text-align: right;">32,659,695</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018</td>
+<td style="text-align: right;">45,200,905</td>
+<td style="text-align: right;">44,127,401</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">37,012,713</td>
+<td style="text-align: right;">33,737,202</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019</td>
+<td style="text-align: right;">45,683,344</td>
+<td style="text-align: right;">45,065,076</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">37,889,328</td>
+<td style="text-align: right;">35,040,138</td>
+<td style="text-align: right;">1.08</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2020</td>
+<td style="text-align: right;">45,530,719</td>
+<td style="text-align: right;">45,423,040</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">38,028,473</td>
+<td style="text-align: right;">36,367,504</td>
+<td style="text-align: right;">1.05</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021</td>
+<td style="text-align: right;">45,669,619</td>
+<td style="text-align: right;">46,018,975</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">38,892,123</td>
+<td style="text-align: right;">37,594,987</td>
+<td style="text-align: right;">1.03</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022</td>
+<td style="text-align: right;">45,015,714</td>
+<td style="text-align: right;">46,692,409</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">39,139,286</td>
+<td style="text-align: right;">38,986,256</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: right;">43,391,406</td>
+<td style="text-align: right;">47,571,998</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">39,388,755</td>
+<td style="text-align: right;">39,505,696</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: right;">41,573,424</td>
+<td style="text-align: right;">48,347,774</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">39,598,083</td>
+<td style="text-align: right;">39,961,014</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: right;">39,127,049</td>
+<td style="text-align: right;">49,363,856</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">38,993,854</td>
+<td style="text-align: right;">40,519,427</td>
+<td style="text-align: right;">0.96</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="how-good-it-is" class="level2" data-number="22.4">
+<h2 data-number="22.4" class="anchored" data-anchor-id="how-good-it-is"><span class="header-section-number">22.4</span> How good it is</h2>
+<p><a id="quality-make-model"></a></p>
+<section id="make-and-model-1" class="level3">
+<h3 class="anchored" data-anchor-id="make-and-model-1">Make and model</h3>
+<p>How <code>make_final</code> and <code>model_final</code> were matched to the DfT vehicle licensing names, one row per combination of make and model method (<a href="#method-make-model">Make and model</a>). Methods are listed roughly from most to least reliable: override, exact, generic, prefix, words, fuzzy, then ambiguous and make_only (chosen per vehicle), placeholder (no real model) and unmatched.</p>
+<ul>
+<li><code>n_raw_pairs</code>: distinct raw DVSA make/model pairs</li>
+<li><code>n_vehicles</code>: vehicles</li>
+<li><code>n_with_make_final</code>: vehicles given a make</li>
+<li><code>n_with_model_final</code>: vehicles given a model (placeholders and unmatched makes have none)</li>
+<li><code>n_with_dft_genmodel</code>: vehicles linked to a DfT generic model; unmatched models keep their normalised raw name but have no DfT link</li>
+<li><code>n_confidence_below_half</code>: vehicles whose model was chosen per vehicle with <code>model_confidence</code> below 0.5</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">make_method</th>
+<th style="text-align: left;">model_method</th>
+<th style="text-align: right;">n_raw_pairs</th>
+<th style="text-align: right;">n_vehicles</th>
+<th style="text-align: right;">n_with_make_final</th>
+<th style="text-align: right;">n_with_model_final</th>
+<th style="text-align: right;">n_with_dft_genmodel</th>
+<th style="text-align: right;">n_confidence_below_half</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">67,196</td>
+<td style="text-align: right;">48,434,528</td>
+<td style="text-align: right;">48,434,528</td>
+<td style="text-align: right;">48,434,528</td>
+<td style="text-align: right;">48,433,529</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">4,898</td>
+<td style="text-align: right;">32,143,517</td>
+<td style="text-align: right;">32,143,517</td>
+<td style="text-align: right;">32,143,517</td>
+<td style="text-align: right;">32,143,517</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">3,186</td>
+<td style="text-align: right;">3,224,781</td>
+<td style="text-align: right;">3,224,781</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">3,012,052</td>
+<td style="text-align: right;">3,012,052</td>
+<td style="text-align: right;">3,012,052</td>
+<td style="text-align: right;">3,012,052</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">prefix</td>
+<td style="text-align: right;">37,298</td>
+<td style="text-align: right;">2,877,220</td>
+<td style="text-align: right;">2,877,220</td>
+<td style="text-align: right;">2,877,220</td>
+<td style="text-align: right;">2,877,220</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">3,240</td>
+<td style="text-align: right;">887,147</td>
+<td style="text-align: right;">887,147</td>
+<td style="text-align: right;">887,147</td>
+<td style="text-align: right;">887,147</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">81,819</td>
+<td style="text-align: right;">604,048</td>
+<td style="text-align: right;">604,048</td>
+<td style="text-align: right;">604,048</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">ambiguous</td>
+<td style="text-align: right;">2,071</td>
+<td style="text-align: right;">499,613</td>
+<td style="text-align: right;">499,613</td>
+<td style="text-align: right;">499,613</td>
+<td style="text-align: right;">499,613</td>
+<td style="text-align: right;">22,607</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">468,338</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">409</td>
+<td style="text-align: right;">432,945</td>
+<td style="text-align: right;">432,945</td>
+<td style="text-align: right;">432,223</td>
+<td style="text-align: right;">432,223</td>
+<td style="text-align: right;">107,101</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">prefix</td>
+<td style="text-align: right;">1,676</td>
+<td style="text-align: right;">156,052</td>
+<td style="text-align: right;">156,052</td>
+<td style="text-align: right;">156,052</td>
+<td style="text-align: right;">156,052</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla_vehicle</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">1,192</td>
+<td style="text-align: right;">99,742</td>
+<td style="text-align: right;">99,742</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">1,229</td>
+<td style="text-align: right;">84,939</td>
+<td style="text-align: right;">84,939</td>
+<td style="text-align: right;">84,939</td>
+<td style="text-align: right;">84,939</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">84,652</td>
+<td style="text-align: right;">84,652</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">12,460</td>
+<td style="text-align: right;">81,886</td>
+<td style="text-align: right;">81,886</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: right;">3,591</td>
+<td style="text-align: right;">67,128</td>
+<td style="text-align: right;">67,128</td>
+<td style="text-align: right;">67,128</td>
+<td style="text-align: right;">67,128</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">582</td>
+<td style="text-align: right;">52,609</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">52,609</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">21,261</td>
+<td style="text-align: right;">46,860</td>
+<td style="text-align: right;">46,860</td>
+<td style="text-align: right;">46,860</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dvla_vehicle</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">4,055</td>
+<td style="text-align: right;">13,972</td>
+<td style="text-align: right;">13,972</td>
+<td style="text-align: right;">13,972</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">499</td>
+<td style="text-align: right;">11,871</td>
+<td style="text-align: right;">11,871</td>
+<td style="text-align: right;">11,871</td>
+<td style="text-align: right;">11,865</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">4,424</td>
+<td style="text-align: right;">11,393</td>
+<td style="text-align: right;">11,393</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">509</td>
+<td style="text-align: right;">11,087</td>
+<td style="text-align: right;">11,087</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">876</td>
+<td style="text-align: right;">7,819</td>
+<td style="text-align: right;">7,819</td>
+<td style="text-align: right;">7,819</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,204</td>
+<td style="text-align: right;">7,347</td>
+<td style="text-align: right;">7,347</td>
+<td style="text-align: right;">7,347</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,607</td>
+<td style="text-align: right;">4,335</td>
+<td style="text-align: right;">4,335</td>
+<td style="text-align: right;">4,335</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">3,627</td>
+<td style="text-align: right;">3,627</td>
+<td style="text-align: right;">3,627</td>
+<td style="text-align: right;">3,627</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">257</td>
+<td style="text-align: right;">3,588</td>
+<td style="text-align: right;">3,588</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">1,487</td>
+<td style="text-align: right;">2,708</td>
+<td style="text-align: right;">2,708</td>
+<td style="text-align: right;">2,708</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">2,483</td>
+<td style="text-align: right;">2,483</td>
+<td style="text-align: right;">2,483</td>
+<td style="text-align: right;">2,463</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">388</td>
+<td style="text-align: right;">1,781</td>
+<td style="text-align: right;">1,781</td>
+<td style="text-align: right;">1,781</td>
+<td style="text-align: right;">1,781</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">743</td>
+<td style="text-align: right;">1,333</td>
+<td style="text-align: right;">1,333</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">1,332</td>
+<td style="text-align: right;">1,332</td>
+<td style="text-align: right;">1,332</td>
+<td style="text-align: right;">1,332</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">prefix</td>
+<td style="text-align: right;">557</td>
+<td style="text-align: right;">1,264</td>
+<td style="text-align: right;">1,264</td>
+<td style="text-align: right;">1,264</td>
+<td style="text-align: right;">1,264</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">1,080</td>
+<td style="text-align: right;">1,123</td>
+<td style="text-align: right;">1,123</td>
+<td style="text-align: right;">1,123</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">667</td>
+<td style="text-align: right;">1,027</td>
+<td style="text-align: right;">1,027</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">prefix</td>
+<td style="text-align: right;">567</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">prefix</td>
+<td style="text-align: right;">501</td>
+<td style="text-align: right;">851</td>
+<td style="text-align: right;">851</td>
+<td style="text-align: right;">851</td>
+<td style="text-align: right;">851</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">ambiguous</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">824</td>
+<td style="text-align: right;">824</td>
+<td style="text-align: right;">824</td>
+<td style="text-align: right;">824</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">410</td>
+<td style="text-align: right;">410</td>
+<td style="text-align: right;">410</td>
+<td style="text-align: right;">410</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">266</td>
+<td style="text-align: right;">266</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">248</td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla_vehicle</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">prefix</td>
+<td style="text-align: right;">197</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">203</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">ambiguous</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">override</td>
+<td style="text-align: left;">override</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alias</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">ambiguous</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">ambiguous</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">ambiguous</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><img src="../../reports/data_quality_report_figures/make-model-1.png" class="img-fluid"></p>
+<p><strong>Figure 1.</strong> In-scope vehicles by how their model was matched to the DfT names (<code>model_method</code> in the table above, <code>make_model_method.csv</code>, summed over the make methods), split by whether the vehicle has a DfT generic model (<code>n_with_dft_genmodel</code>). Methods are ordered by vehicles.</p>
+<p><a id="quality-unmatched"></a></p>
+</section>
+<section id="largest-unmatched-makemodels" class="level3">
+<h3 class="anchored" data-anchor-id="largest-unmatched-makemodels">Largest unmatched make/models</h3>
+<p>The raw DVSA make/model pairs with the most vehicles whose make or model matched no DfT name (top 25; the CSV has 200). These are mostly classic, imported or rare models that DfT does not list by name, or generic text such as PICKUP. They are the first place to look for reviewed fixes, which go in <code>inputs/make_model_overrides.csv</code>; <code>make_model_review.csv</code> lists suggestions.</p>
+<ul>
+<li><code>make_DVSA</code>: raw make</li>
+<li><code>model_DVSA</code>: raw model</li>
+<li><code>make_final</code>: the make used</li>
+<li><code>model_final</code>: the model used: the normalised raw model when unmatched</li>
+<li><code>make_method</code>: how the make was matched</li>
+<li><code>model_method</code>: how the model was matched</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">make_DVSA</th>
+<th style="text-align: left;">model_DVSA</th>
+<th style="text-align: left;">make_final</th>
+<th style="text-align: left;">make_method</th>
+<th style="text-align: left;">model_final</th>
+<th style="text-align: left;">model_method</th>
+<th style="text-align: right;">n_vehicles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LDV</td>
+<td style="text-align: left;">PILOT</td>
+<td style="text-align: left;">LDV</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">PILOT</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">10,942</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NISSAN</td>
+<td style="text-align: left;">PICKUP</td>
+<td style="text-align: left;">NISSAN</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">PICKUP</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">10,637</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SDC</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">SDC</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">9,462</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">TIGGO 8 SUMMIT PHEV AUTO</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">TIGGO 8 SUMMIT PHEV AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">8,422</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VOLKSWAGEN</td>
+<td style="text-align: left;">CAMPER</td>
+<td style="text-align: left;">VOLKSWAGEN</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">CAMPER</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">7,851</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KAWASAKI</td>
+<td style="text-align: left;">ZZR600</td>
+<td style="text-align: left;">KAWASAKI</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">ZZR600</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">6,486</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NISSAN</td>
+<td style="text-align: left;">FIGARO</td>
+<td style="text-align: left;">NISSAN</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">FIGARO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">5,895</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRIUMPH</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">TRIUMPH</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">S</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">4,804</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">KAWASAKI</td>
+<td style="text-align: left;">ZZ-R1100</td>
+<td style="text-align: left;">KAWASAKI</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">ZZ R1100</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">4,021</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DIRECT BIKES</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">DIRECT BIKES</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">3,873</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">STARRAY EM-I MAX PHEV AUTO</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">STARRAY EM I MAX PHEV AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,679</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">KAWASAKI</td>
+<td style="text-align: left;">GPZ500S</td>
+<td style="text-align: left;">KAWASAKI</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">GPZ500S</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,197</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OMODA</td>
+<td style="text-align: left;">7 NOBLE PHEV AUTO</td>
+<td style="text-align: left;">OMODA</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">7 NOBLE PHEV AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,188</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">EX5 MAX</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">EX5 MAX</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,126</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">TIGGO 7 SUMMIT PHEV AUTO</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">TIGGO 7 SUMMIT PHEV AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,072</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">STARRAY EM-I ULTRA PHEV AUTO</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">STARRAY EM I ULTRA PHEV AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,872</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">TIGGO 9 SUMMIT PHEV AWD AUTO</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">TIGGO 9 SUMMIT PHEV AWD AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,831</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">TIGGO 7 SUMMIT AUTO</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">TIGGO 7 SUMMIT AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,817</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">LI125</td>
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">LI125</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,741</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">APRILIA</td>
+<td style="text-align: left;">HABANA</td>
+<td style="text-align: left;">APRILIA</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">HABANA</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,664</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FIAT</td>
+<td style="text-align: left;">MOTORHOME</td>
+<td style="text-align: left;">FIAT</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">MOTORHOME</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,639</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">LI150</td>
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">LI150</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,633</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SCHMITZ</td>
+<td style="text-align: left;">N/A</td>
+<td style="text-align: left;">SCHMITZ</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">2,600</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">TIGGO 8 ASPIRE PHEV AUTO</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">TIGGO 8 ASPIRE PHEV AUTO</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,490</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CATERHAM</td>
+<td style="text-align: left;">SEVEN (S3)</td>
+<td style="text-align: left;">CATERHAM</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">SEVEN S3</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,440</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="things-to-be-careful-about" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="things-to-be-careful-about"><span class="header-section-number">22.5</span> Things to be careful about</h2>
+<section id="comparison-with-the-dft-counts-1" class="level3">
+<h3 class="anchored" data-anchor-id="comparison-with-the-dft-counts-1">Comparison with the DfT counts</h3>
+<p>Assumptions:</p>
+<ul>
+<li><strong>The DfT scheme is the target.</strong> Its generic models are sometimes coarser than a buyer would use (DISCOVERY includes the Discovery Sport; ZX covers Kawasaki’s ZX-6R and ZX-10R) and sometimes finer (Lexus NX 300 and NX 450). The derivative keeps the raw detail.</li>
+<li><strong>A raw spelling means the same vehicle wherever it appears.</strong> Matching is per raw make/model pair, except where <a href="#method-model-choices">Choices made per vehicle</a> uses each vehicle’s own fuel, engine size and year.</li>
+<li><strong>Prefixes and word sets are trusted at 90%.</strong> Raw text whose DfT vehicles are split more evenly is chosen per vehicle, or left unmatched.</li>
+<li><strong>Spelling fixes need a clear target.</strong> A misspelling must be rare next to the word it is corrected to, so real models DfT barely records (Toyota Sienna, Norton Commander) are left alone.</li>
+</ul>
+</section>
+</section>
+<section id="further-detail" class="level2" data-number="22.6">
+<h2 data-number="22.6" class="anchored" data-anchor-id="further-detail"><span class="header-section-number">22.6</span> Further detail</h2>
+<ul>
+<li>The <a href="../../reports/make_model_cleaning_audit.html">make and model audit</a>: how well the earlier, AI-assisted lookup did, and why it was replaced.</li>
+<li>The <a href="../../reports/reference_inputs.html">reference inputs</a>: the DfT tables, the reviewed overrides and the make aliases.</li>
+<li><a href="../../chapters/topics/vehicle-type.html">Vehicle type</a>: body type comes from the make and model where it can.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/cars-project\.github\.io\/documentation\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/topics/location.html" class="pagination-link" aria-label="Location (postcode areas)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Location (postcode areas)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/topics/vehicle-type.html" class="pagination-link" aria-label="Vehicle type">
+        <span class="nav-page-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Vehicle type</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>The CARS Project: Connecting Administrative vehicle data for Research on Sustainable transport</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/chapters/topics/make-model.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://cars-project.github.io/">cars-project.github.io</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
