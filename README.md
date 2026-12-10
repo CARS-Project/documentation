@@ -31,13 +31,16 @@ Requires Quarto and R with `ggplot2`, `scales`, `sf`, `knitr`, `rmarkdown`,
 quarto preview                    # preview while editing
 ```
 
-After a new MOT-pipline build, with MOT-pipline checked out alongside this
-repository (or `MOT_PIPELINE_DIR` set):
+After a new MOT-pipline build, its `run_pipeline.R` updates and renders the
+book through `tools/update_book.R`, without committing. To do it by hand,
+with MOT-pipline checked out alongside this repository (or
+`MOT_PIPELINE_DIR` set):
 
 ```sh
 Rscript scripts/sync-pipeline.R   # copy outputs into data/, reports/ and chapters/topics/_synced/
 Rscript scripts/run-examples.R    # rerun the example queries (needs the parquet)
-Rscript scripts/rebuild.R         # re-execute every chapter and render
+Rscript scripts/run-coverage.R    # and run-values.R, run-dates.R (need the parquet)
+Rscript scripts/rebuild.R         # check every step used the same build, then render
 python scripts/check-links.py     # every internal link and anchor resolves
 ```
 

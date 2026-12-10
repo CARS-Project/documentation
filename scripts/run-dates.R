@@ -138,7 +138,7 @@ write_out(diffs, "date_diffs")
 
 writeLines(c(
   paste("parquet:", parquet),
-  paste("parquet_modified:", format(file.mtime(parquet), "%Y-%m-%d %H:%M")),
+  paste("parquet_modified:", format(file.mtime(parquet), "%Y-%m-%d %H:%M", tz = "UTC")),
   paste("extract_date:", format(extract)),
   paste("run_at:", format(Sys.time(), "%Y-%m-%d %H:%M"))
 ), file.path(out_dir, "provenance.txt"))

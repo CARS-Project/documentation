@@ -32,7 +32,9 @@ those vehicles would be `unknown` for ever, not `dead`. Where a vehicle
 has both a flag and a recorded postcode area, the flag year is its last
 postcode area year for 99.9% of vehicles. A vehicle last seen in the
 final two years may simply not be due a test yet, so it keeps no last
-MOT year and stays `unknown`.
+MOT year and stays `unknown`. *(Figures measured when this was written,
+on the build of 17 September 2026, commit `e5755e1`; not updated with
+each build.)*
 
 ## How good it is
 

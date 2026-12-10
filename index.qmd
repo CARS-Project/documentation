@@ -92,9 +92,22 @@ know before analysing the data (@sec-pitfalls), shows how to get started
 (@sec-getting-started), and works through examples in a spreadsheet and in
 code.
 
-The **appendices** hold a glossary, the full data dictionary, a catalogue of
-the aggregate tables, notes on how this book is maintained, the technical
-reports produced by the data pipeline, and its one-off analyses and audits.
+**Topics** takes one subject at a time, such as fuel, location or the VCA
+emissions data, and says in plain language and then in detail how the values
+are made, how good they are and what to be careful about
+([Topics](chapters/topics/index.qmd)).
+
+The **data dictionary** describes every column of the vehicle table, and
+links each one to the topic sections that explain it
+([data dictionary](chapters/dictionary/index.qmd)).
+
+**The tables** documents each family of aggregate tables in full, from the
+reports the pipeline writes with every build.
+
+The **appendices** hold a glossary, a catalogue of the aggregate tables, the
+pipeline's quality and validation checks, notes on how this book is
+maintained, the full methodology and data quality report, and the pipeline's
+one-off analyses and audits.
 
 Not sure where to look? [Find what you need](chapters/find.qmd) lists common questions and where each is
 answered.

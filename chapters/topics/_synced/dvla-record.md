@@ -47,7 +47,9 @@ within 100cc, then passed. That is how a 2019 MINI’s Euro 6 was attached
 to 2004 MINI Coopers and spread by the backfill
 (`pipeline_audit_november_2026.md`, F32). The year disagreements are not
 imports: 98.5% compare manufacture years, which an import keeps, and in
-most of them the first registration years disagree too.
+most of them the first registration years disagree too. *(Figures
+measured when this was written, on the build of 22 November 2026, commit
+`6c57edc`; not updated with each build.)*
 
 Some make pairs are the same vehicle under another name: CHRYSLER-JEEP /
 JEEP, ROVER / AUSTIN, and motorhome converters such as FIAT /

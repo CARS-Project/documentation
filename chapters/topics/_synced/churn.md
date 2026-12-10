@@ -35,7 +35,9 @@ variable is.
   vehicles, the anonymised `test_class_ANON` the churn v2 tables used is
   missing for 16.0%; it is missing for every Northern Ireland vehicle.
   The Set 1 tables carry the class in a `test_class` column (cars are
-  almost all class 4); churn v2 named it `test_class_ANON`.
+  almost all class 4); churn v2 named it `test_class_ANON`. *(Figures
+  measured when this was written, on the build of 3 December 2026,
+  commit `00a6657`; not updated with each build.)*
 
 - **Real PCA:** any `pca_YYYY` value other than `dead`, `unborn` or
   `unknown`. Northern Ireland is the real PCA `BT`;
@@ -134,7 +136,8 @@ variable is.
 - **`different` mixes three things:** genuine moves, vehicles that
   became unobserved (`unknown`), and in Sets 1b and 1c new vehicles.
   About 30% of Set 1b’s `different` are new vehicles; Set 1d separates
-  the flows.
+  the flows. *(Figures measured when this was written, on the build of
+  16 October 2026, commit `802557f`; not updated with each build.)*
 
 - **The Set 7 CAZ categories need both the first use date and the Euro
   standard**: petrol first used before 2006 and not Euro 4+, diesel
@@ -218,5 +221,6 @@ variable is.
 - **In churn v2 reproduction mode** (`engine_column: engineSize_DVSA`)
   the same band instead holds every 0 cc recording, which on the October
   2026 build was 48,800 diesel and 294 petrol vehicles as well as 11,550
-  electric ones.
+  electric ones. *(Figures measured when this was written, on the build
+  of 22 November 2026, commit `6c57edc`; not updated with each build.)*
 

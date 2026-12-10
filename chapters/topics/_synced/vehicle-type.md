@@ -20,7 +20,9 @@ wins (`body_type_src`):
 
 The type approval mapping was checked against vehicles whose DfT model
 string has a single body type: 94% of N1 vehicles and over 99% of M1 and
-L3 vehicles agree.
+L3 vehicles agree. *(Figures measured when this was written, on the
+build of 16 September 2026, commit `d357281`; not updated with each
+build.)*
 
 ## How good it is
 

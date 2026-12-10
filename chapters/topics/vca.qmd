@@ -19,9 +19,8 @@ individual car, and they are for cars only. The older NEDC and the newer WLTP
 test cycles give different figures, so they are kept apart. Some
 manufacturers supplied nothing for some years' guides.
 
-The checks of the linked values against each car's own records (VES CO2,
-the Euro status, the plug-in hybrids) are in the
-[VCA linked report](../../reports/vca_linked_report.md#validation).
+*How good it is* below checks the linked values against each car's own
+records: its VES CO2, its Euro status and whether it is a plug-in hybrid.
 
 ## Variables
 

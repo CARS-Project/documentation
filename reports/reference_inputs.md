@@ -1,7 +1,7 @@
 # Reference inputs {#sec-reference-inputs .unnumbered}
 
 ::: {.callout-note title="From the pipeline repository"}
-This appendix is `inputs/README.md` from the MOT-pipline repository, copied into the book by `scripts/sync-pipeline.R`. Paths such as `outputs/...` refer to that repository. See @sec-maintaining. It is written by hand, not generated.
+This chapter is `inputs/README.md` from the MOT-pipline repository, copied into the book by `scripts/sync-pipeline.R`. Paths such as `outputs/...` refer to that repository. See @sec-maintaining. It is written by hand, not generated.
 :::
 
 

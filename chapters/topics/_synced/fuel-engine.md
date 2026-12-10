@@ -200,7 +200,9 @@ and 16% plug-in, so an X1 or a NIRO whose model text gave no model
 string is left unmatched rather than guessed at. HYUNDAI KONA shows the
 other case: it is sold as petrol, battery electric and full hybrid but
 has never been sold as a plug-in, so its petrol hybrids are unambiguous
-at generic-model level and are matched.
+at generic-model level and are matched. *(Figures measured when this was
+written, on the build of 1 October 2026, commit `f99c52c`; not updated
+with each build.)*
 
 | `fuel_DFT_src`       | Vehicles   |
 |----------------------|------------|
@@ -518,4 +520,21 @@ bands as a share of each simplified fuel group
 (`engine_size_by_fuel.csv`). Only Electric should be at 0cc; the engine
 size checks table (`engine_check.csv`) gives the reasons for the
 changes.
+
+## Things to be careful about
+
+<a id="caveats-engine-bands"></a>
+
+### Engine size is banded on recorded cc, with no rounding
+
+A car recorded as 1,390cc is in `<1.4`, not in the `1.4` it is sold as.
+Rounding to the nearest tenth of a litre first would move 7.54M cars,
+10.2% of those with an engine size, up a band — 6.69M of them from
+`<1.4` to `1.4-1.7`, driven by common capacities such as 1,390cc,
+1,360cc, 1,396cc and 1,398cc. Exactly 2,000cc is in `1.7-2.0`, as in the
+churn tables. *(Figures measured when this was written, on the build of
+7 October 2026, commit `0a8fba6`; not updated with each build.)*
+
+The bands differ by body type: litres for cars, vans and buses, and the
+tax classes for motorcycles.
 

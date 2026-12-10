@@ -65,8 +65,14 @@ pipeline or the vehicle table, whose maximal version is about
 
 ## Updating after a new pipeline build
 
-From the book's root folder, with MOT-pipline checked out alongside it (or
-`MOT_PIPELINE_DIR` set to its location):
+A successful main run of MOT-pipline's `run_pipeline.R` does all of this
+itself: it calls the pipeline's `tools/update_book.R`, which runs the scripts
+below in order. The four parquet scripts run in WSL, and any that already ran
+on the same vehicle table are skipped. The book is not committed or pushed.
+Set `MOT_NO_BOOK=1` to stop the pipeline updating the book.
+
+To do it by hand, from the book's root folder, with MOT-pipline checked out
+alongside it (or `MOT_PIPELINE_DIR` set to its location):
 
 ```sh
 Rscript scripts/sync-pipeline.R   # copy the new outputs
@@ -76,6 +82,13 @@ Rscript scripts/run-values.R      # resummarise column values (needs the parquet
 Rscript scripts/run-dates.R       # resummarise date patterns (needs the parquet)
 Rscript scripts/rebuild.R         # re-execute every chapter and render
 ```
+
+`rebuild.R` checks that the sync and the four parquet scripts read the same
+vehicle table: the modification time in `data/pipeline/provenance.csv` must
+equal the one in each script's `provenance.txt`. If any differs, it stops and
+names the script to rerun. This keeps the topic chapters and the dictionary's
+figures from describing different builds. Set `CARS_ALLOW_MIXED_BUILDS=1` to
+render anyway.
 
 The scripts that read the parquet use DuckDB with a 16 GB memory limit. If
 one stops with an out-of-memory error, raise it with `DUCKDB_MEMORY_LIMIT`

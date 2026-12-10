@@ -27,7 +27,9 @@ it renamed every VES column to carry a `_DVLA` suffix, while replacing
 the lookup bookkeeping columns (`n_api_vehicles_with_vrm`, `vrm_in_ves`,
 `n_ves_obs`) with a fuller set that counts the lookups and records what
 changed between them. The pipeline reads either layout: see
-`resolve_core_columns()` in `R/stage_core.R`.
+`resolve_core_columns()` in `R/stage_core.R`. *(Figures measured when
+this was written, on the build of 16 September 2026, commit `f46a386`;
+not updated with each build.)*
 
 The file has one row per vehicle, with:
 

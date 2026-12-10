@@ -27,6 +27,60 @@ Vehicles kept under each rule:
 | Previous code: mileage OR born since 2005 | 89,014,270     |
 | This pipeline: any of the four flags      | **93,352,241** |
 
+<a id="method-registration-sources"></a>
+
+### What each source counts
+
+#### The two counts
+
+| Source | Counts | Used |
+|:---|:---|:---|
+| DfT VEH0124 | Licensed and SORN vehicles by body type, make, model and year of first use, UK, at the end of each year | National totals, age, cohorts (sections 3, 4, 6, 8) |
+| DfT VEH0220 | The same, by fuel and engine size | Fuel and engine size (section 5) |
+| DfT VEH0125 | Licensed and SORN vehicles by body group (cars, motorcycles, other) and keepership, for small areas, at the end of March | Postcode areas (section 9) |
+| DfT VEH0145 | Licensed plug-in vehicles by fuel, for small areas, at the end of March | Plug-in vehicles by postcode area (section 9) |
+| MOT located | Vehicles with a postcode area in the year (`pca_YYYY` not `unborn`, `dead` or `unknown`) | As the earlier reports did; shown for comparison |
+| MOT stock | Located vehicles with an MOT after the year (`last_mot_year` later than the year, or missing) | The like-for-like count throughout |
+
+The DfT tables are the vehicle licensing statistics, built from the DVLA
+register. They are read from `inputs/df_VEH0124_*.csv` and
+`inputs/df_VEH0220.csv` (through
+`outputs/intermediate/dft_stock.parquet`), and from
+`inputs/dft_lsoa_vehicles_by_pca.csv`, which sums the small-area tables
+to postcode areas (built by
+`data-raw/build_dft_lsoa_vehicles_by_pca.R`). **Licensed** means taxed
+or exempt from tax and allowed on the road. **SORN** means declared off
+the road. The MOT counts come from
+`outputs/vehicles_enhanced_maximal.parquet`, which holds every vehicle
+in the input, tested or not. Age is the year minus the year of first use
+in both sources, so a vehicle first used in 2019 is age 3 in 2022.
+
+**Why two MOT counts.** The annualisation gives a vehicle a postcode
+area from its first registration (copied back from its first MOT) until
+two years after its last MOT. A located vehicle is therefore one
+observed at some point in the year, plus up to two years of vehicles
+that have already gone. That is the right population for mileage (a car
+scrapped in October was driven until October). It is the wrong one for a
+count of the fleet at the end of the year, which is what DfT publishes.
+The stock count keeps only the vehicles tested again later, so it is
+close to DfT’s year-end licensed count. It is slightly low, because a
+vehicle whose last MOT was in the year was often still on the road at
+its end.
+
+#### Differences that are there by design
+
+| Difference | Effect |
+|:---|:---|
+| Vehicles under three | No MOT until three (four in Northern Ireland). The annualisation copies the first test’s area back to registration, so they are counted once that test is in the data, but not before: the youngest ages empty out in the last years. |
+| Vehicles over 40 | Exempt from the MOT since 20 May 2018 unless substantially changed (before that, vehicles built before 1960). Most stop being tested, so they are missing from the stock count. |
+| Heavy goods vehicles, buses, other vehicles | Tested under the separate annual test for goods and passenger vehicles, not the MOT. Only the minority with an MOT class (minibuses, motor caravans, light HGVs) appear. |
+| SORN | In DfT’s count but not tested, so not in the stock count. SORN does not lapse, so the SORN count includes long-gone vehicles and grows every year. |
+| Seasonal SORN | A vehicle declared SORN over the winter is in DfT’s SORN count at the end of the year but is tested, so is in the MOT stock count. This matters for motorcycles. |
+| Carried-forward years | The located count keeps a vehicle for two years after its last MOT (see 2.1). The stock count drops them. |
+| The last years of data | The stock count needs an MOT after the year, and a vehicle registered recently has not had its first. Years after 2022 are incomplete. |
+| Location | MOT: the postcode area of the test station. DfT: the registered keeper’s address, so company and lease vehicles are counted where the company is registered. DfT counts vehicles with no usable address as “Miscellaneous”. |
+| Timing | VEH0124 and VEH0220: 31 December. The small-area tables: 31 March of the following year, compared here with MOT year Y. |
+
 ## How good it is
 
 <a id="quality-scope"></a>
@@ -71,6 +125,255 @@ all-FALSE row.
 scope tests they pass. A bar labelled `mileage + PCA + born` is the
 vehicles that pass those three tests and not the DVLA activity test.
 
+<a id="quality-registration-cohorts"></a>
+
+### Registration cohorts: who ever reaches an MOT
+
+The input holds nearly every vehicle on the register, tested or not. It
+includes those never tested, because DVLA activity (tax, a V5C, first
+registration) keeps a vehicle in scope. A registration cohort can
+therefore be followed from DfT’s count of it to the share that ever has
+an MOT.
+
+![](../../reports/registration_report_figures/cohorts-1.png)
+
+**Figure 2.** For each year of first use: vehicles that ever have a
+postcode area in the MOT data, as a share of DfT’s licensed plus SORN
+count of that cohort at the end of the following year (VEH0124). The
+shaded cohorts, first used after 2021, were not all due their first MOT
+inside the data. Above 100%: vehicles DfT had already lost by age one
+(exported or scrapped) but which were tested, or vehicles first used
+abroad.
+
+#### Cohorts first used 2012 to 2021
+
+Totals over the settled cohorts. Cars and vans almost all reach an MOT.
+About one motorcycle in 9 does not, and most heavy goods vehicles and
+buses never do because they are tested outside the MOT. The input holds
+more vehicles of each cohort than DfT counts at age one (`data_to_dft`
+above 1): it also keeps vehicles DfT had already lost by then, exported
+or scrapped in their first year.
+
+- `vehicles_in_data`: vehicles of that body type and cohort in the input
+- `ever_located`: of those, vehicles with a postcode area in at least
+  one year
+- `dft_at_age_one`: DfT licensed + SORN count of the cohorts at the end
+  of the year after first use
+- `data_to_dft`: `vehicles_in_data` / `dft_at_age_one`: near 1 means the
+  input holds the whole register
+- `located_to_dft`: `ever_located` / `dft_at_age_one`
+
+| body_type | vehicles_in_data | ever_located | dft_at_age_one | data_to_dft | located_to_dft |
+|:---|---:|---:|---:|---:|---:|
+| Cars | 20,948,777 | 20,314,060 | 19,766,120 | 1.06 | 1.03 |
+| Light goods vehicles | 3,116,750 | 3,011,089 | 3,021,732 | 1.03 | 1.00 |
+| Motorcycles | 978,262 | 770,422 | 870,820 | 1.12 | 0.88 |
+| Heavy goods vehicles | 341,224 | 32,117 | 423,725 | 0.81 | 0.08 |
+| Other vehicles | 218,233 | 23,665 | 405,646 | 0.54 | 0.06 |
+| Buses and coaches | 64,029 | 33,558 | 69,005 | 0.93 | 0.49 |
+
+<a id="quality-never-tested"></a>
+
+### Which vehicles never reach an MOT
+
+This section looks at the vehicles first used from 2012 to 2021 that
+never have a postcode area. Each was due its first MOT inside the data,
+even allowing for Northern Ireland’s four-year rule and the six-month
+extension of 2020. Tax status is from the DVLA record attached to the
+input (one reading, taken after the end of the data).
+
+#### Vehicles never located, by body type
+
+Vehicles of the settled cohorts. A taxed vehicle that never had an MOT
+is either exempt (heavy vehicles and buses with their own test, some
+special types) or on the road without one. An untaxed or SORN vehicle
+may be off the road, scrapped without notice or stolen. `Unknown`
+vehicles have no body type because they matched no make/model and have
+no test class. Where a make is recorded they are mostly lorries (DAF,
+Scania, Volvo), plant and farm machinery (JCB, Manitou, Thwaites, Massey
+Ferguson), scooters and mobility scooters: vehicles that never take an
+MOT.
+
+- `vehicles`: vehicles of the settled cohorts
+- `never_located`: of those, with no postcode area in any year
+- `share_never`: `never_located` / `vehicles`
+- `taxed`: never located and taxed in the DVLA record
+- `sorn`: never located and SORN
+- `untaxed`: never located and untaxed (including not taxed for road
+  use)
+- `no_ves_record`: never located, with no DVLA record attached
+- `marked_for_export`: never located and marked for export (also counted
+  in one of the columns before)
+
+| body_type | vehicles | never_located | share_never | taxed | sorn | untaxed | no_ves_record | marked_for_export |
+|:---|---:|---:|:---|---:|---:|---:|---:|---:|
+| Cars | 23,031,696 | 692,151 | 3.0% | 92,439 | 82,029 | 338,592 | 179,091 | 264,393 |
+| Light goods vehicles | 3,354,062 | 112,234 | 3.3% | 13,458 | 19,826 | 52,484 | 26,466 | 40,245 |
+| Motorcycles | 1,072,713 | 227,194 | 21.2% | 16,784 | 89,160 | 97,182 | 24,068 | 32,718 |
+| Unknown | 516,697 | 494,027 | 95.6% | 188,130 | 83,985 | 181,375 | 40,537 | 38,549 |
+| Heavy goods vehicles | 366,237 | 330,238 | 90.2% | 190,575 | 52,653 | 85,351 | 1,659 | 50,273 |
+| Other vehicles | 236,517 | 210,020 | 88.8% | 116,093 | 29,134 | 62,797 | 1,996 | 31,802 |
+| Buses and coaches | 70,738 | 32,944 | 46.6% | 28,914 | 1,613 | 1,635 | 782 | 999 |
+
+![](../../reports/registration_report_figures/never-engine-1.png)
+
+**Figure 3.** Motorcycles first used 2012 to 2021: the share that never
+have a postcode area, by engine size (electric motorcycles, which have
+none, separately). Petrol engine bands include electric bikes recorded
+with an engine size.
+
+![](../../reports/registration_report_figures/never-makes-1.png)
+
+**Figure 4.** The 25 motorcycle makes with the most bikes first used
+2012 to 2021 that never have a postcode area. Bar length is the number
+never located; the label and colour give it as a share of the make’s
+bikes in those cohorts.
+
+Two groups stand out among the motorcycles:
+
+- **Small, low-cost bikes:** mopeds and 125cc scooters, from Lexmoto,
+  SYM, Keeway, Kymco, Sinnis, Pulse and similar makes. These are the
+  bikes of learners and of delivery work, kept for a short time and
+  often written off, stolen or scrapped before they are three.
+- **Enduro and trials bikes:** Beta, Sherco, Gas Gas, KTM and Husqvarna.
+  They are road registered so that they can be ridden between off-road
+  sections, but many are only used off the road and never taken for an
+  MOT.
+
+Honda and Yamaha top the chart by number because they sell the most
+bikes. Most of the bikes that never reach an MOT were SORN or untaxed
+when the DVLA record was read; few are taxed (table above).
+
+#### Cars and vans never located: the makes with most
+
+The 12 makes of car and of van with the most vehicles first used 2012 to
+2021 that never have a postcode area. For cars and vans the shares are
+small, and higher for the prestige makes that are exported young: 38% of
+the cars never located are marked for export. Most of them are untaxed
+or have no DVLA record: exported, written off, stolen or scrapped before
+their first MOT.
+
+- `share_never`: `never_located` / `vehicles`
+
+| body_type | make | vehicles | never_located | share_never | taxed | sorn | untaxed | marked_for_export |
+|:---|:---|---:|---:|:---|---:|---:|---:|---:|
+| Cars | MERCEDES | 1,401,455 | 89,413 | 6.4% | 4,807 | 15,814 | 56,562 | 43,271 |
+| Cars | BMW | 1,538,485 | 66,210 | 4.3% | 6,669 | 8,134 | 35,418 | 27,208 |
+| Cars | FORD | 2,652,162 | 56,773 | 2.1% | 5,787 | 5,274 | 30,389 | 21,494 |
+| Cars | AUDI | 1,484,682 | 56,701 | 3.8% | 5,614 | 5,762 | 29,287 | 23,502 |
+| Cars | VOLKSWAGEN | 1,968,745 | 54,866 | 2.8% | 9,036 | 4,482 | 22,827 | 17,599 |
+| Cars | TOYOTA | 1,051,033 | 43,340 | 4.1% | 9,934 | 3,452 | 14,464 | 11,962 |
+| Cars | VAUXHALL | 2,023,898 | 31,183 | 1.5% | 4,705 | 2,023 | 10,591 | 6,076 |
+| Cars | NISSAN | 1,171,060 | 29,693 | 2.5% | 3,345 | 2,917 | 15,340 | 12,650 |
+| Cars | LAND ROVER | 666,549 | 27,632 | 4.1% | 3,185 | 4,352 | 15,322 | 9,782 |
+| Cars | HYUNDAI | 797,200 | 26,483 | 3.3% | 3,053 | 2,844 | 14,805 | 14,351 |
+| Cars | PEUGEOT | 889,860 | 22,553 | 2.5% | 4,259 | 2,231 | 9,333 | 7,693 |
+| Cars | HONDA | 496,472 | 15,505 | 3.1% | 2,823 | 2,189 | 5,128 | 5,024 |
+| Light goods vehicles | FORD | 1,004,587 | 31,005 | 3.1% | 4,013 | 4,742 | 14,579 | 10,015 |
+| Light goods vehicles | MERCEDES | 307,921 | 14,733 | 4.8% | 802 | 2,873 | 7,960 | 3,382 |
+| Light goods vehicles | VOLKSWAGEN | 403,007 | 9,961 | 2.5% | 1,698 | 1,534 | 4,316 | 3,748 |
+| Light goods vehicles | PEUGEOT | 291,365 | 9,475 | 3.3% | 1,014 | 2,179 | 3,962 | 4,314 |
+| Light goods vehicles | CITROEN | 259,055 | 8,049 | 3.1% | 635 | 1,533 | 3,598 | 3,725 |
+| Light goods vehicles | VAUXHALL | 309,675 | 7,310 | 2.4% | 1,014 | 1,315 | 2,841 | 2,582 |
+| Light goods vehicles | TOYOTA | 94,961 | 5,287 | 5.6% | 367 | 830 | 3,253 | 2,747 |
+| Light goods vehicles | NISSAN | 124,949 | 5,056 | 4.0% | 506 | 854 | 2,822 | 2,473 |
+| Light goods vehicles | RENAULT | 182,876 | 5,042 | 2.8% | 522 | 687 | 2,528 | 2,299 |
+| Light goods vehicles | FIAT | 131,100 | 3,855 | 2.9% | 437 | 612 | 1,693 | 1,568 |
+| Light goods vehicles | LAND ROVER | 42,871 | 2,629 | 6.1% | 371 | 720 | 1,318 | 1,072 |
+| Light goods vehicles | MITSUBISHI | 76,559 | 2,500 | 3.3% | 121 | 304 | 1,316 | 1,014 |
+
+![](../../reports/registration_report_figures/tax-status-1.png)
+
+**Figure 5.** DVLA tax status of every car and motorcycle in the input,
+by MOT history: still being tested (no last MOT year), last MOT in 2023
+to 2025 (which mostly marks the end of the data rather than the end of
+testing), stopped testing earlier, or never located. The tax status is
+one reading taken after the end of the data.
+
+<a id="quality-motorcycles"></a>
+
+### Why the MOT data seems to undercount motorcycles
+
+#### From DfT’s count to the MOT stock: motorcycles
+
+DfT counts (VEH0124, 31 December) split by licence status and age,
+against the MOT stock of the same ages. From 2014 to 2022 DfT’s
+motorcycle count grew by 709,204. Of that, 576,098 was SORN and 51,419
+was licensed bikes aged 40+, two groups no MOT count can include.
+Licensed bikes aged 3-39 changed by 10,606, and the MOT stock of the
+same ages by -160,326.
+
+| count                 |      2014 |      2018 |      2022 |
+|:----------------------|----------:|----------:|----------:|
+| DfT licensed + SORN   | 1,977,316 | 2,357,871 | 2,686,520 |
+| of which SORN         |   746,761 | 1,092,729 | 1,322,859 |
+| of which licensed     | 1,230,555 | 1,265,142 | 1,363,661 |
+| licensed, aged 0-2    |   350,324 |   396,697 |   421,405 |
+| licensed, aged 40+    |    88,918 |   106,706 |   140,337 |
+| licensed, aged 3-39   |   791,313 |   761,739 |   801,919 |
+| MOT stock, aged 3-39  | 1,233,791 | 1,177,645 | 1,073,465 |
+| MOT stock, aged 0-2   |   228,634 |   240,952 |   235,227 |
+| MOT stock, aged 40+   |    36,013 |    15,773 |    10,493 |
+| MOT stock, all ages   | 1,498,438 | 1,434,370 | 1,319,185 |
+| MOT located, all ages | 1,749,608 | 1,738,583 | 1,614,065 |
+
+![](../../reports/registration_report_figures/mc-decomposition-1.png)
+
+**Figure 6.** DfT’s motorcycles (VEH0124, 31 December) stacked by
+licence status and age, with the two MOT counts as lines. The paler
+years after 2022 are incomplete in the MOT data.
+
+The motorcycle shortfall that the earlier reports showed has six parts.
+The first two are in DfT’s count and no MOT count could match them; the
+next three are bikes that really are registered but not tested; the last
+works the other way.
+
+1.  **DfT’s SORN count keeps growing.** SORN motorcycles went from
+    746,761 to 1,521,447 between 2014 and 2025, while licensed ones
+    barely changed. A SORN declaration does not need renewing: it lasts
+    until the vehicle is taxed, sold, scrapped or exported. A bike
+    stripped for parts, kept as a project or scrapped without telling
+    the DVLA stays SORN for good. Of the motorcycles that have stopped
+    being tested, 816,444 are SORN in the DVLA record. Comparing the MOT
+    data with licensed + SORN therefore divides by a number that grows
+    whatever happens on the road. This is the largest part of the
+    change.
+2.  **Bikes over 40 are no longer tested.** Since May 2018 a vehicle
+    over 40 years old needs no MOT. Old bikes are a much larger share of
+    the motorcycle fleet than old cars are of the car fleet. In 2022
+    they made up 10% of licensed motorcycles but only 1% of licensed
+    cars, and the group grows every year as another cohort turns
+    40.
+3.  **About one bike in 9 is never tested.** Section 7 shows who: small
+    scooters and mopeds that are scrapped, stolen or abandoned young,
+    and off-road bikes that are road registered. Of the settled cohorts,
+    90% of the bikes first used from 2013 to 2019 ever reached an MOT,
+    and 84% of those first used in 2020 and 2021.
+4.  **Fewer small bikes are tested each year.** The table above shows
+    the MOT stock of bikes aged 3 to 39 falling by 160,326 from 2014 to
+    2022, while DfT’s licensed count of the same ages hardly moved. Most
+    of that fall is in bikes of up to 125cc: their MOT stock went from
+    419,990 to 294,816, while DfT’s licensed count of them went from
+    374,346 to 369,983 (section 5). The data do not say why. Small bikes
+    change hands often and many are laid up, scrapped or stolen between
+    tests; the next point may be part of it.
+5.  **Some taxed bikes are ridden without a valid MOT.** Of the
+    motorcycles aged 3 to 39 that were taxed when the DVLA record was
+    read, 7.3% had no valid MOT, against 2.3% of cars and 4.0% of vans.
+    Such a bike is licensed in DfT’s count but in no MOT count.
+6.  **Working the other way: seasonal SORN.** Many bikes that are tested
+    every year are SORN on 31 December. 13% of the motorcycles still
+    being tested were SORN when the DVLA record was read, against 2% of
+    cars. This is why the MOT stock of bikes aged 3 to 39 is larger than
+    DfT’s licensed count of the same ages. For tested motorcycles, the
+    right DfT comparison therefore lies between the licensed and the
+    licensed + SORN counts.
+
+On top of these, the last 3 years are incomplete for every body type
+(section 2.2). Young bikes are a larger share of the motorcycle fleet
+than young cars are of the car fleet, so motorcycles fall faster at the
+end of the series.
+
 ## Things to be careful about
 
 ### Scope: which vehicles are kept
@@ -83,4 +386,18 @@ Assumptions:
   fleet before 2005.** This includes every vehicle with no dates at all.
 - **Total mileage is a plain sum across years,** so a small negative
   value can offset a positive one. This is rare.
+
+<a id="caveats-registration"></a>
+
+### From the registration report
+
+| Issue | Detail |
+|:---|:---|
+| The last years are incomplete | The stock count needs an MOT after the year. For 2023 to 2025 many vehicles have not had their next or first one yet. The annualisation also marks a last MOT year where the data simply ends: most cars whose last MOT year is 2025 are taxed with a valid MOT. Single-year comparisons here use 2022. |
+| The stock count is slightly low by design | A vehicle whose final MOT falls in the year is not in that year’s stock, though many were still on the road on 31 December. |
+| The located count is the wrong comparator for DfT | It includes two years of vehicles after their last MOT. It is right for mileage, not for the size of the fleet. |
+| Licensed + SORN is the wrong denominator | SORN vehicles are not tested, and the SORN count grows without limit because declarations never lapse. |
+| Fuel is identified differently | Plug-in hybrids are attached by make and model from DfT’s counts; diesel hybrids and some plug-ins keep their DVSA fuel. |
+| Postcode areas mean different things | Test station (MOT) against keeper’s address (DfT). Area differences are about who tests where and who registers where, as much as about coverage. |
+| One DVLA reading | Tax status and export marking are from one reading of the DVLA record after the end of the data, not from the year in question. |
 

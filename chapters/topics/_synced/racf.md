@@ -47,3 +47,579 @@ size, mass, CO2 and SUV share by year, cohort and area, and its mileage
 by size. Every table’s car count is cross-checked against the DfT
 comparison and the fleet profile, and the RACF totals against VEH0124.
 
+<a id="method-racf-data"></a>
+
+### The data and the link
+
+**The RACF file** (`R/racf_fleet.R`) has 1.6M rows, one per make,
+generic model, model string, year of first use, year of manufacture,
+fuel group and licence status, with DfT’s fleet count in each year
+(`n_2014` to `n_2025`). *(Figures measured when this was written, on the
+build of 17 October 2026, commit `8e8f692`; not updated with each
+build.)* RACF matched each row to:
+
+- the **SMMT segment** (Mini, Supermini, Lower Medium, …, Dual Purpose,
+  MPV), with crossovers / SUVs (M1) and off-road capable cars (M1G)
+  marked within Dual Purpose;
+- the **EU type-approval monitoring data**: mass in running order,
+  wheelbase, track, footprint (wheelbase × track), NEDC and WLTP CO2,
+  fuel and energy consumption, electric range;
+- the **Dutch RDW register**: length, width, height, kerb mass.
+
+Each match has a quality (`eu_match_quality`, `rdw_match_quality`): an
+exact year, the nearest year or another fuel’s values, or a fuzzy name
+match.
+
+**The link** (`R/racf_linked.R`). An MOT car takes the RACF values of
+rows with the same make, DfT generic model and model string (`model`),
+or, failing that, the same make and generic model (`genmodel`), and in
+both cases the same year of first use and fuel group. RACF groups
+non-plug-in hybrids with petrol or diesel, and the pipeline’s plug-in
+hybrids (`fuel_simple`, from the DfT fuel detail) with RACF’s PHEV.
+Attributes are fleet-weighted means over the RACF rows of the key;
+values outside a plausible range (a height of 15 mm, a wheelbase of 0)
+are treated as missing.
+
+**Which cars.** A car (`body_type` Cars) counts in year Y when it is in
+a real postcode area that year, as in the DfT comparison (data quality
+report). This includes the annualisation’s carried-forward years
+(methodology Section 3.3), so the MOT counts exceed the RACF ones for
+older cars; see Section 3.
+
+#### What the RACF file holds
+
+Share of the 2023 RACF fleet (weighted by its count) with each
+attribute, and with a value in the plausible range the link uses.
+
+- `attribute`: name in the linked tables
+- `label`: source and unit
+- `pct_fleet_present`: percentage of the fleet with a value
+- `pct_fleet_plausible`: percentage with a plausible value
+
+| attribute | label | pct_fleet_present | pct_fleet_plausible |
+|:---|:---|---:|---:|
+| mass_kg | EU mass in running order (kg) | 96.79 | 96.79 |
+| kerb_weight_kg | RDW kerb mass (kg) | 98.14 | 98.05 |
+| footprint_m2 | EU footprint, wheelbase x track (m2) | 94.79 | 94.79 |
+| length_mm | RDW length (mm) | 72.07 | 72.07 |
+| width_mm | RDW width (mm) | 68.27 | 68.27 |
+| height_mm | RDW height (mm) | 87.67 | 87.59 |
+| wheelbase_mm | Wheelbase (mm) | 98.81 | 95.18 |
+| co2_nedc | EU NEDC CO2 (g/km) | 85.71 | 85.71 |
+| co2_wltp | EU WLTP CO2 (g/km) | 27.65 | 27.65 |
+| e_consumption_wh_km | EU energy use (Wh/km) | 13.98 | 13.95 |
+| e_range_km | EU electric range (km) | 8.01 | 8.01 |
+
+#### Electric cars with a CO2 above 0
+
+Battery electric (BEV) and fuel cell (FCEV) cars in the 2023 RACF fleet
+by EU match quality, and how many carry a CO2 above 0, which no electric
+car emits at the exhaust. The fuel-agnostic match borrows a petrol or
+diesel variant’s figures. The link drops these values, so electric cars’
+CO2 means cover only the correct zeros.
+
+- `fuel_group`: RACF fuel group
+- `eu_match_quality`: EU match type
+- `n_fleet`: cars
+- `n_nedc_above_0`: cars with an EU NEDC CO2 above 0
+- `n_wltp_above_0`: the same for WLTP
+
+| fuel_group | eu_match_quality | n_fleet | n_nedc_above_0 | n_wltp_above_0 |
+|:---|:---|---:|---:|---:|
+| BEV | exact_year | 646,644 | 2,675 | NA |
+| BEV | nearest_year_or_fuel_agnostic | 251,657 | 76,001 | 100,724 |
+| BEV | NA | 15,342 | 13 | 13 |
+| BEV | fuzzy_token | 10,137 | 10,137 | 10,137 |
+| BEV | compact_match | 2,213 | NA | NA |
+| BEV | edge_year_proxy | 19 | 0 | 0 |
+| FCEV | nearest_year_or_fuel_agnostic | 100 | 0 | 0 |
+| FCEV | exact_year | 66 | NA | NA |
+| FCEV | edge_year_proxy | 0 | 0 | 0 |
+| FCEV | NA | 0 | NA | NA |
+
+#### Match quality
+
+Cars in the 2023 RACF fleet by how RACF matched them to each register.
+Only `exact_year` EU matches carry the model’s own figures for that
+year; `nearest_year_or_fuel_agnostic` and `edge_year_proxy` borrow
+another year’s or fuel’s.
+
+- `match_quality`: match type
+- `eu`: cars, EU type-approval data
+- `rdw`: cars, RDW register
+- `smmt`: cars, SMMT segment
+
+| match_quality                 |         eu |        rdw |       smmt |
+|:------------------------------|-----------:|-----------:|-----------:|
+| nearest_year_or_fuel_agnostic | 14,243,750 |          0 |          0 |
+| exact_year                    | 12,808,429 | 33,202,798 |          0 |
+| edge_year_proxy               |  8,883,621 |          0 |          0 |
+| (no match)                    |  1,192,541 |  1,357,649 |  1,405,611 |
+| fuzzy_token                   |     52,099 |  1,328,553 |          0 |
+| compact_match                 |     16,039 |    453,802 |          0 |
+| nearest_year                  |          0 |    853,677 |          0 |
+| matched                       |          0 |          0 | 35,790,868 |
+
+![](../../reports/racf_linked_report_figures/input-1.png)
+
+**Figure 1.** Top: the share of the 2023 RACF fleet with a plausible
+value of each attribute (table 1.1, `pct_fleet_plausible` in
+`racf_input_profile.csv`). Bottom: the share of the fleet with each
+match quality, for each register RACF matched to (table 1.3,
+`racf_input_match_quality.csv`). Both are weighted by RACF’s DfT fleet
+count.
+
+<a id="method-racf-linking"></a>
+
+### Linking the MOT cars
+
+#### Link coverage
+
+Cars in a real postcode area each year by how they link to the RACF
+fleet. The totals equal the DfT comparison’s MOT car counts
+(cross-checked).
+
+- `model`: same make, generic model, model string, year of first use and
+  fuel group
+- `genmodel`: same make, generic model, year and fuel group, but not the
+  model string
+- `none`: no RACF row (an unmatched model, a year or fuel DfT does not
+  have)
+- `pct_linked`: percentage linked at either level
+
+| year |   genmodel |      model |    none | pct_linked |
+|:-----|-----------:|-----------:|--------:|-----------:|
+| 2014 | 19,129,284 | 16,413,426 | 359,260 |      99.00 |
+| 2015 | 19,973,667 | 16,468,188 | 340,995 |      99.07 |
+| 2016 | 20,910,669 | 16,518,889 | 335,742 |      99.11 |
+| 2017 | 21,428,693 | 16,304,899 | 334,791 |      99.12 |
+| 2018 | 22,184,945 | 16,103,922 | 346,795 |      99.10 |
+| 2019 | 22,638,965 | 15,948,316 | 363,833 |      99.07 |
+| 2020 | 22,387,170 | 15,981,735 | 357,200 |      99.08 |
+| 2021 | 21,959,010 | 16,381,677 | 349,980 |      99.10 |
+| 2022 | 21,104,215 | 16,686,213 | 324,658 |      99.15 |
+| 2023 | 20,318,983 | 16,088,979 | 313,275 |      99.15 |
+| 2024 | 19,502,396 | 15,408,840 | 294,800 |      99.16 |
+| 2025 | 18,436,170 | 14,559,268 | 270,345 |      99.19 |
+
+![](../../reports/racf_linked_report_figures/link-1.png)
+
+**Figure 2.** Table 3.1 as a chart: the MOT cars in a real postcode area
+each year, by whether they link to an RACF row at the model string
+(`model`) or generic model (`genmodel`) level, or not at all
+(`racf_link_coverage.csv`).
+
+## How good it is
+
+<a id="quality-racf-against-dft"></a>
+
+### The RACF fleet against DfT
+
+#### RACF fleet against DfT VEH0124 cars
+
+The RACF file is DfT’s car fleet enriched, so its yearly totals should
+equal VEH0124’s licensed and SORN cars (`dft_stock.parquet`). A ratio
+far from 1 would mean a different DfT release or rows lost in the
+enrichment; the cross-check warns outside 0.99-1.01.
+
+- `year`: year (end of year)
+- `n_racf`: cars in the RACF file
+- `n_dft_cars`: cars in VEH0124
+- `ratio`: `n_racf` / `n_dft_cars`
+
+| year |     n_racf | n_dft_cars | ratio |
+|:-----|-----------:|-----------:|------:|
+| 2014 | 31,911,908 | 31,919,157 |     1 |
+| 2015 | 32,918,077 | 32,926,134 |     1 |
+| 2016 | 34,074,222 | 34,081,888 |     1 |
+| 2017 | 34,715,356 | 34,724,188 |     1 |
+| 2018 | 35,228,456 | 35,236,719 |     1 |
+| 2019 | 35,860,516 | 35,868,441 |     1 |
+| 2020 | 35,949,512 | 35,959,398 |     1 |
+| 2021 | 36,181,234 | 36,189,987 |     1 |
+| 2022 | 36,583,498 | 36,593,163 |     1 |
+| 2023 | 37,196,479 | 37,207,362 |     1 |
+| 2024 | 37,742,840 | 37,753,146 |     1 |
+| 2025 | 38,481,083 | 38,490,385 |     1 |
+
+<a id="quality-racf-validation"></a>
+
+### Validation
+
+#### Stock by fuel and SMMT segment
+
+##### Cars by fuel group: MOT against RACF
+
+Cars in a real postcode area in 2023 against the RACF (DfT) fleet, by
+RACF fuel group. The MOT count is above DfT’s for petrol and diesel
+because the annualisation keeps a car in its area for two years after
+its last MOT; it is below for battery electric cars, most of which are
+under three years old and have not had a first test (the data quality
+report explains both). Every year is in `racf_stock_by_fuel.csv`.
+
+- `fuel_group`: RACF fuel group (hybrids with petrol or diesel)
+- `n_mot`: MOT cars
+- `n_racf`: RACF cars
+- `ratio_mot_to_racf`: `n_mot` / `n_racf`
+
+| fuel_group |      n_mot |     n_racf | ratio_mot_to_racf |
+|:-----------|-----------:|-----------:|------------------:|
+| PETROL     | 22,394,021 | 23,173,503 |              0.97 |
+| DIESEL     | 13,290,952 | 12,652,683 |              1.05 |
+| BEV        |    631,831 |    926,012 |              0.68 |
+| PHEV       |    336,338 |    415,105 |              0.81 |
+| OTHER      |     68,067 |     29,010 |              2.35 |
+| FCEV       |         28 |        166 |              0.17 |
+
+##### Cars by SMMT segment: MOT against RACF
+
+The same by SMMT segment. A segment’s ratio departs from the fuel ratios
+when its cars are older or newer than average (Specialist Sports cars
+are kept long and tested rarely). `(not linked)` cars have no RACF row;
+`(missing)` have one with no segment.
+
+- `smmt_type`: SMMT segment
+- `n_mot`: MOT cars
+- `n_racf`: RACF cars
+- `ratio_mot_to_racf`: `n_mot` / `n_racf`
+
+| smmt_type         |     n_mot |    n_racf | ratio_mot_to_racf |
+|:------------------|----------:|----------:|------------------:|
+| Dual Purpose      | 8,787,038 | 9,491,211 |              0.93 |
+| Supermini         | 8,841,036 | 8,521,597 |              1.04 |
+| Lower Medium      | 8,489,391 | 8,196,368 |              1.04 |
+| Upper Medium      | 3,653,741 | 3,522,220 |              1.04 |
+| Mini              | 2,574,295 | 2,557,155 |              1.01 |
+| (missing)         |   566,296 | 1,405,611 |              0.40 |
+| Executive         | 1,107,734 | 1,099,919 |              1.01 |
+| MPV               | 1,192,648 | 1,077,130 |              1.11 |
+| Specialist Sports |   876,275 | 1,002,387 |              0.87 |
+| Luxury Saloon     |   219,995 |   242,307 |              0.91 |
+| Other             |    99,513 |    80,414 |              1.24 |
+| Pick-up           |         0 |       160 |                NA |
+| (not linked)      |   313,275 |         0 |                NA |
+
+![](../../reports/racf_linked_report_figures/stock-1.png)
+
+**Figure 3.** The MOT cars in a real postcode area divided by the RACF
+(DfT) cars: left, each year for the main fuel groups
+(`racf_stock_by_fuel.csv`); right, in 2023 for each SMMT segment
+(`racf_stock_by_smmt.csv`), the second table above. At 1 (grey line) the
+two count the same.
+
+#### Fuel, model by model
+
+##### Fuel shares of the largest generic models, 2023
+
+For each generic model with at least 1,000 RACF cars, the share of each
+fuel group among the MOT cars located that year and in the RACF fleet.
+They test the recorded fuel and the pipeline’s plug-in hybrid detection
+(`fuel_DFT`, methodology Section 5.5) model by model: an MOT plug-in
+share well below RACF’s means plug-ins kept as petrol or diesel. The 25
+largest are shown; every model is in `racf_fuel_by_model.csv`.
+
+- `n_mot`: MOT cars
+- `mot_*`: share of the MOT cars with each fuel group
+- `n_racf`: RACF cars
+- `racf_*`: share of the RACF cars
+
+| Make | GenModel | n_mot | mot_petrol | mot_diesel | mot_bev | mot_phev | n_racf | racf_petrol | racf_diesel | racf_bev | racf_phev |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| FORD | FORD FIESTA | 1,630,886 | 0.86 | 0.14 | 0.00 | 0.00 | 1,527,512 | 0.89 | 0.11 | 0.00 | 0.00 |
+| VOLKSWAGEN | VOLKSWAGEN GOLF | 1,142,148 | 0.49 | 0.50 | 0.01 | 0.00 | 1,110,946 | 0.50 | 0.48 | 0.00 | 0.01 |
+| FORD | FORD FOCUS | 1,204,643 | 0.68 | 0.31 | 0.00 | 0.00 | 1,105,045 | 0.69 | 0.31 | 0.00 | 0.00 |
+| VAUXHALL | VAUXHALL CORSA | 1,148,628 | 0.90 | 0.09 | 0.01 | 0.00 | 1,084,842 | 0.92 | 0.07 | 0.01 | 0.00 |
+| VAUXHALL | VAUXHALL ASTRA | 858,308 | 0.69 | 0.31 | 0.00 | 0.00 | 758,215 | 0.71 | 0.29 | 0.00 | 0.00 |
+| VOLKSWAGEN | VOLKSWAGEN POLO | 745,227 | 0.91 | 0.09 | 0.00 | 0.00 | 727,602 | 0.92 | 0.08 | 0.00 | 0.00 |
+| NISSAN | NISSAN QASHQAI | 643,498 | 0.53 | 0.47 | 0.00 | 0.00 | 656,129 | 0.57 | 0.43 | 0.00 | 0.00 |
+| BMW | BMW 3 SERIES | 634,887 | 0.37 | 0.57 | 0.00 | 0.07 | 628,517 | 0.35 | 0.61 | 0.00 | 0.04 |
+| TOYOTA | TOYOTA YARIS | 561,196 | 0.95 | 0.05 | 0.00 | 0.00 | 564,712 | 0.96 | 0.04 | 0.00 | 0.00 |
+| MINI | MINI COOPER | 602,427 | 0.85 | 0.12 | 0.03 | 0.00 | 532,451 | 0.83 | 0.14 | 0.03 | 0.00 |
+| AUDI | AUDI A3 | 514,997 | 0.48 | 0.50 | 0.00 | 0.02 | 469,019 | 0.47 | 0.51 | 0.00 | 0.02 |
+| BMW | BMW 1 SERIES | 458,856 | 0.44 | 0.55 | 0.00 | 0.00 | 417,039 | 0.45 | 0.55 | 0.00 | 0.00 |
+| MERCEDES | MERCEDES C CLASS | 452,020 | 0.38 | 0.62 | 0.00 | 0.01 | 416,887 | 0.34 | 0.65 | 0.00 | 0.02 |
+| FIAT | FIAT 500 | 397,990 | 0.94 | 0.05 | 0.02 | 0.00 | 411,033 | 0.94 | 0.04 | 0.02 | 0.00 |
+| RENAULT | RENAULT CLIO | 426,617 | 0.80 | 0.19 | 0.00 | 0.00 | 409,476 | 0.81 | 0.19 | 0.00 | 0.00 |
+| MERCEDES | MERCEDES A CLASS | 397,712 | 0.47 | 0.49 | 0.00 | 0.04 | 386,678 | 0.48 | 0.49 | 0.00 | 0.04 |
+| HONDA | HONDA JAZZ | 383,520 | 1.00 | 0.00 | 0.00 | 0.00 | 366,388 | 1.00 | 0.00 | 0.00 | 0.00 |
+| NISSAN | NISSAN JUKE | 341,065 | 0.74 | 0.26 | 0.00 | 0.00 | 359,266 | 0.76 | 0.24 | 0.00 | 0.00 |
+| KIA | KIA SPORTAGE | 324,553 | 0.49 | 0.51 | 0.00 | 0.00 | 345,401 | 0.54 | 0.44 | 0.00 | 0.02 |
+| FORD | FORD KUGA | 327,884 | 0.19 | 0.75 | 0.00 | 0.06 | 344,806 | 0.24 | 0.69 | 0.00 | 0.07 |
+| HONDA | HONDA CIVIC | 354,872 | 0.77 | 0.23 | 0.00 | 0.00 | 332,998 | 0.77 | 0.23 | 0.00 | 0.00 |
+| LAND ROVER | LAND ROVER DISCOVERY | 301,141 | 0.04 | 0.94 | 0.00 | 0.02 | 321,675 | 0.04 | 0.94 | 0.00 | 0.02 |
+| AUDI | AUDI A4 | 344,754 | 0.31 | 0.68 | 0.00 | 0.00 | 316,183 | 0.31 | 0.69 | 0.00 | 0.00 |
+| NISSAN | NISSAN MICRA | 309,556 | 0.97 | 0.02 | 0.00 | 0.00 | 295,616 | 0.98 | 0.02 | 0.00 | 0.00 |
+| VOLKSWAGEN | VOLKSWAGEN TIGUAN | 277,229 | 0.28 | 0.72 | 0.00 | 0.00 | 294,812 | 0.32 | 0.67 | 0.00 | 0.01 |
+
+![](../../reports/racf_linked_report_figures/fuel-1.png)
+
+**Figure 4.** For every generic model with at least 1,000 RACF cars in
+2023 (all of `racf_fuel_by_model.csv`, not only the 25 in the table),
+the share of its MOT cars with each fuel group against the share of its
+RACF cars. A point is drawn where either share is above 0.5%, sized by
+the RACF fleet. On the grey line the two agree; a plug-in point below it
+is a model whose plug-ins the MOT data keeps as petrol or diesel.
+
+#### CO2: VES against the EU type-approval figure
+
+##### VES CO2 against EU CO2
+
+Cars located in 2023 with a recorded VES CO2 and a model-level link, by
+year of first use and fuel group (groups of 100+). The EU figures are
+the model’s fleet-weighted type-approval averages, so a single car’s VES
+figure (its own variant) scatters around them; the medians show whether
+the two registers agree on average. NEDC applies to cars first
+registered up to 2017 and WLTP after; VES records the figure the car was
+registered with.
+
+Battery electric cars are left out (both registers say 0 or close to
+it).
+
+- `first_use_year`: year of first use
+- `fuel_group`: RACF fuel group
+- `n_vehicles`: cars
+- `n_with_nedc`: cars whose model has an EU NEDC figure
+- `n_with_wltp`: the same for WLTP
+- `median_ves_co2`: median VES CO2 (g/km)
+- `median_eu_nedc`: median EU NEDC CO2 of their models
+- `median_eu_wltp`: median EU WLTP CO2
+- `median_ratio_to_nedc`: median of VES / EU NEDC
+- `median_ratio_to_wltp`: median of VES / EU WLTP
+- `pct_within_10pct_nedc`: percentage within 10% of the NEDC figure
+- `pct_within_10pct_wltp`: the same for WLTP
+
+| first_use_year | fuel_group | n_vehicles | n_with_nedc | n_with_wltp | median_ves_co2 | median_eu_nedc | median_eu_wltp | median_ratio_to_nedc | median_ratio_to_wltp | pct_within_10pct_nedc | pct_within_10pct_wltp |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2,001 | DIESEL | 18,886 | 17,952 | 1 | 163 | 147.7 | 173.5 | 1.08 | 1.64 | 52.4 | 0.0 |
+| 2,002 | DIESEL | 43,102 | 41,952 | 1 | 151 | 145.5 | 173.5 | 1.13 | 1.49 | 46.4 | 0.0 |
+| 2,003 | DIESEL | 62,232 | 60,419 | 1 | 154 | 145.5 | 173.5 | 1.09 | 1.58 | 50.3 | 0.0 |
+| 2,004 | DIESEL | 84,767 | 82,272 | 568 | 156 | 147.7 | 173.5 | 1.09 | 1.20 | 50.8 | 8.5 |
+| 2,005 | DIESEL | 120,178 | 117,713 | 1,204 | 158 | 147.7 | 173.5 | 1.11 | 1.20 | 44.1 | 6.5 |
+| 2,006 | DIESEL | 153,018 | 151,197 | 1,557 | 158 | 145.5 | 173.5 | 1.11 | 1.20 | 44.1 | 3.7 |
+| 2,007 | DIESEL | 200,165 | 198,368 | 1,957 | 156 | 145.5 | 173.5 | 1.09 | 1.20 | 53.3 | 0.8 |
+| 2,008 | DIESEL | 212,684 | 209,889 | 9 | 148 | 129.7 | 173.5 | 1.08 | 1.20 | 60.7 | 44.4 |
+| 2,009 | DIESEL | 214,669 | 211,850 | 2 | 139 | 129.7 | 238.9 | 1.02 | 0.93 | 75.6 | 100.0 |
+| 2,010 | DIESEL | 240,865 | 240,443 | 20 | 127 | 124.0 | 238.9 | 0.99 | 0.94 | 78.0 | 100.0 |
+| 2,011 | DIESEL | 266,060 | 265,249 | 14 | 120 | 121.6 | 238.9 | 0.99 | 0.94 | 76.2 | 92.9 |
+| 2,012 | DIESEL | 284,188 | 279,802 | 17 | 119 | 121.7 | 238.9 | 0.99 | 0.82 | 76.9 | 47.1 |
+| 2,013 | DIESEL | 296,559 | 290,048 | 30 | 115 | 119.5 | 238.9 | 0.97 | 0.82 | 71.1 | 3.3 |
+| 2,014 | DIESEL | 325,416 | 319,612 | 7 | 112 | 107.6 | 238.9 | 1.06 | 0.82 | 63.2 | 0.0 |
+| 2,015 | DIESEL | 312,580 | 310,416 | 5 | 109 | 106.3 | 238.9 | 0.99 | 0.82 | 75.9 | 20.0 |
+| 2,016 | DIESEL | 301,006 | 296,651 | 21 | 109 | 110.6 | 238.9 | 0.98 | 0.94 | 76.3 | 52.4 |
+| 2,017 | DIESEL | 221,897 | 217,921 | 67,546 | 112 | 114.7 | 180.0 | 0.98 | 0.63 | 75.7 | 0.9 |
+| 2,018 | DIESEL | 145,215 | 142,742 | 137,860 | 119 | 118.0 | 150.8 | 0.99 | 0.78 | 77.9 | 9.6 |
+| 2,019 | DIESEL | 169,398 | 167,247 | 163,937 | 131 | 133.4 | 166.4 | 1.01 | 0.80 | 72.4 | 9.6 |
+| 2,020 | DIESEL | 166,028 | 165,357 | 164,997 | 149 | 132.7 | 160.3 | 1.14 | 0.94 | 28.9 | 55.7 |
+| 2,021 | DIESEL | 156,607 | 89,413 | 155,837 | 157 | 42.6 | 159.5 | 3.93 | 0.98 | 0.1 | 80.3 |
+| 2,022 | DIESEL | 108,000 | 53,228 | 106,007 | 157 | 33.6 | 160.3 | 4.15 | 0.98 | 0.0 | 76.2 |
+| 2,023 | DIESEL | 5,963 | 207 | 5,638 | 170 | 179.0 | 171.0 | 1.15 | 0.98 | 1.9 | 70.0 |
+| 2,001 | PETROL | 87,301 | 86,006 | 1,073 | 182 | 145.4 | 129.5 | 1.16 | 1.37 | 38.2 | 2.4 |
+| 2,002 | PETROL | 139,327 | 138,518 | 1,093 | 172 | 144.3 | 129.5 | 1.14 | 1.37 | 41.3 | 14.0 |
+| 2,003 | PETROL | 195,715 | 194,394 | 393 | 167 | 144.3 | 159.5 | 1.14 | 1.09 | 41.8 | 50.9 |
+| 2,004 | PETROL | 236,425 | 234,044 | 540 | 161 | 140.6 | 159.5 | 1.12 | 1.42 | 46.3 | 46.9 |
+| 2,005 | PETROL | 277,126 | 275,696 | 361 | 159 | 140.6 | 159.5 | 1.09 | 1.09 | 50.7 | 57.6 |
+| 2,006 | PETROL | 335,814 | 334,207 | 76 | 157 | 140.1 | 159.5 | 1.09 | 1.09 | 53.5 | 73.7 |
+| 2,007 | PETROL | 378,453 | 376,997 | 3 | 152 | 140.1 | 419.0 | 1.09 | 1.17 | 54.2 | 0.0 |
+| 2,008 | PETROL | 360,527 | 360,170 | 0 | 147 | 138.0 | NA | 1.07 | NA | 61.6 | NA |
+| 2,009 | PETROL | 407,585 | 406,902 | 0 | 139 | 131.0 | NA | 1.02 | NA | 77.0 | NA |
+| 2,010 | PETROL | 418,891 | 418,380 | 0 | 134 | 132.2 | NA | 1.00 | NA | 85.9 | NA |
+| 2,011 | PETROL | 374,309 | 374,185 | 2 | 129 | 129.2 | 170.7 | 1.01 | 0.88 | 84.8 | 0.0 |
+| 2,012 | PETROL | 423,046 | 422,926 | 1 | 129 | 127.3 | 162.1 | 1.01 | 0.96 | 86.4 | 100.0 |
+| 2,013 | PETROL | 479,590 | 479,391 | 500 | 125 | 128.7 | 162.1 | 1.00 | 0.96 | 62.6 | 100.0 |
+| 2,014 | PETROL | 525,231 | 524,329 | 4 | 120 | 113.6 | 162.1 | 1.09 | 0.94 | 62.1 | 75.0 |
+| 2,015 | PETROL | 566,549 | 566,014 | 1,683 | 119 | 114.4 | 162.1 | 1.01 | 0.86 | 78.2 | 7.1 |
+| 2,016 | PETROL | 556,408 | 555,921 | 3,290 | 116 | 115.3 | 162.1 | 0.98 | 0.86 | 75.2 | 0.0 |
+| 2,017 | PETROL | 527,644 | 526,395 | 93,318 | 116 | 119.7 | 180.0 | 0.98 | 0.78 | 75.2 | 11.6 |
+| 2,018 | PETROL | 499,012 | 494,080 | 487,705 | 114 | 115.2 | 139.0 | 0.99 | 0.83 | 74.4 | 12.9 |
+| 2,019 | PETROL | 573,897 | 565,973 | 543,984 | 121 | 114.6 | 134.3 | 1.04 | 0.88 | 57.8 | 33.7 |
+| 2,020 | PETROL | 628,305 | 625,328 | 618,677 | 129 | 113.6 | 134.3 | 1.16 | 0.96 | 31.9 | 68.5 |
+| 2,021 | PETROL | 785,321 | 240,682 | 770,172 | 131 | 34.4 | 131.2 | 4.17 | 0.99 | 0.9 | 90.4 |
+| 2,022 | PETROL | 821,119 | 235,699 | 811,582 | 131 | 31.4 | 131.5 | 4.41 | 0.98 | 0.5 | 85.9 |
+| 2,023 | PETROL | 48,688 | 5,650 | 48,111 | 129 | 42.5 | 131.1 | 3.83 | 0.97 | 6.0 | 83.5 |
+| 2,014 | PHEV | 235 | 235 | 0 | 49 | 49.0 | NA | 1.00 | NA | 87.7 | NA |
+| 2,015 | PHEV | 739 | 739 | 0 | 49 | 49.0 | NA | 1.00 | NA | 89.0 | NA |
+| 2,016 | PHEV | 555 | 554 | 0 | 49 | 49.2 | NA | 1.00 | NA | 81.9 | NA |
+| 2,017 | PHEV | 400 | 400 | 54 | 49 | 48.9 | 180.0 | 1.00 | 0.21 | 60.0 | 0.0 |
+| 2,018 | PHEV | 1,586 | 1,585 | 1,585 | 57 | 115.1 | 144.0 | 0.50 | 0.40 | 23.0 | 23.0 |
+| 2,019 | PHEV | 5,236 | 5,208 | 5,208 | 44 | 113.1 | 137.0 | 0.41 | 0.33 | 5.1 | 4.0 |
+| 2,020 | PHEV | 43,556 | 43,120 | 43,120 | 35 | 106.6 | 129.2 | 0.35 | 0.29 | 0.3 | 6.4 |
+| 2,021 | PHEV | 95,981 | 87,654 | 93,252 | 33 | 38.8 | 110.6 | 0.96 | 0.29 | 23.4 | 7.6 |
+| 2,022 | PHEV | 80,830 | 64,793 | 80,223 | 31 | 30.6 | 108.3 | 0.93 | 0.29 | 31.8 | 0.4 |
+| 2,023 | PHEV | 5,614 | 470 | 5,573 | 31 | 26.0 | 119.7 | 0.92 | 0.27 | 79.1 | 0.4 |
+
+![](../../reports/racf_linked_report_figures/co2-1.png)
+
+**Figure 5.** From the table above (`racf_co2_validation.csv`): for the
+cars located in 2023 with a recorded VES CO2 and a model-level link, the
+median of each car’s VES CO2 divided by its model’s EU NEDC (solid) or
+WLTP (dashed) figure, by year of first use and fuel group. Only points
+with at least 100 cars with that EU figure are drawn. At 1 (grey line)
+the registers agree on average.
+
+#### Mass: VES revenue weight against the EU mass
+
+##### VES revenue weight against EU mass
+
+Cars located in 2023 with a recorded VES revenue weight and a
+model-level link. The revenue weight is the car’s maximum permitted
+gross mass and the EU mass its mass in running order, so the ratio
+should be above 1, typically 1.2-1.5; a revenue weight below the
+running-order mass is impossible for the same variant and points to the
+wrong model, a different variant or a recording error.
+
+- `first_use_band`: years of first use
+- `fuel_group`: RACF fuel group
+- `n_vehicles`: cars
+- `median_revenue_weight`: median VES revenue weight (kg)
+- `median_eu_mass`: median EU mass of their models (kg)
+- `median_ratio`: median revenue weight / EU mass
+- `p10_ratio`: 10th percentile of the ratio
+- `p90_ratio`: 90th percentile
+- `pct_below_eu_mass`: percentage with a revenue weight below the EU
+  mass
+
+| first_use_band | fuel_group | n_vehicles | median_revenue_weight | median_eu_mass | median_ratio | p10_ratio | p90_ratio | pct_below_eu_mass |
+|:---|:---|---:|---:|---:|---:|---:|---:|---:|
+| 2010-2015 | BEV | 210 | 1,500 | 1,214 | 1.24 | 1.17 | 1.29 | 0.48 |
+| 2015-2020 | BEV | 5,823 | 2,020 | 1,615 | 1.25 | 1.22 | 1.25 | 0.00 |
+| 2020+ | BEV | 226,847 | 2,244 | 1,807 | 1.23 | 1.18 | 1.26 | 0.29 |
+| 2005-2010 | DIESEL | 141,738 | 2,505 | 1,945 | 1.29 | 1.05 | 1.33 | 5.24 |
+| 2010-2015 | DIESEL | 910,730 | 1,920 | 1,399 | 1.37 | 1.22 | 1.43 | 3.88 |
+| 2015-2020 | DIESEL | 749,890 | 1,930 | 1,423 | 1.35 | 1.02 | 1.43 | 8.74 |
+| 2020+ | DIESEL | 313,389 | 2,145 | 1,813 | 1.30 | 0.83 | 1.39 | 22.28 |
+| \<2005 | DIESEL | 54,784 | 2,575 | 2,100 | 1.08 | 1.04 | 1.23 | 5.14 |
+| 2005-2010 | PETROL | 140,308 | 1,502 | 1,172 | 1.23 | 0.98 | 1.41 | 19.07 |
+| 2010-2015 | PETROL | 1,201,009 | 1,530 | 1,088 | 1.41 | 1.00 | 1.44 | 7.88 |
+| 2015-2020 | PETROL | 1,716,497 | 1,590 | 1,159 | 1.40 | 1.02 | 1.47 | 6.97 |
+| 2020+ | PETROL | 1,384,798 | 1,760 | 1,339 | 1.35 | 1.04 | 1.42 | 5.43 |
+| \<2005 | PETROL | 40,389 | 1,510 | 1,313 | 1.12 | 0.97 | 1.30 | 12.47 |
+| 2010-2015 | PHEV | 1 | 2,050 | 1,354 | 1.51 | 1.51 | 1.51 | 0.00 |
+| 2015-2020 | PHEV | 402 | 2,270 | 1,590 | 1.47 | 1.08 | 1.54 | 1.00 |
+| 2020+ | PHEV | 131,998 | 2,222 | 1,671 | 1.37 | 0.90 | 1.47 | 11.19 |
+
+![](../../reports/racf_linked_report_figures/mass-1.png)
+
+**Figure 6.** From the table above (`racf_mass_validation.csv`): for the
+cars located in 2023 with a recorded VES revenue weight and a
+model-level link, each car’s revenue weight divided by its model’s EU
+mass in running order, by band of first use and fuel group. Points are
+the median and bars the 10th to 90th percentile. Below 1 (grey line) is
+impossible for the same variant.
+
+#### SMMT segment against the DVLA type approval
+
+##### SMMT segment against type approval, 2023
+
+Linked cars by their model’s SMMT segment and their harmonised DVLA type
+approval (recorded or backfilled; the full split by source is in
+`racf_smmt_by_type_approval.csv`). Every SMMT segment is a car body, so
+nearly all should be M1; an N1 (van) approval on an SMMT car segment is
+a car- derived van (Pick-up, car-derived vans) or a model matched to a
+car of the same name.
+
+- `smmt_type`: SMMT segment of the model
+- `M1, N1, ...`: cars with that type approval
+
+| smmt_type         |  (none) |  L7 |        M1 |  M2 |     N1 |  N3 | other |
+|:------------------|--------:|----:|----------:|----:|-------:|----:|------:|
+| (no segment)      | 146,286 | 649 |   419,195 |   2 |    158 |   0 |     6 |
+| Dual Purpose      |  24,722 |   0 | 8,760,437 |   1 |  1,872 |   6 |     0 |
+| Executive         |  18,198 |   0 | 1,089,514 |   0 |     16 |   6 |     0 |
+| Lower Medium      |  87,988 |   0 | 8,380,882 |   3 | 20,507 |   9 |     2 |
+| Luxury Saloon     |  28,117 |   0 |   191,865 |   2 |      9 |   0 |     2 |
+| Mini              |  22,955 | 592 | 2,550,723 |   1 |     23 |   0 |     1 |
+| MPV               |  17,444 |   0 | 1,174,741 |   4 |    457 |   0 |     2 |
+| Other             |       4 |   0 |    99,182 |   0 |    327 |   0 |     0 |
+| Specialist Sports |  46,631 |   0 |   829,634 |   1 |      5 |   1 |     3 |
+| Supermini         |  51,705 |   0 | 8,736,684 |   0 | 52,645 |   0 |     2 |
+| Upper Medium      |  29,215 |   0 | 3,624,446 |   1 |     75 |   1 |     3 |
+
+<a id="quality-racf-cross-checks"></a>
+
+### Cross-checks
+
+### RACF cross-checks
+
+Every check of the RACF tables in `quality/cross_checks.csv`, by check
+(one row per year or category in the file). The link coverage, the stock
+tables, the characteristics, the area and cohort tables all count the
+same located cars, and that count is checked against the DfT comparison,
+computed by different code; the mileage table is checked against the
+fleet profile; the RACF counts against each other and against DfT
+VEH0124.
+
+- `check`: check name
+- `pass`: rows that pass
+- `fail`: rows that fail
+- `warn`: rows that warn
+
+| check                                | pass | fail | warn |
+|:-------------------------------------|-----:|-----:|-----:|
+| racf_by_area_total                   |    1 |    0 |    0 |
+| racf_characteristics_by_cohort_total |    1 |    0 |    0 |
+| racf_characteristics_fuels           |   12 |    0 |    0 |
+| racf_characteristics_linked          |   12 |    0 |    0 |
+| racf_characteristics_total           |   12 |    0 |    0 |
+| racf_coverage_vs_dft_stock           |   12 |    0 |    0 |
+| racf_mileage_partition               |   48 |    0 |    0 |
+| racf_mileage_vs_profile              |   12 |    0 |    0 |
+| racf_stock_by_fuel_mot               |   12 |    0 |    0 |
+| racf_stock_by_fuel_racf              |   12 |    0 |    0 |
+| racf_stock_by_smmt_mot               |   12 |    0 |    0 |
+| racf_stock_by_smmt_racf              |   12 |    0 |    0 |
+| racf_vs_dft_cars                     |   12 |    0 |    0 |
+
+## Things to be careful about
+
+<a id="caveats-smmt-cars"></a>
+
+### SMMT body type covers cars only
+
+### SMMT classification coverage, 2025
+
+The RACF reference (`uk_fleet_enriched_v2`) holds DfT **cars** only, so
+the SMMT type is applied to cars and left missing for every other body
+type (`fleet_profile.smmt_body_types`). Matching it to vans and
+minibuses would classify them from whichever car shares their generic
+model name, which is wrong rather than merely incomplete.
+
+A vehicle takes the SMMT type of its DfT model string where that name is
+consistent enough (`smmt_min_share`), and of its generic model otherwise
+— the same rule as `body_type`.
+
+| body_type            | n_vehicles | n_with_smmt_type | pct_with_smmt_type |
+|:---------------------|-----------:|-----------------:|-------------------:|
+| Buses and coaches    |     22,641 |                0 |               0.00 |
+| Cars                 | 20,093,182 |       19,756,934 |              98.33 |
+| Light goods vehicles |  2,522,985 |                0 |               0.00 |
+| Motorcycles          |    645,645 |                0 |               0.00 |
+
+![](../../reports/fleet_profile_report_figures/smmt-coverage-1.png)
+
+**Figure 7.** The share of covered cars given an SMMT body type, by
+year (`quality/profile_smmt_coverage.csv`, `pct_with_smmt_type`; the
+table above is its latest year). Other body types have no SMMT type by
+design, so are not drawn.
+
+<a id="caveats-racf-limitations"></a>
+
+### Limitations
+
+- **Attributes are model averages.** A car takes the fleet-weighted mean
+  of its model, year and fuel, not its own variant’s figure: an estate
+  and a hatchback of one model share a footprint. Means over thousands
+  of cars are sound; a single car’s value is not.
+- **Many are borrowed.** Only 34.4% of the 2023 fleet has EU figures for
+  its exact year; for the rest RACF used the nearest year or another
+  fuel (Section 1.3). WLTP CO2 covers only models approved since
+  2017-2018, so the WLTP means describe a newer subset.
+- **Cars only.** RACF covers DfT cars; vans, motorcycles and buses have
+  no segment or attributes.
+- **The MOT stock includes carried-forward years** (methodology Section
+  3.3), so older cars are over-represented against DfT (Section 4.1),
+  and new cars before their first test are missing; fleet means lean
+  slightly towards older models.
+- **The link uses the pipeline’s names.** A car whose make or model did
+  not match a DfT name links at best to its generic model, or not at all
+  (Section 3).
+

@@ -290,3 +290,28 @@ tables use the harmonised fuel, engine size, test class and Euro status
 by default; the `churn.*_column` settings switch them to the columns as
 supplied ([Assumptions](../../reports/methodology.md#caveats-churn)).
 
+<a id="caveats-means-mix"></a>
+
+### Means mix recorded and backfilled values
+
+`engine_cc`, `co2` and `revenue_weight` are recorded where the DVLA
+supplied them and otherwise backfilled from the most common value of
+similar vehicles. For cars, most weights and a large share of CO2 values
+are borrowed rather than recorded (the data quality report gives the
+shares). The `*_src` columns in `vehicles_enhanced_maximal.parquet` give
+the provenance per vehicle; the profile tables do not split by it, so a
+mean is over the mix.
+
+Revenue weight is effectively absent for motorcycles (see the
+`revenue_weight` row of the continuous table: almost no motorcycles have
+one), so `revenue_weight` should not be read for that body type at all.
+
+![](../../reports/fleet_profile_report_figures/continuous-1.png)
+
+**Figure 2.** The median (line) and interquartile range (band) of each
+continuous measure of the covered vehicles, by body type and year
+(`profile_continuous_by_year.csv`, columns `p50`, `p25` and `p75`). A
+year is drawn only where at least 100 vehicles have the measure, which
+is why some panels are empty. The backfilled measures (`engine_cc`,
+`co2`, `revenue_weight`) mix recorded and borrowed values.
+

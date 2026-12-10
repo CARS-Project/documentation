@@ -165,7 +165,7 @@ The result is the vehicle table, with its data dictionary
 table, `vehicles_enhanced_simplified.parquet`, with the finished value of
 each attribute only. From the maximal table the pipeline builds the aggregate
 tables (@sec-aggregate-tables) and a set of reports that document them,
-included in this book as appendices.
+included in this book as *The tables*.
 
 ## Validation
 

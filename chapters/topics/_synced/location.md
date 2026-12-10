@@ -19,7 +19,9 @@ built on `pca_YYYY`:
   registered: of the vehicles first used in 2016, 99.4% have the same
   area in 2016, 2017 and 2018. So a vehicle cannot be seen to move
   before its first test, and those years’ areas are not observations.
-  The annualisation estimates mileage for those years too.
+  The annualisation estimates mileage for those years too. *(Figures
+  measured when this was written, on the build of 16 October 2026,
+  commit `802557f`; not updated with each build.)*
 - **Carry-forward after the last test.** A vehicle keeps its last test’s
   area for two more years: 95% of the vehicles last tested in 2015 still
   have a postcode area in 2016 and 2017, with no mileage, and become
@@ -27,7 +29,9 @@ built on `pca_YYYY`:
   postcode area (10.2%) were past their last MOT year. This is why the
   MOT stock of cars aged 3+ exceeds DfT’s licensed + SORN count
   ([Comparison with the DfT counts](make-model.qmd#method-dft-comparison)), and why every `dead` and
-  “leaver” count lags the end of testing by about two years.
+  “leaver” count lags the end of testing by about two years. *(Figures
+  measured when this was written, on the build of 16 October 2026,
+  commit `802557f`; not updated with each build.)*
 
 `quality/pca_observation_by_year.csv` measures both every build. Where
 the annualisation supplies no area, the blank is replaced with a status:
@@ -233,7 +237,9 @@ Assumptions:
   790,881, 522,046 in 2018, 2019 and 2020 against a median of 169,202 in
   other complete years. The same vehicles enter the churn flows (Set 1d)
   three years late, as reappearing rather than new
-  (`pipeline_audit_november_2026.md`, F31).
+  (`pipeline_audit_november_2026.md`, F31). *(Figures measured when this
+  was written, on the build of 22 November 2026, commit `6c57edc`; not
+  updated with each build.)*
 - **Birth is compared by calendar year.** A vehicle born during 2010
   with no recorded PCA in 2010 is `unborn` for 2010.
 - **A vehicle with no dates is treated as already born** in every year.
@@ -247,7 +253,9 @@ Assumptions:
   code `XX`, which Bristol supplies for a vehicle recorded with no
   postcode area; it is recoded to `unknown`, so the pipeline has one
   value for a year with no area. Both recodes are in `pca_recode_sql()`
-  (`R/stage_core.R`).
+  (`R/stage_core.R`). *(Figures measured when this was written, on the
+  build of 22 November 2026, commit `6c57edc`; not updated with each
+  build.)*
 
 ### Life path charts
 

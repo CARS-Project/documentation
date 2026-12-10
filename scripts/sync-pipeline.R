@@ -55,7 +55,7 @@ code_url <- paste0("https://github.com/CARS-Project/MOT-pipline/blob/",
 # The note at the top of each chapter, by kind of document
 report_note <- function(r) {
   kind <- if (is.null(r$kind)) "generated" else r$kind
-  where <- paste0("This appendix is `", r$source, "` from the MOT-pipline ",
+  where <- paste0("This chapter is `", r$source, "` from the MOT-pipline ",
                   "repository, copied into the book by ",
                   "`scripts/sync-pipeline.R`. Paths such as `outputs/...` ",
                   "refer to that repository. See @sec-maintaining.")
@@ -248,7 +248,7 @@ provenance <- data.frame(
     as.character(length(system2("git", c("-C", shQuote(pipeline_dir),
                                          "status", "--porcelain"),
                                 stdout = TRUE)) > 0),
-    if (file.exists(parquet)) format(file.mtime(parquet), "%Y-%m-%d") else NA,
+    if (file.exists(parquet)) format(file.mtime(parquet), "%Y-%m-%d %H:%M", tz = "UTC") else NA,
     size_gb(parquet),
     size_gb(simplified),
     format(Sys.time(), "%Y-%m-%d %H:%M")

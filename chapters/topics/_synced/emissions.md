@@ -35,7 +35,9 @@ Three decisions make that assumption as weak as the rules allow:
   `birth_date` is more than a year before their `first_use_date`,
   `birth_date` errs towards an older standard and `first_use_date`
   towards a newer one, so `birth_date` is used (`first_use_date` only
-  where `birth_date` is missing).
+  where `birth_date` is missing). *(Figures measured when this was
+  written, on the build of 1 October 2026, commit `f99c52c`; not updated
+  with each build.)*
 
 The percentages in the rest of this section were measured once, against
 the full build, by comparing the schedule with the vehicles that do have
@@ -44,12 +46,16 @@ recomputed here. - **One schedule per vehicle class.** Vans were a year
 or two behind cars, lorries and buses ran on the heavy-duty timetable,
 and motorcycles reached Euro 4 only in 2017. Applying the car dates to
 motorcycles would be too new for 99.98% of the motorcycles that do have
-a recorded status.
+a recorded status. *(Figures measured when this was written, on the
+build of 1 October 2026, commit `f99c52c`; not updated with each
+build.)*
 
 The dates are below; the pipeline prints the same table in the data
 quality report, so the documented dates are always the ones the code
 uses. Lorries and buses get Roman numerals, as the register writes them
 for 77% of the lorries and 53% of the buses that have a recorded status.
+*(Figures measured when this was written, on the build of 1 October
+2026, commit `f99c52c`; not updated with each build.)*
 
 | body_type            | standard | euro_status | from       |
 |:---------------------|---------:|:------------|:-----------|
@@ -93,14 +99,18 @@ standard of their class get none either, since there is no standard to
 give them. Rather than leave these empty, `euro_status` holds the
 reason: `pre_euro`, `no_schedule` or `no_date`, the `euro_check` labels
 of the same name. `euro_status_src` and `euro_standard` stay empty for
-them, so count real statuses by either of those columns.
+them, so count real statuses by either of those columns. *(Figures
+measured when this was written, on the builds of 1 October 2026, commit
+`f99c52c` and 20 October 2026, commit `af4b099`; not updated with each
+build.)*
 
 Checked against the vehicles that do have a recorded status, the
 schedule reproduces it exactly for 99.8% of cars, 99.8% of vans, 99.1%
 of lorries, 99.8% of buses and 95.3% of motorcycles. Where it is wrong
 it is usually one standard out, and most of those are used imports and
 rebuilt vehicles, which take a British registration long after they were
-built.
+built. *(Figures measured when this was written, on the build of 1
+October 2026, commit `f99c52c`; not updated with each build.)*
 
 | Euro status | Vehicles |
 |----|----|
@@ -256,4 +266,52 @@ Roman numerals, as the register does for them.
 | Motorcycles          | motorcycles |        3 | EURO 3      | 2007-01-01 |
 | Motorcycles          | motorcycles |        4 | EURO 4      | 2017-01-01 |
 | Motorcycles          | motorcycles |        5 | EURO 5      | 2021-01-01 |
+
+## Things to be careful about
+
+<a id="caveats-co2-zero"></a>
+
+### CO2 of 0 only exists for electric vehicles
+
+A recorded 0 g/km is impossible for anything with an engine, so it is
+cleared early in the pipeline, before the backfill (`R/fuel_engine.R`),
+and the vehicle is filled from similar vehicles instead. The `co2` here
+is therefore either a real value or missing, and only Electric and Fuel
+Cells vehicles reach the `0` band. `co2_check` in
+`vehicles_enhanced_maximal.parquet` says which vehicles were affected.
+
+### CO2 is reported for motorcycles and buses, but barely exists
+
+**Read the CO2 rows for these body types with care.** They are produced
+because they were asked for, not because the data supports them. Across
+the whole fleet 93% of recorded motorcycle CO2 values and 86% of
+recorded bus values are 0, so once the zeros are treated as missing
+almost nothing is left, and what remains is not a representative sample.
+Means and bands for these two body types should not be quoted without
+this caveat.
+
+| body_type         | year | vehicles | pct_co2_missing |
+|:------------------|:-----|---------:|----------------:|
+| Motorcycles       | 2025 |  645,645 |            87.9 |
+| Buses and coaches | 2025 |   22,641 |             7.3 |
+
+<a id="caveats-euro-derived"></a>
+
+### Euro standard is mostly derived, not recorded
+
+### Where the Euro status of a car came from, 2025
+
+`dvla` is recorded; `variant` and `model_year_fuel` are backfilled from
+similar vehicles; `euro_schedule` is the standard that was compulsory
+for new registrations of that body type when the vehicle was made. Only
+the `dvla` rows are measurements, so a cross-tabulation of Euro standard
+against age largely reproduces the age variable.
+
+| category        | n_vehicles | share |
+|:----------------|-----------:|:------|
+| euro_schedule   |  7,633,505 | 38.0% |
+| variant         |  4,722,520 | 23.5% |
+| dvla            |  4,603,237 | 22.9% |
+| model_year_fuel |  3,058,658 | 15.2% |
+| (missing)       |     75,262 | 0.4%  |
 

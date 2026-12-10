@@ -1,7 +1,7 @@
 # MOT-pipline audit, November 2026 {#sec-audit-november-2026 .unnumbered}
 
 ::: {.callout-warning title="Historical record"}
-This appendix is `pipeline_audit_november_2026.md` from the MOT-pipline repository, copied into the book by `scripts/sync-pipeline.R`. Paths such as `outputs/...` refer to that repository. See @sec-maintaining. It records the pipeline as it was at the build it names. Its numbers, findings and line references are never updated; the generated reports describe the current build.
+This chapter is `pipeline_audit_november_2026.md` from the MOT-pipline repository, copied into the book by `scripts/sync-pipeline.R`. Paths such as `outputs/...` refer to that repository. See @sec-maintaining. It records the pipeline as it was at the build it names. Its numbers, findings and line references are never updated; the generated reports describe the current build.
 :::
 
 

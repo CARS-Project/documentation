@@ -15,8 +15,9 @@ model, year and fuel, and gives it the fleet-weighted average values
 `racf_link_level` says how closely a car was matched.
 
 Like the VCA values, these describe the model, not the individual car, and
-they are for cars only. The checks of the linked values are in the
-[RACF linked report](../../reports/racf_linked_report.md#validation).
+they are for cars only. *How good it is* below compares the linked fleet
+with DfT's counts and checks the linked values against each car's own
+records.
 
 ## Variables
 

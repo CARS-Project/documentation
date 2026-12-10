@@ -162,6 +162,6 @@ write.csv(categorical_yr[order(categorical_yr$column_name, categorical_yr$year,
 
 writeLines(c(
   paste("parquet:", parquet),
-  paste("parquet_modified:", format(file.mtime(parquet), "%Y-%m-%d %H:%M")),
+  paste("parquet_modified:", format(file.mtime(parquet), "%Y-%m-%d %H:%M", tz = "UTC")),
   paste("run_at:", format(Sys.time(), "%Y-%m-%d %H:%M"))
 ), file.path(out_dir, "provenance.txt"))

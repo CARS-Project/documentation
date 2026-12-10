@@ -47,6 +47,6 @@ for (f in files) {
 # Record which vehicle table the results came from
 writeLines(c(
   paste("parquet:", parquet),
-  paste("parquet_modified:", format(file.mtime(parquet), "%Y-%m-%d %H:%M")),
+  paste("parquet_modified:", format(file.mtime(parquet), "%Y-%m-%d %H:%M", tz = "UTC")),
   paste("run_at:", format(Sys.time(), "%Y-%m-%d %H:%M"))
 ), "data/examples/provenance.txt")

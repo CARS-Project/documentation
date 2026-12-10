@@ -34,6 +34,8 @@ table: values of the car’s model variant, not measurements of the car.
   listing is kept for every candidate and the engine size and fuel
   decide at the link. Reviewed decisions are in
   `inputs/vca_model_overrides.csv`. 99.8% of listings are named.
+  *(Figures measured when this was written, on the build of 3 December
+  2026, commit `00a6657`; not updated with each build.)*
 - **Groups.** Listings are grouped by make, generic model, fuel group
   (petrol, diesel, petrol or diesel hybrid, plug-in, battery electric)
   and engine size rounded to `vca.engine_band_cc` (`variant`); by make,
@@ -63,5 +65,548 @@ table: values of the car’s model variant, not measurements of the car.
   each year), the recorded and the date-assumed Euro status with the VCA
   sub-standard, and the pipeline’s plug-in hybrids with the models VCA
   lists only as plug-in. The pipeline’s own `euro_status` and `fuel` are
-  not changed by the VCA data.
+  not changed by the VCA data. *(Figures measured when this was written,
+  on the build of 3 December 2026, commit `00a6657`; not updated with
+  each build.)*
+
+<a id="method-vca-data"></a>
+
+### The VCA data
+
+#### Listings per guide
+
+One row per VCA guide (`vca_dataset_year`, the year of the guide, not of
+the car). Copied releases (a manufacturer’s whole listing repeated
+unchanged from the year before) are left out of the link, so those cars
+borrow from the nearest real guide. The `pct_` columns are the share of
+listings with each figure: NOx was published too coarsely in 2004 to
+keep for petrol cars, one 2009 file has no pollutants, and many
+2025-2026 listings have no NOx.
+
+- `guide_year`: VCA guide
+- `n_listings`: listings
+- `n_copied_release`: listings in a copied release
+- `n_named`: listings matched to a DfT make and generic model
+- `pct_nox`: % with lab NOx
+- `pct_pm`: % with particulate mass
+- `pct_rde_nox`: % with real driving NOx
+- `pct_nedc_fuel`: % with NEDC combined fuel use
+- `pct_wltp_fuel`: % with WLTP combined fuel use
+- `pct_engine_kw`: % with engine power
+- `n_bev`: battery electric listings
+- `n_phev`: plug-in hybrid listings
+
+| guide_year | n_listings | n_copied_release | n_named | pct_nox | pct_pm | pct_rde_nox | pct_nedc_fuel | pct_wltp_fuel | pct_engine_kw | n_bev | n_phev |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2,004 | 3,081 | 0 | 3,071 | 30.2 | 0.0 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,005 | 3,677 | 0 | 3,672 | 99.6 | 32.8 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,006 | 3,513 | 98 | 3,508 | 99.6 | 33.4 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,007 | 2,970 | 9 | 2,966 | 99.6 | 36.7 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,008 | 3,290 | 4 | 3,278 | 99.7 | 35.0 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,009 | 3,834 | 0 | 3,827 | 8.3 | 4.1 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,010 | 4,441 | 0 | 4,437 | 99.9 | 44.0 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,011 | 3,731 | 0 | 3,729 | 99.9 | 39.6 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,012 | 3,524 | 0 | 3,518 | 100.0 | 40.9 | 0.0 | 100.0 | 0.0 | 0.0 | 0 | 0 |
+| 2,013 | 4,310 | 6 | 4,305 | 99.8 | 44.8 | 0.0 | 99.8 | 0.0 | 0.0 | 7 | 6 |
+| 2,014 | 4,572 | 32 | 4,559 | 99.7 | 44.8 | 0.0 | 99.7 | 0.0 | 0.0 | 13 | 15 |
+| 2,015 | 4,998 | 55 | 4,985 | 99.7 | 44.4 | 0.0 | 99.7 | 0.0 | 0.0 | 13 | 27 |
+| 2,016 | 4,507 | 0 | 4,497 | 99.6 | 42.0 | 0.0 | 99.6 | 0.0 | 0.0 | 19 | 31 |
+| 2,017 | 5,114 | 21 | 5,104 | 99.4 | 42.0 | 0.0 | 99.4 | 0.0 | 0.0 | 30 | 51 |
+| 2,018 | 7,369 | 74 | 7,342 | 99.4 | 41.5 | 0.2 | 99.4 | 0.0 | 0.0 | 44 | 75 |
+| 2,019 | 5,236 | 0 | 5,236 | 99.0 | 51.3 | 23.3 | 0.0 | 98.9 | 98.9 | 54 | 4 |
+| 2,020 | 4,657 | 0 | 4,655 | 99.2 | 52.3 | 43.5 | 0.0 | 99.1 | 99.5 | 43 | 93 |
+| 2,021 | 6,340 | 0 | 6,337 | 94.0 | 47.4 | 42.4 | 0.0 | 97.2 | 98.6 | 157 | 179 |
+| 2,022 | 4,351 | 10 | 4,347 | 91.5 | 31.8 | 57.1 | 0.0 | 97.9 | 98.3 | 226 | 129 |
+| 2,023 | 4,229 | 0 | 4,224 | 86.9 | 36.3 | 55.5 | 0.0 | 96.1 | 100.0 | 347 | 309 |
+| 2,024 | 3,931 | 0 | 3,923 | 81.0 | 33.9 | 52.9 | 0.0 | 94.6 | 99.8 | 595 | 388 |
+| 2,025 | 4,567 | 21 | 4,555 | 57.7 | 26.1 | 31.7 | 0.0 | 93.4 | 100.0 | 1,009 | 547 |
+| 2,026 | 5,847 | 0 | 5,795 | 61.7 | 28.9 | 31.1 | 0.0 | 93.3 | 99.9 | 1,438 | 733 |
+
+![](../../reports/vca_linked_report_figures/manufacturers-1.png)
+
+**Figure 1.** The 30 makes with most MOT cars (first used from 2003,
+located in 2023 ), by whether each VCA guide lists any of their cars
+(`vca_input_manufacturers.csv`). The gaps are years the manufacturer
+supplied no data, not years without cars.
+
+<a id="method-vca-names"></a>
+
+### Names
+
+#### How the listings were named
+
+Each VCA manufacturer is resolved to a DfT make (with
+`inputs/make_aliases.csv` and `inputs/vca_make_aliases.csv`) and its
+model text, stripped of model-year and launch-date tags
+(`vca_model_text()`), is matched to a DfT generic model with the
+pipeline’s own matcher (`match_models()`, R/make_model.R). Text that
+fits several generic models (Lexus “UX”, MINI “Hatchback”) is tried
+again on the listing’s description; where that does not settle it the
+listing is kept for every candidate (`candidate`), and the engine size
+and fuel decide at the link. Reviewed decisions are in
+`inputs/vca_model_overrides.csv`; the names left over are in
+`outputs/quality/vca_name_review.csv`.
+
+- `name_method`: how the model was matched (see `match_models()`);
+  `override` is a reviewed decision
+- `name_text`: the text that matched: the model, the description, or
+  both
+- `n_listings`: listings
+- `pct`: percentage of listings
+
+| name_method | name_text         | n_listings |   pct |
+|:------------|:------------------|-----------:|------:|
+| generic     | model             |     43,757 | 42.86 |
+| prefix      | model             |     40,747 | 39.91 |
+| exact       | model             |     14,699 | 14.40 |
+| prefix      | description       |      1,133 |  1.11 |
+| candidate   | model             |        468 |  0.46 |
+| override    | model             |        458 |  0.45 |
+| words       | model             |        332 |  0.33 |
+| unmatched   | model             |        194 |  0.19 |
+| prefix      | model_description |        116 |  0.11 |
+| generic     | description       |         81 |  0.08 |
+| exact       | description       |         62 |  0.06 |
+| make_only   | model             |         21 |  0.02 |
+| words       | description       |          9 |  0.01 |
+| fuzzy       | model             |          5 |  0.00 |
+| no_make     | NA                |          4 |  0.00 |
+| exact       | model_description |          2 |  0.00 |
+| generic     | model_description |          1 |  0.00 |
+
+<a id="method-vca-linking"></a>
+
+### Linking the MOT cars
+
+Each car takes the first of these that exists (`vca_link_level`):
+
+- `variant`: the same make, generic model, fuel group and engine size
+  (to the nearest 100 cc), in the guide of the year of first use or one
+  either side.
+- `variant_nearest`: the same variant from the nearest guide of the same
+  test cycle (NEDC to 2018, WLTP from 2019), at most 5 years away.
+- `model` / `model_nearest`: the same, for the generic model and fuel
+  group, any engine size.
+- `euro_fuel`: every listing with the car’s Euro standard and fuel
+  group.
+
+Each value is the median over the group’s listings. A figure the car’s
+group lacks (VCA did not publish it in that guide) comes from the next
+group down; `vca_nox_from` says which group gave the NOx. The Euro
+sub-standard is never borrowed: it comes only from the car’s own variant
+or model in a guide of its own years.
+
+![](../../reports/vca_linked_report_figures/link-1.png)
+
+**Figure 2.** Cars located in a real postcode area in 2023 by year of
+first use and link level (`vca_link_by_cohort.csv`). The cars first used
+in 2020-2023 lean on the nearest guide because several large
+manufacturers are missing from those guides (Figure 1).
+
+#### Link level by make, 2023
+
+The 40 makes with most cars first used from 2003 and located in 2023 ,
+with the percentage of their cars at each link level.
+
+- `pct_variant`: own variant, guide of its years
+- `pct_variant_nearest`: own variant, nearest guide
+- `pct_model`: generic model and fuel group, any engine
+- `pct_euro_fuel`: Euro standard and fuel group only
+- `pct_none`: not linked
+
+| make_final | n_vehicles | pct_variant | pct_variant_nearest | pct_model | pct_euro_fuel | pct_none |
+|:---|---:|---:|---:|---:|---:|---:|
+| FORD | 4,302,168 | 97.8 | 0.6 | 0.6 | 0.9 | 0.0 |
+| VAUXHALL | 3,286,572 | 91.1 | 6.1 | 0.5 | 2.3 | 0.0 |
+| VOLKSWAGEN | 3,069,692 | 84.6 | 9.2 | 4.3 | 1.8 | 0.1 |
+| BMW | 2,165,625 | 80.6 | 11.8 | 2.2 | 5.4 | 0.0 |
+| AUDI | 2,046,986 | 81.1 | 11.2 | 2.2 | 5.5 | 0.0 |
+| MERCEDES | 1,802,750 | 95.8 | 1.6 | 1.8 | 0.7 | 0.0 |
+| TOYOTA | 1,749,391 | 96.2 | 0.7 | 0.5 | 2.0 | 0.6 |
+| NISSAN | 1,697,402 | 94.8 | 3.7 | 0.4 | 0.7 | 0.4 |
+| PEUGEOT | 1,460,020 | 97.6 | 0.1 | 0.0 | 2.3 | 0.0 |
+| KIA | 1,119,763 | 98.5 | 0.7 | 0.2 | 0.6 | 0.0 |
+| HYUNDAI | 1,068,717 | 99.6 | 0.0 | 0.1 | 0.3 | 0.0 |
+| HONDA | 1,041,702 | 95.0 | 3.2 | 0.5 | 1.2 | 0.1 |
+| RENAULT | 1,040,276 | 97.4 | 0.9 | 0.5 | 1.2 | 0.0 |
+| CITROEN | 983,153 | 96.7 | 1.5 | 0.3 | 1.5 | 0.0 |
+| LAND ROVER | 938,788 | 96.3 | 0.3 | 2.7 | 0.6 | 0.0 |
+| MINI | 923,538 | 83.5 | 12.9 | 0.5 | 3.1 | 0.0 |
+| SKODA | 917,210 | 81.3 | 16.0 | 2.0 | 0.8 | 0.0 |
+| FIAT | 714,475 | 98.1 | 0.1 | 0.2 | 1.5 | 0.0 |
+| SEAT | 681,839 | 98.6 | 0.4 | 0.5 | 0.5 | 0.0 |
+| VOLVO | 674,022 | 98.6 | 0.2 | 0.3 | 0.9 | 0.0 |
+| MAZDA | 597,909 | 97.9 | 0.5 | 0.2 | 0.5 | 0.9 |
+| SUZUKI | 490,013 | 95.5 | 1.1 | 0.5 | 2.9 | 0.0 |
+| JAGUAR | 384,258 | 97.8 | 0.2 | 0.7 | 1.1 | 0.1 |
+| DACIA | 229,818 | 97.0 | 2.8 | 0.1 | 0.1 | 0.0 |
+| MITSUBISHI | 227,196 | 87.2 | 2.5 | 6.4 | 2.4 | 1.6 |
+| LEXUS | 186,319 | 93.0 | 1.8 | 0.2 | 3.0 | 2.0 |
+| PORSCHE | 179,901 | 70.8 | 17.1 | 6.7 | 5.3 | 0.1 |
+| MG | 156,194 | 90.3 | 3.8 | 0.0 | 5.6 | 0.2 |
+| TESLA | 131,389 | 99.9 | 0.0 | 0.0 | 0.1 | 0.0 |
+| SMART | 103,501 | 84.5 | 2.5 | 1.6 | 11.4 | 0.0 |
+| JEEP | 84,629 | 93.0 | 0.8 | 5.3 | 0.9 | 0.0 |
+| ALFA ROMEO | 82,942 | 98.5 | 0.2 | 0.7 | 0.5 | 0.1 |
+| CHEVROLET | 82,933 | 96.6 | 0.2 | 1.3 | 1.6 | 0.3 |
+| SAAB | 67,666 | 98.7 | 0.2 | 0.7 | 0.4 | 0.0 |
+| SUBARU | 65,372 | 94.7 | 3.4 | 0.7 | 0.8 | 0.3 |
+| DS | 49,619 | 98.4 | 0.8 | 0.6 | 0.1 | 0.0 |
+| CHRYSLER | 34,168 | 79.2 | 2.3 | 1.8 | 16.7 | 0.0 |
+| ABARTH | 31,696 | 92.6 | 4.4 | 0.0 | 3.0 | 0.0 |
+| SSANGYONG | 25,433 | 90.2 | 1.7 | 7.4 | 0.7 | 0.0 |
+| ASTON MARTIN | 22,659 | 86.5 | 5.6 | 2.0 | 5.7 | 0.2 |
+
+## How good it is
+
+<a id="quality-vca-validation"></a>
+
+### Validation
+
+#### CO2: VES against VCA
+
+##### CO2 of cars linked at their own variant
+
+Cars with a recorded VES CO2, linked at `variant` (their own variant in
+a guide of their years), located in 2023 . The VES CO2 is the car’s own
+type-approval figure, so the two should agree closely if the link finds
+the right variant. Up to 2018 the comparison is with NEDC; cars first
+used in 2018-2019 were tested on WLTP but VES and the guides still gave
+NEDC-correlated figures, and from 2020 the comparison is with WLTP.
+
+- `fuel_group`: P petrol, D diesel, HP petrol hybrid
+- `median_ves_co2`: median VES CO2 (g/km)
+- `median_vca_nedc`: median VCA NEDC CO2
+- `median_vca_wltp`: median VCA WLTP CO2
+- `median_ratio_to_nedc`: median of VES / VCA NEDC
+- `median_ratio_to_wltp`: median of VES / VCA WLTP
+- `pct_within_10pct_nedc`: % within 10% of the VCA NEDC figure
+- `pct_within_10pct_wltp`: % within 10% of the VCA WLTP figure
+
+| first_use_year | fuel_group | n_vehicles | median_ves_co2 | median_vca_nedc | median_vca_wltp | median_ratio_to_nedc | median_ratio_to_wltp | pct_within_10pct_nedc | pct_within_10pct_wltp |
+|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2,003 | D | 104,494 | 161 | 169.0 | NA | 0.99 | NA | 94.2 | NA |
+| 2,004 | D | 161,676 | 162 | 169.0 | NA | 0.99 | NA | 94.8 | NA |
+| 2,005 | D | 247,045 | 163 | 163.5 | NA | 1.00 | NA | 94.5 | NA |
+| 2,006 | D | 330,784 | 161 | 164.0 | NA | 1.00 | NA | 94.7 | NA |
+| 2,007 | D | 456,744 | 158 | 159.0 | NA | 1.00 | NA | 91.1 | NA |
+| 2,008 | D | 506,698 | 154 | 157.0 | NA | 1.00 | NA | 86.3 | NA |
+| 2,009 | D | 552,066 | 146 | 150.0 | NA | 0.99 | NA | 81.8 | NA |
+| 2,010 | D | 687,228 | 139 | 143.0 | NA | 1.00 | NA | 81.4 | NA |
+| 2,011 | D | 772,026 | 134 | 136.0 | NA | 0.99 | NA | 83.4 | NA |
+| 2,012 | D | 863,241 | 127 | 129.0 | NA | 1.00 | NA | 83.7 | NA |
+| 2,013 | D | 983,672 | 123 | 127.0 | NA | 1.00 | NA | 77.6 | NA |
+| 2,014 | D | 1,111,042 | 119 | 123.5 | NA | 0.99 | NA | 81.2 | NA |
+| 2,015 | D | 1,162,387 | 115 | 119.0 | NA | 1.00 | NA | 82.5 | NA |
+| 2,016 | D | 1,179,551 | 115 | 118.0 | NA | 1.00 | NA | 88.0 | NA |
+| 2,017 | D | 984,512 | 117 | 119.0 | NA | 1.00 | NA | 89.7 | NA |
+| 2,018 | D | 688,968 | 124 | 124.0 | 138.0 | 1.00 | 0.77 | 81.7 | 0.4 |
+| 2,019 | D | 555,953 | 129 | 131.0 | 161.0 | 1.00 | 0.79 | 84.2 | 12.4 |
+| 2,020 | D | 169,361 | 150 | 175.0 | 170.0 | 1.25 | 0.95 | 39.8 | 58.4 |
+| 2,021 | D | 105,070 | 155 | NA | 156.0 | NA | 0.96 | NA | 91.1 |
+| 2,022 | D | 58,896 | 159 | NA | 170.0 | NA | 0.96 | NA | 90.5 |
+| 2,023 | D | 2,820 | 171 | NA | 177.5 | NA | 0.97 | NA | 84.8 |
+| 2,003 | HP | 152 | 104 | 104.0 | NA | 1.00 | NA | 99.3 | NA |
+| 2,004 | HP | 892 | 104 | 104.0 | NA | 1.00 | NA | 99.9 | NA |
+| 2,005 | HP | 3,176 | 104 | 104.0 | NA | 1.00 | NA | 100.0 | NA |
+| 2,006 | HP | 5,373 | 104 | 104.0 | NA | 1.00 | NA | 100.0 | NA |
+| 2,007 | HP | 9,929 | 104 | 104.0 | NA | 1.00 | NA | 100.0 | NA |
+| 2,008 | HP | 9,604 | 104 | 104.0 | NA | 1.00 | NA | 100.0 | NA |
+| 2,009 | HP | 9,082 | 101 | 103.0 | NA | 1.00 | NA | 96.4 | NA |
+| 2,010 | HP | 13,217 | 92 | 90.5 | NA | 1.02 | NA | 99.3 | NA |
+| 2,011 | HP | 16,111 | 93 | 93.0 | NA | 1.00 | NA | 98.6 | NA |
+| 2,012 | HP | 19,485 | 93 | 93.0 | NA | 1.00 | NA | 93.9 | NA |
+| 2,013 | HP | 24,185 | 92 | 92.0 | NA | 1.00 | NA | 90.2 | NA |
+| 2,014 | HP | 34,109 | 92 | 92.0 | NA | 1.00 | NA | 89.2 | NA |
+| 2,015 | HP | 37,675 | 91 | 86.5 | NA | 1.00 | NA | 95.5 | NA |
+| 2,016 | HP | 44,641 | 91 | 89.0 | NA | 1.00 | NA | 76.6 | NA |
+| 2,017 | HP | 64,724 | 87 | 85.5 | NA | 1.00 | NA | 86.0 | NA |
+| 2,018 | HP | 83,442 | 87 | 84.0 | 45.0 | 1.01 | 1.09 | 79.2 | 30.2 |
+| 2,019 | HP | 101,910 | 86 | 86.0 | 110.0 | 1.00 | 0.78 | 84.6 | 9.8 |
+| 2,020 | HP | 128,835 | 112 | 40.0 | 113.5 | 4.47 | 0.99 | 0.0 | 69.3 |
+| 2,021 | HP | 189,646 | 119 | NA | 117.5 | NA | 0.99 | NA | 80.4 |
+| 2,022 | HP | 213,020 | 115 | NA | 114.0 | NA | 0.98 | NA | 79.4 |
+| 2,023 | HP | 14,549 | 112 | NA | 112.0 | NA | 0.99 | NA | 83.5 |
+| 2,003 | P | 352,929 | 173 | 181.0 | NA | 1.00 | NA | 89.6 | NA |
+| 2,004 | P | 451,644 | 172 | 181.0 | NA | 1.00 | NA | 89.9 | NA |
+| 2,005 | P | 542,992 | 166 | 169.0 | NA | 1.00 | NA | 89.1 | NA |
+| 2,006 | P | 673,522 | 161 | 163.5 | NA | 1.00 | NA | 91.6 | NA |
+| 2,007 | P | 809,076 | 158 | 161.0 | NA | 1.00 | NA | 93.8 | NA |
+| 2,008 | P | 788,813 | 152 | 157.0 | NA | 1.00 | NA | 92.4 | NA |
+| 2,009 | P | 903,275 | 140 | 146.0 | NA | 0.99 | NA | 93.4 | NA |
+| 2,010 | P | 899,179 | 139 | 143.5 | NA | 1.00 | NA | 89.4 | NA |
+| 2,011 | P | 824,467 | 134 | 139.0 | NA | 1.00 | NA | 89.8 | NA |
+| 2,012 | P | 888,895 | 129 | 128.0 | NA | 1.00 | NA | 95.3 | NA |
+| 2,013 | P | 1,025,693 | 126 | 124.0 | NA | 1.00 | NA | 94.5 | NA |
+| 2,014 | P | 1,117,283 | 120 | 123.0 | NA | 1.00 | NA | 93.1 | NA |
+| 2,015 | P | 1,223,380 | 119 | 121.0 | NA | 1.00 | NA | 96.0 | NA |
+| 2,016 | P | 1,256,590 | 118 | 119.0 | NA | 1.00 | NA | 95.3 | NA |
+| 2,017 | P | 1,292,435 | 119 | 120.0 | NA | 1.00 | NA | 95.4 | NA |
+| 2,018 | P | 1,375,563 | 121 | 122.0 | 149.5 | 1.00 | 0.84 | 86.1 | 19.1 |
+| 2,019 | P | 1,356,877 | 125 | 122.5 | 169.0 | 1.00 | 0.81 | 89.7 | 14.5 |
+| 2,020 | P | 549,484 | 133 | 133.0 | 139.0 | 1.03 | 0.96 | 65.3 | 67.6 |
+| 2,021 | P | 460,238 | 135 | NA | 137.0 | NA | 0.98 | NA | 89.7 |
+| 2,022 | P | 390,922 | 134 | NA | 135.0 | NA | 0.98 | NA | 93.2 |
+| 2,023 | P | 23,808 | 131 | NA | 132.5 | NA | 0.99 | NA | 97.6 |
+
+#### Euro standard: recorded VES status against VCA
+
+##### Recorded Euro standard against VCA
+
+Cars whose Euro status is recorded by VES (`euro_status_src` dvla) and
+that have a VCA sub-standard. VES returns a Euro status mostly for cars
+first registered from 2018.
+
+- `pct_same_standard`: % where the VES standard (1-6) equals the VCA one
+- `pct_ves_older`: % where VES gives an older standard
+- `pct_ves_newer`: % where VES gives a newer one
+
+| first_use_year | fuel_group | n_vehicles | pct_same_standard | pct_ves_older | pct_ves_newer |
+|---:|:---|---:|---:|---:|---:|
+| 2,011 | D | 183 | 80.9 | 1.1 | 18.0 |
+| 2,012 | D | 648 | 88.4 | 0.0 | 11.6 |
+| 2,013 | D | 1,691 | 77.8 | 0.1 | 22.1 |
+| 2,014 | D | 3,558 | 86.1 | 0.4 | 13.6 |
+| 2,015 | D | 3,857 | 83.3 | 3.0 | 13.7 |
+| 2,016 | D | 938 | 87.4 | 11.4 | 1.2 |
+| 2,017 | D | 1,337 | 99.7 | 0.3 | 0.0 |
+| 2,018 | D | 51,318 | 100.0 | 0.0 | 0.0 |
+| 2,019 | D | 545,891 | 100.0 | 0.0 | 0.0 |
+| 2,020 | D | 172,086 | 100.0 | 0.0 | 0.0 |
+| 2,021 | D | 109,319 | 100.0 | 0.0 | 0.0 |
+| 2,022 | D | 63,975 | 100.0 | 0.0 | 0.0 |
+| 2,023 | D | 3,122 | 100.0 | 0.0 | 0.0 |
+| 2,019 | HD | 1,577 | 100.0 | 0.0 | 0.0 |
+| 2,020 | HD | 7,702 | 100.0 | 0.0 | 0.0 |
+| 2,021 | HD | 9,514 | 100.0 | 0.0 | 0.0 |
+| 2,022 | HD | 6,756 | 100.0 | 0.0 | 0.0 |
+| 2,023 | HD | 417 | 100.0 | 0.0 | 0.0 |
+| 2,010 | HP | 115 | 70.4 | 3.5 | 26.1 |
+| 2,011 | HP | 138 | 68.8 | 0.0 | 31.2 |
+| 2,012 | HP | 466 | 51.7 | 0.0 | 48.3 |
+| 2,013 | HP | 1,682 | 58.1 | 0.0 | 41.9 |
+| 2,014 | HP | 4,620 | 34.7 | 0.1 | 65.2 |
+| 2,015 | HP | 3,646 | 23.1 | 0.4 | 76.5 |
+| 2,016 | HP | 3,421 | 74.1 | 25.3 | 0.6 |
+| 2,017 | HP | 4,491 | 99.8 | 0.2 | 0.0 |
+| 2,018 | HP | 7,784 | 98.5 | 1.5 | 0.0 |
+| 2,019 | HP | 106,262 | 99.4 | 0.6 | 0.0 |
+| 2,020 | HP | 132,106 | 100.0 | 0.0 | 0.0 |
+| 2,021 | HP | 191,022 | 100.0 | 0.0 | 0.0 |
+| 2,022 | HP | 213,600 | 100.0 | 0.0 | 0.0 |
+| 2,023 | HP | 14,655 | 100.0 | 0.0 | 0.0 |
+| 2,020 | OTHER | 756 | 100.0 | 0.0 | 0.0 |
+| 2,021 | OTHER | 2,265 | 100.0 | 0.0 | 0.0 |
+| 2,022 | OTHER | 3,305 | 100.0 | 0.0 | 0.0 |
+| 2,023 | OTHER | 122 | 100.0 | 0.0 | 0.0 |
+| 2,005 | P | 223 | 55.2 | 0.9 | 43.9 |
+| 2,010 | P | 133 | 70.7 | 3.8 | 25.6 |
+| 2,011 | P | 240 | 75.8 | 3.3 | 20.8 |
+| 2,012 | P | 474 | 92.8 | 1.3 | 5.9 |
+| 2,013 | P | 734 | 79.2 | 12.9 | 7.9 |
+| 2,014 | P | 1,323 | 73.6 | 21.3 | 5.1 |
+| 2,015 | P | 1,637 | 45.6 | 48.0 | 6.5 |
+| 2,016 | P | 1,797 | 50.6 | 48.0 | 1.4 |
+| 2,017 | P | 1,593 | 99.0 | 1.0 | 0.0 |
+| 2,018 | P | 99,525 | 100.0 | 0.0 | 0.0 |
+| 2,019 | P | 1,313,857 | 100.0 | 0.0 | 0.0 |
+| 2,020 | P | 556,910 | 100.0 | 0.0 | 0.0 |
+| 2,021 | P | 461,863 | 100.0 | 0.0 | 0.0 |
+| 2,022 | P | 392,841 | 100.0 | 0.0 | 0.0 |
+| 2,023 | P | 23,891 | 100.0 | 0.0 | 0.0 |
+| 2,018 | PHEV | 2,842 | 100.0 | 0.0 | 0.0 |
+| 2,019 | PHEV | 17,231 | 100.0 | 0.0 | 0.0 |
+| 2,020 | PHEV | 26,842 | 100.0 | 0.0 | 0.0 |
+| 2,021 | PHEV | 52,919 | 100.0 | 0.0 | 0.0 |
+| 2,022 | PHEV | 54,106 | 100.0 | 0.0 | 0.0 |
+| 2,023 | PHEV | 3,684 | 100.0 | 0.0 | 0.0 |
+
+##### VES Euro status against the VCA sub-standard (first used 2015 on)
+
+The VES status is written with the EU emission code (“EURO 6 AP”); VCA
+gives the sub-standard (6d-TEMP, 6d). The VCA value is the most common
+over the car’s variant, which can mix sub-standards in a changeover
+year, so the pairs are not one-to-one.
+
+| ves_euro_status        | vca_euro_substandard | n_vehicles |
+|:-----------------------|:---------------------|-----------:|
+| EURO 5                 | 6                    |      3,437 |
+| EURO 5                 | 5                    |      1,396 |
+| EURO 5 J               | 5                    |        227 |
+| EURO 6                 | 6d-TEMP              |    106,472 |
+| EURO 6                 | 6d                   |     35,273 |
+| EURO 6                 | 6                    |     28,319 |
+| EURO 6                 | 6c                   |      7,846 |
+| EURO 6                 | 5                    |      3,289 |
+| EURO 6                 | 6b                   |      1,947 |
+| EURO 6 AD              | 6                    |    111,972 |
+| EURO 6 AD              | 6d-TEMP              |     20,834 |
+| EURO 6 AD              | 6c                   |      6,918 |
+| EURO 6 AD              | 6b                   |        797 |
+| EURO 6 AG              | 6d-TEMP              |    509,692 |
+| EURO 6 AG              | 6                    |    338,944 |
+| EURO 6 AG              | 6b                   |     68,684 |
+| EURO 6 AG              | 6d                   |     11,591 |
+| EURO 6 AG              | 6c                   |      1,611 |
+| EURO 6 AI              | 6d-TEMP              |        366 |
+| EURO 6 AJ              | 6d                   |      1,970 |
+| EURO 6 AM              | 6d                   |    107,883 |
+| EURO 6 AM              | 6d-TEMP              |     83,019 |
+| EURO 6 AM              | 6b                   |     12,868 |
+| EURO 6 AM              | 6                    |      2,535 |
+| EURO 6 AP              | 6d                   |  1,333,396 |
+| EURO 6 AP              | 6d-TEMP              |    328,945 |
+| EURO 6 AP              | 6e                   |      2,823 |
+| EURO 6 AP              | 6                    |        290 |
+| EURO 6 B               | 6d-TEMP              |      3,359 |
+| EURO 6 B               | 6                    |        701 |
+| EURO 6 B               | 6b                   |        512 |
+| EURO 6 BG              | 6                    |    133,194 |
+| EURO 6 BG              | 6d-TEMP              |     40,644 |
+| EURO 6 BG              | 6b                   |     10,606 |
+| EURO 6 BG              | 6d                   |        280 |
+| EURO 6 C               | 6c                   |        949 |
+| EURO 6 C               | 6b                   |        738 |
+| EURO 6 C               | 6d-TEMP              |        528 |
+| EURO 6 CG              | 6d-TEMP              |      3,590 |
+| EURO 6 CI              | 6d-TEMP              |        244 |
+| EURO 6 D               | 6d                   |     50,905 |
+| EURO 6 D               | 6d-TEMP              |        329 |
+| EURO 6 D-FCM-AP        | 6d                   |      3,588 |
+| EURO 6 D-ISC-FCM       | 6d                   |      5,398 |
+| EURO 6 D-TEMP          | 6                    |      5,256 |
+| EURO 6 D-TEMP          | 6d-TEMP              |      3,970 |
+| EURO 6 D-TEMP          | 6d                   |        518 |
+| EURO 6 D-TEMP-AG       | 6d-TEMP              |        530 |
+| EURO 6 D-TEMP-BG       | 6d-TEMP              |        358 |
+| EURO 6 D-TEMP-DG       | 6d-TEMP              |      1,101 |
+| EURO 6 D-TEMP-DG       | 6d                   |        421 |
+| EURO 6 D-TEMP-EVAP-ISC | 6d-TEMP              |        361 |
+| EURO 6 D-TEMP-EVAP-ISC | 6d                   |        341 |
+| EURO 6 DAP             | 6d                   |      1,782 |
+| EURO 6 DAP             | 6d-TEMP              |        440 |
+| EURO 6 DG              | 6d-TEMP              |    680,665 |
+| EURO 6 DG              | 6                    |    300,438 |
+| EURO 6 DG              | 6d                   |    198,804 |
+| EURO 6 DG              | 6b                   |     54,794 |
+| EURO 6 DG              | 6c                   |      7,039 |
+| EURO 6 P               | 6d-TEMP              |        302 |
+| EURO 6 W               | 6                    |     12,168 |
+| EURO 6 W               | 6d-TEMP              |      5,928 |
+| EURO 6 W               | 6b                   |      4,403 |
+| EURO 6 W               | 6c                   |        469 |
+| EURO 6 W               | 5                    |        145 |
+| EURO 6 Y               | 6                    |        153 |
+| EURO 6 ZA              | 6                    |        468 |
+| EURO 6 ZD              | 6                    |      1,099 |
+| EURO VI                | 6                    |        458 |
+| EURO VI                | 6d-TEMP              |        137 |
+
+#### Euro standard: the assumed status against VCA
+
+##### Cars whose Euro status is assumed from the date
+
+Most cars have no recorded Euro status, and the pipeline gives them the
+standard that was compulsory when they were made (methodology, Section
+5.7). That is the oldest standard the car can meet; VCA says which
+standard the variants on sale actually met. Agreement drops in the years
+before each standard became compulsory for new registrations (Euro 4 in
+2006, 5 in 2011, 6 in September 2015), when many cars on sale already
+met it. The pipeline’s `euro_status` is not changed: compare it with
+`vca_euro_substandard`.
+
+- `n_vehicles`: cars with an assumed Euro status
+- `n_with_vca_substandard`: of which with a VCA sub-standard
+- `pct_same_standard`: % of those where the assumed standard equals the
+  VCA one
+
+| first_use_year | n_vehicles | n_with_vca_substandard | pct_same_standard |
+|---------------:|-----------:|-----------------------:|------------------:|
+|          2,003 |    595,178 |                571,286 |              73.0 |
+|          2,004 |    791,317 |                771,520 |              71.1 |
+|          2,005 |    813,375 |                793,174 |              50.0 |
+|          2,006 |  1,195,217 |              1,170,091 |              81.1 |
+|          2,007 |  1,509,928 |              1,472,510 |              98.7 |
+|          2,008 |  1,451,063 |              1,403,902 |              99.8 |
+|          2,009 |  1,488,943 |              1,452,629 |              90.2 |
+|          2,010 |  1,487,024 |              1,458,743 |              69.2 |
+|          2,011 |  1,203,113 |              1,179,870 |              78.5 |
+|          2,012 |  1,030,809 |              1,008,720 |              98.9 |
+|          2,013 |  1,012,635 |                993,631 |              99.4 |
+|          2,014 |    917,656 |                901,018 |              96.0 |
+|          2,015 |    664,586 |                647,974 |              60.2 |
+|          2,016 |    902,844 |                874,043 |              97.7 |
+|          2,017 |    647,419 |                616,747 |             100.0 |
+|          2,018 |    214,598 |                198,076 |              99.9 |
+|          2,019 |      4,232 |                    187 |              34.2 |
+|          2,020 |      2,783 |                    104 |              15.4 |
+|          2,021 |      2,791 |                     95 |              21.1 |
+|          2,022 |      1,614 |                     50 |              92.0 |
+|          2,023 |        638 |                     55 |              92.7 |
+
+#### Plug-in hybrids
+
+##### Hybrids not called plug-in, on variants VCA lists only as plug-in
+
+MOT cars the pipeline records as hybrids, on models whose VCA listings
+for that year (or the year before) and engine size are all plug-in
+hybrids. The DVLA records many plug-in hybrids as `HYBRID ELECTRIC`, and
+the pipeline finds plug-ins from the DfT fuel detail (methodology,
+Section 5.5); these models are where it misses some. Models with at
+least 20 such cars are listed.
+
+- `n_hybrids`: MOT hybrids and plug-in hybrids on these variants
+- `n_called_plugin`: of which the pipeline calls plug-in
+- `n_not_plugin_vca_plugin_only`: hybrids not called plug-in, on
+  variants VCA lists only as plug-in
+
+| make_final | model_final | n_hybrids | n_called_plugin | n_not_plugin_vca_plugin_only | first_year | last_year |
+|:---|:---|---:|---:|---:|---:|---:|
+| BMW | 5 SERIES | 9,874 | 212 | 9,487 | 2,012 | 2,019 |
+| MERCEDES | C CLASS | 23,491 | 2,338 | 9,121 | 2,015 | 2,023 |
+| VOLKSWAGEN | GOLF | 8,506 | 104 | 8,402 | 2,015 | 2,019 |
+| VOLVO | XC90 | 22,244 | 5,790 | 4,158 | 2,015 | 2,023 |
+| MINI | COUNTRYMAN | 4,064 | 35 | 4,029 | 2,017 | 2,019 |
+| VOLKSWAGEN | PASSAT | 3,390 | 38 | 3,352 | 2,016 | 2,019 |
+| MERCEDES | E CLASS | 11,461 | 982 | 2,628 | 2,013 | 2,023 |
+| BMW | 2 SERIES | 4,568 | 2,408 | 2,160 | 2,016 | 2,019 |
+| BMW | X5 | 1,865 | 6 | 1,859 | 2,016 | 2,018 |
+| KIA | CEED | 2,268 | 237 | 1,817 | 2,020 | 2,023 |
+| AUDI | A3 | 1,625 | 14 | 1,611 | 2,016 | 2,019 |
+| VOLVO | XC60 | 24,267 | 7,895 | 1,031 | 2,017 | 2,023 |
+| VOLVO | V60 | 6,710 | 1,735 | 791 | 2,013 | 2,023 |
+| MERCEDES | GLE CLASS | 3,536 | 2,697 | 498 | 2,016 | 2,023 |
+| MERCEDES | S CLASS | 1,850 | 385 | 308 | 2,014 | 2,023 |
+| KIA | XCEED | 2,986 | 2,752 | 234 | 2,020 | 2,023 |
+| VOLVO | V90 | 2,911 | 594 | 173 | 2,017 | 2,023 |
+| PEUGEOT | 3008 | 6,393 | 5,374 | 62 | 2,012 | 2,023 |
+| MG | HS | 4,260 | 4,207 | 53 | 2,020 | 2,023 |
+| CITROEN | C5 | 2,009 | 1,957 | 52 | 2,020 | 2,023 |
+| VOLVO | XC40 | 31,166 | 14,988 | 43 | 2,020 | 2,026 |
+
+## Things to be careful about
+
+<a id="caveats-vca-limitations"></a>
+
+### Limitations
+
+- **Laboratory values.** Every figure is a type-approval value:
+  real-world fuel use and emissions are higher, and for the NOx of Euro
+  5 and early Euro 6 diesels much higher. The real driving NOx (RDE)
+  figures exist only from 2019.
+- **Model values, not car values.** A car is given the median of its
+  variant’s listings, unweighted by sales: trims and options it does not
+  have count as much as the ones it does.
+- **Borrowed years.** Cars of manufacturers missing from the guides of
+  their years take another guide’s values (`variant_nearest`,
+  `model_nearest`): close for a model unchanged between the years, less
+  so across a facelift or a new Euro sub-standard. The Euro sub-standard
+  itself is never borrowed.
+- **Gaps VCA left.** NOx for petrol cars of the 2004 guide, every
+  pollutant of one 2009 file, and many 2025-2026 NOx figures were not
+  published; the next group down fills them where it can
+  (`vca_nox_from`), and otherwise they are missing.
+- **Cars only.** Vans, motorcycles and passenger versions of vans are
+  outside VCA’s scope; `vca_link_level` is empty for every vehicle that
+  is not a car.
 

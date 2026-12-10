@@ -1,7 +1,7 @@
 # Impossible vehicle-type combinations {#sec-impossible-combinations .unnumbered}
 
 ::: {.callout-note title="One-off analysis"}
-This appendix is `analysis/impossible_combinations/impossible_combinations_report.md` from the MOT-pipline repository, copied into the book by `scripts/sync-pipeline.R`. Paths such as `outputs/...` refer to that repository. See @sec-maintaining. It was run by hand on the build it names, and is not yet rebuilt automatically with the pipeline.
+This chapter is `analysis/impossible_combinations/impossible_combinations_report.md` from the MOT-pipline repository, copied into the book by `scripts/sync-pipeline.R`. Paths such as `outputs/...` refer to that repository. See @sec-maintaining. It was run by hand on the build it names, and is not yet rebuilt automatically with the pipeline.
 :::
 
 
