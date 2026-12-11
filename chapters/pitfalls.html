@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>14&nbsp; Concepts and pitfalls – Using the CARS vehicle data</title>
+<title>29&nbsp; Concepts and pitfalls – Using the CARS vehicle data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../chapters/getting-started.html" rel="next">
-<link href="../chapters/data-quality.html" rel="prev">
+<link href="../chapters/aggregate-tables.html" rel="prev">
 <link href="../images/favicon.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -90,7 +90,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/pitfalls.html">Using the data</a></li><li class="breadcrumb-item"><a href="../chapters/pitfalls.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/pitfalls.html">Using the data</a></li><li class="breadcrumb-item"><a href="../chapters/pitfalls.html"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -186,44 +186,137 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../chapters/topics/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">The CARS data</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: The CARS data">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/sources-linkage.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/topics/sources.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Source data and linkage</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/pipeline.html" class="sidebar-item-text sidebar-link">
+  <a href="../chapters/topics/pipeline.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From linked data to research-ready data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/coverage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Which vehicles are included</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/identifiers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Identifiers and duplicates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/dates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Dates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/location.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Location (postcode areas)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/make-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/vehicle-type.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/fuel-engine.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/emissions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Emissions and Euro standards</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/vca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">VCA car fuel and emissions data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/racf.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">RACF / SMMT car fleet data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/dvla-record.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">DVLA record and status</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/number-plates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/mileage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/colour.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/backfill.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">How gaps are filled</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/topics/validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/data-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Data products and access</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/vehicle-table.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">The vehicle table</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/aggregate-tables.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/data-quality.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span></a>
   </div>
 </li>
       </ul>
@@ -237,138 +330,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/pitfalls.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/examples-spreadsheet.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Worked examples: spreadsheets</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/examples-code.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../chapters/topics/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Topics</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Topics">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">How the pipeline works</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/sources.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Input data</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/coverage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Which vehicles are included</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/identifiers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Identifiers and duplicates</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/dates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Dates</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/location.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Location (postcode areas)</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/make-model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/vehicle-type.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/fuel-engine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Emissions and Euro standards</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/vca.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">VCA car fuel and emissions data</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/racf.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">RACF / SMMT car fleet data</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/dvla-record.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">DVLA record and status</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/number-plates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Number plates</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/mileage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/colour.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/backfill.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">How gaps are filled</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Worked examples: code</span></span></a>
   </div>
 </li>
       </ul>
@@ -376,138 +356,138 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../chapters/dictionary/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Data dictionary</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Data dictionary">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Data dictionary</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Data dictionary">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/identifiers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Identifiers and scope</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/registration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Registration and number plates</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/make-model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Make and model</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/vehicle-type.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Vehicle type</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/colour.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Colour</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/wheelplan.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Wheel plan</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/mass.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Mass and size</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/fuel-engine.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Fuel and engine</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Emissions</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/dates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Dates and age</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/mileage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Mileage</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/location.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Location and yearly status</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/dictionary/dvla-status.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Licensing status and DVLA lookups</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">The tables</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">The tables</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/topics/churn.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">How the churn tables are made</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">How the churn tables are made</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/churn_tables_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Churn tables: what each one contains and exactly how it was made</span></span></a>
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Churn tables: what each one contains and exactly how it was made</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/mileage_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Vehicles and mileage by postcode area</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Vehicles and mileage by postcode area</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/fleet_profile_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Fleet profile tables</span></span></a>
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Fleet profile tables</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/registration_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Does the MOT data hold every registered vehicle?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Does the MOT data hold every registered vehicle?</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/racf_linked_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">The RACF / SMMT car fleet, linked to the MOT data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">The RACF / SMMT car fleet, linked to the MOT data</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/vca_linked_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">54</span>&nbsp; <span class="chapter-title">The VCA car fuel and emissions data, linked to the MOT cars</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">The VCA car fuel and emissions data, linked to the MOT cars</span></span></a>
   </div>
 </li>
       </ul>
@@ -520,10 +500,10 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/glossary.html" class="sidebar-item-text sidebar-link">
@@ -538,34 +518,16 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../chapters/topics/validation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Quality and validation</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../chapters/maintaining.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Maintaining this book</span></span></a>
   </div>
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Pipeline reports</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reports/methodology.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Methodology</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../reports/data_quality_report.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data quality report</span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
@@ -582,10 +544,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Analyses and audits</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/eol_report.html" class="sidebar-item-text sidebar-link">
@@ -630,27 +592,27 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#observed-is-not-the-same-as-the-fleet" id="toc-observed-is-not-the-same-as-the-fleet" class="nav-link active" data-scroll-target="#observed-is-not-the-same-as-the-fleet"><span class="header-section-number">14.1</span> 1. Observed is not the same as the fleet</a></li>
-  <li><a href="#the-last-three-years-are-incomplete" id="toc-the-last-three-years-are-incomplete" class="nav-link" data-scroll-target="#the-last-three-years-are-incomplete"><span class="header-section-number">14.2</span> 2. The last three years are incomplete</a></li>
-  <li><a href="#location-is-where-the-vehicle-was-tested" id="toc-location-is-where-the-vehicle-was-tested" class="nav-link" data-scroll-target="#location-is-where-the-vehicle-was-tested"><span class="header-section-number">14.3</span> 3. Location is where the vehicle was tested</a></li>
-  <li><a href="#dead-is-not-scrapped-and-unknown-is-not-missing-at-random" id="toc-dead-is-not-scrapped-and-unknown-is-not-missing-at-random" class="nav-link" data-scroll-target="#dead-is-not-scrapped-and-unknown-is-not-missing-at-random"><span class="header-section-number">14.4</span> 4. Dead is not scrapped, and unknown is not missing at random</a></li>
-  <li><a href="#averages-depend-on-who-is-in-the-denominator" id="toc-averages-depend-on-who-is-in-the-denominator" class="nav-link" data-scroll-target="#averages-depend-on-who-is-in-the-denominator"><span class="header-section-number">14.5</span> 5. Averages depend on who is in the denominator</a></li>
-  <li><a href="#mileage-needs-a-test-at-each-end" id="toc-mileage-needs-a-test-at-each-end" class="nav-link" data-scroll-target="#mileage-needs-a-test-at-each-end"><span class="header-section-number">14.6</span> 6. Mileage needs a test at each end</a></li>
-  <li><a href="#recorded-filled-and-assumed-values" id="toc-recorded-filled-and-assumed-values" class="nav-link" data-scroll-target="#recorded-filled-and-assumed-values"><span class="header-section-number">14.7</span> 7. Recorded, filled and assumed values</a></li>
-  <li><a href="#plug-in-hybrids-are-a-lower-bound" id="toc-plug-in-hybrids-are-a-lower-bound" class="nav-link" data-scroll-target="#plug-in-hybrids-are-a-lower-bound"><span class="header-section-number">14.8</span> 8. Plug-in hybrids are a lower bound</a></li>
-  <li><a href="#classifications-differ-between-sources" id="toc-classifications-differ-between-sources" class="nav-link" data-scroll-target="#classifications-differ-between-sources"><span class="header-section-number">14.9</span> 9. Classifications differ between sources</a></li>
-  <li><a href="#postcode-areas-are-big" id="toc-postcode-areas-are-big" class="nav-link" data-scroll-target="#postcode-areas-are-big"><span class="header-section-number">14.10</span> 10. Postcode areas are big</a></li>
-  <li><a href="#northern-ireland-is-different" id="toc-northern-ireland-is-different" class="nav-link" data-scroll-target="#northern-ireland-is-different"><span class="header-section-number">14.11</span> 11. Northern Ireland is different</a></li>
-  <li><a href="#identifiers-change-between-versions" id="toc-identifiers-change-between-versions" class="nav-link" data-scroll-target="#identifiers-change-between-versions"><span class="header-section-number">14.12</span> 12. Identifiers change between versions</a></li>
+  <li><a href="#observed-is-not-the-same-as-the-fleet" id="toc-observed-is-not-the-same-as-the-fleet" class="nav-link active" data-scroll-target="#observed-is-not-the-same-as-the-fleet"><span class="header-section-number">29.1</span> 1. Observed is not the same as the fleet</a></li>
+  <li><a href="#the-last-three-years-are-incomplete" id="toc-the-last-three-years-are-incomplete" class="nav-link" data-scroll-target="#the-last-three-years-are-incomplete"><span class="header-section-number">29.2</span> 2. The last three years are incomplete</a></li>
+  <li><a href="#location-is-where-the-vehicle-was-tested" id="toc-location-is-where-the-vehicle-was-tested" class="nav-link" data-scroll-target="#location-is-where-the-vehicle-was-tested"><span class="header-section-number">29.3</span> 3. Location is where the vehicle was tested</a></li>
+  <li><a href="#dead-is-not-scrapped-and-unknown-is-not-missing-at-random" id="toc-dead-is-not-scrapped-and-unknown-is-not-missing-at-random" class="nav-link" data-scroll-target="#dead-is-not-scrapped-and-unknown-is-not-missing-at-random"><span class="header-section-number">29.4</span> 4. Dead is not scrapped, and unknown is not missing at random</a></li>
+  <li><a href="#averages-depend-on-who-is-in-the-denominator" id="toc-averages-depend-on-who-is-in-the-denominator" class="nav-link" data-scroll-target="#averages-depend-on-who-is-in-the-denominator"><span class="header-section-number">29.5</span> 5. Averages depend on who is in the denominator</a></li>
+  <li><a href="#mileage-needs-a-test-at-each-end" id="toc-mileage-needs-a-test-at-each-end" class="nav-link" data-scroll-target="#mileage-needs-a-test-at-each-end"><span class="header-section-number">29.6</span> 6. Mileage needs a test at each end</a></li>
+  <li><a href="#recorded-filled-and-assumed-values" id="toc-recorded-filled-and-assumed-values" class="nav-link" data-scroll-target="#recorded-filled-and-assumed-values"><span class="header-section-number">29.7</span> 7. Recorded, filled and assumed values</a></li>
+  <li><a href="#plug-in-hybrids-are-a-lower-bound" id="toc-plug-in-hybrids-are-a-lower-bound" class="nav-link" data-scroll-target="#plug-in-hybrids-are-a-lower-bound"><span class="header-section-number">29.8</span> 8. Plug-in hybrids are a lower bound</a></li>
+  <li><a href="#classifications-differ-between-sources" id="toc-classifications-differ-between-sources" class="nav-link" data-scroll-target="#classifications-differ-between-sources"><span class="header-section-number">29.9</span> 9. Classifications differ between sources</a></li>
+  <li><a href="#postcode-areas-are-big" id="toc-postcode-areas-are-big" class="nav-link" data-scroll-target="#postcode-areas-are-big"><span class="header-section-number">29.10</span> 10. Postcode areas are big</a></li>
+  <li><a href="#northern-ireland-is-different" id="toc-northern-ireland-is-different" class="nav-link" data-scroll-target="#northern-ireland-is-different"><span class="header-section-number">29.11</span> 11. Northern Ireland is different</a></li>
+  <li><a href="#identifiers-change-between-versions" id="toc-identifiers-change-between-versions" class="nav-link" data-scroll-target="#identifiers-change-between-versions"><span class="header-section-number">29.12</span> 12. Identifiers change between versions</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CARS-Project/documentation/edit/main/chapters/pitfalls.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CARS-Project/documentation/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/pitfalls.html">Using the data</a></li><li class="breadcrumb-item"><a href="../chapters/pitfalls.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/pitfalls.html">Using the data</a></li><li class="breadcrumb-item"><a href="../chapters/pitfalls.html"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-pitfalls" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></h1>
+<h1 class="title"><span id="sec-pitfalls" class="quarto-section-identifier"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Concepts and pitfalls</span></span></h1>
 </div>
 
 
@@ -668,64 +630,64 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>This chapter collects, in one place, the things most likely to lead an analysis astray. Each is explained in more detail elsewhere in the book.</p>
-<section id="observed-is-not-the-same-as-the-fleet" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="observed-is-not-the-same-as-the-fleet"><span class="header-section-number">14.1</span> 1. Observed is not the same as the fleet</h2>
-<p>A vehicle is <em>observed</em> in a year when it has a postcode area in that year. That does not mean it was tested that year: the postcode area is copied back from a vehicle’s first MOT to its first registration, and carried forward for about two years after its last (<a href="vehicle-lifecycle.html" class="quarto-xref"><span>Chapter 6</span></a>). The observed vehicles are not the whole fleet: SORN vehicles, most heavy vehicles, most vehicles over 40 and, in the last three years, new vehicles not yet tested are missing (<a href="mot-test.html" class="quarto-xref"><span>Chapter 1</span></a>). Counting only vehicles that have another MOT in a later year, the CARS count of cars and vans is within a few per cent of DfT’s licensed count, but motorcycles, heavy vehicles and vehicles over 40 are covered much less well (<a href="data-quality.html" class="quarto-xref"><span>Chapter 13</span></a>).</p>
+<section id="observed-is-not-the-same-as-the-fleet" class="level2" data-number="29.1">
+<h2 data-number="29.1" class="anchored" data-anchor-id="observed-is-not-the-same-as-the-fleet"><span class="header-section-number">29.1</span> 1. Observed is not the same as the fleet</h2>
+<p>A vehicle is <em>observed</em> in a year when it has a postcode area in that year. That does not mean it was tested that year: the postcode area is copied back from a vehicle’s first MOT to its first registration, and carried forward for about two years after its last (<a href="vehicle-lifecycle.html" class="quarto-xref"><span>Chapter 6</span></a>). The observed vehicles are not the whole fleet: SORN vehicles, most heavy vehicles, most vehicles over 40 and, in the last three years, new vehicles not yet tested are missing (<a href="mot-test.html" class="quarto-xref"><span>Chapter 1</span></a>). Counting only vehicles that have another MOT in a later year, the CARS count of cars and vans is within a few per cent of DfT’s licensed count, but motorcycles, heavy vehicles and vehicles over 40 are covered much less well (<a href="topics/validation.html" class="quarto-xref"><span>Chapter 25</span></a>).</p>
 <p><strong>What to do:</strong> say “vehicles observed” or “vehicles tested”, not “vehicles registered” or “the fleet”. To compare with DfT’s figures, count only vehicles with a later MOT, compare with DfT’s licensed (not SORN) vehicles, and use a year at least three years before the end of the data.</p>
 </section>
-<section id="the-last-three-years-are-incomplete" class="level2" data-number="14.2">
-<h2 data-number="14.2" class="anchored" data-anchor-id="the-last-three-years-are-incomplete"><span class="header-section-number">14.2</span> 2. The last three years are incomplete</h2>
+<section id="the-last-three-years-are-incomplete" class="level2" data-number="29.2">
+<h2 data-number="29.2" class="anchored" data-anchor-id="the-last-three-years-are-incomplete"><span class="header-section-number">29.2</span> 2. The last three years are incomplete</h2>
 <p>The number of vehicles observed peaks in 2019 and then falls (<a href="vehicle-lifecycle.html#fig-pca-status" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>). This is not a shrinking fleet. A new car has no location until its first MOT at three years old, so cars first registered in 2023 to 2025 are almost entirely missing, and the final year, 2025, is also only partly covered. In 2025 the CARS count of cars of all ages is 0.86 times DfT’s count of licensed and SORN cars, against 1.1 in 2018.</p>
 <p><strong>What to do:</strong> for trends in the whole fleet, stop three years before the end of the data, or restrict to vehicles aged three and over. Never read a trend into the final year. Be especially careful with anything that is growing fast among new vehicles, such as electric cars, whose share is understated in recent years.</p>
 </section>
-<section id="location-is-where-the-vehicle-was-tested" class="level2" data-number="14.3">
-<h2 data-number="14.3" class="anchored" data-anchor-id="location-is-where-the-vehicle-was-tested"><span class="header-section-number">14.3</span> 3. Location is where the vehicle was tested</h2>
+<section id="location-is-where-the-vehicle-was-tested" class="level2" data-number="29.3">
+<h2 data-number="29.3" class="anchored" data-anchor-id="location-is-where-the-vehicle-was-tested"><span class="header-section-number">29.3</span> 3. Location is where the vehicle was tested</h2>
 <p>The postcode area is that of the MOT testing station (<a href="geography.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
 <p><strong>What to do:</strong> describe results as “vehicles tested in” an area. Do not treat a change of area as a change of address without saying so.</p>
 </section>
-<section id="dead-is-not-scrapped-and-unknown-is-not-missing-at-random" class="level2" data-number="14.4">
-<h2 data-number="14.4" class="anchored" data-anchor-id="dead-is-not-scrapped-and-unknown-is-not-missing-at-random"><span class="header-section-number">14.4</span> 4. Dead is not scrapped, and unknown is not missing at random</h2>
+<section id="dead-is-not-scrapped-and-unknown-is-not-missing-at-random" class="level2" data-number="29.4">
+<h2 data-number="29.4" class="anchored" data-anchor-id="dead-is-not-scrapped-and-unknown-is-not-missing-at-random"><span class="header-section-number">29.4</span> 4. Dead is not scrapped, and unknown is not missing at random</h2>
 <p><code>dead</code> means “not tested since”, which includes vehicles scrapped, exported, on SORN or exempt. <code>unknown</code> is mostly vehicles that were never MOT tested at all, known only from DVLA records; it also covers new vehicles not yet tested and gaps in a vehicle’s history (<a href="vehicle-lifecycle.html" class="quarto-xref"><span>Chapter 6</span></a>). Because a postcode area is carried forward for about two years after the last MOT, a vehicle only becomes <code>dead</code> some time after it stopped being tested.</p>
 <p><strong>What to do:</strong> call a vehicle that has become <code>dead</code> one that “stopped being tested”, not “scrapped”, unless you have other evidence. Remember that vehicles last seen in the final two years have not yet had the chance to become <code>dead</code>.</p>
 </section>
-<section id="averages-depend-on-who-is-in-the-denominator" class="level2" data-number="14.5">
-<h2 data-number="14.5" class="anchored" data-anchor-id="averages-depend-on-who-is-in-the-denominator"><span class="header-section-number">14.5</span> 5. Averages depend on who is in the denominator</h2>
-<p>Average mileage is calculated over the vehicles with a (plausible) mileage that year, a group that changes from year to year and differs from the vehicles counted. Averages of averages are wrong (<a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 12</span></a>).</p>
+<section id="averages-depend-on-who-is-in-the-denominator" class="level2" data-number="29.5">
+<h2 data-number="29.5" class="anchored" data-anchor-id="averages-depend-on-who-is-in-the-denominator"><span class="header-section-number">29.5</span> 5. Averages depend on who is in the denominator</h2>
+<p>Average mileage is calculated over the vehicles with a (plausible) mileage that year, a group that changes from year to year and differs from the vehicles counted. Averages of averages are wrong (<a href="aggregate-tables.html" class="quarto-xref"><span>Chapter 28</span></a>).</p>
 <p><strong>What to do:</strong> compute averages as total ÷ count over exactly the group you mean, and report the count alongside.</p>
 </section>
-<section id="mileage-needs-a-test-at-each-end" class="level2" data-number="14.6">
-<h2 data-number="14.6" class="anchored" data-anchor-id="mileage-needs-a-test-at-each-end"><span class="header-section-number">14.6</span> 6. Mileage needs a test at each end</h2>
-<p>Annual mileage is shared out from the distance between two tests (<a href="sources-linkage.html" class="quarto-xref"><span>Chapter 8</span></a>). A year after a vehicle’s last test has no mileage; a long gap between tests spreads its distance across the gap, hiding any variation within it. 2020 is particularly affected by delayed tests.</p>
+<section id="mileage-needs-a-test-at-each-end" class="level2" data-number="29.6">
+<h2 data-number="29.6" class="anchored" data-anchor-id="mileage-needs-a-test-at-each-end"><span class="header-section-number">29.6</span> 6. Mileage needs a test at each end</h2>
+<p>Annual mileage is shared out from the distance between two tests (<a href="topics/sources.html" class="quarto-xref"><span>Chapter 8</span></a>). A year after a vehicle’s last test has no mileage; a long gap between tests spreads its distance across the gap, hiding any variation within it. 2020 is particularly affected by delayed tests.</p>
 <p><strong>What to do:</strong> compare years with similar coverage; be careful with year-on-year changes around 2020, and with vehicles near the start or end of their lives.</p>
 </section>
-<section id="recorded-filled-and-assumed-values" class="level2" data-number="14.7">
-<h2 data-number="14.7" class="anchored" data-anchor-id="recorded-filled-and-assumed-values"><span class="header-section-number">14.7</span> 7. Recorded, filled and assumed values</h2>
-<p>Many harmonised values were filled from similar vehicles or assumed from rules (<a href="pipeline.html" class="quarto-xref"><span>Chapter 9</span></a>). Most Euro statuses are assumed from dates; CO<sub>2</sub>, revenue weight and type approval are often filled from similar vehicles.</p>
+<section id="recorded-filled-and-assumed-values" class="level2" data-number="29.7">
+<h2 data-number="29.7" class="anchored" data-anchor-id="recorded-filled-and-assumed-values"><span class="header-section-number">29.7</span> 7. Recorded, filled and assumed values</h2>
+<p>Many harmonised values were filled from similar vehicles or assumed from rules (<a href="topics/pipeline.html" class="quarto-xref"><span>Chapter 9</span></a>). Most Euro statuses are assumed from dates; CO<sub>2</sub>, revenue weight and type approval are often filled from similar vehicles.</p>
 <p><strong>What to do:</strong> check the <code>_src</code> column, and repeat key results using recorded values only. If the result changes, report both.</p>
 </section>
-<section id="plug-in-hybrids-are-a-lower-bound" class="level2" data-number="14.8">
-<h2 data-number="14.8" class="anchored" data-anchor-id="plug-in-hybrids-are-a-lower-bound"><span class="header-section-number">14.8</span> 8. Plug-in hybrids are a lower bound</h2>
+<section id="plug-in-hybrids-are-a-lower-bound" class="level2" data-number="29.8">
+<h2 data-number="29.8" class="anchored" data-anchor-id="plug-in-hybrids-are-a-lower-bound"><span class="header-section-number">29.8</span> 8. Plug-in hybrids are a lower bound</h2>
 <p>Plug-in hybrids are identified from DfT’s records by model, and models sold both ways are left as ordinary hybrids (<a href="fuels-emissions.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
 <p><strong>What to do:</strong> report plug-in hybrid numbers as “at least”, or combine all hybrids.</p>
 </section>
-<section id="classifications-differ-between-sources" class="level2" data-number="14.9">
-<h2 data-number="14.9" class="anchored" data-anchor-id="classifications-differ-between-sources"><span class="header-section-number">14.9</span> 9. Classifications differ between sources</h2>
+<section id="classifications-differ-between-sources" class="level2" data-number="29.9">
+<h2 data-number="29.9" class="anchored" data-anchor-id="classifications-differ-between-sources"><span class="header-section-number">29.9</span> 9. Classifications differ between sources</h2>
 <p>MOT class 4 is not the same as DfT’s cars (<a href="vehicle-types.html" class="quarto-xref"><span>Chapter 3</span></a>).</p>
 <p><strong>What to do:</strong> use <code>body_type</code> when comparing with DfT, and state which classification you used.</p>
 </section>
-<section id="postcode-areas-are-big" class="level2" data-number="14.10">
-<h2 data-number="14.10" class="anchored" data-anchor-id="postcode-areas-are-big"><span class="header-section-number">14.10</span> 10. Postcode areas are big</h2>
+<section id="postcode-areas-are-big" class="level2" data-number="29.10">
+<h2 data-number="29.10" class="anchored" data-anchor-id="postcode-areas-are-big"><span class="header-section-number">29.10</span> 10. Postcode areas are big</h2>
 <p>Postcode areas average over very different places, and patterns between areas may not hold within them (<a href="geography.html" class="quarto-xref"><span>Chapter 7</span></a>).</p>
 <p><strong>What to do:</strong> use postcode area results for broad comparisons, not to describe neighbourhoods or individuals.</p>
 </section>
-<section id="northern-ireland-is-different" class="level2" data-number="14.11">
-<h2 data-number="14.11" class="anchored" data-anchor-id="northern-ireland-is-different"><span class="header-section-number">14.11</span> 11. Northern Ireland is different</h2>
+<section id="northern-ireland-is-different" class="level2" data-number="29.11">
+<h2 data-number="29.11" class="anchored" data-anchor-id="northern-ireland-is-different"><span class="header-section-number">29.11</span> 11. Northern Ireland is different</h2>
 <p>Northern Ireland tests at four years in government test centres, its test class is not supplied in the anonymised data, and its testing was disrupted in 2020. It is a single postcode area, <code>BT</code>.</p>
 <p><strong>What to do:</strong> consider analysing Great Britain on its own, as the fleet profile tables do.</p>
 </section>
-<section id="identifiers-change-between-versions" class="level2" data-number="14.12">
-<h2 data-number="14.12" class="anchored" data-anchor-id="identifiers-change-between-versions"><span class="header-section-number">14.12</span> 12. Identifiers change between versions</h2>
-<p><code>vehicle_id</code> is not stable between versions of the data (<a href="data-products.html" class="quarto-xref"><span>Chapter 10</span></a>).</p>
+<section id="identifiers-change-between-versions" class="level2" data-number="29.12">
+<h2 data-number="29.12" class="anchored" data-anchor-id="identifiers-change-between-versions"><span class="header-section-number">29.12</span> 12. Identifiers change between versions</h2>
+<p><code>vehicle_id</code> is not stable between versions of the data (<a href="data-products.html" class="quarto-xref"><span>Chapter 26</span></a>).</p>
 <p><strong>What to do:</strong> join on <code>registration_DVSA</code>, and record which version of the data you used.</p>
 
 
@@ -1210,13 +1172,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/data-quality.html" class="pagination-link" aria-label="How good is the data?">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">How good is the data?</span></span>
+      <a href="../chapters/aggregate-tables.html" class="pagination-link" aria-label="The aggregate tables">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">The aggregate tables</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../chapters/getting-started.html" class="pagination-link" aria-label="Getting started">
-        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Getting started</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Getting started</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
