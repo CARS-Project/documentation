@@ -148,6 +148,43 @@ rewrite_links <- function(lines, source, url = code_url) {
   lines
 }
 
+# A report includes some topic sections whole (between <!-- fragment g/n -->
+# and <!-- /fragment --> markers), so the pipeline's copy stands on its own.
+# The book gives each section once, in its topic chapter, so here each one
+# keeps its anchor and heading, for the report's numbering and its own links,
+# and its body becomes a link to the topic chapter.
+topic_titles <- yaml::read_yaml(file.path(pipeline_dir, "reports", "topics", "_topics.yml"))
+point_to_topics <- function(lines) {
+  start <- grep("^<!-- fragment [^ ]+ -->$", lines)
+  if (length(start) == 0) return(lines)
+  out <- character()
+  pos <- 1
+  for (s in start) {
+    e <- s + match("<!-- /fragment -->", lines[(s + 1):length(lines)])
+    if (is.na(e)) stop("Unclosed fragment at line ", s)
+    group <- sub("^<!-- fragment ([^/]+)/.*$", "\\1", lines[s])
+    body <- lines[(s + 1):(e - 1)]
+    anchor <- grep('^<a id="[^"]+"></a>$', body, value = TRUE)[1]
+    heading <- grep("^#{2,6} ", body, value = TRUE)[1]
+    id <- if (is.na(anchor)) "" else sub('^<a id="([^"]+)"></a>$', "#\\1", anchor)
+    title <- topic_titles[[group]]
+    if (is.null(title)) stop("No title for topic ", group, " in _topics.yml")
+    link <- paste0("[", title, "](../", topic_dir, "/", group, ".qmd", id, ")")
+    out <- c(out, lines[pos:(s - 1)],
+             if (!is.na(anchor)) c(anchor, ""), if (!is.na(heading)) c(heading, ""),
+             paste0("*The book gives this section once, in ", link,
+                    ", with the rest of what it says about that subject.*"), "")
+    pos <- e + 1
+  }
+  out <- c(out, if (pos <= length(lines)) lines[pos:length(lines)])
+  # Figures left in the report are numbered again from 1; the reports refer
+  # to figures by number only in their captions
+  cap <- grepl("^\\*\\*Figure [0-9]+\\.\\*\\*", out)
+  out[cap] <- paste0("**Figure ", seq_len(sum(cap)), ".**",
+                     sub("^\\*\\*Figure [0-9]+\\.\\*\\*", "", out[cap]))
+  out
+}
+
 # Reports: the first heading is marked unnumbered, because the reports number
 # their own sections (or, with `numbered: true` in the manifest, the chapter
 # is numbered and its other headings are not), and given an id for
@@ -172,7 +209,7 @@ for (r in manifest$reports) {
   lines <- readLines(src, encoding = "UTF-8", warn = FALSE)
   url <- if (is.null(r$code_commit)) code_url else paste0(
     "https://github.com/CARS-Project/MOT-pipline/blob/", r$code_commit, "/")
-  lines <- rewrite_links(lines, r$source, url)
+  lines <- point_to_topics(rewrite_links(lines, r$source, url))
   h1 <- grep("^# ", lines)[1]
   id <- if (!is.null(r$id)) r$id else paste0("sec-",
     sub("-report$", "", gsub("_", "-", sub("\\.md$", "", basename(r$dest)))),

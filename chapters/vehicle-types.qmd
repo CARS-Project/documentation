@@ -326,13 +326,13 @@ results are compared with other statistics:
 
 ::: {.callout-tip title="Which should I use?"}
 For comparisons with DfT statistics, use `body_type`. For questions about the
-MOT test itself, or to reproduce earlier CARS outputs, use `test_class`. The
-churn tables (@sec-aggregate-tables) are built on cars by `body_type`; before
-December 2026 they used class 4, and so included vans and small minibuses.
+MOT test itself, use `test_class`. The churn tables (@sec-aggregate-tables)
+are built on cars by `body_type`, not class 4, which also includes vans and
+small minibuses.
 :::
 
 ::: {.callout-note .todo title="To be written"}
 A comparison with the vehicle definitions used in DfT's road traffic
-statistics, and the SMMT body types (supermini, SUV, MPV and so on) available
-for cars in the fleet profile tables.
+statistics. The SMMT segments (supermini, SUV, MPV and so on) available for
+cars are described in @sec-topic-racf.
 :::

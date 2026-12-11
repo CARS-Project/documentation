@@ -110,7 +110,9 @@ observed vehicles that were past their last MOT or under three.
 
 ::: {.callout-note .todo title="To be confirmed"}
 The exact rules for copying the postcode area back from the first test and
-forward from the last, from the linkage stage.
+forward from the last, from the linkage stage (the same open question as in
+@sec-meth-annualising). What the pipeline observes of them is set out in
+[Postcode area status infill](topics/location.qmd#method-pca-status).
 :::
 
 ```{r}

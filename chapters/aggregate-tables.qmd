@@ -104,7 +104,11 @@ and the **MOT stock**, those located that also have an MOT in a later year.
 The stock is the one to compare with DfT's **licensed** count; DfT's SORN
 count is given alongside (@sec-data-quality). The stock in the last three
 years is provisional, because a vehicle's last MOT cannot yet be told from the
-end of the data.
+end of the data. DfT's national tables cover the UK, as the MOT data does;
+its small-area tables do not cover Northern Ireland in every year, so the
+postcode area comparisons are made against Great Britain, with Northern
+Ireland shown separately
+([Great Britain and Northern Ireland](topics/coverage.qmd#quality-gb-ni)).
 
 The cohort, tax status and never-located tables describe the vehicles that
 never appear in the MOT data: how many of each year's new registrations ever

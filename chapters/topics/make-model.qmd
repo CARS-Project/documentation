@@ -33,8 +33,6 @@ topic_variables("make-model")
 
 ## Further detail
 
-- The [make and model audit](../../reports/make_model_cleaning_audit.md): how well the
-  earlier, AI-assisted lookup did, and why it was replaced.
 - The [reference inputs](../../reports/reference_inputs.md): the DfT tables, the
   reviewed overrides and the make aliases.
 - [Vehicle type](vehicle-type.qmd): body type comes from the make and model

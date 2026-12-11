@@ -46,8 +46,7 @@ there is no year to compare, or when neither the make nor the engine
 agrees (a check that cannot be made is not a pass). The exception is a
 row where neither the make nor the engine can be compared, in practice a
 vehicle DVSA has never tested: nothing contradicts the VES record, so an
-agreeing year is enough. Until November 2026 a row was listed only when
-at least two checks disagreed.
+agreeing year is enough.
 
 Some make pairs are the same vehicle under another name, for example
 CHRYSLER-JEEP / JEEP, ROVER / AUSTIN, and motorhome converters such as

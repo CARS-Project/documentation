@@ -169,7 +169,9 @@ postcode area, and the pipeline then labels them `unborn`, `unknown` or
 
 ::: {.callout-note .todo title="To be written"}
 The exact rule for choosing the test that gives a year its postcode area, and
-how many years it can reach across.
+how many years it can reach across. What the pipeline observes (the area
+copied back to registration and carried forward about two years after the
+last test) is in [Postcode area status infill](location.qmd#method-pca-status).
 :::
 
 ## What the linkage stage produces

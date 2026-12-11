@@ -721,181 +721,12 @@ decline; the colour scale stops at 30% either way.
 postcode area in 2006, 2010, 2015, 2019, 2020 and 2022, calculated as in
 the map above, on one colour scale so that the years can be compared.
 
-<!-- fragment mileage/quality-mileage-problems -->
-
 <a id="quality-mileage-problems"></a>
 
 ## 10. Possible problems in the data {.unnumbered}
 
-![](mileage_report_figures/check-coverage-1.png)
+*The book gives this section once, in [Mileage](../chapters/topics/mileage.qmd#quality-mileage-problems), with the rest of what it says about that subject.*
 
-**Figure 19.** Three shares each year, from
-`mileage_by_pca_year_body_fuel.csv`: the observed vehicles with an
-annual mileage; of the vehicles with a mileage before the
-annualisation’s checks, those whose mileage it flagged implausible and
-removed; and of the recorded mileages, those it did not assess. The last
-two count every vehicle, whether observed that year or not.
-
-![](mileage_report_figures/check-distribution-1.png)
-
-**Figure 20.** Recorded annual mileage of cars in 2022 in 1,000-mile
-bands from 0 to 50,000, by whether the annualisation flagged it
-plausible or did not assess it
-(`mileage_distribution_by_year_body.csv`). The table below counts the
-mileages outside the range shown.
-
-### Car mileage outside the chart, 2022 {.unnumbered}
-
-Cars with a recorded annual mileage below 0 or of 50,000 miles or more.
-
-| band             | Plausible |
-|:-----------------|----------:|
-| 50,000 to 99,999 |     2,792 |
-
-### Mileage and age checks by year {.unnumbered}
-
-Counts across all in-scope vehicles. Each column other than
-`n_with_mileage` should be small.
-
-- `n_with_mileage`: vehicles with a recorded annual mileage
-- `n_not_assessed`: recorded mileage with no plausibility flag (left out
-  of the averages)
-- `n_mileage_removed`: vehicles whose mileage was flagged as implausible
-  and removed
-- `n_negative_mileage`: annual mileage below 0
-- `n_over_50k_mileage`: annual mileage above 50,000 miles
-- `n_mileage_not_observed`: vehicles with a mileage in a year where they
-  have no postcode area (`unborn`, `dead` or `unknown`): mileage without
-  a location
-- `n_negative_age`: vehicles first used after 1 June of the year (age
-  below 0)
-
-| year | n_with_mileage | n_not_assessed | n_mileage_removed | n_negative_mileage | n_over_50k_mileage | n_mileage_not_observed | n_negative_age |
-|:---|---:|---:|---:|---:|---:|---:|---:|
-| 2005 | 32,452,735 | 0 | 218,720 | 0 | 4,384 | 1,302,674 | 1,631,088 |
-| 2006 | 32,814,077 | 78,783 | 541,099 | 0 | 5,128 | 1,236,672 | 1,588,507 |
-| 2007 | 33,453,711 | 91,350 | 545,479 | 0 | 4,936 | 1,141,130 | 1,637,570 |
-| 2008 | 33,775,906 | 101,540 | 527,435 | 0 | 5,514 | 1,047,002 | 1,315,466 |
-| 2009 | 33,847,006 | 100,690 | 515,834 | 0 | 4,932 | 952,834 | 1,409,076 |
-| 2010 | 34,105,231 | 93,501 | 540,551 | 0 | 4,976 | 880,057 | 1,293,083 |
-| 2011 | 34,266,679 | 96,986 | 571,335 | 0 | 5,093 | 806,232 | 1,277,757 |
-| 2012 | 34,584,164 | 96,511 | 520,620 | 0 | 5,836 | 686,919 | 1,352,961 |
-| 2013 | 35,209,581 | 94,883 | 449,107 | 0 | 5,373 | 631,989 | 1,515,113 |
-| 2014 | 36,140,728 | 93,047 | 436,350 | 0 | 5,379 | 596,905 | 1,651,353 |
-| 2015 | 37,170,928 | 65,801 | 397,347 | 0 | 5,241 | 547,045 | 1,764,016 |
-| 2016 | 37,964,991 | 4,330 | 358,508 | 0 | 5,740 | 484,619 | 1,777,199 |
-| 2017 | 37,800,202 | 4,563 | 333,007 | 0 | 5,170 | 390,038 | 1,294,748 |
-| 2018 | 38,286,966 | 6,991 | 317,630 | 0 | 4,978 | 326,516 | 1,523,506 |
-| 2019 | 38,657,512 | 7,173 | 283,619 | 0 | 4,116 | 281,915 | 1,500,957 |
-| 2020 | 39,529,622 | 3,714 | 302,900 | 0 | 5,580 | 613,752 | 1,373,191 |
-| 2021 | 39,832,221 | 5,136 | 253,213 | 0 | 4,642 | 299,275 | 1,142,679 |
-| 2022 | 39,936,342 | 5,013 | 238,071 | 0 | 4,832 | 464,841 | 1,032,816 |
-| 2023 | 38,906,652 | 5,441 | 224,155 | 0 | 4,689 | 1,282,726 | 24,482 |
-| 2024 | 36,734,471 | 6,030 | 211,841 | 0 | 5,394 | 1,299,160 | 12,790 |
-| 2025 | 25,803,313 | 8,170 | 147,846 | 0 | 3,590 | 1,846,485 | 253 |
-
-### Mileage recorded without a postcode area {.unnumbered}
-
-Vehicles with an annual mileage in a year whose status is not a postcode
-area, by status. Mileage in a year before the vehicle’s birth date
-(`unborn`) points to a wrong date.
-
-| year |    dead |  unborn |   unknown |
-|:-----|--------:|--------:|----------:|
-| 2005 |       0 |  21,246 | 1,281,428 |
-| 2006 |       3 |  20,903 | 1,215,766 |
-| 2007 |      34 |  19,824 | 1,121,272 |
-| 2008 |      61 |  17,771 | 1,029,170 |
-| 2009 |      93 |  11,367 |   941,374 |
-| 2010 |     128 |  11,138 |   868,791 |
-| 2011 |     156 |  11,035 |   795,041 |
-| 2012 |     190 |  13,662 |   673,067 |
-| 2013 |     230 |  16,816 |   614,943 |
-| 2014 |     301 |  15,178 |   581,426 |
-| 2015 |     420 |  14,021 |   532,604 |
-| 2016 |     814 |   9,718 |   474,087 |
-| 2017 |   1,821 |   7,243 |   380,974 |
-| 2018 |   3,287 |   9,688 |   313,541 |
-| 2019 |   5,428 |  15,712 |   260,775 |
-| 2020 |   8,668 |  14,623 |   590,461 |
-| 2021 |  15,383 |  27,699 |   256,193 |
-| 2022 |  56,660 |  76,854 |   331,327 |
-| 2023 |  83,784 | 838,766 |   360,176 |
-| 2024 | 141,430 |   5,786 | 1,151,944 |
-| 2025 | 138,618 |       0 | 1,707,867 |
-
-### Postcode areas without a match {.unnumbered}
-
-- **Codes in the MOT data with no boundary:** none.
-- **Boundaries with no vehicles in the MOT data:** `EC` and `WC`. They
-  have no MOT test stations, so their vehicles are tested in
-  neighbouring areas.
-
-### Sudden changes in a postcode area {.unnumbered}
-
-Postcode areas (with at least 10,000 vehicles) whose number of observed
-vehicles changed by more than 10 percentage points above or below the
-national change from the previous year: largest 25. A steady rise over
-many years suggests coverage building up; a jump that reverses the next
-year points to a recording problem.
-
-| year | pca | vehicles_previous_year |  vehicles | change | national_change |
-|:-----|:----|-----------------------:|----------:|:-------|:----------------|
-| 2006 | BT  |                264,565 |   325,194 | 23%    | 9%              |
-| 2007 | BT  |                325,194 |   394,129 | 21%    | 8%              |
-| 2009 | BT  |                452,771 |   503,134 | 11%    | 0%              |
-| 2010 | BT  |                503,134 |   557,246 | 11%    | 0%              |
-| 2017 | BT  |              1,060,833 | 1,179,283 | 11%    | 1%              |
-| 2014 | BT  |                750,120 |   840,578 | 12%    | 2%              |
-
-### Unusual average car mileage {.unnumbered}
-
-Postcode area and year combinations (with at least 1,000 cars with a
-plausible mileage) where the average annual car mileage is more than 20%
-above or below the national average: largest 25. Rural areas are
-expected to be higher; a single year out of line with the years either
-side points to a problem.
-
-| year | pca | cars_with_mileage | mean_mileage | national_mean | difference |
-|:-----|:----|------------------:|-------------:|--------------:|:-----------|
-| 2020 | BT  |           939,371 |        7,629 |         5,641 | 35%        |
-| 2016 | BT  |           813,744 |        9,124 |         7,211 | 27%        |
-| 2015 | BT  |           719,245 |        9,084 |         7,245 | 25%        |
-| 2010 | SM  |            60,482 |        5,675 |         7,501 | -24%       |
-| 2008 | SM  |            58,918 |        5,854 |         7,708 | -24%       |
-| 2009 | SM  |            59,582 |        5,801 |         7,620 | -24%       |
-| 2018 | SW  |           179,670 |        5,345 |         7,017 | -24%       |
-| 2016 | SW  |           190,753 |        5,501 |         7,211 | -24%       |
-| 2007 | SM  |            58,764 |        5,892 |         7,723 | -24%       |
-| 2017 | SW  |           184,065 |        5,464 |         7,158 | -24%       |
-| 2015 | SW  |           192,614 |        5,537 |         7,245 | -24%       |
-| 2014 | SW  |           191,101 |        5,588 |         7,307 | -24%       |
-| 2024 | SW  |           145,899 |        5,167 |         6,743 | -23%       |
-| 2012 | SW  |           190,396 |        5,686 |         7,396 | -23%       |
-| 2011 | SW  |           191,557 |        5,742 |         7,458 | -23%       |
-| 2013 | SW  |           192,064 |        5,679 |         7,369 | -23%       |
-| 2025 | SW  |            90,833 |        5,160 |         6,696 | -23%       |
-| 2011 | SM  |            64,321 |        5,753 |         7,458 | -23%       |
-| 2014 | BT  |           636,559 |        8,973 |         7,307 | 23%        |
-| 2017 | BT  |           913,811 |        8,787 |         7,158 | 23%        |
-| 2006 | SM  |            59,283 |        6,113 |         7,898 | -23%       |
-| 2010 | SW  |           192,854 |        5,810 |         7,501 | -23%       |
-| 2009 | SW  |           196,244 |        5,911 |         7,620 | -22%       |
-| 2023 | SW  |           156,705 |        5,278 |         6,797 | -22%       |
-| 2008 | SW  |           198,658 |        5,993 |         7,708 | -22%       |
-
-### Vehicles with no body type, 2022 {.unnumbered}
-
-Postcode areas where the share of observed vehicles with no body type is
-more than three times the national share (0.11%) and above 1%. A vehicle
-with no make/model match and no test class has no body type, so is
-counted under Other in the charts.
-
-| pca | vehicles_no_body_type | share |
-|:----|----------------------:|:------|
-| BT  |                51,318 | 3.7%  |
-
-<!-- /fragment -->
 
 ## 11. Source files and how to rebuild {.unnumbered}
 
@@ -924,25 +755,9 @@ document. Every number above is read from the files listed in section
 2.1 and the measurements in `outputs/quality/mileage_profile/`, so
 nothing here can drift from the build it describes.
 
-<!-- fragment mileage/caveats-mileage-tables -->
-
 <a id="caveats-mileage-tables"></a>
 
 ## 12. Things to be careful about, in one place {.unnumbered}
 
-| Issue | Detail |
-|:---|:---|
-| The last year is partial | 2025 holds 25,803,313 vehicle-years with a recorded mileage against 36,734,471 in 2024, and 0.03% of that mileage was never assessed. Do not read a trend into the final year. |
-| Young vehicles are missing from the recent years | A vehicle’s mileage is only known once it has had an MOT, at three years old; the annualisation then estimates the earlier years from that test. So the youngest ages fill in only once the first test is in the data and empty out towards the end of the series, and the vehicles that do appear there are the ones tested unusually early. Section 10 quantifies it. |
-| Unassessed mileage is not zero mileage | The annualisation removed the mileage it judged implausible, so a recorded mileage is either plausible or unassessed. Treating the unassessed as zero would lose 8,170 vehicle-years in 2025 alone. |
-| A growing share of the fleet has no location | The `unknown` group reaches 12,642,716 vehicles by 2025. They are in the vehicle counts and in no postcode area row, so the area rows do not sum to the fleet. |
-| The mileage comes from the annualisation, not the pipeline | Annual mileage, the postcode area and the plausibility flag all come from the annualisation and are taken as given. The pipeline applies no scaling and does not re-derive them. |
-| One definition of age, test class and fuel | Every table uses the churn tables’ definitions: age at 1 June, the harmonised `test_class` and the harmonised `fuel_simple`. Until October 2026 the test class and fuel tables used the columns as supplied (`test_class_ANON`, `fuel_DVSA`) and age was the calendar-year difference, so older copies of these tables are not directly comparable. |
-| Vehicles with no body type | 2,927,440 vehicles (3.14%) have no DfT body type, all of them vehicles with no MOT test class. They are grouped as `Other` rather than dropped. |
-| Vehicles with no age | 123 vehicles (0%) have no first use date, so they appear in the vehicle and mileage tables but in no age table. |
-| Vehicles with no test class | 5,506,725 vehicles (5.9%) have no test class and are absent from the test class tables, which therefore total less than the fleet. |
-| Negative and very large mileage | Over the whole series 0 vehicle-years carry a mileage below zero and 105,523 above 50,000. Both are left in the published tables and counted separately (`n_negative_mileage`, `n_over_50k_mileage`) rather than removed. |
-| Negative ages are not all errors | `n_negative_age` in the area table counts every year before a vehicle was first used, and every vehicle first used after 1 June of the year, so it is large by construction and is not a count of errors. Among vehicles actually observed in a postcode area, 26,118,620 have a negative age, nearly all first used later in the year. |
-| A mean has a changing denominator | A mean mileage is over the vehicles that have a recorded mileage, not over the fleet, and that denominator changes year by year. The tables carry counts and totals rather than means alone, so a mean can be recomputed over any chosen group. |
+*The book gives this section once, in [Mileage](../chapters/topics/mileage.qmd#caveats-mileage-tables), with the rest of what it says about that subject.*
 
-<!-- /fragment -->

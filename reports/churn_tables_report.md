@@ -82,9 +82,7 @@ date.
 #### Vehicles reaching the churn base {.unnumbered}
 
 The churn step keeps body type Cars. Everything else - vans,
-motorcycles, HGVs, buses - is dropped before any table is built. Until
-December 2026 it kept MOT test class 4, which adds light vans (about 3.3
-million in 2017) to the cars.
+motorcycles, HGVs, buses - is dropped before any table is built.
 
 - `vehicles_in_vehicles_enhanced`: rows in the cleaned vehicle file
 - `vehicles_matching_the_class_filter`: rows with body type Cars
@@ -115,9 +113,8 @@ so using it would silently drop them.
 #### Configuration in force {.unnumbered}
 
 Set in `config.yml` under `churn:`. Change one and the pipeline rebuilds
-the affected tables. `churn v2` below refers to the earlier version of
-this analysis, whose column choices can be reproduced by switching the
-four `*_column` settings.
+the affected tables. The four `*_column` settings can instead take the
+values as supplied (the supplied-values mode).
 
 - `body_type`: DfT body type kept; `all body types` would keep
   everything
@@ -294,7 +291,7 @@ for two years after it.
 
 **Postcode area (PCA)** - the letters at the start of a UK postcode:
 “BS” for Bristol, “LS” for Leeds. There are about 120 of them. Northern
-Ireland is the single area `BT` (earlier deliveries called it `NI`).
+Ireland is the single area `BT`.
 
 **A real postcode area** - any value that is not `unborn`, `dead` or
 `unknown`. The phrase is used throughout: “vehicles in a real PCA in
@@ -349,11 +346,10 @@ down. A vehicle first used in August 2013 is age 3 in 2017, not 4. Ages
 can be negative (a first use date after the year), which is why the age
 bands include a `<0` band.
 
-**Movement rate** - the churn v2 definition,
-`n_moves_2007_2017 / (age in 2017 - 3)`, defined for vehicles aged 4 or
-over in 2017. The idea was “moves per year of life after the first
-three, when a car has no MOT”. It does not measure that, for two
-reasons, and **it should not be compared across ages**:
+**Movement rate** - `n_moves_2007_2017 / (age in 2017 - 3)`, defined for
+vehicles aged 4 or over in 2017. The idea was “moves per year of life
+after the first three, when a car has no MOT”. It does not measure that,
+for two reasons, and **it should not be compared across ages**:
 
 - The annualisation back-fills a vehicle’s postcode area into the years
   before its first MOT, so those years are “located” and a move between
@@ -364,10 +360,10 @@ reasons, and **it should not be compared across ages**:
   observed year pairs; for a vehicle aged 20 it is 17 but there are at
   most 10.
 
-In this build the mean churn v2 rate falls from 0.47 at age 4 to 0.05 at
+In this build the mean movement rate falls from 0.47 at age 4 to 0.05 at
 age 20 and over, while the windowed rate stays between 0.1 and 0.2 at
 every age: the fall is produced by the formula, not by the vehicles. The
-churn v2 rate is larger than the windowed rate below age 13 and smaller
+movement rate is larger than the windowed rate below age 13 and smaller
 above it. **Windowed movement rate** divides by the number of year pairs
 where both years hold a real area
 (`n_moves_2007_2017 / n_obs_2007_2017`), so it measures moves per
@@ -755,9 +751,7 @@ not all back-filled yet); grey areas have no vehicles in the table.
   else `birth_date`, else none.
 - **Arithmetic.** `pct` is the count over all vehicles, to two decimals.
   `n_differs_from_v1_birthDate`, on the first row only, counts vehicles
-  whose DVSA first use date is not the same day as `birth_date` - a
-  measure of how much the earlier version of this analysis, which used
-  `birth_date`, differed.
+  whose DVSA first use date is not the same day as `birth_date`.
 - **File.** `set0_first_use_date_provenance.csv`.
 
 ![](churn_tables_report_figures/set0-1.png)
@@ -804,14 +798,12 @@ base, labelled with the vehicles behind each share.
     `stock_now`. Exactly,
     `stock_prev = stayed + out_moved + out_dead + out_unobserved` and
     `stock_now = stayed + in_moved + in_new + in_reappeared`;
-    nationally, `in_moved` equals `out_moved`. Added in the October 2026
-    audit.
+    nationally, `in_moved` equals `out_moved`.
 - **Traps.** `unknown` is inside `different`, and in 1b and 1c so are
   new vehicles (section 5): 1b’s `different` is not a count of movers -
   Set 1d’s `in_moved` is. The `test_class` column splits each area by
   MOT test class (cars are almost all class 4, a few are missing a
-  class); it is kept so the file shape matches the earlier analysis, so
-  sum over it for an area total.
+  class); sum over it for an area total.
 
 ![](churn_tables_report_figures/set1a2-1.png)
 
@@ -933,9 +925,9 @@ floor: only those the DfT fuel detail identifies are counted
   area). Both distribution tables count only vehicles that have a
   movement rate.
 - **Note on the engine columns.** `n_engine_zero` is the no-engine band;
-  `n_engine_lt1400` keeps its name from the earlier version but now
-  counts 1-1399cc, with electric vehicles in `n_engine_zero` instead;
-  `n_engine_unknown` counts vehicles with no engine size.
+  `n_engine_lt1400` counts 1-1399cc, with electric vehicles in
+  `n_engine_zero` instead; `n_engine_unknown` counts vehicles with no
+  engine size.
 
 ![](churn_tables_report_figures/set3-map-1.png)
 
@@ -953,8 +945,8 @@ only movers.
 
 ![](churn_tables_report_figures/set3-dist-1.png)
 
-**Figure 11.** The vehicles located in 2017 that have a churn v2
-movement rate (those aged 4+), by rate band
+**Figure 11.** The vehicles located in 2017 that have a movement rate
+(those aged 4+), by rate band
 (`set3_movement_rate_distribution_2017.csv`; `_by_pca` splits it by
 area). Rates above 1 are possible because moves before age 3 are counted
 but those years are not.
@@ -1045,20 +1037,21 @@ stayers.
   over `n_with_rate`, **not** over `n_total`.
 - **Files.** `set6_moverate_by_*.csv` and `set6_cross_*_long.csv` /
   `set6_cross_*_wide_mean.csv`.
-- **Which rate to quote.** The windowed one. `mean_movement_rate` (churn
-  v2) falls with age by construction (section 5), so a table by age
-  band, or by anything correlated with age (mileage, fuel, engine size),
-  shows that artefact rather than a difference in behaviour. The first
-  figure below draws the two side by side.
+- **Which rate to quote.** The windowed one. `mean_movement_rate` falls
+  with age by construction (section 5), so a table by age band, or by
+  anything correlated with age (mileage, fuel, engine size), shows that
+  artefact rather than a difference in behaviour. The first figure below
+  draws the two side by side.
 
 ![](churn_tables_report_figures/set26-1.png)
 
 **Figure 15.** For the 27,091,130 vehicles in a real area in 2017 and
 aged 4+, by category of six characteristics: the share static 2016-2018
 (`prop_static` in `set2_static_by_*.csv`), with 95% Wilson intervals
-that are mostly narrower than the points, and the windowed and churn v2
-mean movement rates (`set6_moverate_by_*.csv`). The churn v2 rate falls
-with age by construction (section 5); the windowed rate does not.
+that are mostly narrower than the points, and the windowed and
+unwindowed mean movement rates (`set6_moverate_by_*.csv`). The
+unwindowed rate falls with age by construction (section 5); the windowed
+rate does not.
 
 ![](churn_tables_report_figures/cross-1.png)
 
@@ -1440,9 +1433,8 @@ generated `.md` file, which is overwritten on every run.
     are also incomplete, because recent first tests are not yet
     back-filled. *(Figures measured when this was written, on the build
     of 16 October 2026, commit `802557f`; not updated with each build.)*
-4.  **`movement_rate` (churn v2) falls with age by construction.** Use
-    the windowed rate for any comparison across ages or characteristics
-    (section 5).
+4.  **`movement_rate` falls with age by construction.** Use the windowed
+    rate for any comparison across ages or characteristics (section 5).
 5.  **Set 1b’s `different` includes new vehicles**, about 30% of it in a
     typical year. Use Set 1d’s `in_moved` and `out_moved` for moves.
     *(Figures measured when this was written, on the build of 16 October
@@ -1458,8 +1450,7 @@ generated `.md` file, which is overwritten on every run.
     the count columns yourself if you want a per-vehicle figure over
     everybody.
 9.  **Northern Ireland is one area, `BT`.** It is included unless
-    `exclude_ni_rows` is `TRUE` (currently FALSE). Tables built before
-    October 2026 called it `NI`.
+    `exclude_ni_rows` is `TRUE` (currently FALSE).
 10. **The row label in Set 1b and 1c is the later year’s area**, not the
     earlier one, so the same vehicle can appear under different areas in
     different columns of one row-set.
@@ -1467,11 +1458,11 @@ generated `.md` file, which is overwritten on every run.
     status is filled from the date the vehicle was made, so the Set 7
     Euro check compares a date-based category with a largely date-based
     standard.
-12. **The fuel groups now separate plug-in hybrids.**
+12. **The fuel groups separate plug-in hybrids.**
     `Plug-in Hybrid Electric` is a sixth fuel group, taken from the DfT
     licensing statistics for the vehicle’s model (methodology.md,
     Section 5.5). It is a floor: a plug-in hybrid of a model DfT sells
     both ways, and whose model text did not settle it, still counts as
-    `Hybrid Electric`. In churn v2 mode (`churn.fuel_column` =
+    `Hybrid Electric`. In supplied-values mode (`churn.fuel_column` =
     `fuel_DVSA`) the group is always empty, because the DVSA fuel does
     not have it.

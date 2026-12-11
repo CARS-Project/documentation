@@ -13,8 +13,10 @@ No administrative dataset is perfect, and this one combines three. This
 chapter covers the checks on the data as a whole: a summary of the main
 figures, the cross-checks between every pair of published numbers that should
 agree, the consistency rules across variables, reproducibility, the
-validation against the earlier analysis, how complete each column is, and the
-key assumptions and known issues.
+validation checks, how complete each column is, and the
+key assumptions and known issues. For the headline figures, start with the
+[Summary](#quality-summary) under *How good it is*; *How it is made* first
+describes how the checks are done.
 
 How good each variable is, and why, is set out in the *How good it is*
 section of its own chapter. Two are worth reading first:
@@ -33,8 +35,8 @@ section of its own chapter. Two are worth reading first:
 
 ::: {.callout-note .todo title="To be written"}
 Quality of the linkage stage: match rates for the anonymised MOT data to the
-MOT history, and for the VES lookups; and the share of mileage judged
-implausible, by year.
+MOT history, and for the VES lookups. (The mileage judged implausible, by
+year, is in [Mileage checks](mileage.qmd#quality-mileage) in @sec-topic-mileage.)
 :::
 
 {{< include _synced/validation.md >}}

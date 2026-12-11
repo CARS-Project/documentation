@@ -5,7 +5,7 @@
 "registration_clean","VARCHAR","pipeline","Registration upper-cased with non-alphanumerics removed, as used for plate decoding",TRUE,93352241,0,0
 "dup_vrm","BOOLEAN","pipeline","TRUE if the DVSA registration appears on more than one row of the input",FALSE,93352241,0,0
 "plate_type","VARCHAR","pipeline","Plate format (port of DVLAAPI::registration_analysis)",FALSE,93352241,0,0
-"plate_date","VARCHAR","pipeline","Issue period implied by the plate, as text (post-2001 age identifiers: March-August and September-February; DVLAAPI's January-June / July-December periods were corrected in the October 2026 audit)",FALSE,93352241,0,0
+"plate_date","VARCHAR","pipeline","Issue period implied by the plate, as text (post-2001 age identifiers: March-August and September-February)",FALSE,93352241,0,0
 "plate_date_from","DATE","pipeline","First day of the plate issue period",FALSE,93352241,76240,0.08
 "plate_date_to","DATE","pipeline","Last day of the plate issue period",FALSE,93352241,76240,0.08
 "plate_location","VARCHAR","pipeline","Issuing office or region implied by the plate",FALSE,93352241,0,0
@@ -121,13 +121,13 @@
 "yearOfManufacture_DVLA","INTEGER","DVLA (VES)","As returned by the DVLA Vehicle Enquiry Service",FALSE,93352241,21695942,23.24
 "dateOfLastV5CIssued_DVLA","DATE","DVLA (VES)","As returned by the DVLA Vehicle Enquiry Service",FALSE,93352241,21505891,23.04
 "artEndDate_DVLA","DATE","DVLA (VES)","As returned by the DVLA Vehicle Enquiry Service",FALSE,93352241,91510849,98.03
-"final_test_date_DVSA","DATE","DVSA","Date of the vehicle's last recorded MOT test, from the supplied final_test_date_DVSA where the delivery has it. Missing for a vehicle that has never been tested; earlier deliveries supplied only lastMotTestDate_DVSA, which DVSA now fill with a future date for untested vehicles",FALSE,93352241,15220461,16.3
+"final_test_date_DVSA","DATE","DVSA","Date of the vehicle's last recorded MOT test, from the supplied final_test_date_DVSA where the delivery has it. Missing for a vehicle that has never been tested (lastMotTestDate_DVSA, used where the delivery has no final_test_date_DVSA, holds a future date for untested vehicles)",FALSE,93352241,15220461,16.3
 "last_mot_year","INTEGER","pipeline","Last MOT year: the latest year flagged is_end_use; where no year is flagged, the last year with a recorded PCA, provided that is at least two years before the last year of data. Missing for vehicles still in service. Drives the dead status of pca_YYYY",TRUE,93352241,41087808,44.01
 "collectionDate_DVLA","TIMESTAMP","DVLA (VES)","As returned by the DVLA Vehicle Enquiry Service",FALSE,93352241,2743929,2.94
 "is_error","BOOLEAN","DVLA (VES)","TRUE if the last VES lookup for this registration returned an error",FALSE,93352241,2743929,2.94
 "error","VARCHAR","DVLA (VES)","Error message from the last VES lookup",FALSE,93352241,74592344,79.9
-"n_VES_checks_to_linked_DVSA_regs","BIGINT","DVLA (VES)","Number of VES checks linked to this vehicle, errors included: n_VES_checks renamed (ves_4 onwards)",FALSE,93352241,2743929,2.94
-"n_VES_checks_for_DVLA_reg","BIGINT","DVLA (VES)","Number of VES checks against the DVLA registration alone, errors included (ves_4 onwards)",FALSE,93352241,2743929,2.94
+"n_VES_checks_to_linked_DVSA_regs","BIGINT","DVLA (VES)","Number of VES checks linked to this vehicle, errors included",FALSE,93352241,2743929,2.94
+"n_VES_checks_for_DVLA_reg","BIGINT","DVLA (VES)","Number of VES checks against the DVLA registration alone, errors included",FALSE,93352241,2743929,2.94
 "n_VES_returns","DOUBLE","DVLA (VES)","Number of those queries that returned a record",FALSE,93352241,2743929,2.94
 "first_VES_check","TIMESTAMP","DVLA (VES)","First VES query for this registration",FALSE,93352241,2743929,2.94
 "first_VES_return","TIMESTAMP","DVLA (VES)","First VES query that returned a record",FALSE,93352241,21503826,23.04

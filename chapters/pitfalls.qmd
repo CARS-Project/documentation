@@ -127,10 +127,15 @@ describe neighbourhoods or individuals.
 
 Northern Ireland tests at four years in government test centres, its test
 class is not supplied in the anonymised data, and its testing was disrupted in
-2020. It is a single postcode area, `BT`.
+2020. It is a single postcode area, `BT`. The MOT data also holds fewer
+Northern Ireland vehicles than DfT counts in its earlier years, and some
+comparison statistics cover Great Britain only: DfT's small-area tables for
+some years, and its plug-in vehicle table always
+([Great Britain and Northern Ireland](topics/coverage.qmd#quality-gb-ni)).
 
 **What to do:** consider analysing Great Britain on its own, as the fleet
-profile tables do.
+profile tables do. When comparing with other statistics, check whether they
+cover the UK or Great Britain, and treat Northern Ireland separately.
 
 ## 12. Identifiers change between versions
 

@@ -275,112 +275,33 @@ limits*).
 | `smmt_type` | SMMT body type, from the RACF enriched fleet reference |
 | `smmt_subtype` | Its crossover / off-road / commercial subtype |
 
-<!-- fragment fuel-engine/caveats-engine-bands -->
-
 <a id="caveats-engine-bands"></a>
 
 ### Engine size is banded on recorded cc, with no rounding {.unnumbered}
 
-A car recorded as 1,390cc is in `<1.4`, not in the `1.4` it is sold as.
-Rounding to the nearest tenth of a litre first would move 7.54M cars,
-10.2% of those with an engine size, up a band — 6.69M of them from
-`<1.4` to `1.4-1.7`, driven by common capacities such as 1,390cc,
-1,360cc, 1,396cc and 1,398cc. Exactly 2,000cc is in `1.7-2.0`, as in the
-churn tables. *(Figures measured when this was written, on the build of
-7 October 2026, commit `0a8fba6`; not updated with each build.)*
+*The book gives this section once, in [Fuel and engine](../chapters/topics/fuel-engine.qmd#caveats-engine-bands), with the rest of what it says about that subject.*
 
-The bands differ by body type: litres for cars, vans and buses, and the
-tax classes for motorcycles.
-
-<!-- /fragment -->
-
-<!-- fragment emissions/caveats-co2-zero -->
 
 <a id="caveats-co2-zero"></a>
 
 ### CO2 of 0 only exists for electric vehicles {.unnumbered}
 
-A recorded 0 g/km is impossible for anything with an engine, so it is
-cleared early in the pipeline, before the backfill (`R/fuel_engine.R`),
-and the vehicle is filled from similar vehicles instead. The `co2` here
-is therefore either a real value or missing, and only Electric and Fuel
-Cells vehicles reach the `0` band. `co2_check` in
-`vehicles_enhanced_maximal.parquet` says which vehicles were affected.
+*The book gives this section once, in [Emissions and Euro standards](../chapters/topics/emissions.qmd#caveats-co2-zero), with the rest of what it says about that subject.*
 
-### CO2 is reported for motorcycles and buses, but barely exists {.unnumbered}
-
-**Read the CO2 rows for these body types with care.** They are produced
-because they were asked for, not because the data supports them. Across
-the whole fleet 93% of recorded motorcycle CO2 values and 86% of
-recorded bus values are 0, so once the zeros are treated as missing
-almost nothing is left, and what remains is not a representative sample.
-Means and bands for these two body types should not be quoted without
-this caveat.
-
-| body_type         | year | vehicles | pct_co2_missing |
-|:------------------|:-----|---------:|----------------:|
-| Motorcycles       | 2025 |  645,645 |            87.9 |
-| Buses and coaches | 2025 |   22,641 |             7.3 |
-
-<!-- /fragment -->
-
-<!-- fragment emissions/caveats-euro-derived -->
 
 <a id="caveats-euro-derived"></a>
 
 ### Euro standard is mostly derived, not recorded {.unnumbered}
 
-### Where the Euro status of a car came from, 2025 {.unnumbered}
+*The book gives this section once, in [Emissions and Euro standards](../chapters/topics/emissions.qmd#caveats-euro-derived), with the rest of what it says about that subject.*
 
-`dvla` is recorded; `variant` and `model_year_fuel` are backfilled from
-similar vehicles; `euro_schedule` is the standard that was compulsory
-for new registrations of that body type when the vehicle was made. Only
-the `dvla` rows are measurements, so a cross-tabulation of Euro standard
-against age largely reproduces the age variable.
-
-| category        | n_vehicles | share |
-|:----------------|-----------:|:------|
-| euro_schedule   |  7,633,505 | 38.0% |
-| variant         |  4,722,520 | 23.5% |
-| dvla            |  4,603,237 | 22.9% |
-| model_year_fuel |  3,058,658 | 15.2% |
-| (missing)       |     75,262 | 0.4%  |
-
-<!-- /fragment -->
-
-<!-- fragment racf/caveats-smmt-cars -->
 
 <a id="caveats-smmt-cars"></a>
 
 ### SMMT body type covers cars only {.unnumbered}
 
-### SMMT classification coverage, 2025 {.unnumbered}
+*The book gives this section once, in [RACF / SMMT car fleet data](../chapters/topics/racf.qmd#caveats-smmt-cars), with the rest of what it says about that subject.*
 
-The RACF reference (`uk_fleet_enriched_v2`) holds DfT **cars** only, so
-the SMMT type is applied to cars and left missing for every other body
-type (`fleet_profile.smmt_body_types`). Matching it to vans and
-minibuses would classify them from whichever car shares their generic
-model name, which is wrong rather than merely incomplete.
-
-A vehicle takes the SMMT type of its DfT model string where that name is
-consistent enough (`smmt_min_share`), and of its generic model otherwise
-— the same rule as `body_type`.
-
-| body_type            | n_vehicles | n_with_smmt_type | pct_with_smmt_type |
-|:---------------------|-----------:|-----------------:|-------------------:|
-| Buses and coaches    |     22,641 |                0 |               0.00 |
-| Cars                 | 20,093,182 |       19,756,934 |              98.33 |
-| Light goods vehicles |  2,522,985 |                0 |               0.00 |
-| Motorcycles          |    645,645 |                0 |               0.00 |
-
-![](fleet_profile_report_figures/smmt-coverage-1.png)
-
-**Figure 14.** The share of covered cars given an SMMT body type, by
-year (`quality/profile_smmt_coverage.csv`, `pct_with_smmt_type`; the
-table above is its latest year). Other body types have no SMMT type by
-design, so are not drawn.
-
-<!-- /fragment -->
 
 ## Known limits {.unnumbered}
 
@@ -402,34 +323,12 @@ age band.
 
 2025 is also a partial year.
 
-<!-- fragment backfill/caveats-means-mix -->
-
 <a id="caveats-means-mix"></a>
 
 ### Means mix recorded and backfilled values {.unnumbered}
 
-`engine_cc`, `co2` and `revenue_weight` are recorded where the DVLA
-supplied them and otherwise backfilled from the most common value of
-similar vehicles. For cars, most weights and a large share of CO2 values
-are borrowed rather than recorded (the data quality report gives the
-shares). The `*_src` columns in `vehicles_enhanced_maximal.parquet` give
-the provenance per vehicle; the profile tables do not split by it, so a
-mean is over the mix.
+*The book gives this section once, in [How gaps are filled](../chapters/topics/backfill.qmd#caveats-means-mix), with the rest of what it says about that subject.*
 
-Revenue weight is effectively absent for motorcycles (see the
-`revenue_weight` row of the continuous table: almost no motorcycles have
-one), so `revenue_weight` should not be read for that body type at all.
-
-![](fleet_profile_report_figures/continuous-1.png)
-
-**Figure 15.** The median (line) and interquartile range (band) of each
-continuous measure of the covered vehicles, by body type and year
-(`profile_continuous_by_year.csv`, columns `p50`, `p25` and `p75`). A
-year is drawn only where at least 100 vehicles have the measure, which
-is why some panels are empty. The backfilled measures (`engine_cc`,
-`co2`, `revenue_weight`) mix recorded and borrowed values.
-
-<!-- /fragment -->
 
 ### Buses and coaches are mostly minibuses {.unnumbered}
 

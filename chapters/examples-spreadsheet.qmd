@@ -196,11 +196,9 @@ rest were filled from similar vehicles (the same make, model, birth year and
 fuel). The `euro_source: ...` columns of the same table give the counts.
 
 Filled values can go wrong: a single wrong value recorded for one vehicle can
-be copied to the rest of its group. Earlier builds showed about 5% of cars as
-Euro 6 in 2005, ten years before the standard existed, for this reason. The
-current build no longer does, because the pipeline now rejects DVLA records
-whose year disagrees with the MOT record, but some filled values still name a
-standard that did not exist when the vehicle was made. The vehicle table flags
+be copied to the rest of its group. The pipeline limits this, for example by
+rejecting DVLA records whose year disagrees with the MOT record, but some
+filled values still name a standard that did not exist when the vehicle was made. The vehicle table flags
 them with `euro_check = 'later_than_date'`. For a defensible analysis of Euro
 standards, use the vehicle table and exclude or correct those values
 (@sec-pitfalls, pitfall 7).
