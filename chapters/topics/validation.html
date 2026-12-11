@@ -638,7 +638,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>No administrative dataset is perfect, and this one combines three. This chapter covers the checks on the data as a whole: a summary of the main figures, the cross-checks between every pair of published numbers that should agree, the consistency rules across variables, reproducibility, the validation against the earlier analysis, how complete each column is, and the key assumptions and known issues.</p>
+<p>No administrative dataset is perfect, and this one combines three. This chapter covers the checks on the data as a whole: a summary of the main figures, the cross-checks between every pair of published numbers that should agree, the consistency rules across variables, reproducibility, the validation checks, how complete each column is, and the key assumptions and known issues. For the headline figures, start with the <a href="#quality-summary">Summary</a> under <em>How good it is</em>; <em>How it is made</em> first describes how the checks are done.</p>
 <p>How good each variable is, and why, is set out in the <em>How good it is</em> section of its own chapter. Two are worth reading first:</p>
 <ul>
 <li><strong>How the vehicle counts compare with DfT’s official counts</strong>, nationally and by age, and why motorcycles seem undercounted: <a href="../../chapters/topics/coverage.html#quality-national-totals">National totals</a>, <a href="../../chapters/topics/coverage.html#quality-age">Age</a> and <a href="../../chapters/topics/coverage.html#quality-motorcycles">Why the MOT data seems to undercount motorcycles</a> in <a href="coverage.html" class="quarto-xref"><span>Chapter 10</span></a>. The <a href="../../reports/registration_report.html">registration report</a> adds the comparison by fuel, engine size and postcode area.</li>
@@ -657,7 +657,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Quality of the linkage stage: match rates for the anonymised MOT data to the MOT history, and for the VES lookups; and the share of mileage judged implausible, by year.</p>
+<p>Quality of the linkage stage: match rates for the anonymised MOT data to the MOT history, and for the VES lookups. (The mileage judged implausible, by year, is in <a href="../../chapters/topics/mileage.html#quality-mileage">Mileage checks</a> in <a href="mileage.html" class="quarto-xref"><span>Chapter 22</span></a>.)</p>
 </div>
 </div>
 <section id="how-it-is-made" class="level2" data-number="25.1">
@@ -672,7 +672,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/validation/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/validation/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-quality-checks"></a></p>
@@ -840,7 +840,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="validation" class="level3">
 <h3 class="anchored" data-anchor-id="validation">Validation</h3>
-<p>The unit tests run on every change. The other checks below were made once, when the pipeline was first built against the earlier <code>annualised_with_ves.parquet</code> delivery; their figures are a record of that validation and are not recomputed.</p>
+<p>The unit tests and the cross-checks run with every build. The profiling and plate checks below were made once on the full input, to choose and confirm the rules; their figures are not recomputed.</p>
 <ul>
 <li><strong>Unit tests</strong> (<code>tests/testthat/</code>) use small synthetic vehicles to check:
 <ul>
@@ -860,18 +860,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 <li><strong>The Euro status schedule and the DfT fuel detail were both profiled on the full input before being added.</strong> The schedule was compared with every vehicle that has a recorded Euro status, one body type at a time, and the choice of date, of schedule and of which body types to leave alone all come from that comparison (<a href="../../chapters/topics/emissions.html#method-euro-status">Euro status from the registration date</a>). The DfT fuel detail was checked for how often a model string and a generic model settle the plug-in question before the 0.9 threshold was set (<a href="../../chapters/topics/fuel-engine.html#method-plug-in-hybrids">Plug-in hybrids: the DfT fuel detail</a>).</li>
 <li><strong>DVSA–DVLA matching</strong> was profiled on the full input before choosing the rule. Year agreement was 99.95% for vehicles with the same make, 96–100% for naming pairs, and about 20% for genuinely different makes. <a href="../../chapters/topics/dvla-record.html#method-dvla-match">DVSA–DVLA record match</a> gives the current figures.</li>
-<li><strong>Plate decoding</strong> returned identical plate type, date and location to <code>DVLAAPI::registration_analysis()</code> for 40,038 registrations, and identical vanity flags. Since the October 2026 audit the issue periods deliberately differ from DVLAAPI where its dates are wrong (<a href="../../chapters/topics/number-plates.html#method-plates">Number plate decoding</a>); the plate types and locations still match it, and the unit tests check both.</li>
+<li><strong>Plate decoding</strong> returned identical plate type, date and location to <code>DVLAAPI::registration_analysis()</code> for 40,038 registrations, and identical vanity flags. The issue periods deliberately differ from DVLAAPI where its dates are wrong (<a href="../../chapters/topics/number-plates.html#method-plates">Number plate decoding</a>); the unit tests check both.</li>
 <li><strong>Cross-checks</strong> (<a href="#method-cross-checks">Cross-checks between tables</a>) run with every build; their result is in <code>quality/cross_checks.csv</code> and the data quality report.</li>
-<li><strong>Make/model cleaning</strong> was first a port of the legacy rules plus an AI lookup, audited in <code>make_model_cleaning_audit.md</code>. It has been replaced by the DfT naming in <a href="../../chapters/topics/make-model.html#method-make-model">Make and model</a>, whose comparison with DfT counts (<a href="../../chapters/topics/make-model.html#method-dft-comparison">Comparison with the DfT counts</a>) is rebuilt with every run.</li>
-<li><strong>Enhanced table against the legacy enhanced parquet</strong> on a 1% sample: for all 874,629 vehicles present in both, <code>pca_YYYY</code> in every year, plate type, date and location, the vanity flag and birth date were identical.</li>
-<li><strong>Churn tables</strong> on the same 1% sample: the legacy <code>make_churn_output_tables_v2.R</code> and this pipeline produced identical values in all 70 output files.</li>
-<li><strong>Full-data comparison</strong> (<code>tests/compare_legacy.R</code>) against the legacy enhanced parquet and churn v2 tables:
-<ul>
-<li><strong>Every legacy vehicle is present.</strong> Of the 87,476,599 legacy vehicles, 87,464,875 matched a non-duplicated vehicle. The other 11,724 were also present but flagged <code>dup_vrm</code>, so the comparison left them out.</li>
-<li><strong>Matched vehicles agreed completely.</strong> For all 87,464,875, <code>pca_YYYY</code> in every year, plate type, date and location, the vanity flag and birth date were 100% identical.</li>
-<li><strong>The new table had 3,832,000 more vehicles,</strong> all from the wider scope rule. 3,747,116 of them qualified only through DVLA activity since 2005.</li>
-<li><strong>Churn tables differed only as the wider scope implies.</strong> Most cells differed by less than 1%. The largest absolute differences (about 55,000) were in the <code>dead</code> / <code>unborn</code> status counts of Sets 0 and 1, where the added vehicles fall. Large relative differences only occurred in cells that were near zero.</li>
-</ul></li>
 </ul>
 </section>
 </section>
@@ -1998,7 +1988,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Churn</td>
-<td><code>unknown</code> (and, in Sets 1b/1c, a new vehicle) counts as a change; the churn v2 movement rate is age-biased by construction</td>
+<td><code>unknown</code> (and, in Sets 1b/1c, a new vehicle) counts as a change; <code>movement_rate</code> is age-biased by construction</td>
 <td><code>movement_rate_window</code>, Set 1d, <code>churn.*</code> settings</td>
 </tr>
 <tr class="even">

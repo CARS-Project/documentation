@@ -639,7 +639,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/pipeline/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/pipeline/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-how-to-read"></a></p>
@@ -656,13 +656,14 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>gives every vehicle a standard make and model</strong>, the names DfT uses in its vehicle licensing statistics, so the data can be compared with and joined to official tables (<a href="../../chapters/topics/make-model.html#method-make-model">Make and model</a>);</li>
 <li><strong>checks the DVLA record belongs to the same vehicle</strong>, because a moved number plate can attach another vehicle’s record (<a href="../../chapters/topics/dvla-record.html#method-dvla-match">DVSA–DVLA record match</a>);</li>
 <li><strong>fills gaps</strong> in engine size, CO2, revenue weight, Euro status and other attributes from similar vehicles (same make, model, year and fuel), always recording that the value was borrowed, and never borrowing across fuels (<a href="../../chapters/topics/backfill.html#method-other-attributes">Other attributes</a>);</li>
+<li><strong>links each car to two model-level sources</strong>: the RACF / SMMT car fleet (segment, mass, dimensions, type-approval CO2) and the VCA car fuel and emissions data (fuel use, pollutants, engine power, gearbox). Their columns describe the car’s model or variant, not the car itself (<a href="../../chapters/topics/racf.html#method-racf">The RACF / SMMT linked fleet</a>, <a href="../../chapters/topics/vca.html#method-vca">The VCA linked fleet</a>);</li>
 <li><strong>builds the published tables</strong>: where vehicles are and how they move between postcode areas (the churn tables, <a href="../../chapters/topics/churn.html#method-churn">Churn tables</a>), mileage (<a href="../../chapters/topics/mileage.html#method-mileage">Mileage summaries</a>), fleet profiles, and quality checks, then <strong>cross-checks every pair of tables that should agree</strong> (<a href="../../chapters/topics/validation.html#method-cross-checks">Cross-checks between tables</a>).</li>
 </ol>
 <p>Three facts about the source data matter for every result and are easy to miss:</p>
 <ul>
 <li><strong>A postcode area in a year is not always a test in that year.</strong> The annualisation copies a vehicle’s first-test area back to its first registration, and carries its last-test area forward for two years after its last test (<a href="../../chapters/topics/location.html#method-pca-status">Postcode area status infill</a>). Young vehicles therefore cannot be seen to move before their first test, and a scrapped vehicle stays in its area’s counts for about two years. As a result, more cars aged 3+ are placed in a postcode area than DfT counts as licensed or SORN.</li>
 <li><strong>Most Euro statuses, revenue weights and many CO2 values are borrowed or assumed, not recorded</strong> on the vehicle’s own record (Sections <a href="../../chapters/topics/backfill.html#method-other-attributes">5.6</a> and <a href="../../chapters/topics/emissions.html#method-euro-status">5.7</a>).</li>
-<li><strong>The old churn “movement rate” falls with age by construction</strong> (<a href="../../chapters/topics/churn.html#caveats-churn">Assumptions</a>); the windowed rate is the one to compare.</li>
+<li><strong>The churn <code>movement_rate</code> falls with age by construction</strong> (<a href="../../chapters/topics/churn.html#caveats-churn">Assumptions</a>); the windowed rate is the one to compare.</li>
 </ul>
 <p><a id="method-code-map"></a></p>
 </section>
@@ -681,91 +682,91 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Configuration</td>
 <td>Settings, profiles</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/config.R"><code>R/config.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/config.yml"><code>config.yml</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/config.R"><code>R/config.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/config.yml"><code>config.yml</code></a></td>
 <td><code>cfg</code>, <code>cfg_*</code></td>
 </tr>
 <tr class="even">
 <td>1 Core table</td>
 <td>Scope, dates, PCA status</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/stage_core.R"><code>R/stage_core.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/stage_core.R"><code>R/stage_core.R</code></a></td>
 <td><code>core_parquet</code></td>
 </tr>
 <tr class="odd">
 <td>2 Make / model</td>
 <td>DfT naming, body type</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/make_model.R"><code>R/make_model.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/make_model.R"><code>R/make_model.R</code></a></td>
 <td><code>dft_reference</code>, <code>make_model_lookup</code></td>
 </tr>
 <tr class="even">
 <td>3a Record match</td>
 <td>DVSA vs DVLA record</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/dvla_match.R"><code>R/dvla_match.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/dvla_match.R"><code>R/dvla_match.R</code></a></td>
 <td><code>dvla_make_aliases</code>, <code>dvla_mismatch_file</code></td>
 </tr>
 <tr class="odd">
 <td>3b Fuel, engine</td>
 <td>Harmonised fuel and engine size</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/fuel_engine.R"><code>R/fuel_engine.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/fuel_dft.R"><code>R/fuel_dft.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/fuel_engine.R"><code>R/fuel_engine.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/fuel_dft.R"><code>R/fuel_dft.R</code></a></td>
 <td><code>fuel_refs</code></td>
 </tr>
 <tr class="even">
 <td>3c Backfill</td>
 <td>Gaps from similar vehicles</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/backfill.R"><code>R/backfill.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/euro_status.R"><code>R/euro_status.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/backfill.R"><code>R/backfill.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/euro_status.R"><code>R/euro_status.R</code></a></td>
 <td><code>backfill_refs</code></td>
 </tr>
 <tr class="odd">
 <td>4 Enhanced tables</td>
 <td>Joins, derived fields, plates</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/assemble.R"><code>R/assemble.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/plates.R"><code>R/plates.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/assemble.R"><code>R/assemble.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/plates.R"><code>R/plates.R</code></a></td>
 <td><code>enhanced_parquet</code> (maximal), <code>simplified_parquet</code>, <code>data_dictionary</code></td>
 </tr>
 <tr class="even">
 <td>5 Churn</td>
 <td>Sets 0-7, life paths</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/summary_churn.R"><code>R/summary_churn.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/report_churn.R"><code>R/report_churn.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/lifepath_alluvial.R"><code>R/lifepath_alluvial.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/summary_churn.R"><code>R/summary_churn.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/report_churn.R"><code>R/report_churn.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/lifepath_alluvial.R"><code>R/lifepath_alluvial.R</code></a></td>
 <td><code>churn_*</code>, <code>lifepath_figures</code></td>
 </tr>
 <tr class="odd">
 <td>6 Mileage, profile</td>
 <td>Mileage and fleet profile tables</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/summary_mileage.R"><code>R/summary_mileage.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/report_mileage.R"><code>R/report_mileage.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/summary_profile.R"><code>R/summary_profile.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/racf_fleet.R"><code>R/racf_fleet.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/summary_mileage.R"><code>R/summary_mileage.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/report_mileage.R"><code>R/report_mileage.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/summary_profile.R"><code>R/summary_profile.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/racf_fleet.R"><code>R/racf_fleet.R</code></a></td>
 <td><code>mileage_*</code>, <code>profile_*</code></td>
 </tr>
 <tr class="even">
 <td>6b RACF linked fleet</td>
 <td>SMMT segment and EU / RDW model attributes linked to the MOT cars</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/racf_linked.R"><code>R/racf_linked.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/racf_linked.R"><code>R/racf_linked.R</code></a></td>
 <td><code>racf_reference</code>, <code>racf_linked_tables</code></td>
 </tr>
 <tr class="odd">
 <td>6c VCA linked fleet</td>
 <td>VCA type-approval fuel use, pollutants, engine and gearbox linked to the MOT cars</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/vca.R"><code>R/vca.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/vca_linked.R"><code>R/vca_linked.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/vca.R"><code>R/vca.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/vca_linked.R"><code>R/vca_linked.R</code></a></td>
 <td><code>vca_names</code>, <code>vca_reference</code>, <code>vca_linked_tables</code></td>
 </tr>
 <tr class="even">
 <td>7 Quality</td>
 <td>Quality tables, DfT comparison, cross-checks</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/report_quality.R"><code>R/report_quality.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/dft_compare.R"><code>R/dft_compare.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/report_inputs.R"><code>R/report_inputs.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/cross_checks.R"><code>R/cross_checks.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/report_quality.R"><code>R/report_quality.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/dft_compare.R"><code>R/dft_compare.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/report_inputs.R"><code>R/report_inputs.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/cross_checks.R"><code>R/cross_checks.R</code></a></td>
 <td><code>quality_tables</code>, <code>dft_comparison</code>, <code>cross_checks</code></td>
 </tr>
 <tr class="odd">
 <td>Reports</td>
 <td>Quarto templates rendered to Markdown</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/reports.R"><code>R/reports.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/reports"><code>reports/</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/reports.R"><code>R/reports.R</code></a>, <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/reports"><code>reports/</code></a></td>
 <td><code>*_report</code>, <code>methodology_doc</code></td>
 </tr>
 <tr class="even">
 <td>Shared</td>
 <td>DuckDB helpers, CSV writer</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/R/utils_duckdb.R"><code>R/utils_duckdb.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/R/utils_duckdb.R"><code>R/utils_duckdb.R</code></a></td>
 <td>-</td>
 </tr>
 <tr class="odd">
 <td>Pipeline</td>
 <td>Every target and its inputs</td>
-<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/_targets.R"><code>_targets.R</code></a></td>
+<td><a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/_targets.R"><code>_targets.R</code></a></td>
 <td>-</td>
 </tr>
 </tbody>

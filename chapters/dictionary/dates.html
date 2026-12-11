@@ -765,7 +765,7 @@ Table&nbsp;42.1: Date columns.
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">DATE</td>
 <td style="text-align: left;">DVSA</td>
-<td style="text-align: left;">Date of the vehicle’s last recorded MOT test, from the supplied final_test_date_DVSA where the delivery has it. Missing for a vehicle that has never been tested; earlier deliveries supplied only lastMotTestDate_DVSA, which DVSA now fill with a future date for untested vehicles</td>
+<td style="text-align: left;">Date of the vehicle’s last recorded MOT test, from the supplied final_test_date_DVSA where the delivery has it. Missing for a vehicle that has never been tested (lastMotTestDate_DVSA, used where the delivery has no final_test_date_DVSA, holds a future date for untested vehicles)</td>
 <td style="text-align: left;">16.3%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/dates.html#method-dates">Method</a></td>
 </tr>
@@ -1236,7 +1236,7 @@ Figure&nbsp;42.13: Minimum, quartiles and maximum of first_test_year_DVSA, by ye
 </section>
 <section id="final_test_date_dvsa" class="level3">
 <h3 class="anchored" data-anchor-id="final_test_date_dvsa"><code>final_test_date_DVSA</code></h3>
-<p>Date of the vehicle’s last recorded MOT test, from the supplied final_test_date_DVSA where the delivery has it. Missing for a vehicle that has never been tested; earlier deliveries supplied only lastMotTestDate_DVSA, which DVSA now fill with a future date for untested vehicles.</p>
+<p>Date of the vehicle’s last recorded MOT test, from the supplied final_test_date_DVSA where the delivery has it. Missing for a vehicle that has never been tested (lastMotTestDate_DVSA, used where the delivery has no final_test_date_DVSA, holds a future date for untested vehicles).</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-dd-v-final-test-date-dvsa" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">

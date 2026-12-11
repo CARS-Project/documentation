@@ -615,11 +615,8 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#engine-size-is-banded-on-recorded-cc-with-no-rounding" id="toc-engine-size-is-banded-on-recorded-cc-with-no-rounding" class="nav-link" data-scroll-target="#engine-size-is-banded-on-recorded-cc-with-no-rounding">Engine size is banded on recorded cc, with no rounding</a></li>
   <li><a href="#co2-of-0-only-exists-for-electric-vehicles" id="toc-co2-of-0-only-exists-for-electric-vehicles" class="nav-link" data-scroll-target="#co2-of-0-only-exists-for-electric-vehicles">CO2 of 0 only exists for electric vehicles</a></li>
-  <li><a href="#co2-is-reported-for-motorcycles-and-buses-but-barely-exists" id="toc-co2-is-reported-for-motorcycles-and-buses-but-barely-exists" class="nav-link" data-scroll-target="#co2-is-reported-for-motorcycles-and-buses-but-barely-exists">CO2 is reported for motorcycles and buses, but barely exists</a></li>
   <li><a href="#euro-standard-is-mostly-derived-not-recorded" id="toc-euro-standard-is-mostly-derived-not-recorded" class="nav-link" data-scroll-target="#euro-standard-is-mostly-derived-not-recorded">Euro standard is mostly derived, not recorded</a></li>
-  <li><a href="#where-the-euro-status-of-a-car-came-from-2025" id="toc-where-the-euro-status-of-a-car-came-from-2025" class="nav-link" data-scroll-target="#where-the-euro-status-of-a-car-came-from-2025">Where the Euro status of a car came from, 2025</a></li>
   <li><a href="#smmt-body-type-covers-cars-only" id="toc-smmt-body-type-covers-cars-only" class="nav-link" data-scroll-target="#smmt-body-type-covers-cars-only">SMMT body type covers cars only</a></li>
-  <li><a href="#smmt-classification-coverage-2025" id="toc-smmt-classification-coverage-2025" class="nav-link" data-scroll-target="#smmt-classification-coverage-2025">SMMT classification coverage, 2025</a></li>
   </ul></li>
   <li><a href="#known-limits" id="toc-known-limits" class="nav-link" data-scroll-target="#known-limits">Known limits</a>
   <ul class="collapse">
@@ -1190,149 +1187,25 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<!-- fragment fuel-engine/caveats-engine-bands -->
 <p><a id="caveats-engine-bands"></a></p>
 <section id="engine-size-is-banded-on-recorded-cc-with-no-rounding" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="engine-size-is-banded-on-recorded-cc-with-no-rounding">Engine size is banded on recorded cc, with no rounding</h3>
-<p>A car recorded as 1,390cc is in <code>&lt;1.4</code>, not in the <code>1.4</code> it is sold as. Rounding to the nearest tenth of a litre first would move 7.54M cars, 10.2% of those with an engine size, up a band — 6.69M of them from <code>&lt;1.4</code> to <code>1.4-1.7</code>, driven by common capacities such as 1,390cc, 1,360cc, 1,396cc and 1,398cc. Exactly 2,000cc is in <code>1.7-2.0</code>, as in the churn tables. <em>(Figures measured when this was written, on the build of 7 October 2026, commit <code>0a8fba6</code>; not updated with each build.)</em></p>
-<p>The bands differ by body type: litres for cars, vans and buses, and the tax classes for motorcycles.</p>
-<!-- /fragment -->
-<!-- fragment emissions/caveats-co2-zero -->
+<p><em>The book gives this section once, in <a href="../chapters/topics/fuel-engine.html#caveats-engine-bands">Fuel and engine</a>, with the rest of what it says about that subject.</em></p>
 <p><a id="caveats-co2-zero"></a></p>
 </section>
 <section id="co2-of-0-only-exists-for-electric-vehicles" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="co2-of-0-only-exists-for-electric-vehicles">CO2 of 0 only exists for electric vehicles</h3>
-<p>A recorded 0 g/km is impossible for anything with an engine, so it is cleared early in the pipeline, before the backfill (<code>R/fuel_engine.R</code>), and the vehicle is filled from similar vehicles instead. The <code>co2</code> here is therefore either a real value or missing, and only Electric and Fuel Cells vehicles reach the <code>0</code> band. <code>co2_check</code> in <code>vehicles_enhanced_maximal.parquet</code> says which vehicles were affected.</p>
-</section>
-<section id="co2-is-reported-for-motorcycles-and-buses-but-barely-exists" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="co2-is-reported-for-motorcycles-and-buses-but-barely-exists">CO2 is reported for motorcycles and buses, but barely exists</h3>
-<p><strong>Read the CO2 rows for these body types with care.</strong> They are produced because they were asked for, not because the data supports them. Across the whole fleet 93% of recorded motorcycle CO2 values and 86% of recorded bus values are 0, so once the zeros are treated as missing almost nothing is left, and what remains is not a representative sample. Means and bands for these two body types should not be quoted without this caveat.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">body_type</th>
-<th style="text-align: left;">year</th>
-<th style="text-align: right;">vehicles</th>
-<th style="text-align: right;">pct_co2_missing</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Motorcycles</td>
-<td style="text-align: left;">2025</td>
-<td style="text-align: right;">645,645</td>
-<td style="text-align: right;">87.9</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Buses and coaches</td>
-<td style="text-align: left;">2025</td>
-<td style="text-align: right;">22,641</td>
-<td style="text-align: right;">7.3</td>
-</tr>
-</tbody>
-</table>
-<!-- /fragment -->
-<!-- fragment emissions/caveats-euro-derived -->
+<p><em>The book gives this section once, in <a href="../chapters/topics/emissions.html#caveats-co2-zero">Emissions and Euro standards</a>, with the rest of what it says about that subject.</em></p>
 <p><a id="caveats-euro-derived"></a></p>
 </section>
 <section id="euro-standard-is-mostly-derived-not-recorded" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="euro-standard-is-mostly-derived-not-recorded">Euro standard is mostly derived, not recorded</h3>
-</section>
-<section id="where-the-euro-status-of-a-car-came-from-2025" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="where-the-euro-status-of-a-car-came-from-2025">Where the Euro status of a car came from, 2025</h3>
-<p><code>dvla</code> is recorded; <code>variant</code> and <code>model_year_fuel</code> are backfilled from similar vehicles; <code>euro_schedule</code> is the standard that was compulsory for new registrations of that body type when the vehicle was made. Only the <code>dvla</code> rows are measurements, so a cross-tabulation of Euro standard against age largely reproduces the age variable.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">category</th>
-<th style="text-align: right;">n_vehicles</th>
-<th style="text-align: left;">share</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">euro_schedule</td>
-<td style="text-align: right;">7,633,505</td>
-<td style="text-align: left;">38.0%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">variant</td>
-<td style="text-align: right;">4,722,520</td>
-<td style="text-align: left;">23.5%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">dvla</td>
-<td style="text-align: right;">4,603,237</td>
-<td style="text-align: left;">22.9%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">model_year_fuel</td>
-<td style="text-align: right;">3,058,658</td>
-<td style="text-align: left;">15.2%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">75,262</td>
-<td style="text-align: left;">0.4%</td>
-</tr>
-</tbody>
-</table>
-<!-- /fragment -->
-<!-- fragment racf/caveats-smmt-cars -->
+<p><em>The book gives this section once, in <a href="../chapters/topics/emissions.html#caveats-euro-derived">Emissions and Euro standards</a>, with the rest of what it says about that subject.</em></p>
 <p><a id="caveats-smmt-cars"></a></p>
 </section>
 <section id="smmt-body-type-covers-cars-only" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="smmt-body-type-covers-cars-only">SMMT body type covers cars only</h3>
-</section>
-<section id="smmt-classification-coverage-2025" class="level3 unnumbered">
-<h3 class="unnumbered anchored" data-anchor-id="smmt-classification-coverage-2025">SMMT classification coverage, 2025</h3>
-<p>The RACF reference (<code>uk_fleet_enriched_v2</code>) holds DfT <strong>cars</strong> only, so the SMMT type is applied to cars and left missing for every other body type (<code>fleet_profile.smmt_body_types</code>). Matching it to vans and minibuses would classify them from whichever car shares their generic model name, which is wrong rather than merely incomplete.</p>
-<p>A vehicle takes the SMMT type of its DfT model string where that name is consistent enough (<code>smmt_min_share</code>), and of its generic model otherwise — the same rule as <code>body_type</code>.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 16%">
-<col style="width: 25%">
-<col style="width: 27%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">body_type</th>
-<th style="text-align: right;">n_vehicles</th>
-<th style="text-align: right;">n_with_smmt_type</th>
-<th style="text-align: right;">pct_with_smmt_type</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Buses and coaches</td>
-<td style="text-align: right;">22,641</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.00</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Cars</td>
-<td style="text-align: right;">20,093,182</td>
-<td style="text-align: right;">19,756,934</td>
-<td style="text-align: right;">98.33</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Light goods vehicles</td>
-<td style="text-align: right;">2,522,985</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.00</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Motorcycles</td>
-<td style="text-align: right;">645,645</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.00</td>
-</tr>
-</tbody>
-</table>
-<p><img src="fleet_profile_report_figures/smmt-coverage-1.png" class="img-fluid"></p>
-<p><strong>Figure 14.</strong> The share of covered cars given an SMMT body type, by year (<code>quality/profile_smmt_coverage.csv</code>, <code>pct_with_smmt_type</code>; the table above is its latest year). Other body types have no SMMT type by design, so are not drawn.</p>
-<!-- /fragment -->
+<p><em>The book gives this section once, in <a href="../chapters/topics/racf.html#caveats-smmt-cars">RACF / SMMT car fleet data</a>, with the rest of what it says about that subject.</em></p>
 </section>
 </section>
 <section id="known-limits" class="level2 unnumbered">
@@ -1342,16 +1215,11 @@ ul.task-list li input[type="checkbox"] {
 <p>A vehicle’s mileage is only known once it has had an MOT, at three years old; The annualisation then estimates the years before the first test from that test’s odometer reading, and copies its postcode area back. So the youngest age bands are filled in only once the first test is in the data, and empty out towards the end of the series. Cars aged 0-2 covered by these tables numbered 6,585,793 in 2019 and 585,651 in 2025.</p>
 <p><strong>The <code>0-2</code> age band is not usable for the last three years</strong>, and the vehicles that do appear there are a biased sample: only those tested unusually early, which tend to be high-mileage ones (taxis, fleet cars). Their mean mileage was 7,598 in 2019 and 8,250 in 2025. For the years before the first test, mileage is an estimate, not a reading, at every age band.</p>
 <p>2025 is also a partial year.</p>
-<!-- fragment backfill/caveats-means-mix -->
 <p><a id="caveats-means-mix"></a></p>
 </section>
 <section id="means-mix-recorded-and-backfilled-values" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="means-mix-recorded-and-backfilled-values">Means mix recorded and backfilled values</h3>
-<p><code>engine_cc</code>, <code>co2</code> and <code>revenue_weight</code> are recorded where the DVLA supplied them and otherwise backfilled from the most common value of similar vehicles. For cars, most weights and a large share of CO2 values are borrowed rather than recorded (the data quality report gives the shares). The <code>*_src</code> columns in <code>vehicles_enhanced_maximal.parquet</code> give the provenance per vehicle; the profile tables do not split by it, so a mean is over the mix.</p>
-<p>Revenue weight is effectively absent for motorcycles (see the <code>revenue_weight</code> row of the continuous table: almost no motorcycles have one), so <code>revenue_weight</code> should not be read for that body type at all.</p>
-<p><img src="fleet_profile_report_figures/continuous-1.png" class="img-fluid"></p>
-<p><strong>Figure 15.</strong> The median (line) and interquartile range (band) of each continuous measure of the covered vehicles, by body type and year (<code>profile_continuous_by_year.csv</code>, columns <code>p50</code>, <code>p25</code> and <code>p75</code>). A year is drawn only where at least 100 vehicles have the measure, which is why some panels are empty. The backfilled measures (<code>engine_cc</code>, <code>co2</code>, <code>revenue_weight</code>) mix recorded and borrowed values.</p>
-<!-- /fragment -->
+<p><em>The book gives this section once, in <a href="../chapters/topics/backfill.html#caveats-means-mix">How gaps are filled</a>, with the rest of what it says about that subject.</em></p>
 </section>
 <section id="buses-and-coaches-are-mostly-minibuses" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="buses-and-coaches-are-mostly-minibuses">Buses and coaches are mostly minibuses</h3>

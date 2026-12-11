@@ -651,7 +651,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/identifiers/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/identifiers/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-identifiers"></a></p>
@@ -659,16 +659,16 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="identifiers-and-duplicates">Identifiers and duplicates</h3>
 <ul>
 <li><strong><code>vehicle_id</code></strong> is the row number in the input file. It is stable only for that input file; a new input delivery will renumber vehicles.</li>
-<li><strong><code>dup_vrm</code></strong> is TRUE when the DVSA registration appears on more than one row. No registration appears more than once in this input (earlier deliveries had duplicates). Duplicates are <strong>kept and flagged</strong>, not removed, because it is not known which row is correct.</li>
+<li><strong><code>dup_vrm</code></strong> is TRUE when the DVSA registration appears on more than one row. No registration appears more than once in this input. Duplicates are <strong>kept and flagged</strong>, not removed, because it is not known which row is correct.</li>
 </ul>
 <p><a id="method-tidying"></a></p>
 </section>
 <section id="tidying" class="level3">
 <h3 class="anchored" data-anchor-id="tidying">Tidying</h3>
 <ul>
-<li><strong>VES columns get a <code>_DVLA</code> suffix</strong> where the delivery does not already use one (in earlier files <code>make</code> becomes <code>make_DVLA</code>; the January 2026 file supplies <code>make_DVLA</code> already). The VES lookup bookkeeping columns are carried through under their own names, whichever set the delivery has.</li>
+<li><strong>VES columns get a <code>_DVLA</code> suffix</strong> where the delivery does not already use one (<code>make</code> becomes <code>make_DVLA</code>). The VES lookup bookkeeping columns are carried through under their own names, whichever set the delivery has.</li>
 <li><strong><code>engineSize_DVSA</code> is converted to an integer;</strong> non-numeric values become missing.</li>
-<li><strong>The last MOT test date is taken from <code>final_test_date_DVSA</code></strong> and published under that name. DVSA now put a date in the future in <code>lastMotTestDate_DVSA</code> for the untested vehicles DVLA supplies (5.22M of them in the October 2026 file, the latest 2028-12-30); <code>final_test_date_DVSA</code> equals it on every tested vehicle and is missing rather than invented on the rest. A delivery that has only <code>lastMotTestDate_DVSA</code> falls back to it, converted from text to a date.</li>
+<li><strong>The last MOT test date is taken from <code>final_test_date_DVSA</code></strong> and published under that name. DVSA put a date in the future in <code>lastMotTestDate_DVSA</code> for the untested vehicles DVLA supplies (5.22M of them in the October 2026 file, the latest 2028-12-30); <code>final_test_date_DVSA</code> equals it on every tested vehicle and is missing rather than invented on the rest. A delivery that has only <code>lastMotTestDate_DVSA</code> falls back to it, converted from text to a date.</li>
 <li><strong>Every other input column is carried through unchanged</strong> to the maximal enhanced table: the <code>is_new_vehicle</code>, <code>is_intertest</code> and <code>is_end_use</code> flags, <code>odometer_est_YYYY</code>, <code>n_DVLA_makes</code>, <code>lastMotTestDate_DVSA</code> and anything a later delivery adds. The pipeline uses only <code>is_end_use_YYYY</code> (for <code>last_mot_year</code>) and <code>legit_mileage_YYYY</code> (for the mileage summaries). Mileage, plausibility and PCA columns for years outside <code>years</code> in <code>config.yml</code> are dropped.</li>
 </ul>
 </section>

@@ -674,7 +674,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/backfill/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/backfill/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-harmonisation"></a></p>
@@ -730,10 +730,10 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>for <code>euro_status</code> only, the standard that was compulsory for new registrations when the vehicle was made</strong> (<code>euro_schedule</code>, <a href="../../chapters/topics/emissions.html#method-euro-status">Euro status from the registration date</a>)</li>
 <li><strong>otherwise missing</strong> (<code>*_src</code> empty)</li>
 </ol>
-<p><strong>Type approval, wheel plan and test class are filled together</strong>, because they describe one thing: what kind of vehicle it is. Filled each on its own, as the pipeline did until October 2026, they produced 562,000 impossible combinations, such as motorcycles with a car’s type approval, mostly because a few wrong recorded values (an M1 on a motorcycle) filled whole groups (<code>pipeline_audit.md</code>, F26). The rules (<code>R/backfill.R</code>, <code>category_fill_ctes_sql()</code> in <code>R/assemble.R</code>):</p>
+<p><strong>Type approval, wheel plan and test class are filled together</strong>, because they describe one thing: what kind of vehicle it is. Filled each on its own, they produce impossible combinations, such as motorcycles with a car’s type approval, mostly because a few wrong recorded values (an M1 on a motorcycle) fill whole groups (<code>pipeline_audit.md</code>, F26). The rules (<code>R/backfill.R</code>, <code>category_fill_ctes_sql()</code> in <code>R/assemble.R</code>):</p>
 <ul>
 <li><strong>Donors must be consistent.</strong> A vehicle gives its recorded type approval, wheel plan or test class to others only if its own recorded values break no consistency rule involving it (<a href="../../chapters/topics/validation.html#method-consistency">Consistency across variables</a>): a recorded M1 on a class 2 motorcycle, or an L1 (moped) approval on a 600cc bike, gives nothing.</li>
-<li><strong>Test class first.</strong> From vehicles with the same recorded type approval (variant, then model-year-fuel), else from the group as a whole. Minibuses (class 5) have their first MOT at one year and cars and vans at three, so in the latest birth years most of the vehicles already tested are minibuses, and until October 2026 untested vans born in 2023-2025 took class 5. Within one type approval the bias is small, so that step uses every year; the group step uses only donors born at least 3 years (<code>backfill.test_class_min_age</code>) before the last year of data, and younger vehicles borrow from that birth year.</li>
+<li><strong>Test class first.</strong> From vehicles with the same recorded type approval (variant, then model-year-fuel), else from the group as a whole. Minibuses (class 5) have their first MOT at one year and cars and vans at three, so in the latest birth years most of the vehicles already tested are minibuses, and untested vans would take class 5 from them. Within one type approval the bias is small, so that step uses every year; the group step uses only donors born at least 3 years (<code>backfill.test_class_min_age</code>) before the last year of data, and younger vehicles borrow from that birth year.</li>
 <li><strong>Then type approval and wheel plan,</strong> from vehicles with the same final test class, else from the group.</li>
 <li><strong>A borrowed value must fit the vehicle’s other values.</strong> One that would make a pair the rules do not allow (<a href="../../chapters/topics/validation.html#method-consistency">Consistency across variables</a>) is skipped and the next candidate tried; if none fits, the value stays missing and its <code>*_src</code> is <code>conflict</code>.</li>
 <li><code>*_src</code> is <code>variant</code> or <code>model_year_fuel</code> by the level the value came from, whether it was matched on the other attribute or taken from the group.</li>
@@ -831,7 +831,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Only recorded values are counted,</strong> plus the 0 engine size given to vehicles with no engine. Backfilled values are never fed back into the tables.</li>
 <li><strong>Ties go to the lowest value</strong> (the smallest number, or alphabetically first for text), so results are the same on every run.</li>
-<li><strong>A group’s value is used only if at least <code>backfill.min_vehicles</code> vehicles had it recorded.</strong> The setting is 5 (it was 1 until October 2026, when one vehicle’s value could fill its whole group).</li>
+<li><strong>A group’s value is used only if at least <code>backfill.min_vehicles</code> vehicles had it recorded.</strong> The setting is 5; at 1, one vehicle’s value could fill its whole group.</li>
 <li><strong>Vehicles without a make, model or fuel</strong> contribute to no table and receive no backfilled values. Vehicles without a birth year are used only for the model-fuel table.</li>
 </ul>
 </section>

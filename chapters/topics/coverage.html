@@ -607,6 +607,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#registration-cohorts-who-ever-reaches-an-mot" id="toc-registration-cohorts-who-ever-reaches-an-mot" class="nav-link" data-scroll-target="#registration-cohorts-who-ever-reaches-an-mot">Registration cohorts: who ever reaches an MOT</a></li>
   <li><a href="#which-vehicles-never-reach-an-mot" id="toc-which-vehicles-never-reach-an-mot" class="nav-link" data-scroll-target="#which-vehicles-never-reach-an-mot">Which vehicles never reach an MOT</a></li>
   <li><a href="#why-the-mot-data-seems-to-undercount-motorcycles" id="toc-why-the-mot-data-seems-to-undercount-motorcycles" class="nav-link" data-scroll-target="#why-the-mot-data-seems-to-undercount-motorcycles">Why the MOT data seems to undercount motorcycles</a></li>
+  <li><a href="#great-britain-and-northern-ireland" id="toc-great-britain-and-northern-ireland" class="nav-link" data-scroll-target="#great-britain-and-northern-ireland">Great Britain and Northern Ireland</a></li>
   </ul></li>
   <li><a href="#things-to-be-careful-about" id="toc-things-to-be-careful-about" class="nav-link" data-scroll-target="#things-to-be-careful-about"><span class="header-section-number">10.5</span> Things to be careful about</a>
   <ul class="collapse">
@@ -666,7 +667,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/coverage/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/coverage/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-scope"></a></p>
@@ -709,25 +710,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Vehicles kept under each rule:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Rule</th>
-<th>Vehicles kept</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Previous code: mileage OR born since 2005</td>
-<td>89,014,270</td>
-</tr>
-<tr class="even">
-<td>This pipeline: any of the four flags</td>
-<td><strong>93,352,241</strong></td>
-</tr>
-</tbody>
-</table>
+<p>Vehicles meeting any of the four flags, and so kept: <strong>93,352,241</strong>.</p>
 <p><a id="method-registration-sources"></a></p>
 </section>
 <section id="what-each-source-counts" class="level3">
@@ -771,7 +754,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">MOT located</td>
 <td style="text-align: left;">Vehicles with a postcode area in the year (<code>pca_YYYY</code> not <code>unborn</code>, <code>dead</code> or <code>unknown</code>)</td>
-<td style="text-align: left;">As the earlier reports did; shown for comparison</td>
+<td style="text-align: left;">The broader ratio, shown for comparison</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">MOT stock</td>
@@ -985,7 +968,7 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="../../reports/registration_report_figures/national-1.png" class="img-fluid"></p>
 <p><strong>Figure 2.</strong> Vehicles each year by body type: DfT licensed, and licensed plus SORN (VEH0124, end of year, UK); MOT located and MOT stock (as defined under <em>The two counts</em>). The shaded years after 2022 are incomplete: the stock count needs an MOT after the year, and the youngest vehicles have not had their first.</p>
 <p><img src="../../reports/registration_report_figures/national-ratio-1.png" class="img-fluid"></p>
-<p><strong>Figure 3.</strong> The like-for-like ratio (solid: MOT stock to DfT licensed) and the one the earlier reports used (dashed: every located vehicle to DfT licensed plus SORN). At 1 (grey line) the two sources agree. The shaded years after 2022 are incomplete: the stock count needs an MOT after the year, and the youngest vehicles have not had their first.</p>
+<p><strong>Figure 3.</strong> The like-for-like ratio (solid: MOT stock to DfT licensed) and the broader ratio (dashed: every located vehicle to DfT licensed plus SORN). At 1 (grey line) the two sources agree. The shaded years after 2022 are incomplete: the stock count needs an MOT after the year, and the youngest vehicles have not had their first.</p>
 <section id="every-body-type-2022" class="level4">
 <h4 class="anchored" data-anchor-id="every-body-type-2022">Every body type, 2022</h4>
 <p>All body types, including those outside the MOT scheme. <code>Unknown</code> is MOT vehicles with no DfT body type (no make/model match and no test class); DfT has no such row.</p>
@@ -995,7 +978,7 @@ ul.task-list li input[type="checkbox"] {
 <li><code>dft_licensed</code>: DfT licensed vehicles, 31 December (VEH0124)</li>
 <li><code>dft_sorn</code>: DfT SORN vehicles, 31 December</li>
 <li><code>stock_to_licensed</code>: <code>mot_stock</code> / <code>dft_licensed</code>: the like-for-like ratio</li>
-<li><code>located_to_all</code>: <code>mot_located</code> / (<code>dft_licensed</code> + <code>dft_sorn</code>): the ratio the earlier reports used</li>
+<li><code>located_to_all</code>: <code>mot_located</code> / (<code>dft_licensed</code> + <code>dft_sorn</code>): the broader ratio, shown for comparison</li>
 </ul>
 <table class="caption-top table">
 <colgroup>
@@ -1084,6 +1067,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p>Both counts cover the whole UK, Northern Ireland included. The MOT data holds fewer Northern Ireland vehicles in its earlier years, which lowers the UK ratios slightly there; <a href="#quality-gb-ni">Great Britain and Northern Ireland</a> compares the two separately.</p>
 <p>Cars and vans agree closely once both counts mean the same thing. The stock count is a little higher than DfT’s licensed count in most years, which is the opposite of what its definition alone would give (<a href="#method-registration-sources">What each source counts</a>). Two kinds of vehicle push it up:</p>
 <ul>
 <li>a vehicle laid up for a winter is tested but SORN at the year end;</li>
@@ -1964,7 +1948,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p><img src="../../reports/registration_report_figures/mc-decomposition-1.png" class="img-fluid"></p>
 <p><strong>Figure 9.</strong> DfT’s motorcycles (VEH0124, 31 December) stacked by licence status and age, with the two MOT counts as lines. The paler years after 2022 are incomplete in the MOT data.</p>
-<p>The motorcycle shortfall that the earlier reports showed has six parts. The first two are in DfT’s count and no MOT count could match them; the next three are bikes that really are registered but not tested; the last works the other way.</p>
+<p>The apparent motorcycle shortfall has six parts. The first two are in DfT’s count and no MOT count could match them; the next three are bikes that really are registered but not tested; the last works the other way.</p>
 <ol type="1">
 <li><strong>DfT’s SORN count keeps growing.</strong> SORN motorcycles went from 746,761 to 1,521,447 between 2014 and 2025, while licensed ones barely changed. A SORN declaration does not need renewing: it lasts until the vehicle is taxed, sold, scrapped or exported. A bike stripped for parts, kept as a project or scrapped without telling the DVLA stays SORN for good. Of the motorcycles that have stopped being tested, 816,444 are SORN in the DVLA record. Comparing the MOT data with licensed + SORN therefore divides by a number that grows whatever happens on the road. This is the largest part of the change.</li>
 <li><strong>Bikes over 40 are no longer tested.</strong> Since May 2018 a vehicle over 40 years old needs no MOT. Old bikes are a much larger share of the motorcycle fleet than old cars are of the car fleet. In 2022 they made up 10% of licensed motorcycles but only 1% of licensed cars, and the group grows every year as another cohort turns
@@ -1977,6 +1961,149 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Working the other way: seasonal SORN.</strong> Many bikes that are tested every year are SORN on 31 December. 13% of the motorcycles still being tested were SORN when the DVLA record was read, against 2% of cars. This is why the MOT stock of bikes aged 3 to 39 is larger than DfT’s licensed count of the same ages. For tested motorcycles, the right DfT comparison therefore lies between the licensed and the licensed + SORN counts.</li>
 </ol>
 <p>On top of these, the last 3 years are incomplete for every body type (section 2.2). Young bikes are a larger share of the motorcycle fleet than young cars are of the car fleet, so motorcycles fall faster at the end of the series.</p>
+<p><a id="quality-gb-ni"></a></p>
+</section>
+</section>
+<section id="great-britain-and-northern-ireland" class="level3">
+<h3 class="anchored" data-anchor-id="great-britain-and-northern-ireland">Great Britain and Northern Ireland</h3>
+<p>The MOT data covers the whole UK: Northern Ireland is the postcode area <code>BT</code>. DfT’s national tables (VEH0124 and VEH0220) also cover the UK, so the national totals in <a href="#quality-national-totals">National totals</a> compare like with like. DfT’s small-area tables do not cover the UK in every year: VEH0125 has Northern Ireland only from its 2015 edition (compared with MOT year 2014), and VEH0145, used for the plug-in map above, has no Northern Ireland rows at all. So the maps and area tables in this section compare every area with the <strong>Great Britain ratio</strong>, which leaves out <code>BT</code>; <code>BT</code> is compared only in the years DfT covers it, and is left out of the plug-in map.</p>
+<p><img src="../../reports/registration_report_figures/gb-ni-1.png" class="img-fluid"></p>
+<p><strong>Figure 10.</strong> MOT stock against DfT licensed vehicles (VEH0125, end of March of the following year), for Great Britain and Northern Ireland separately. Northern Ireland starts in MOT year 2014 (DfT’s March 2015 edition), the first DfT’s small-area tables cover it. The shaded years after 2022 are incomplete: the stock count needs an MOT after the year, and the youngest vehicles have not had their first.</p>
+<section id="cars-in-great-britain-and-northern-ireland" class="level4">
+<h4 class="anchored" data-anchor-id="cars-in-great-britain-and-northern-ireland">Cars in Great Britain and Northern Ireland</h4>
+<p>MOT stock and DfT licensed cars (VEH0125, end of March of the following year), by country.</p>
+<ul>
+<li><code>gb_mot_stock</code>: MOT stock cars in Great Britain (every postcode area except BT)</li>
+<li><code>gb_dft_licensed</code>: DfT licensed cars in Great Britain, without the Miscellaneous row</li>
+<li><code>gb_ratio</code>: <code>gb_mot_stock</code> / <code>gb_dft_licensed</code></li>
+<li><code>ni_mot_stock</code>: MOT stock cars in Northern Ireland (BT)</li>
+<li><code>ni_dft_licensed</code>: DfT licensed cars in Northern Ireland</li>
+<li><code>ni_ratio</code>: <code>ni_mot_stock</code> / <code>ni_dft_licensed</code></li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">year</th>
+<th style="text-align: right;">gb_mot_stock</th>
+<th style="text-align: right;">gb_dft_licensed</th>
+<th style="text-align: right;">gb_ratio</th>
+<th style="text-align: right;">ni_mot_stock</th>
+<th style="text-align: right;">ni_dft_licensed</th>
+<th style="text-align: right;">ni_ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2014</td>
+<td style="text-align: right;">30,221,141</td>
+<td style="text-align: right;">29,162,543</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">668,850</td>
+<td style="text-align: right;">883,452</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2015</td>
+<td style="text-align: right;">30,978,508</td>
+<td style="text-align: right;">29,838,650</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">752,132</td>
+<td style="text-align: right;">909,940</td>
+<td style="text-align: right;">0.83</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2016</td>
+<td style="text-align: right;">31,581,325</td>
+<td style="text-align: right;">30,416,610</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">847,926</td>
+<td style="text-align: right;">933,837</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2017</td>
+<td style="text-align: right;">31,370,663</td>
+<td style="text-align: right;">30,655,603</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">939,637</td>
+<td style="text-align: right;">949,249</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2018</td>
+<td style="text-align: right;">31,739,154</td>
+<td style="text-align: right;">31,025,802</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">958,953</td>
+<td style="text-align: right;">966,528</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2019</td>
+<td style="text-align: right;">32,058,043</td>
+<td style="text-align: right;">31,340,110</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">915,926</td>
+<td style="text-align: right;">984,491</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2020</td>
+<td style="text-align: right;">32,377,574</td>
+<td style="text-align: right;">31,055,652</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">962,064</td>
+<td style="text-align: right;">988,789</td>
+<td style="text-align: right;">0.97</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2021</td>
+<td style="text-align: right;">32,727,181</td>
+<td style="text-align: right;">31,314,620</td>
+<td style="text-align: right;">1.04</td>
+<td style="text-align: right;">987,834</td>
+<td style="text-align: right;">994,026</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2022</td>
+<td style="text-align: right;">32,683,226</td>
+<td style="text-align: right;">31,600,169</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">989,626</td>
+<td style="text-align: right;">1,004,189</td>
+<td style="text-align: right;">0.98</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: right;">31,188,968</td>
+<td style="text-align: right;">32,043,740</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">952,994</td>
+<td style="text-align: right;">1,020,043</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: right;">29,526,913</td>
+<td style="text-align: right;">32,444,030</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">876,367</td>
+<td style="text-align: right;">1,039,955</td>
+<td style="text-align: right;">0.84</td>
+</tr>
+</tbody>
+</table>
+<p>Northern Ireland’s cars are under-recorded in the MOT data’s earlier years: 0.76 MOT cars per DfT car in 2014, against 0.99 in 2022 (Great Britain: 1.03). Before 2014 there is no DfT count for Northern Ireland to check against. Northern Ireland holds 3.1% of the UK’s licensed cars, so the shortfall lowers the UK car ratio in the national totals by about 0.7% in 2014, and less later. For analyses of Northern Ireland, or of the UK as a whole in the earlier years, check the Northern Ireland counts first. Vehicles there are first tested at four, not three, at the DVA’s own test centres.</p>
 </section>
 </section>
 </section>

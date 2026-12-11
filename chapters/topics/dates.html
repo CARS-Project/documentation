@@ -660,7 +660,7 @@ the linkage stage?" -->
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/dates/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/dates/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-dates"></a></p>
@@ -677,7 +677,7 @@ the linkage stage?" -->
 <code>first_use_source</code> records which one was used.</li>
 <li><strong><code>last_mot_year</code></strong> is the latest year with <code>is_end_use_YYYY = TRUE</code>. Where no year is flagged, it is the last year with a recorded postcode area, unless that year is one of the final two years of data.</li>
 </ul>
-<p>Why the fallback: the January 2026 input delivery leaves the end-of-use flag off for most vehicles that stopped being tested. For example, 1.6 million of the 2.4 million vehicles whose last MOT was in 2019 have no flag, against 20 thousand in the earlier delivery. Without the fallback, those vehicles would be <code>unknown</code> for ever, not <code>dead</code>. Where a vehicle has both a flag and a recorded postcode area, the flag year is its last postcode area year for 99.9% of vehicles. A vehicle last seen in the final two years may simply not be due a test yet, so it keeps no last MOT year and stays <code>unknown</code>. <em>(Figures measured when this was written, on the build of 17 September 2026, commit <code>e5755e1</code>; not updated with each build.)</em></p>
+<p>Why the fallback: the input delivery leaves the end-of-use flag off for most vehicles that stopped being tested. For example, 1.6 million of the 2.4 million vehicles whose last MOT was in 2019 have no flag. Without the fallback, those vehicles would be <code>unknown</code> for ever, not <code>dead</code>. Where a vehicle has both a flag and a recorded postcode area, the flag year is its last postcode area year for 99.9% of vehicles. A vehicle last seen in the final two years may simply not be due a test yet, so it keeps no last MOT year and stays <code>unknown</code>. <em>(Figures measured when this was written, on the build of 17 September 2026, commit <code>e5755e1</code>; not updated with each build.)</em></p>
 </section>
 </section>
 <section id="how-good-it-is" class="level2" data-number="12.4">
@@ -736,7 +736,7 @@ the linkage stage?" -->
 <ul>
 <li><strong>Birth date is the earliest recorded DVSA date.</strong> For vehicles that sat in stock, or were imported, the manufacture date can be well before first use. The DVLA fallback cannot be checked against DVSA dates; for the vehicles that use it, the DVLA record matches the vehicle on make and engine.</li>
 <li><strong>The DVLA month of first registration is the first of that month,</strong> so it is accurate to the month only.</li>
-<li><strong>Vehicles with no dates get no invented one.</strong> The previous code assigned 2000-01-01 to such vehicles; that placeholder has been removed. Only a vehicle with no DVSA and no DVLA date has no birth date.</li>
+<li><strong>Vehicles with no dates get no invented one.</strong> A vehicle with no DVSA and no DVLA date has no birth date; no placeholder date is assigned.</li>
 </ul>
 </section>
 </section>

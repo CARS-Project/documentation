@@ -667,7 +667,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/location/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/1093933/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/location/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-pca-status"></a></p>
@@ -714,7 +714,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="life-path-charts" class="level3">
 <h3 class="anchored" data-anchor-id="life-path-charts">Life path charts</h3>
 <p><em>Code: <code>R/lifepath_alluvial.R</code> · Outputs: <code>outputs/figures/lifepath_alluvial/lifepath_alluvial_&lt;PCA&gt;.png</code></em></p>
-<p>One alluvial chart per postcode area, ported from <code>MOT-data-analysis/Rscripts/Churn/lifepath_alluvial.R</code>. Each chart covers 2015-2019 (<code>lifepath.years</code>) and shows every vehicle in the area in at least one of those years, as long as it is not already <code>dead</code> in the first year or still <code>unborn</code> in the last.</p>
+<p>One alluvial chart per postcode area. Each chart covers 2015-2019 (<code>lifepath.years</code>) and shows every vehicle in the area in at least one of those years, as long as it is not already <code>dead</code> in the first year or still <code>unborn</code> in the last.</p>
 <ul>
 <li><strong>A ribbon is one trajectory:</strong> a distinct sequence of states across the years, not one vehicle, and its width is the number of vehicles following it. Leeds has about 200 of them.</li>
 <li><strong>The states</strong> are the area itself, split into vehicles in it every year (stable) and in it in only some years (transient), any other postcode area, and the <code>unborn</code>, <code>unknown</code> and <code>dead</code> statuses of <a href="#method-pca-status">Postcode area status infill</a>. Those statuses are what keep every year’s total the same, so nothing enters or leaves the chart.</li>
