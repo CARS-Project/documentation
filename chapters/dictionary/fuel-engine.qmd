@@ -19,21 +19,21 @@ explains the fuel types and why they matter.
 - **`fuel`** is the harmonised fuel, in DVSA's terms. It is the DVSA value,
   replaced by the DVLA value where DVSA says `Other` or the two clearly
   disagree, and checked against the fuel of other vehicles of the same make and
-  model (methodology, [section 5.2](../../reports/methodology.md#method-fuel) and
-  [section 5.3](../../reports/methodology.md#method-fuel-check)).
+  model ([Fuel](../topics/fuel-engine.qmd#method-fuel) and
+  [Fuel check against the make/model](../topics/fuel-engine.qmd#method-fuel-check)).
   `fuel_src` says where it came from and `fuel_check` how it compares with the
   make and model.
 - **`fuel_DFT`** is the fuel DfT's licensing statistics record for the
   vehicle's model, which unlike DVSA and DVLA separates plug-in hybrids. It
   is how plug-in hybrids are identified
-  ([section 5.5](../../reports/methodology.md#method-plug-in-hybrids)).
+  ([Plug-in hybrids: the DfT fuel detail](../topics/fuel-engine.qmd#method-plug-in-hybrids)).
 - **`fuel_simple`** groups the harmonised fuel into six categories: Petrol,
   Diesel, Electric, Hybrid Electric, Plug-in Hybrid Electric and Other
-  ([section 6.1](../../reports/methodology.md#method-derived-fields)). It is the
+  ([Derived fields](../topics/fuel-engine.qmd#method-derived-fields)). It is the
   column most analyses need.
 - **`engine_cc`** is the engine size in cc: DVSA, else DVLA, else the most
   common for similar vehicles, and 0 for electric and fuel cell vehicles
-  ([section 5.4](../../reports/methodology.md#method-engine-size)). `engine_cc_src`
+  ([Engine size](../topics/fuel-engine.qmd#method-engine-size)). `engine_cc_src`
   and `engine_check` record where it came from and what was corrected.
 - **`fuel_DVSA`**, **`fuelType_DVLA`**, **`engineSize_DVSA`** and
   **`engineCapacity_DVLA`** are the values as supplied.

@@ -31,10 +31,9 @@ made, and @sec-mot-test what the MOT records.
   use it: some estimates exceed 1,000,000 miles and some fall from one year to
   the next. It is in the maximal table only.
 
-The pipeline takes the annual mileages as supplied (methodology,
-[section 2](../../reports/methodology.md#method-input-data)), and summarises them in
+The pipeline takes the annual mileages as supplied ([Input data](../topics/sources.qmd#method-input-data)), and summarises them in
 the mileage tables
-([section 8](../../reports/methodology.md#method-mileage);
+([Mileage summaries](../topics/mileage.qmd#method-mileage);
 @sec-aggregate-tables). The table is wide, with one mileage column per year:
 @sec-examples-code shows how to reshape it to one row per vehicle per year.
 

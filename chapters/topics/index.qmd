@@ -4,11 +4,22 @@ aliases:
   - ../methodology/cleaning.html
 ---
 
-# Topics {#sec-topics}
+# The CARS data {#sec-topics}
 
-After the three datasets have been joined and annualised, the pipeline cleans
-and enhances the data to make it more consistent and easier to use. This part
-explains that work one subject at a time. Each chapter has the same sections:
+This part is the one full account of how the CARS data is made and how far it
+can be relied on. It follows the data from start to finish:
+
+- **Where it comes from**: the three source datasets and how they are linked
+  and annualised (@sec-sources-linkage).
+- **What the pipeline does**: an overview of the cleaning and enhancement,
+  its principles and stages (@sec-pipeline).
+- **Each subject in turn**, from which vehicles are included to how gaps are
+  filled: one chapter each.
+- **How good the data is as a whole** (@sec-data-quality).
+- **What is published**: the data products, the vehicle table and the
+  aggregate tables.
+
+Each subject chapter has the same sections:
 
 - **In brief**: the subject in plain language.
 - **Variables**: the columns of the vehicle table it explains, with links to
@@ -18,14 +29,7 @@ explains that work one subject at a time. Each chapter has the same sections:
   numbers, tables and figures are always current.
 - **Further detail**: background chapters, reports and analyses.
 
-The first two chapters, @sec-topic-pipeline and @sec-topic-sources, cover the
-pipeline as a whole and the data it starts from, so they have no Variables
-section. How the churn tables are made is explained in @sec-topic-churn, in
-*The tables*, next to the tables themselves.
-
-The [data dictionary](../dictionary/index.qmd) describes every column, and
-links each one to the sections here that explain it. The same sections, in
-the order the pipeline runs, make up the
-[methodology](../../reports/methodology.md) and the
-[data quality report](../../reports/data_quality_report.md) in the
-appendices.
+How the churn tables are made is explained in @sec-topic-churn, in *The
+tables*, next to the tables themselves. The
+[data dictionary](../dictionary/index.qmd) describes every column, and links
+each one to the sections here that explain it.

@@ -31,24 +31,10 @@ book:
         - chapters/number-plates.qmd
         - chapters/vehicle-lifecycle.qmd
         - chapters/geography.qmd
-    - part: "The CARS data"
-      chapters:
-        - chapters/sources-linkage.qmd
-        - chapters/pipeline.qmd
-        - chapters/data-products.qmd
-        - chapters/vehicle-table.qmd
-        - chapters/aggregate-tables.qmd
-        - chapters/data-quality.qmd
-    - part: "Using the data"
-      chapters:
-        - chapters/pitfalls.qmd
-        - chapters/getting-started.qmd
-        - chapters/examples-spreadsheet.qmd
-        - chapters/examples-code.qmd
     - part: chapters/topics/index.qmd
       chapters:
-        - chapters/topics/pipeline.qmd
         - chapters/topics/sources.qmd
+        - chapters/topics/pipeline.qmd
         - chapters/topics/coverage.qmd
         - chapters/topics/identifiers.qmd
         - chapters/topics/dates.qmd
@@ -64,6 +50,16 @@ book:
         - chapters/topics/mileage.qmd
         - chapters/topics/colour.qmd
         - chapters/topics/backfill.qmd
+        - chapters/topics/validation.qmd
+        - chapters/data-products.qmd
+        - chapters/vehicle-table.qmd
+        - chapters/aggregate-tables.qmd
+    - part: "Using the data"
+      chapters:
+        - chapters/pitfalls.qmd
+        - chapters/getting-started.qmd
+        - chapters/examples-spreadsheet.qmd
+        - chapters/examples-code.qmd
     - part: chapters/dictionary/index.qmd
       chapters:
         - chapters/dictionary/identifiers.qmd
@@ -92,12 +88,9 @@ book:
   appendices:
     - chapters/glossary.qmd
     - chapters/table-catalogue.qmd
-    - chapters/topics/validation.qmd
     - chapters/maintaining.qmd
     - part: "Pipeline reports"
       chapters:
-        - reports/methodology.md
-        - reports/data_quality_report.md
         - reports/suspected_dvla_mismatches.md
         - reports/reference_inputs.md
     - part: "Analyses and audits"

@@ -81,21 +81,20 @@ know the field can skip it, but the chapters on the life of a vehicle and on
 geography explain features of the data that catch out even experienced
 analysts.
 
-**Part II, The CARS data**, describes where the data comes from and how it was
-built (@sec-sources-linkage, @sec-pipeline), what is published
-(@sec-data-products), the vehicle table and the aggregate tables in detail
-(@sec-vehicle-table, @sec-aggregate-tables), and how well the data compares
-with official statistics (@sec-data-quality).
+**Part II, The CARS data**, is the one full account of how the data is made
+and how good it is ([The CARS data](chapters/topics/index.qmd)). It starts
+with where the data comes from (@sec-sources-linkage) and an overview of the
+pipeline (@sec-pipeline). It then takes one subject at a time, such as fuel,
+location or the VCA emissions data, and says in plain language and then in
+detail how the values are made, how good they are and what to be careful
+about. It ends with how good the data is as a whole (@sec-data-quality) and
+what is published: the data products, the vehicle table and the aggregate
+tables (@sec-data-products, @sec-vehicle-table, @sec-aggregate-tables).
 
 **Part III, Using the data**, gathers the concepts and pitfalls you need to
 know before analysing the data (@sec-pitfalls), shows how to get started
 (@sec-getting-started), and works through examples in a spreadsheet and in
 code.
-
-**Topics** takes one subject at a time, such as fuel, location or the VCA
-emissions data, and says in plain language and then in detail how the values
-are made, how good they are and what to be careful about
-([Topics](chapters/topics/index.qmd)).
 
 The **data dictionary** describes every column of the vehicle table, and
 links each one to the topic sections that explain it
@@ -104,10 +103,9 @@ links each one to the topic sections that explain it
 **The tables** documents each family of aggregate tables in full, from the
 reports the pipeline writes with every build.
 
-The **appendices** hold a glossary, a catalogue of the aggregate tables, the
-pipeline's quality and validation checks, notes on how this book is
-maintained, the full methodology and data quality report, and the pipeline's
-one-off analyses and audits.
+The **appendices** hold a glossary, a catalogue of the aggregate tables,
+notes on how this book is maintained, reference material from the pipeline,
+and its one-off analyses and audits.
 
 Not sure where to look? [Find what you need](chapters/find.qmd) lists common questions and where each is
 answered.

@@ -32,8 +32,7 @@ and the limits of analysing vehicles at this scale.
   - `unknown`: the vehicle existed but was not observed, for example in its
     first three years before the first MOT.
 
-The status rules are set out in the methodology,
-[section 3.3](../../reports/methodology.md#method-pca-status), and
+The status rules are set out in [Postcode area status infill](../topics/location.qmd#method-pca-status), and
 how the statuses describe a vehicle's life in @sec-lifecycle. A vehicle is
 *observed* in a year when `pca_YYYY` holds a real postcode area, and selecting
 these vehicles is the usual first step of any analysis of a year

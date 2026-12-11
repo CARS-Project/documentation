@@ -11,9 +11,9 @@ Published at <https://cars-project.github.io/documentation/>.
 | Path | Contents |
 |---|---|
 | `index.qmd`, `chapters/` | The chapters |
-| `chapters/topics/` | The topic chapters: plain-language introductions written here, then the pipeline's sections for the topic, copied into `chapters/topics/_synced/` (do not edit) |
+| `chapters/topics/` | *The CARS data*: how the data is made and how good it is, one chapter per subject. Plain-language introductions written here, then the pipeline's sections, copied into `chapters/topics/_synced/` (do not edit) |
 | `data/variable_links.csv` | Each dictionary column's topic chapter, and the sections that explain how it is made and how good it is |
-| `reports/` | Reports, analyses and audits copied from MOT-pipline, shown as appendices (do not edit) |
+| `reports/` | Reports, analyses and audits copied from MOT-pipline, shown in *The tables* and the appendices (do not edit) |
 | `data/manifest.yml` | Which MOT-pipline files the book uses |
 | `data/pipeline/` | Snapshot of those files (do not edit) |
 | `sql/` | Worked-example queries, shown in the book and run by `scripts/run-examples.R` |

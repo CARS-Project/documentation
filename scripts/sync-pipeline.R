@@ -83,8 +83,35 @@ report_note <- function(r) {
 # file on GitHub at the synced commit, or at the report's `code_commit` in the
 # manifest (an audit's line references are to the commit it audited).
 # Figures, web links and anchors within the page are left alone.
-synced <- setNames(basename(vapply(manifest$reports, `[[`, "", "dest")),
-                   vapply(manifest$reports, `[[`, "", "source"))
+is_chapter <- function(r) !isFALSE(r$chapter)
+chapters_only <- Filter(is_chapter, manifest$reports)
+synced <- setNames(basename(vapply(chapters_only, `[[`, "", "dest")),
+                   vapply(chapters_only, `[[`, "", "source"))
+
+# The stage-ordered methodology and data quality report are not chapters
+# (`chapter: false` in the manifest): their sections are the topic chapters.
+# A link to one of their sections goes to the topic chapter holding it, found
+# from the anchors in the pipeline's topic documents; a link to anything else
+# in them goes to the document on GitHub.
+not_chapters <- vapply(Filter(Negate(is_chapter), manifest$reports), `[[`, "", "source")
+topic_dir <- if (is.null(manifest$topics)) NULL else dirname(manifest$topics$dest)
+anchor_topic <- character()
+if (!is.null(manifest$topics)) {
+  for (f in list.files(file.path(pipeline_dir, manifest$topics$source), "\\.md$", full.names = TRUE)) {
+    x <- readLines(f, encoding = "UTF-8", warn = FALSE)
+    ids <- sub('^<a id="([^"]+)"></a>$', "\\1", grep('^<a id="[^"]+"></a>$', x, value = TRUE))
+    anchor_topic[ids] <- sub("\\.md$", "", basename(f))
+  }
+}
+# Where a link into a stage-ordered document should go from a page in
+# `from_dir` (relative to the book's root), or NULL to send it to GitHub
+stage_link <- function(anchor, from_dir) {
+  id <- sub("^#", "", anchor)
+  if (!nzchar(id) || !id %in% names(anchor_topic)) return(NULL)
+  up_n <- length(strsplit(from_dir, "/")[[1]])
+  paste0(paste(rep("..", up_n), collapse = "/"), "/", topic_dir, "/",
+         anchor_topic[[id]], ".qmd#", id)
+}
 rewrite_links <- function(lines, source, url = code_url) {
   src_dir <- dirname(source)
   fence <- cumsum(grepl("^\\s*(```|~~~)", lines)) %% 2 == 1
@@ -102,6 +129,10 @@ rewrite_links <- function(lines, source, url = code_url) {
     rel <- sub(paste0("^", root, "/?"), "", full)
     if (rel %in% names(synced)) {
       return(paste0(synced[[rel]], sub("^#[0-9]+-", "#", anchor)))
+    }
+    if (rel %in% not_chapters) {
+      to <- stage_link(anchor, "reports")
+      if (!is.null(to)) return(to)
     }
     paste0(url, rel, anchor)
   }
@@ -126,6 +157,18 @@ rewrite_links <- function(lines, source, url = code_url) {
 for (r in manifest$reports) {
   src <- file.path(pipeline_dir, r$source)
   if (!file.exists(src)) stop("Report not found: ", r$source)
+  if (!is_chapter(r)) {
+    # Not a chapter: copy only its figures, which the topic chapters show
+    unlink(r$dest)
+    if (!is.null(r$figures)) {
+      fig_dest <- file.path(dirname(r$dest), basename(r$figures))
+      unlink(fig_dest, recursive = TRUE)
+      dir.create(fig_dest, recursive = TRUE)
+      file.copy(list.files(file.path(pipeline_dir, r$figures), full.names = TRUE),
+                fig_dest, overwrite = TRUE)
+    }
+    next
+  }
   lines <- readLines(src, encoding = "UTF-8", warn = FALSE)
   url <- if (is.null(r$code_commit)) code_url else paste0(
     "https://github.com/CARS-Project/MOT-pipline/blob/", r$code_commit, "/")
@@ -188,23 +231,24 @@ if (!is.null(manifest$topics)) {
   figure_dirs <- Filter(Negate(is.null), lapply(manifest$reports, function(r) {
     if (!is.null(r$figures)) c(r$figures, file.path(dirname(r$dest), basename(r$figures)))
   }))
-  methodology_dest <- report_dest[["methodology.md"]]
-  quality_dest <- report_dest[["outputs/quality/data_quality_report.md"]]
 
   fix_topic_link <- function(target) {
     if (grepl("^(#|https?:|mailto:)", target)) return(target)
     path <- sub("#.*$", "", target)
     anchor <- if (grepl("#", target)) sub("^[^#]*", "", target) else ""
-    # Another topic: its chapter, else the stage-ordered document holding the
-    # anchor (method-* and caveats-* in the methodology, quality-* in the
-    # data quality report)
+    # Another topic: its chapter, which every topic must have
     if (!grepl("/", path) && grepl("\\.md$", path)) {
       chapter <- sub("\\.md$", ".qmd", path)
-      if (file.exists(file.path(chapter_dir, chapter))) return(paste0(chapter, anchor))
-      doc <- if (startsWith(anchor, "#quality-")) quality_dest else methodology_dest
-      return(paste0(up, "/", doc, anchor))
+      if (!file.exists(file.path(chapter_dir, chapter))) {
+        stop("Topic ", path, " has no chapter in ", chapter_dir, ". Add one.")
+      }
+      return(paste0(chapter, anchor))
     }
     rel <- join_path(t_src, path)
+    if (rel %in% not_chapters) {
+      to <- stage_link(anchor, chapter_dir)
+      return(if (is.null(to)) paste0(code_url, rel, anchor) else to)
+    }
     if (rel %in% names(report_dest)) {
       return(paste0(up, "/", report_dest[[rel]], sub("^#[0-9]+-", "#", anchor)))
     }
@@ -225,9 +269,11 @@ if (!is.null(manifest$topics)) {
               paste0("The sections below are written in the MOT-pipline repository, in ",
                      "`reports/topics/", topic, "/`, and rendered from the latest pipeline ",
                      "build, so their numbers, tables and figures update when the ",
-                     "pipeline is rerun. The same sections, in pipeline-stage order, are ",
-                     "in the [methodology](", up, "/", methodology_dest, ") and the ",
-                     "[data quality report](", up, "/", quality_dest, ")."), ":::")
+                     "pipeline is rerun. For the pipeline's developers, the same sections ",
+                     "are also assembled in pipeline-stage order into its ",
+                     "[methodology](", code_url, "methodology.md) and ",
+                     "[data quality report](", code_url,
+                     "outputs/quality/data_quality_report.md)."), ":::")
     for (i in which(grepl("\\]\\(", lines))) {
       m <- gregexpr("\\]\\(([^) ]+)\\)", lines[i])
       targets <- regmatches(lines[i], m)[[1]]

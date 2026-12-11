@@ -21,8 +21,7 @@ lorries from articulated ones, and two-wheeled from three-wheeled motorcycles
 - **`wheelplan_src`** says which (`dvla`, `variant` or `model_year_fuel`).
 - **`wheelplan_DVLA`** is the value as supplied.
 
-The backfill is described in the methodology,
-[section 5.6](../../reports/methodology.md#method-other-attributes).
+The backfill is described in [Other attributes](../topics/backfill.qmd#method-other-attributes).
 
 ```{r}
 #| label: tbl-dd-wheelplan

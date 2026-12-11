@@ -23,8 +23,7 @@ for goods vehicles and buses, which are classed by mass.
   `model_year_fuel`).
 - **`revenueWeight_DVLA`** is the value as supplied.
 
-The backfill is described in the methodology,
-[section 5.6](../../reports/methodology.md#method-other-attributes).
+The backfill is described in [Other attributes](../topics/backfill.qmd#method-other-attributes).
 
 For cars, the mass and dimensions of the car's model are also linked from
 the RACF car fleet (@sec-dd-racf). They are averages for the model, year and

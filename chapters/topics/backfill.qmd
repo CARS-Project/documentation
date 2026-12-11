@@ -16,6 +16,13 @@ Every harmonised attribute has a `*_src` column saying whether its value was
 recorded, borrowed or assumed, so an analysis can use only recorded values.
 Each `*_src` column is listed in the chapter of its attribute.
 
+::: {.callout-tip title="Recorded values only"}
+To check that a result does not depend on filled values, repeat it using
+only recorded ones: filter on `co2_src = 'dvla'`, `euro_status_src = 'dvla'`,
+`engine_cc_src IN ('dvsa', 'dvla')` and so on, or use the supplied columns
+(`co2Emissions_DVLA`, `euroStatus_DVLA`). @sec-examples-code has an example.
+:::
+
 ## Variables
 
 The columns of the vehicle table this chapter explains, by data dictionary chapter. In the dictionary, each column's *See* links lead back to the sections below.

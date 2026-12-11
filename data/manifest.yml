@@ -23,6 +23,8 @@
 #            number like its neighbours, and its own headings, which the
 #            report numbers itself, are left unnumbered. Otherwise the whole
 #            chapter is unnumbered, as appendices are.
+#            `chapter: false` copies only the figures: links to the
+#            document's sections go to the topic chapters that hold them.
 # - topics:  the topic documents (outputs/docs/topics/<topic>.md, made by the
 #            pipeline's topic_docs target), copied to `dest` without their
 #            title, with links re-pointed for the book. Each topic chapter in
@@ -77,11 +79,15 @@ data:
   - inputs/postcode_area_names.csv
 
 reports:
+  # The stage-ordered methodology and data quality report are not chapters:
+  # the topic chapters hold their sections. Only the figures are copied.
   - source: methodology.md
     dest: reports/methodology.md
+    chapter: false
   - source: outputs/quality/data_quality_report.md
     dest: reports/data_quality_report.md
     figures: outputs/quality/data_quality_report_figures
+    chapter: false
   - source: outputs/reports/mileage_report.md
     dest: reports/mileage_report.md
     figures: outputs/reports/mileage_report_figures

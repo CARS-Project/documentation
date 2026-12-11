@@ -136,15 +136,19 @@ its end.
 
 <!-- /fragment -->
 
+<!-- fragment coverage/quality-national-totals -->
+
+<a id="quality-national-totals"></a>
+
 ## 3. National totals {.unnumbered}
 
 ![](registration_report_figures/national-1.png)
 
 **Figure 1.** Vehicles each year by body type: DfT licensed, and
 licensed plus SORN (VEH0124, end of year, UK); MOT located and MOT stock
-(section 2.1). The shaded years after 2022 are incomplete: the stock
-count needs an MOT after the year, and the youngest vehicles have not
-had their first.
+(as defined under *The two counts*). The shaded years after 2022 are
+incomplete: the stock count needs an MOT after the year, and the
+youngest vehicles have not had their first.
 
 ![](registration_report_figures/national-ratio-1.png)
 
@@ -181,8 +185,8 @@ DfT has no such row.
 
 Cars and vans agree closely once both counts mean the same thing. The
 stock count is a little higher than DfT’s licensed count in most years,
-which is the opposite of what its definition alone would give (section
-2.1). Two kinds of vehicle push it up:
+which is the opposite of what its definition alone would give ([section
+2.1](#method-registration-sources)). Two kinds of vehicle push it up:
 
 - a vehicle laid up for a winter is tested but SORN at the year end;
 - a vehicle whose tax has lapsed without a SORN is in neither of DfT’s
@@ -191,6 +195,12 @@ which is the opposite of what its definition alone would give (section
 Heavy goods vehicles, buses and the “other vehicles” group (agricultural
 tractors and other special types among them) are mostly outside the MOT
 scheme, so their ratios are low by design.
+
+<!-- /fragment -->
+
+<!-- fragment coverage/quality-age -->
+
+<a id="quality-age"></a>
 
 ## 4. Age {.unnumbered}
 
@@ -206,14 +216,15 @@ late 30s. Three ages behave differently:
 - **0 to 2.** Most young vehicles are counted, because the annualisation
   copies the first test’s area back to registration. Some are not: a
   vehicle scrapped, exported or stolen before its first test never gets
-  an area. For motorcycles that is a large share (section 6).
+  an area. For motorcycles that is a large share ([section
+  6](#quality-registration-cohorts)).
 - **40 and over.** Vehicles over 40 have been exempt from the MOT since
   20 May 2018, so most stop being tested and drop out. Before that only
   vehicles built before 1960 were exempt.
 - **Motorcycles aged 3 to 39.** The MOT stock is well above DfT’s
   licensed count, by more at older ages. These bikes are tested but were
   SORN on 31 December: laid up for the winter, or kept for summer use.
-  Section 8 follows this up.
+  [Section 8](#quality-motorcycles) follows this up.
 
 ### Vehicles aged 40 or more {.unnumbered}
 
@@ -256,6 +267,8 @@ vehicles that no MOT will ever see grows with it.
 | Motorcycles | 2023 |      143,781 |  130,866 |      28,686 |     8,090 |              0.06 |
 | Motorcycles | 2024 |      148,122 |  140,472 |      23,656 |     5,585 |              0.04 |
 | Motorcycles | 2025 |      147,029 |  157,875 |      19,619 |     2,092 |              0.01 |
+
+<!-- /fragment -->
 
 ## 5. Fuel and engine size {.unnumbered}
 

@@ -257,7 +257,7 @@ topic_chapter <- function(topic) {
 }
 
 # Every section anchor and the book page that holds it: the topic chapter
-# that includes the section, else the stage-ordered pipeline report
+# that includes the section
 anchor_pages <- function() {
   ids_in <- function(f) {
     x <- readLines(f, warn = FALSE, encoding = "UTF-8")
@@ -267,10 +267,6 @@ anchor_pages <- function() {
   for (f in list.files("chapters/topics/_synced", "\\.md$", full.names = TRUE)) {
     chapter <- topic_chapter(sub("\\.md$", "", basename(f)))
     if (file.exists(chapter)) pages[ids_in(f)] <- chapter
-  }
-  for (f in c("reports/methodology.md", "reports/data_quality_report.md")) {
-    ids <- setdiff(ids_in(f), names(pages))
-    pages[ids] <- f
   }
   pages
 }

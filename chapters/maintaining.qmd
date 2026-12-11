@@ -35,8 +35,8 @@ Nothing in the book reads the pipeline repository directly. Instead:
 1. **`data/manifest.yml`** lists every file the book uses from
    [MOT-pipline](https://github.com/CARS-Project/MOT-pipline).
 2. **`scripts/sync-pipeline.R`** copies those files into `data/pipeline/`
-   (data) and `reports/` (the pipeline's reports, analyses and audits, shown
-   as appendices), and records the pipeline's commit in
+   (data) and `reports/` (the pipeline's reports, analyses and audits, shown in
+   *The tables* and the appendices), and records the pipeline's commit in
    `data/pipeline/provenance.csv`. Each report's `kind` in the manifest sets
    the note at the top of its chapter: generated reports update with every
    build, while one-off analyses and audits describe the build they name.
@@ -143,14 +143,22 @@ charted as categories although it is stored as a number belongs in
 
 ## Topic chapters and the dictionary's links
 
-Each chapter of the Topics part (`chapters/topics/`) has two halves. The
-*In brief* and *Further detail* sections are written here, in plain language.
-The sections in between (how it is made, how good it is, things to be careful
-about) are written in the pipeline repository, in `reports/topics/<topic>/`,
-and rendered with the methodology and the data quality report from the latest
-build; `scripts/sync-pipeline.R` copies the result into
-`chapters/topics/_synced/`, and the chapter includes it. To change those
-sections, edit the pipeline's files, not the copies.
+Each chapter of *The CARS data* in `chapters/topics/` has two halves. The
+opening (*In brief*) and *Further detail* sections are written here, in plain
+language. The sections in between (how it is made, how good it is, things to
+be careful about) are written in the pipeline repository, in
+`reports/topics/<topic>/`, and rendered with the methodology and the data
+quality report from the latest build; `scripts/sync-pipeline.R` copies the
+result into `chapters/topics/_synced/`, and the chapter includes it. To
+change those sections, edit the pipeline's files, not the copies.
+
+Those sections are the book's only account of the method and its quality.
+The pipeline also assembles them in stage order into its own methodology and
+data quality report, for its developers, but the book does not include those:
+`chapter: false` in the manifest copies only their figures, and the sync
+points any link to one of their sections at the topic chapter that holds it.
+Where the book needs to say more about the method, add it to the pipeline's
+sections rather than writing a second account here.
 
 The pipeline gives each of its sections a fixed anchor, such as
 `method-fuel-check` or `quality-fuel-checks`, that stays the same when

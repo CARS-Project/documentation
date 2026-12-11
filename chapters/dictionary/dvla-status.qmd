@@ -28,8 +28,7 @@ pipeline's check of whether the VES record describes the same vehicle.
   across repeated lookups.
 - **The lookups**: when the registration was first and last queried and first
   and last returned a record, how many queries were made, and the error from
-  the last one where it failed (methodology,
-  [section 2](../../reports/methodology.md#method-input-data)). `n_DVLA_makes`
+  the last one where it failed ([Input data](../topics/sources.qmd#method-input-data)). `n_DVLA_makes`
   is the number of different makes the lookups returned: more than one
   suggests the plate moved between vehicles.
 - **`dvla_match`** says whether the VES record describes the same vehicle as
@@ -38,7 +37,7 @@ pipeline's check of whether the VES record describes the same vehicle.
   manufacture agree and the make or the engine size agrees too (or neither
   can be compared). Otherwise it is `different` and the pipeline does not use
   the record's values; `dvla_evidence` counts the comparisons that disagree
-  ([section 5.1](../../reports/methodology.md#method-dvla-match)).
+  ([DVSA–DVLA record match](../topics/dvla-record.qmd#method-dvla-match)).
 
 ```{r}
 #| label: tbl-dd-dvla-status

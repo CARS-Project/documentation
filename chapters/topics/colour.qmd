@@ -10,8 +10,8 @@ The colour columns are passed through as supplied: the primary and secondary
 colour from the DVSA MOT record, and the colour on the DVLA register. The
 pipeline does not clean, harmonise or fill them, so the two sources keep
 their own lists of colours and may disagree, for example after a respray. No
-section of the methodology or the data quality report covers colour; the
-values and coverage of each column are shown in @sec-dd-colour.
+section of the pipeline's method covers colour; the values and coverage of
+each column are shown in @sec-dd-colour.
 
 ## Variables
 

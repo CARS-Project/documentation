@@ -53,7 +53,7 @@ Every column of the vehicle table is described in
 | Why do the last few years seem to have fewer vehicles? | [Pitfalls: the last three years are incomplete](pitfalls.qmd#the-last-three-years-are-incomplete); [what each source counts](../reports/registration_report.md#what-each-source-counts) |
 | Why does the data seem to undercount motorcycles? | [Registration report, section 8](../reports/registration_report.md#why-the-mot-data-seems-to-undercount-motorcycles) |
 | Which vehicles never reach an MOT? | [Registration report, section 7](../reports/registration_report.md#which-vehicles-never-reach-an-mot) |
-| Why are some cars first registered in 2017 missing until 2020? | [How good is the data: known issues](data-quality.qmd#known-issues); @sec-mot-test |
+| Why are some cars first registered in 2017 missing until 2020? | [How good is the data: known issues](topics/validation.qmd#caveats-known-issues); @sec-mot-test |
 | Which vehicles are kept, and why? | @sec-dd-identifiers; [how it is made: scope](topics/coverage.qmd#method-scope); [how good it is: scope](topics/coverage.qmd#quality-scope) |
 | Is Northern Ireland included? | [Pitfalls: Northern Ireland is different](pitfalls.qmd#northern-ireland-is-different) |
 | How long do cars stay registered after their last MOT? | [the end-of-life analysis](../reports/eol_report.md) |
@@ -124,7 +124,7 @@ Every column of the vehicle table is described in
 |---|---|
 | Where does the data come from? | @sec-sources-linkage; @sec-data-landscape; [the input file](topics/sources.qmd#method-input-data) |
 | What does the pipeline do, in brief? | @sec-pipeline; [the method in plain language](topics/pipeline.qmd#method-plain-language) |
-| How good is the data overall? | @sec-data-quality; the [data quality report](../reports/data_quality_report.md#summary) |
+| How good is the data overall? | @sec-data-quality; the [summary of checks](topics/validation.qmd#quality-summary) |
 | Do the published numbers agree with each other? | [How good it is: cross-checks](topics/validation.qmd#quality-cross-checks) |
 | Where do the reference files come from, and under what licence? | [the reference inputs](../reports/reference_inputs.md) |
 | Has the pipeline been independently checked? | [the October 2026 audit](../reports/pipeline_audit.md); [the November 2026 audit](../reports/pipeline_audit_november_2026.md) |

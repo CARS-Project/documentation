@@ -18,8 +18,7 @@ supplied and does not modify them.
 
 Vehicles can change colour over time (although most don't). The DVSA do not provide a record of colour changes over time so the **`primaryColour_DVSA`** and **`secondaryColour_DVSA`** are likely to be the most recent values. The DVLA VES API also does not provide a record of colour changes over time, but repeated querying of the API may have found some vehicles that have changed colour. However in the main CARS outputs only the most recent colour is kept.
 
-The DVSA and DVLA columns are described among the input data in the methodology,
-[section 2](../../reports/methodology.md#method-input-data).
+The DVSA and DVLA columns are described under [Input data](../topics/sources.qmd#method-input-data).
 
 ```{r}
 #| label: tbl-dd-colour

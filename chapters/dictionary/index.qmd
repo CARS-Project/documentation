@@ -30,8 +30,8 @@ theme, one chapter per group, and each chapter has the same three sections:
 
 - **Overview** explains what the columns contain and where their values come
   from, lists each column with its type, source and description, and links to
-  the parts of the book and of the pipeline methodology
-  ([Methodology](../../reports/methodology.md)) that explain how they are made.
+  the chapters of [The CARS data](../topics/index.qmd) that explain how they are made and how
+  good they are.
 - **Coverage** shows what share of vehicles have a value in each column, and
   how that changes over time.
 - **Values** has a chart for each column showing how its values change over

@@ -26,11 +26,11 @@ can be compared with and joined to the official figures.
 - **`make_DVSA`**, **`model_DVSA`** and **`make_DVLA`** are the values as
   supplied, kept for checking.
 
-The matching is summarised in @sec-pipeline and set out in full in the
-methodology, [section 4](../../reports/methodology.md#method-make-model),
-including how makes ([4.2](../../reports/methodology.md#method-makes)) and models
-([4.3](../../reports/methodology.md#method-models)) are matched and
-[how the result compares with the DfT counts](../../reports/methodology.md#method-dft-comparison).
+The matching is summarised in @sec-pipeline and set out in full in
+[Make and model](../topics/make-model.qmd#method-make-model),
+including how makes ([Makes](../topics/make-model.qmd#method-makes)) and models
+([Models](../topics/make-model.qmd#method-models)) are matched and
+[how the result compares with the DfT counts](../topics/make-model.qmd#method-dft-comparison).
 The vehicle's body type, found from the matched model, is described with the
 other classifications in @sec-dd-vehicle-type.
 
@@ -66,10 +66,8 @@ fleet-weighted mean over the linked RACF rows with a plausible value, so it
 describes the model, not the individual car. The RACF fleet's shares, such as
 the share of a model that is an SUV, describe the fleet rather than a car, so
 they are not in the vehicle table; they are used in the car size and model
-tables (@sec-aggregate-tables). How the link is made is set out in the
-methodology,
-[section 6](../../reports/methodology.md#method-stage-derived)
-and [section 9.3](../../reports/methodology.md#method-racf).
+tables (@sec-aggregate-tables). How the link is made is set out in
+[The RACF / SMMT linked fleet](../topics/racf.qmd#method-racf).
 
 ::: {.callout-important title="Model values, not measurements"}
 A car's `co2_nedc` is the average for its model, year and fuel, not its own
@@ -116,8 +114,7 @@ over the listings of the car's link group, not weighted by sales, as a
 listing is a model on sale, not a car sold. A figure that VCA did not publish
 for the car's own group in that guide comes from the next, wider group. How
 the link is made and checked is set out in the
-[VCA linked report](../../reports/vca_linked_report.md) and the methodology,
-[section 9.4](../../reports/methodology.md#method-vca).
+[VCA linked report](../../reports/vca_linked_report.md) and [The VCA linked fleet](../topics/vca.qmd#method-vca).
 
 ::: {.callout-important title="Laboratory values for the model"}
 The VCA figures are the type-approval results of the car's model variant,

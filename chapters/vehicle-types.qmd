@@ -192,7 +192,7 @@ bad <- bad[order(-bad$n_vehicles), ]
 
 ::: {.callout-important title="Pitfall: the sources sometimes disagree"}
 The pipeline cleans the DVLA type approval before using it
-([methodology, section 5.6](../reports/methodology.md#method-other-attributes)).
+([Other attributes](topics/backfill.qmd#method-other-attributes)).
 It corrects motorcycles that the DVLA recorded as cars or vans, most of them
 BMWs first used from 2004 to 2009. It blanks codes that are not categories,
 and categories that two or more of the vehicle's other records contradict.

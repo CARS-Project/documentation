@@ -1,20 +1,46 @@
-# Quality and validation {#sec-topic-validation}
+---
+aliases:
+  - ../data-quality.html
+---
+
+# How good is the data? {#sec-data-quality}
 
 ```{r}
 source("R/book.R")
 ```
 
-## In brief
+No administrative dataset is perfect, and this one combines three. This
+chapter covers the checks on the data as a whole: a summary of the main
+figures, the cross-checks between every pair of published numbers that should
+agree, the consistency rules across variables, reproducibility, the
+validation against the earlier analysis, how complete each column is, and the
+key assumptions and known issues.
 
-How the pipeline checks its own results: the cross-checks that every pair of
-published numbers that should agree does agree, the consistency rules across
-variables, reproducibility, the validation against the earlier analysis, how
-much of each column is missing, and the summary of the key assumptions.
+How good each variable is, and why, is set out in the *How good it is*
+section of its own chapter. Two are worth reading first:
+
+- **How the vehicle counts compare with DfT's official counts**, nationally
+  and by age, and why motorcycles seem undercounted:
+  [National totals](coverage.qmd#quality-national-totals),
+  [Age](coverage.qmd#quality-age) and
+  [Why the MOT data seems to undercount motorcycles](coverage.qmd#quality-motorcycles)
+  in @sec-topic-coverage. The
+  [registration report](../../reports/registration_report.md) adds the
+  comparison by fuel, engine size and postcode area.
+- **Which values were recorded and which were filled in**:
+  [Harmonised attribute sources](backfill.qmd#quality-sources) in
+  @sec-topic-backfill.
+
+::: {.callout-note .todo title="To be written"}
+Quality of the linkage stage: match rates for the anonymised MOT data to the
+MOT history, and for the VES lookups; and the share of mileage judged
+implausible, by year.
+:::
 
 {{< include _synced/validation.md >}}
 
 ## Further detail
 
-- @sec-data-quality: a plain-language summary of the data's quality.
+- @sec-pitfalls: the mistakes most often made with the data.
 - The [October 2026 audit](../../reports/pipeline_audit.md) and the
   [November 2026 audit](../../reports/pipeline_audit_november_2026.md).

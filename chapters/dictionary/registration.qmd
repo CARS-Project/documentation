@@ -41,8 +41,7 @@ share, and the key used to link them (@sec-sources-linkage).
   different vehicle between VES lookups.
 
 The plate formats and their meaning are explained in @sec-number-plates, and
-the decoding rules in the methodology,
-[section 6.2](../../reports/methodology.md#method-plates).
+the decoding rules in [Number plate decoding](../topics/number-plates.qmd#method-plates).
 
 ::: {.callout-important title="Registrations are personal data"}
 Registration marks can identify a vehicle's keeper when combined with other
