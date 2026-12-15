@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -659,7 +659,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/mileage/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/mileage/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-mileage"></a></p>
@@ -688,13 +688,13 @@ ul.task-list li input[type="checkbox"] {
 <p><a id="quality-mileage"></a></p>
 <section id="mileage-checks" class="level3">
 <h3 class="anchored" data-anchor-id="mileage-checks">Mileage checks</h3>
-<p>The annual mileage for each year (<a href="#method-mileage">Mileage summaries</a>). The annualisation removes mileage it judges implausible (<code>legit_mileage</code> = FALSE leaves <code>mileage</code> empty), so the recorded mileages are those flagged plausible plus a small number never assessed (no flag). A final year with far fewer vehicles than the one before is usually incomplete.</p>
+<p>The annual mileage for each year (<a href="#method-mileage">Mileage summaries</a>). The annualisation removes mileage it judges implausible (<code>legit_mileage</code> = FALSE leaves <code>mileage</code> empty), so the recorded mileages are those flagged plausible. A final year with far fewer vehicles than the one before is usually incomplete.</p>
 <ul>
 <li><code>n_with_mileage</code>: vehicles with a mileage recorded for the year</li>
 <li><code>n_negative</code>: mileage below 0</li>
 <li><code>n_over_50k</code>: mileage above 50,000 miles</li>
 <li><code>n_not_legit</code>: mileage flagged implausible by the annualisation (<code>legit_mileage</code> = FALSE) and removed</li>
-<li><code>mean_mileage</code>: mean annual mileage over the recorded values (plausible or unassessed)</li>
+<li><code>mean_mileage</code>: mean annual mileage over the recorded values</li>
 <li><code>median_mileage</code>: median annual mileage</li>
 </ul>
 <table class="caption-top table">
@@ -723,226 +723,226 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
-<td style="text-align: right;">32,452,735</td>
+<td style="text-align: right;">32,452,752</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4,384</td>
-<td style="text-align: right;">218,720</td>
+<td style="text-align: right;">218,725</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">8,670.43</td>
 <td style="text-align: right;">7,774</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
-<td style="text-align: right;">32,814,077</td>
+<td style="text-align: right;">32,735,312</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,128</td>
-<td style="text-align: right;">541,099</td>
-<td style="text-align: right;">78,783</td>
-<td style="text-align: right;">7,841.98</td>
-<td style="text-align: right;">6,676</td>
+<td style="text-align: right;">5,113</td>
+<td style="text-align: right;">541,103</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,839.39</td>
+<td style="text-align: right;">6,672</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
-<td style="text-align: right;">33,453,711</td>
+<td style="text-align: right;">33,362,375</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,936</td>
-<td style="text-align: right;">545,479</td>
-<td style="text-align: right;">91,350</td>
-<td style="text-align: right;">7,667.46</td>
+<td style="text-align: right;">4,914</td>
+<td style="text-align: right;">545,480</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,666.19</td>
 <td style="text-align: right;">6,482</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
-<td style="text-align: right;">33,775,906</td>
+<td style="text-align: right;">33,674,380</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,514</td>
+<td style="text-align: right;">5,485</td>
 <td style="text-align: right;">527,435</td>
-<td style="text-align: right;">101,540</td>
-<td style="text-align: right;">7,647.72</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,647.03</td>
 <td style="text-align: right;">6,467</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
-<td style="text-align: right;">33,847,006</td>
+<td style="text-align: right;">33,746,331</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,932</td>
+<td style="text-align: right;">4,908</td>
 <td style="text-align: right;">515,834</td>
-<td style="text-align: right;">100,690</td>
-<td style="text-align: right;">7,574.40</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,574.48</td>
 <td style="text-align: right;">6,391</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
-<td style="text-align: right;">34,105,231</td>
+<td style="text-align: right;">34,011,749</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,976</td>
+<td style="text-align: right;">4,957</td>
 <td style="text-align: right;">540,551</td>
-<td style="text-align: right;">93,501</td>
-<td style="text-align: right;">7,458.79</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,457.71</td>
 <td style="text-align: right;">6,282</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
-<td style="text-align: right;">34,266,679</td>
+<td style="text-align: right;">34,169,721</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,093</td>
-<td style="text-align: right;">571,335</td>
-<td style="text-align: right;">96,986</td>
-<td style="text-align: right;">7,419.73</td>
+<td style="text-align: right;">5,062</td>
+<td style="text-align: right;">571,336</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,418.40</td>
 <td style="text-align: right;">6,245</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
-<td style="text-align: right;">34,584,164</td>
+<td style="text-align: right;">34,487,669</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,836</td>
-<td style="text-align: right;">520,620</td>
-<td style="text-align: right;">96,511</td>
-<td style="text-align: right;">7,374.56</td>
+<td style="text-align: right;">5,797</td>
+<td style="text-align: right;">520,621</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,372.98</td>
 <td style="text-align: right;">6,185</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
-<td style="text-align: right;">35,209,581</td>
+<td style="text-align: right;">35,114,700</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,373</td>
-<td style="text-align: right;">449,107</td>
-<td style="text-align: right;">94,883</td>
-<td style="text-align: right;">7,362.42</td>
+<td style="text-align: right;">5,343</td>
+<td style="text-align: right;">449,110</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,361.00</td>
 <td style="text-align: right;">6,179</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">36,140,728</td>
+<td style="text-align: right;">36,047,684</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,379</td>
-<td style="text-align: right;">436,350</td>
-<td style="text-align: right;">93,047</td>
-<td style="text-align: right;">7,312.01</td>
-<td style="text-align: right;">6,143</td>
+<td style="text-align: right;">5,354</td>
+<td style="text-align: right;">436,351</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,310.35</td>
+<td style="text-align: right;">6,139</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">37,170,928</td>
+<td style="text-align: right;">37,105,128</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,241</td>
+<td style="text-align: right;">5,224</td>
 <td style="text-align: right;">397,347</td>
-<td style="text-align: right;">65,801</td>
-<td style="text-align: right;">7,258.46</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,257.40</td>
 <td style="text-align: right;">6,092</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">37,964,991</td>
+<td style="text-align: right;">37,960,662</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,740</td>
+<td style="text-align: right;">5,739</td>
 <td style="text-align: right;">358,508</td>
-<td style="text-align: right;">4,330</td>
-<td style="text-align: right;">7,236.96</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,237.23</td>
 <td style="text-align: right;">6,072</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">37,800,202</td>
+<td style="text-align: right;">37,795,641</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,170</td>
+<td style="text-align: right;">5,168</td>
 <td style="text-align: right;">333,007</td>
-<td style="text-align: right;">4,563</td>
-<td style="text-align: right;">7,197.66</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,197.92</td>
 <td style="text-align: right;">6,048</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">38,286,966</td>
+<td style="text-align: right;">38,279,976</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4,978</td>
 <td style="text-align: right;">317,630</td>
-<td style="text-align: right;">6,991</td>
-<td style="text-align: right;">7,064.78</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7,064.91</td>
 <td style="text-align: right;">5,906</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">38,657,512</td>
+<td style="text-align: right;">38,650,340</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,116</td>
+<td style="text-align: right;">4,115</td>
 <td style="text-align: right;">283,619</td>
-<td style="text-align: right;">7,173</td>
-<td style="text-align: right;">6,308.69</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,308.75</td>
 <td style="text-align: right;">5,179</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">39,529,622</td>
+<td style="text-align: right;">39,525,908</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">5,580</td>
 <td style="text-align: right;">302,900</td>
-<td style="text-align: right;">3,714</td>
-<td style="text-align: right;">5,905.45</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,905.55</td>
 <td style="text-align: right;">4,681</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">39,832,221</td>
+<td style="text-align: right;">39,827,085</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,642</td>
+<td style="text-align: right;">4,640</td>
 <td style="text-align: right;">253,213</td>
-<td style="text-align: right;">5,136</td>
-<td style="text-align: right;">6,580.69</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,580.78</td>
 <td style="text-align: right;">5,435</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">39,936,342</td>
+<td style="text-align: right;">39,931,328</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,832</td>
-<td style="text-align: right;">238,071</td>
-<td style="text-align: right;">5,013</td>
-<td style="text-align: right;">6,759.67</td>
-<td style="text-align: right;">5,609</td>
+<td style="text-align: right;">4,831</td>
+<td style="text-align: right;">238,072</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,759.70</td>
+<td style="text-align: right;">5,610</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">38,906,652</td>
+<td style="text-align: right;">38,901,210</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,689</td>
-<td style="text-align: right;">224,155</td>
-<td style="text-align: right;">5,441</td>
-<td style="text-align: right;">6,913.47</td>
+<td style="text-align: right;">4,686</td>
+<td style="text-align: right;">224,156</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,913.50</td>
 <td style="text-align: right;">5,763</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">36,734,471</td>
+<td style="text-align: right;">36,728,440</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,394</td>
-<td style="text-align: right;">211,841</td>
-<td style="text-align: right;">6,030</td>
-<td style="text-align: right;">6,883.56</td>
+<td style="text-align: right;">5,390</td>
+<td style="text-align: right;">211,842</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,883.60</td>
 <td style="text-align: right;">5,721</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">25,803,313</td>
+<td style="text-align: right;">25,795,142</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3,590</td>
-<td style="text-align: right;">147,846</td>
-<td style="text-align: right;">8,170</td>
-<td style="text-align: right;">6,775.53</td>
+<td style="text-align: right;">3,588</td>
+<td style="text-align: right;">147,847</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,775.56</td>
 <td style="text-align: right;">5,592</td>
 </tr>
 </tbody>
 </table>
 <p><img src="../../reports/data_quality_report_figures/mileage-1.png" class="img-fluid"></p>
-<p><strong>Figure 1.</strong> From the table above (<code>mileage_checks.csv</code>), for vehicles of every type: the vehicles with an annual mileage recorded for each year (left), and the mean and median of those mileages (right). The recorded mileages are the ones the annualisation flagged plausible plus a few it never assessed.</p>
+<p><strong>Figure 1.</strong> From the table above (<code>mileage_checks.csv</code>), for vehicles of every type: the vehicles with an annual mileage recorded for each year (left), and the mean and median of those mileages (right). The recorded mileages are the ones the annualisation flagged plausible.</p>
 <p><a id="quality-mileage-problems"></a></p>
 </section>
 <section id="possible-problems-in-the-data" class="level3">
 <h3 class="anchored" data-anchor-id="possible-problems-in-the-data">Possible problems in the data</h3>
 <p><img src="../../reports/mileage_report_figures/check-coverage-1.png" class="img-fluid"></p>
-<p><strong>Figure 2.</strong> Three shares each year, from <code>mileage_by_pca_year_body_fuel.csv</code>: the observed vehicles with an annual mileage; of the vehicles with a mileage before the annualisation’s checks, those whose mileage it flagged implausible and removed; and of the recorded mileages, those it did not assess. The last two count every vehicle, whether observed that year or not.</p>
+<p><strong>Figure 2.</strong> Two shares each year, from <code>mileage_by_pca_year_body_fuel.csv</code>: the observed vehicles with an annual mileage; and, of the vehicles with a mileage before the annualisation’s checks, those whose mileage it flagged implausible and removed. The second counts every vehicle, whether observed that year or not.</p>
 <p><img src="../../reports/mileage_report_figures/check-distribution-1.png" class="img-fluid"></p>
-<p><strong>Figure 3.</strong> Recorded annual mileage of cars in 2022 in 1,000-mile bands from 0 to 50,000, by whether the annualisation flagged it plausible or did not assess it (<code>mileage_distribution_by_year_body.csv</code>). The table below counts the mileages outside the range shown.</p>
+<p><strong>Figure 3.</strong> Recorded annual mileage of cars in 2022 in 1,000-mile bands from 0 to 50,000, by plausibility flag (<code>mileage_distribution_by_year_body.csv</code>). The table below counts the mileages outside the range shown.</p>
 <section id="car-mileage-outside-the-chart-2022" class="level4">
 <h4 class="anchored" data-anchor-id="car-mileage-outside-the-chart-2022">Car mileage outside the chart, 2022</h4>
 <p>Cars with a recorded annual mileage below 0 or of 50,000 miles or more.</p>
@@ -966,7 +966,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Counts across all in-scope vehicles. Each column other than <code>n_with_mileage</code> should be small.</p>
 <ul>
 <li><code>n_with_mileage</code>: vehicles with a recorded annual mileage</li>
-<li><code>n_not_assessed</code>: recorded mileage with no plausibility flag (left out of the averages)</li>
+<li><code>n_not_assessed</code>: recorded mileage with no plausibility flag (should be zero)</li>
 <li><code>n_mileage_removed</code>: vehicles whose mileage was flagged as implausible and removed</li>
 <li><code>n_negative_mileage</code>: annual mileage below 0</li>
 <li><code>n_over_50k_mileage</code>: annual mileage above 50,000 miles</li>
@@ -999,213 +999,213 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
-<td style="text-align: right;">32,452,735</td>
+<td style="text-align: right;">32,452,752</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">218,720</td>
+<td style="text-align: right;">218,725</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4,384</td>
-<td style="text-align: right;">1,302,674</td>
-<td style="text-align: right;">1,631,088</td>
+<td style="text-align: right;">1,299,024</td>
+<td style="text-align: right;">1,631,196</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
-<td style="text-align: right;">32,814,077</td>
-<td style="text-align: right;">78,783</td>
-<td style="text-align: right;">541,099</td>
+<td style="text-align: right;">32,735,312</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,128</td>
-<td style="text-align: right;">1,236,672</td>
-<td style="text-align: right;">1,588,507</td>
+<td style="text-align: right;">541,103</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,113</td>
+<td style="text-align: right;">1,220,893</td>
+<td style="text-align: right;">1,588,610</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
-<td style="text-align: right;">33,453,711</td>
-<td style="text-align: right;">91,350</td>
-<td style="text-align: right;">545,479</td>
+<td style="text-align: right;">33,362,375</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,936</td>
-<td style="text-align: right;">1,141,130</td>
-<td style="text-align: right;">1,637,570</td>
+<td style="text-align: right;">545,480</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,914</td>
+<td style="text-align: right;">1,125,929</td>
+<td style="text-align: right;">1,637,713</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
-<td style="text-align: right;">33,775,906</td>
-<td style="text-align: right;">101,540</td>
+<td style="text-align: right;">33,674,380</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">527,435</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,514</td>
-<td style="text-align: right;">1,047,002</td>
-<td style="text-align: right;">1,315,466</td>
+<td style="text-align: right;">5,485</td>
+<td style="text-align: right;">1,032,168</td>
+<td style="text-align: right;">1,315,569</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
-<td style="text-align: right;">33,847,006</td>
-<td style="text-align: right;">100,690</td>
+<td style="text-align: right;">33,746,331</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">515,834</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,932</td>
-<td style="text-align: right;">952,834</td>
-<td style="text-align: right;">1,409,076</td>
+<td style="text-align: right;">4,908</td>
+<td style="text-align: right;">939,281</td>
+<td style="text-align: right;">1,409,167</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
-<td style="text-align: right;">34,105,231</td>
-<td style="text-align: right;">93,501</td>
+<td style="text-align: right;">34,011,749</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">540,551</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,976</td>
-<td style="text-align: right;">880,057</td>
-<td style="text-align: right;">1,293,083</td>
+<td style="text-align: right;">4,957</td>
+<td style="text-align: right;">868,189</td>
+<td style="text-align: right;">1,293,160</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
-<td style="text-align: right;">34,266,679</td>
-<td style="text-align: right;">96,986</td>
-<td style="text-align: right;">571,335</td>
+<td style="text-align: right;">34,169,721</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,093</td>
-<td style="text-align: right;">806,232</td>
-<td style="text-align: right;">1,277,757</td>
+<td style="text-align: right;">571,336</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,062</td>
+<td style="text-align: right;">794,751</td>
+<td style="text-align: right;">1,277,829</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
-<td style="text-align: right;">34,584,164</td>
-<td style="text-align: right;">96,511</td>
-<td style="text-align: right;">520,620</td>
+<td style="text-align: right;">34,487,669</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,836</td>
-<td style="text-align: right;">686,919</td>
-<td style="text-align: right;">1,352,961</td>
+<td style="text-align: right;">520,621</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,797</td>
+<td style="text-align: right;">676,005</td>
+<td style="text-align: right;">1,353,056</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
-<td style="text-align: right;">35,209,581</td>
-<td style="text-align: right;">94,883</td>
-<td style="text-align: right;">449,107</td>
+<td style="text-align: right;">35,114,700</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,373</td>
-<td style="text-align: right;">631,989</td>
-<td style="text-align: right;">1,515,113</td>
+<td style="text-align: right;">449,110</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,343</td>
+<td style="text-align: right;">622,061</td>
+<td style="text-align: right;">1,515,272</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">36,140,728</td>
-<td style="text-align: right;">93,047</td>
-<td style="text-align: right;">436,350</td>
+<td style="text-align: right;">36,047,684</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,379</td>
-<td style="text-align: right;">596,905</td>
-<td style="text-align: right;">1,651,353</td>
+<td style="text-align: right;">436,351</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,354</td>
+<td style="text-align: right;">587,564</td>
+<td style="text-align: right;">1,651,563</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">37,170,928</td>
-<td style="text-align: right;">65,801</td>
+<td style="text-align: right;">37,105,128</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">397,347</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,241</td>
-<td style="text-align: right;">547,045</td>
-<td style="text-align: right;">1,764,016</td>
+<td style="text-align: right;">5,224</td>
+<td style="text-align: right;">538,708</td>
+<td style="text-align: right;">1,764,226</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">37,964,991</td>
-<td style="text-align: right;">4,330</td>
+<td style="text-align: right;">37,960,662</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">358,508</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,740</td>
-<td style="text-align: right;">484,619</td>
-<td style="text-align: right;">1,777,199</td>
+<td style="text-align: right;">5,739</td>
+<td style="text-align: right;">477,904</td>
+<td style="text-align: right;">1,777,382</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">37,800,202</td>
-<td style="text-align: right;">4,563</td>
+<td style="text-align: right;">37,795,641</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">333,007</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,170</td>
-<td style="text-align: right;">390,038</td>
-<td style="text-align: right;">1,294,748</td>
+<td style="text-align: right;">5,168</td>
+<td style="text-align: right;">383,352</td>
+<td style="text-align: right;">1,294,862</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">38,286,966</td>
-<td style="text-align: right;">6,991</td>
+<td style="text-align: right;">38,279,976</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">317,630</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">4,978</td>
-<td style="text-align: right;">326,516</td>
-<td style="text-align: right;">1,523,506</td>
+<td style="text-align: right;">320,259</td>
+<td style="text-align: right;">1,523,640</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">38,657,512</td>
-<td style="text-align: right;">7,173</td>
+<td style="text-align: right;">38,650,340</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">283,619</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,116</td>
-<td style="text-align: right;">281,915</td>
-<td style="text-align: right;">1,500,957</td>
+<td style="text-align: right;">4,115</td>
+<td style="text-align: right;">276,259</td>
+<td style="text-align: right;">1,501,161</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">39,529,622</td>
-<td style="text-align: right;">3,714</td>
+<td style="text-align: right;">39,525,908</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">302,900</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">5,580</td>
-<td style="text-align: right;">613,752</td>
-<td style="text-align: right;">1,373,191</td>
+<td style="text-align: right;">608,556</td>
+<td style="text-align: right;">1,373,737</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">39,832,221</td>
-<td style="text-align: right;">5,136</td>
+<td style="text-align: right;">39,827,085</td>
+<td style="text-align: right;">0</td>
 <td style="text-align: right;">253,213</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,642</td>
-<td style="text-align: right;">299,275</td>
-<td style="text-align: right;">1,142,679</td>
+<td style="text-align: right;">4,640</td>
+<td style="text-align: right;">282,702</td>
+<td style="text-align: right;">1,149,128</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">39,936,342</td>
-<td style="text-align: right;">5,013</td>
-<td style="text-align: right;">238,071</td>
+<td style="text-align: right;">39,931,328</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,832</td>
-<td style="text-align: right;">464,841</td>
-<td style="text-align: right;">1,032,816</td>
+<td style="text-align: right;">238,072</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,831</td>
+<td style="text-align: right;">447,078</td>
+<td style="text-align: right;">1,033,534</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">38,906,652</td>
-<td style="text-align: right;">5,441</td>
-<td style="text-align: right;">224,155</td>
+<td style="text-align: right;">38,901,210</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,689</td>
-<td style="text-align: right;">1,282,726</td>
-<td style="text-align: right;">24,482</td>
+<td style="text-align: right;">224,156</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,686</td>
+<td style="text-align: right;">1,265,258</td>
+<td style="text-align: right;">24,492</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">36,734,471</td>
-<td style="text-align: right;">6,030</td>
-<td style="text-align: right;">211,841</td>
+<td style="text-align: right;">36,728,440</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,394</td>
-<td style="text-align: right;">1,299,160</td>
-<td style="text-align: right;">12,790</td>
+<td style="text-align: right;">211,842</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,390</td>
+<td style="text-align: right;">1,282,076</td>
+<td style="text-align: right;">12,817</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">25,803,313</td>
-<td style="text-align: right;">8,170</td>
-<td style="text-align: right;">147,846</td>
+<td style="text-align: right;">25,795,142</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3,590</td>
-<td style="text-align: right;">1,846,485</td>
-<td style="text-align: right;">253</td>
+<td style="text-align: right;">147,847</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,588</td>
+<td style="text-align: right;">1,832,093</td>
+<td style="text-align: right;">252</td>
 </tr>
 </tbody>
 </table>
@@ -1226,128 +1226,128 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2005</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">21,246</td>
-<td style="text-align: right;">1,281,428</td>
+<td style="text-align: right;">21,031</td>
+<td style="text-align: right;">1,277,993</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">20,903</td>
-<td style="text-align: right;">1,215,766</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20,688</td>
+<td style="text-align: right;">1,200,199</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
-<td style="text-align: right;">34</td>
-<td style="text-align: right;">19,824</td>
-<td style="text-align: right;">1,121,272</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">19,579</td>
+<td style="text-align: right;">1,106,308</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
-<td style="text-align: right;">61</td>
-<td style="text-align: right;">17,771</td>
-<td style="text-align: right;">1,029,170</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">17,537</td>
+<td style="text-align: right;">1,014,555</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
-<td style="text-align: right;">93</td>
-<td style="text-align: right;">11,367</td>
-<td style="text-align: right;">941,374</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">11,240</td>
+<td style="text-align: right;">927,930</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
-<td style="text-align: right;">128</td>
-<td style="text-align: right;">11,138</td>
-<td style="text-align: right;">868,791</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">10,986</td>
+<td style="text-align: right;">857,057</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
-<td style="text-align: right;">156</td>
-<td style="text-align: right;">11,035</td>
-<td style="text-align: right;">795,041</td>
+<td style="text-align: right;">182</td>
+<td style="text-align: right;">10,889</td>
+<td style="text-align: right;">783,680</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
-<td style="text-align: right;">190</td>
-<td style="text-align: right;">13,662</td>
-<td style="text-align: right;">673,067</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">13,479</td>
+<td style="text-align: right;">662,304</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
-<td style="text-align: right;">230</td>
-<td style="text-align: right;">16,816</td>
-<td style="text-align: right;">614,943</td>
+<td style="text-align: right;">268</td>
+<td style="text-align: right;">16,519</td>
+<td style="text-align: right;">605,274</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">301</td>
-<td style="text-align: right;">15,178</td>
-<td style="text-align: right;">581,426</td>
+<td style="text-align: right;">344</td>
+<td style="text-align: right;">14,808</td>
+<td style="text-align: right;">572,412</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">420</td>
-<td style="text-align: right;">14,021</td>
-<td style="text-align: right;">532,604</td>
+<td style="text-align: right;">467</td>
+<td style="text-align: right;">13,615</td>
+<td style="text-align: right;">524,626</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">814</td>
-<td style="text-align: right;">9,718</td>
-<td style="text-align: right;">474,087</td>
+<td style="text-align: right;">863</td>
+<td style="text-align: right;">9,342</td>
+<td style="text-align: right;">467,699</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">1,821</td>
-<td style="text-align: right;">7,243</td>
-<td style="text-align: right;">380,974</td>
+<td style="text-align: right;">1,873</td>
+<td style="text-align: right;">7,017</td>
+<td style="text-align: right;">374,462</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">3,287</td>
-<td style="text-align: right;">9,688</td>
-<td style="text-align: right;">313,541</td>
+<td style="text-align: right;">3,341</td>
+<td style="text-align: right;">9,427</td>
+<td style="text-align: right;">307,491</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">5,428</td>
-<td style="text-align: right;">15,712</td>
-<td style="text-align: right;">260,775</td>
+<td style="text-align: right;">5,482</td>
+<td style="text-align: right;">15,347</td>
+<td style="text-align: right;">255,430</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">8,668</td>
-<td style="text-align: right;">14,623</td>
-<td style="text-align: right;">590,461</td>
+<td style="text-align: right;">8,724</td>
+<td style="text-align: right;">13,996</td>
+<td style="text-align: right;">585,836</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">15,383</td>
-<td style="text-align: right;">27,699</td>
-<td style="text-align: right;">256,193</td>
+<td style="text-align: right;">15,444</td>
+<td style="text-align: right;">14,426</td>
+<td style="text-align: right;">252,832</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">56,660</td>
-<td style="text-align: right;">76,854</td>
-<td style="text-align: right;">331,327</td>
+<td style="text-align: right;">56,735</td>
+<td style="text-align: right;">75,390</td>
+<td style="text-align: right;">314,953</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">83,784</td>
-<td style="text-align: right;">838,766</td>
-<td style="text-align: right;">360,176</td>
+<td style="text-align: right;">83,875</td>
+<td style="text-align: right;">838,748</td>
+<td style="text-align: right;">342,635</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">141,430</td>
-<td style="text-align: right;">5,786</td>
-<td style="text-align: right;">1,151,944</td>
+<td style="text-align: right;">141,560</td>
+<td style="text-align: right;">5,748</td>
+<td style="text-align: right;">1,134,768</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">138,618</td>
+<td style="text-align: right;">138,747</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">1,707,867</td>
+<td style="text-align: right;">1,693,346</td>
 </tr>
 </tbody>
 </table>
@@ -1418,7 +1418,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;">BT</td>
 <td style="text-align: right;">1,060,833</td>
-<td style="text-align: right;">1,179,283</td>
+<td style="text-align: right;">1,179,284</td>
 <td style="text-align: left;">11%</td>
 <td style="text-align: left;">1%</td>
 </tr>
@@ -1459,7 +1459,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2020</td>
 <td style="text-align: left;">BT</td>
-<td style="text-align: right;">939,371</td>
+<td style="text-align: right;">939,373</td>
 <td style="text-align: right;">7,629</td>
 <td style="text-align: right;">5,641</td>
 <td style="text-align: left;">35%</td>
@@ -1483,7 +1483,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;">SM</td>
-<td style="text-align: right;">60,482</td>
+<td style="text-align: right;">60,486</td>
 <td style="text-align: right;">5,675</td>
 <td style="text-align: right;">7,501</td>
 <td style="text-align: left;">-24%</td>
@@ -1491,7 +1491,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;">SM</td>
-<td style="text-align: right;">58,918</td>
+<td style="text-align: right;">58,923</td>
 <td style="text-align: right;">5,854</td>
 <td style="text-align: right;">7,708</td>
 <td style="text-align: left;">-24%</td>
@@ -1499,7 +1499,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;">SM</td>
-<td style="text-align: right;">59,582</td>
+<td style="text-align: right;">59,586</td>
 <td style="text-align: right;">5,801</td>
 <td style="text-align: right;">7,620</td>
 <td style="text-align: left;">-24%</td>
@@ -1507,7 +1507,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2018</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">179,670</td>
+<td style="text-align: right;">179,681</td>
 <td style="text-align: right;">5,345</td>
 <td style="text-align: right;">7,017</td>
 <td style="text-align: left;">-24%</td>
@@ -1515,7 +1515,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">2016</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">190,753</td>
+<td style="text-align: right;">190,765</td>
 <td style="text-align: right;">5,501</td>
 <td style="text-align: right;">7,211</td>
 <td style="text-align: left;">-24%</td>
@@ -1523,7 +1523,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2007</td>
 <td style="text-align: left;">SM</td>
-<td style="text-align: right;">58,764</td>
+<td style="text-align: right;">58,768</td>
 <td style="text-align: right;">5,892</td>
 <td style="text-align: right;">7,723</td>
 <td style="text-align: left;">-24%</td>
@@ -1531,7 +1531,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">184,065</td>
+<td style="text-align: right;">184,078</td>
 <td style="text-align: right;">5,464</td>
 <td style="text-align: right;">7,158</td>
 <td style="text-align: left;">-24%</td>
@@ -1539,15 +1539,15 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2015</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">192,614</td>
-<td style="text-align: right;">5,537</td>
+<td style="text-align: right;">192,626</td>
+<td style="text-align: right;">5,536</td>
 <td style="text-align: right;">7,245</td>
 <td style="text-align: left;">-24%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">191,101</td>
+<td style="text-align: right;">191,113</td>
 <td style="text-align: right;">5,588</td>
 <td style="text-align: right;">7,307</td>
 <td style="text-align: left;">-24%</td>
@@ -1555,7 +1555,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2024</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">145,899</td>
+<td style="text-align: right;">145,965</td>
 <td style="text-align: right;">5,167</td>
 <td style="text-align: right;">6,743</td>
 <td style="text-align: left;">-23%</td>
@@ -1563,7 +1563,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">2012</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">190,396</td>
+<td style="text-align: right;">190,408</td>
 <td style="text-align: right;">5,686</td>
 <td style="text-align: right;">7,396</td>
 <td style="text-align: left;">-23%</td>
@@ -1571,31 +1571,31 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2011</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">191,557</td>
+<td style="text-align: right;">191,568</td>
 <td style="text-align: right;">5,742</td>
 <td style="text-align: right;">7,458</td>
 <td style="text-align: left;">-23%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">2013</td>
+<td style="text-align: left;">2025</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">192,064</td>
-<td style="text-align: right;">5,679</td>
-<td style="text-align: right;">7,369</td>
+<td style="text-align: right;">90,889</td>
+<td style="text-align: right;">5,160</td>
+<td style="text-align: right;">6,696</td>
 <td style="text-align: left;">-23%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">2025</td>
+<td style="text-align: left;">2013</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">90,833</td>
-<td style="text-align: right;">5,160</td>
-<td style="text-align: right;">6,696</td>
+<td style="text-align: right;">192,076</td>
+<td style="text-align: right;">5,679</td>
+<td style="text-align: right;">7,369</td>
 <td style="text-align: left;">-23%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2011</td>
 <td style="text-align: left;">SM</td>
-<td style="text-align: right;">64,321</td>
+<td style="text-align: right;">64,327</td>
 <td style="text-align: right;">5,753</td>
 <td style="text-align: right;">7,458</td>
 <td style="text-align: left;">-23%</td>
@@ -1611,7 +1611,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">2017</td>
 <td style="text-align: left;">BT</td>
-<td style="text-align: right;">913,811</td>
+<td style="text-align: right;">913,813</td>
 <td style="text-align: right;">8,787</td>
 <td style="text-align: right;">7,158</td>
 <td style="text-align: left;">23%</td>
@@ -1619,15 +1619,15 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2006</td>
 <td style="text-align: left;">SM</td>
-<td style="text-align: right;">59,283</td>
-<td style="text-align: right;">6,113</td>
+<td style="text-align: right;">59,289</td>
+<td style="text-align: right;">6,112</td>
 <td style="text-align: right;">7,898</td>
 <td style="text-align: left;">-23%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">192,854</td>
+<td style="text-align: right;">192,863</td>
 <td style="text-align: right;">5,810</td>
 <td style="text-align: right;">7,501</td>
 <td style="text-align: left;">-23%</td>
@@ -1635,7 +1635,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2009</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">196,244</td>
+<td style="text-align: right;">196,254</td>
 <td style="text-align: right;">5,911</td>
 <td style="text-align: right;">7,620</td>
 <td style="text-align: left;">-22%</td>
@@ -1643,15 +1643,15 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">2023</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">156,705</td>
-<td style="text-align: right;">5,278</td>
+<td style="text-align: right;">156,773</td>
+<td style="text-align: right;">5,279</td>
 <td style="text-align: right;">6,797</td>
 <td style="text-align: left;">-22%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2008</td>
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">198,658</td>
+<td style="text-align: right;">198,670</td>
 <td style="text-align: right;">5,993</td>
 <td style="text-align: right;">7,708</td>
 <td style="text-align: left;">-22%</td>
@@ -1673,7 +1673,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">BT</td>
-<td style="text-align: right;">51,318</td>
+<td style="text-align: right;">51,316</td>
 <td style="text-align: left;">3.7%</td>
 </tr>
 </tbody>
@@ -1688,7 +1688,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Assumptions:</p>
 <ul>
 <li><strong>Mileage is annual as supplied.</strong> It is not rescaled or capped. Negative and very high values are included; the quality report counts them.</li>
-<li><strong>The annualisation has already removed implausible mileage.</strong> Where <code>legit_mileage_YYYY</code> is FALSE, <code>mileage_YYYY</code> is empty. A recorded mileage either has the flag TRUE (plausible) or has no flag (not assessed; at most 0.30% of recorded mileage in any year, in 2008). The <code>legit_mileage</code> groups in the tables above are therefore TRUE and missing.</li>
+<li><strong>The annualisation has already removed implausible mileage.</strong> Where <code>legit_mileage_YYYY</code> is FALSE, <code>mileage_YYYY</code> is empty. Every recorded mileage has the flag TRUE (plausible), so the <code>legit_mileage</code> groups in the tables above are TRUE and FALSE or missing, and only TRUE carries a mileage.</li>
 <li><strong>Vehicles are grouped by their status in that year.</strong> A vehicle recorded as <code>unknown</code> in a year that still has mileage appears under <code>unknown</code>.</li>
 </ul>
 <p><a id="caveats-mileage-tables"></a></p>
@@ -1709,19 +1709,19 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">The last year is partial</td>
-<td style="text-align: left;">2025 holds 25,803,313 vehicle-years with a recorded mileage against 36,734,471 in 2024, and 0.03% of that mileage was never assessed. Do not read a trend into the final year.</td>
+<td style="text-align: left;">2025 holds 25,795,142 vehicle-years with a recorded mileage against 36,728,440 in 2024. Do not read a trend into the final year.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Young vehicles are missing from the recent years</td>
 <td style="text-align: left;">A vehicle’s mileage is only known once it has had an MOT, at three years old; the annualisation then estimates the earlier years from that test. So the youngest ages fill in only once the first test is in the data and empty out towards the end of the series, and the vehicles that do appear there are the ones tested unusually early. Section 10 quantifies it.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Unassessed mileage is not zero mileage</td>
-<td style="text-align: left;">The annualisation removed the mileage it judged implausible, so a recorded mileage is either plausible or unassessed. Treating the unassessed as zero would lose 8,170 vehicle-years in 2025 alone.</td>
+<td style="text-align: left;">Removed mileage is not zero mileage</td>
+<td style="text-align: left;">The annualisation removed the mileage it judged implausible, so those vehicles have no mileage for the year: 147,847 vehicle-years in 2025. Treating them as zero would understate the mean.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">A growing share of the fleet has no location</td>
-<td style="text-align: left;">The <code>unknown</code> group reaches 12,642,716 vehicles by 2025. They are in the vehicle counts and in no postcode area row, so the area rows do not sum to the fleet.</td>
+<td style="text-align: left;">The <code>unknown</code> group reaches 12,626,767 vehicles by 2025. They are in the vehicle counts and in no postcode area row, so the area rows do not sum to the fleet.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">The mileage comes from the annualisation, not the pipeline</td>
@@ -1733,7 +1733,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Vehicles with no body type</td>
-<td style="text-align: left;">2,927,440 vehicles (3.14%) have no DfT body type, all of them vehicles with no MOT test class. They are grouped as <code>Other</code> rather than dropped.</td>
+<td style="text-align: left;">2,927,128 vehicles (3.14%) have no DfT body type, all of them vehicles with no MOT test class. They are grouped as <code>Other</code> rather than dropped.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Vehicles with no age</td>
@@ -1741,15 +1741,15 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Vehicles with no test class</td>
-<td style="text-align: left;">5,506,725 vehicles (5.9%) have no test class and are absent from the test class tables, which therefore total less than the fleet.</td>
+<td style="text-align: left;">5,506,284 vehicles (5.9%) have no test class and are absent from the test class tables, which therefore total less than the fleet.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Negative and very large mileage</td>
-<td style="text-align: left;">Over the whole series 0 vehicle-years carry a mileage below zero and 105,523 above 50,000. Both are left in the published tables and counted separately (<code>n_negative_mileage</code>, <code>n_over_50k_mileage</code>) rather than removed.</td>
+<td style="text-align: left;">Over the whole series 0 vehicle-years carry a mileage below zero and 105,256 above 50,000. Both are left in the published tables and counted separately (<code>n_negative_mileage</code>, <code>n_over_50k_mileage</code>) rather than removed.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Negative ages are not all errors</td>
-<td style="text-align: left;"><code>n_negative_age</code> in the area table counts every year before a vehicle was first used, and every vehicle first used after 1 June of the year, so it is large by construction and is not a count of errors. Among vehicles actually observed in a postcode area, 26,118,620 have a negative age, nearly all first used later in the year.</td>
+<td style="text-align: left;"><code>n_negative_age</code> in the area table counts every year before a vehicle was first used, and every vehicle first used after 1 June of the year, so it is large by construction and is not a count of errors. Among vehicles actually observed in a postcode area, 26,128,375 have a negative age, nearly all first used later in the year.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">A mean has a changing denominator</td>

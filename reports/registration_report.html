@@ -84,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -566,7 +566,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -690,14 +690,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="summary" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="summary">1. Summary</h2>
 <ul>
-<li><strong>Counted like for like, the MOT data holds about as many cars and vans as DfT.</strong> A vehicle counts as part of the year-end MOT stock if it has a postcode area in the year and an MOT after it. On that basis there are 33,672,852 cars in 2022 against 33,187,308 licensed in DfT’s statistics: a ratio of 1.01, and between 1.00 and 1.03 in every year from 2014 to 2022. For vans the range is 0.96 to 1.00.</li>
-<li><strong>The comparison the mileage and quality reports used to make overstates cars and understates motorcycles.</strong> Their count kept every vehicle with a postcode area, including vehicles carried on for two years after their last MOT. They also divided by DfT’s licensed <em>plus</em> SORN count, and SORN vehicles have no MOT. That gives 1.04 for cars and 0.60 for motorcycles in 2022, against 1.01 and 0.97 like for like (section 3).</li>
+<li><strong>Counted like for like, the MOT data holds about as many cars and vans as DfT.</strong> A vehicle counts as part of the year-end MOT stock if it has a postcode area in the year and an MOT after it. On that basis there are 33,687,422 cars in 2022 against 33,187,308 licensed in DfT’s statistics: a ratio of 1.02, and between 1.00 and 1.03 in every year from 2014 to 2022. For vans the range is 0.96 to 1.00.</li>
+<li><strong>The comparison the mileage and quality reports used to make overstates cars and understates motorcycles.</strong> Their count kept every vehicle with a postcode area, including vehicles carried on for two years after their last MOT. They also divided by DfT’s licensed <em>plus</em> SORN count, and SORN vehicles have no MOT. That gives 1.04 for cars and 0.60 for motorcycles in 2022, against 1.02 and 0.97 like for like (section 3).</li>
 <li><strong>Most of the apparent motorcycle shortfall is in DfT’s count, not the MOT data.</strong> DfT’s SORN motorcycles grew from 746,761 in 2014 to 1,521,447 in 2025. That is more than the 1,360,270 licensed ones. A SORN declaration does not need renewing, so bikes laid up, broken for parts or scrapped without notice stay in that count indefinitely. Against licensed motorcycles only, the MOT stock ratio is 1.22 in 2014 and 0.97 in 2022 (section 8).</li>
 <li><strong>Real gaps in motorcycles remain, and they are concentrated in small and old bikes</strong>:
 <ul>
-<li><strong>Bikes over 40 have been exempt from the MOT since May 2018.</strong> In 2022 DfT had 140,337 licensed motorcycles aged 40 or more; the MOT stock had 10,493.</li>
-<li><strong>About one bike in 9 never reaches an MOT.</strong> Of the motorcycles first used from 2012 to 2021, 88% of DfT’s count at age one ever appear in the MOT data, against 103% of cars. The missing bikes are mostly small (mopeds, 125cc scooters and learner bikes from low-cost makes) or are enduro and trials bikes registered for the road but ridden off it (section 7).</li>
-<li><strong>Fewer small bikes are tested each year.</strong> Motorcycles of up to 125cc in the MOT stock fell from 419,990 in 2014 to 294,816 in 2022. DfT’s licensed count of them went from 374,346 to 369,983 over the same years.</li>
+<li><strong>Bikes over 40 have been exempt from the MOT since May 2018.</strong> In 2022 DfT had 140,337 licensed motorcycles aged 40 or more; the MOT stock had 10,496.</li>
+<li><strong>About one bike in 9 never reaches an MOT.</strong> Of the motorcycles first used from 2012 to 2021, 89% of DfT’s count at age one ever appear in the MOT data, against 103% of cars. The missing bikes are mostly small (mopeds, 125cc scooters and learner bikes from low-cost makes) or are enduro and trials bikes registered for the road but ridden off it (section 7).</li>
+<li><strong>Fewer small bikes are tested each year.</strong> Motorcycles of up to 125cc in the MOT stock fell from 420,076 in 2014 to 294,924 in 2022. DfT’s licensed count of them went from 374,346 to 369,983 over the same years.</li>
 <li><strong>Some taxed bikes have no valid MOT.</strong> Of the taxed motorcycles aged 3 to 39, 7.3% had no valid MOT when the DVLA record was read, against 2.3% of cars.</li>
 </ul></li>
 <li><strong>Seasonal SORN works the other way.</strong> 13% of the motorcycles still being tested were SORN when the DVLA record was read, against 2% of cars. Many bikes are taken off the road for the winter, so they are tested but not licensed at DfT’s year-end count.</li>
@@ -753,42 +753,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">19,310,695</td>
+<td style="text-align: right;">19,319,087</td>
 <td style="text-align: right;">19,099,791</td>
 <td style="text-align: right;">2,345,809</td>
 <td style="text-align: right;">1.01</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">12,007,632</td>
+<td style="text-align: right;">12,009,156</td>
 <td style="text-align: right;">11,746,622</td>
 <td style="text-align: right;">1,021,709</td>
 <td style="text-align: right;">1.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">1,362,978</td>
+<td style="text-align: right;">1,365,534</td>
 <td style="text-align: right;">1,271,160</td>
 <td style="text-align: right;">12,047</td>
 <td style="text-align: right;">1.07</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Plug-in Hybrid Electric</td>
-<td style="text-align: right;">327,487</td>
+<td style="text-align: right;">328,147</td>
 <td style="text-align: right;">413,759</td>
 <td style="text-align: right;">5,457</td>
 <td style="text-align: right;">0.79</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
-<td style="text-align: right;">617,178</td>
+<td style="text-align: right;">618,597</td>
 <td style="text-align: right;">628,984</td>
 <td style="text-align: right;">4,919</td>
 <td style="text-align: right;">0.98</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">46,882</td>
+<td style="text-align: right;">46,901</td>
 <td style="text-align: right;">26,992</td>
 <td style="text-align: right;">15,914</td>
 <td style="text-align: right;">1.74</td>
@@ -833,50 +833,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Up to 50cc</td>
-<td style="text-align: right;">111,628</td>
+<td style="text-align: right;">111,673</td>
 <td style="text-align: right;">100,350</td>
 <td style="text-align: right;">1.11</td>
-<td style="text-align: right;">32,603</td>
+<td style="text-align: right;">32,631</td>
 <td style="text-align: right;">59,909</td>
 <td style="text-align: right;">141,693</td>
 <td style="text-align: right;">0.54</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">51-125cc</td>
-<td style="text-align: right;">308,362</td>
+<td style="text-align: right;">308,403</td>
 <td style="text-align: right;">273,996</td>
 <td style="text-align: right;">1.13</td>
-<td style="text-align: right;">262,213</td>
+<td style="text-align: right;">262,293</td>
 <td style="text-align: right;">310,074</td>
 <td style="text-align: right;">276,107</td>
 <td style="text-align: right;">0.85</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">126-500cc</td>
-<td style="text-align: right;">175,548</td>
+<td style="text-align: right;">175,602</td>
 <td style="text-align: right;">185,155</td>
 <td style="text-align: right;">0.95</td>
-<td style="text-align: right;">134,630</td>
+<td style="text-align: right;">134,676</td>
 <td style="text-align: right;">236,396</td>
 <td style="text-align: right;">238,358</td>
 <td style="text-align: right;">0.57</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">501-1,000cc</td>
-<td style="text-align: right;">635,673</td>
+<td style="text-align: right;">635,752</td>
 <td style="text-align: right;">463,717</td>
 <td style="text-align: right;">1.37</td>
-<td style="text-align: right;">564,845</td>
+<td style="text-align: right;">564,965</td>
 <td style="text-align: right;">487,219</td>
 <td style="text-align: right;">485,529</td>
 <td style="text-align: right;">1.16</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Over 1,000cc</td>
-<td style="text-align: right;">266,532</td>
+<td style="text-align: right;">266,571</td>
 <td style="text-align: right;">206,266</td>
 <td style="text-align: right;">1.29</td>
-<td style="text-align: right;">317,421</td>
+<td style="text-align: right;">317,496</td>
 <td style="text-align: right;">256,527</td>
 <td style="text-align: right;">176,544</td>
 <td style="text-align: right;">1.24</td>
@@ -886,7 +886,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: right;">692</td>
 <td style="text-align: right;">912</td>
 <td style="text-align: right;">0.76</td>
-<td style="text-align: right;">7,472</td>
+<td style="text-align: right;">7,490</td>
 <td style="text-align: right;">13,438</td>
 <td style="text-align: right;">4,467</td>
 <td style="text-align: right;">0.56</td>
@@ -968,7 +968,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">NW</td>
-<td style="text-align: right;">241,852</td>
+<td style="text-align: right;">241,973</td>
 <td style="text-align: right;">151,134</td>
 <td style="text-align: right;">1.60</td>
 <td style="text-align: left;">55%</td>
@@ -977,7 +977,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">CH</td>
-<td style="text-align: right;">370,091</td>
+<td style="text-align: right;">370,278</td>
 <td style="text-align: right;">247,535</td>
 <td style="text-align: right;">1.50</td>
 <td style="text-align: left;">45%</td>
@@ -986,7 +986,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SL</td>
-<td style="text-align: right;">234,612</td>
+<td style="text-align: right;">234,722</td>
 <td style="text-align: right;">389,471</td>
 <td style="text-align: right;">0.60</td>
 <td style="text-align: left;">-42%</td>
@@ -995,7 +995,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">W</td>
-<td style="text-align: right;">97,243</td>
+<td style="text-align: right;">97,289</td>
 <td style="text-align: right;">144,637</td>
 <td style="text-align: right;">0.67</td>
 <td style="text-align: left;">-35%</td>
@@ -1004,7 +1004,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SN</td>
-<td style="text-align: right;">282,858</td>
+<td style="text-align: right;">282,984</td>
 <td style="text-align: right;">413,127</td>
 <td style="text-align: right;">0.68</td>
 <td style="text-align: left;">-34%</td>
@@ -1013,7 +1013,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">CR</td>
-<td style="text-align: right;">224,707</td>
+<td style="text-align: right;">224,815</td>
 <td style="text-align: right;">164,613</td>
 <td style="text-align: right;">1.37</td>
 <td style="text-align: left;">32%</td>
@@ -1022,7 +1022,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SK</td>
-<td style="text-align: right;">363,739</td>
+<td style="text-align: right;">363,950</td>
 <td style="text-align: right;">511,149</td>
 <td style="text-align: right;">0.71</td>
 <td style="text-align: left;">-31%</td>
@@ -1031,7 +1031,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">SM</td>
-<td style="text-align: right;">69,999</td>
+<td style="text-align: right;">70,022</td>
 <td style="text-align: right;">95,689</td>
 <td style="text-align: right;">0.73</td>
 <td style="text-align: left;">-29%</td>
@@ -1040,7 +1040,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">MK</td>
-<td style="text-align: right;">355,092</td>
+<td style="text-align: right;">355,251</td>
 <td style="text-align: right;">472,684</td>
 <td style="text-align: right;">0.75</td>
 <td style="text-align: left;">-27%</td>
@@ -1049,16 +1049,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">BL</td>
-<td style="text-align: right;">259,797</td>
+<td style="text-align: right;">259,957</td>
 <td style="text-align: right;">197,650</td>
-<td style="text-align: right;">1.31</td>
+<td style="text-align: right;">1.32</td>
 <td style="text-align: left;">27%</td>
 <td style="text-align: left;">34%</td>
 <td style="text-align: left;">14%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SW</td>
-<td style="text-align: right;">172,076</td>
+<td style="text-align: right;">172,148</td>
 <td style="text-align: right;">225,608</td>
 <td style="text-align: right;">0.76</td>
 <td style="text-align: left;">-26%</td>
@@ -1067,7 +1067,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">LS</td>
-<td style="text-align: right;">364,499</td>
+<td style="text-align: right;">364,651</td>
 <td style="text-align: right;">450,482</td>
 <td style="text-align: right;">0.81</td>
 <td style="text-align: left;">-22%</td>
@@ -1076,7 +1076,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">HG</td>
-<td style="text-align: right;">97,737</td>
+<td style="text-align: right;">97,795</td>
 <td style="text-align: right;">78,375</td>
 <td style="text-align: right;">1.25</td>
 <td style="text-align: left;">21%</td>
@@ -1085,7 +1085,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">PA</td>
-<td style="text-align: right;">162,597</td>
+<td style="text-align: right;">162,681</td>
 <td style="text-align: right;">193,061</td>
 <td style="text-align: right;">0.84</td>
 <td style="text-align: left;">-19%</td>
@@ -1094,7 +1094,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">L</td>
-<td style="text-align: right;">367,259</td>
+<td style="text-align: right;">367,421</td>
 <td style="text-align: right;">434,507</td>
 <td style="text-align: right;">0.85</td>
 <td style="text-align: left;">-18%</td>
@@ -1103,7 +1103,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">GU</td>
-<td style="text-align: right;">452,811</td>
+<td style="text-align: right;">453,011</td>
 <td style="text-align: right;">527,041</td>
 <td style="text-align: right;">0.86</td>
 <td style="text-align: left;">-17%</td>
@@ -1112,7 +1112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">LD</td>
-<td style="text-align: right;">24,598</td>
+<td style="text-align: right;">24,607</td>
 <td style="text-align: right;">28,503</td>
 <td style="text-align: right;">0.86</td>
 <td style="text-align: left;">-17%</td>
@@ -1121,7 +1121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">BB</td>
-<td style="text-align: right;">274,361</td>
+<td style="text-align: right;">274,485</td>
 <td style="text-align: right;">229,065</td>
 <td style="text-align: right;">1.20</td>
 <td style="text-align: left;">16%</td>
@@ -1130,7 +1130,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td style="text-align: left;">EN</td>
-<td style="text-align: right;">195,611</td>
+<td style="text-align: right;">195,693</td>
 <td style="text-align: right;">163,593</td>
 <td style="text-align: right;">1.20</td>
 <td style="text-align: left;">16%</td>
@@ -1139,7 +1139,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">LU</td>
-<td style="text-align: right;">205,185</td>
+<td style="text-align: right;">205,241</td>
 <td style="text-align: right;">172,314</td>
 <td style="text-align: right;">1.19</td>
 <td style="text-align: left;">15%</td>

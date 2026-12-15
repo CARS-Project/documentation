@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -660,7 +660,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/dvla-record/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/d668020/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/dvla-record/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-dvla-match"></a></p>
@@ -704,7 +704,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Some make pairs are the same vehicle under another name: CHRYSLER-JEEP / JEEP, ROVER / AUSTIN, and motorhome converters such as FIAT / AUTO-TRAIL. They are found from the whole input file. A pair is an alias when it has at least 20 rows with comparable years (<code>checks.dvla_alias_min_rows</code>), and the years agree for at least 90% of them (<code>checks.dvla_alias_min_year_agreement</code>). This finds 392 pairs. The split is clear-cut:</p>
 <ul>
 <li>Naming pairs agree on year 90–100% of the time.</li>
-<li>Different makes, in pairs large enough to have qualified, agree 16.4% of the time. For example, BMW / AUDI agree 15.9% of the time.</li>
+<li>Different makes, in pairs large enough to have qualified, agree 16.3% of the time. For example, BMW / AUDI agree 15.3% of the time.</li>
 <li>Vehicles with the same make agree 99.90% of the time.</li>
 </ul>
 <table class="caption-top table">
@@ -721,11 +721,11 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>same</code> (no disagreement)</td>
-<td>71,195,940</td>
+<td>71,201,215</td>
 </tr>
 <tr class="even">
 <td><code>same</code> (the make or the engine size disagrees)</td>
-<td>428,182</td>
+<td>427,830</td>
 </tr>
 <tr class="odd">
 <td><code>different</code> (no disagreement: no year to compare)</td>
@@ -733,23 +733,23 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><code>different</code> (one disagreement: the year, or a make with no engine to compare)</td>
-<td>98,522</td>
+<td>95,666</td>
 </tr>
 <tr class="odd">
 <td><code>different</code> (two disagreements)</td>
-<td>89,803</td>
+<td>86,652</td>
 </tr>
 <tr class="even">
 <td><code>different</code> (three disagreements)</td>
-<td>33,352</td>
+<td>32,568</td>
 </tr>
 <tr class="odd">
 <td><code>no_dvla</code></td>
-<td>21,503,826</td>
+<td>21,505,774</td>
 </tr>
 </tbody>
 </table>
-<p>Every such row of the input file (226,280, including out-of-scope vehicles) is listed with its evidence in <code>suspected_dvla_mismatches.csv</code>, for checking at the linkage stage.</p>
+<p>Every such row of the input file (219,490, including out-of-scope vehicles) is listed with its evidence in <code>suspected_dvla_mismatches.csv</code>, for checking at the linkage stage.</p>
 </section>
 </section>
 <section id="how-good-it-is" class="level2" data-number="20.4">
@@ -792,7 +792,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">2-3</td>
-<td style="text-align: right;">31,725,774</td>
+<td style="text-align: right;">31,747,992</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -800,7 +800,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">4+</td>
-<td style="text-align: right;">26,473,222</td>
+<td style="text-align: right;">26,459,169</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -808,7 +808,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">17,853,037</td>
+<td style="text-align: right;">17,853,317</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -816,7 +816,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">5,886,383</td>
+<td style="text-align: right;">5,885,577</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -824,7 +824,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">2-3</td>
-<td style="text-align: right;">3,326,390</td>
+<td style="text-align: right;">3,320,822</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">FALSE</td>
@@ -832,7 +832,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">none</td>
 <td style="text-align: left;">none</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">2,743,929</td>
+<td style="text-align: right;">2,745,915</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -840,7 +840,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">2,550,108</td>
+<td style="text-align: right;">2,543,330</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -848,7 +848,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">769,864</td>
+<td style="text-align: right;">769,673</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -856,7 +856,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">2-3</td>
-<td style="text-align: right;">529,470</td>
+<td style="text-align: right;">531,399</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -864,7 +864,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">462,284</td>
+<td style="text-align: right;">463,521</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -872,7 +872,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">441,143</td>
+<td style="text-align: right;">439,485</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -880,7 +880,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">4+</td>
-<td style="text-align: right;">383,101</td>
+<td style="text-align: right;">383,723</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -888,7 +888,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">62,769</td>
+<td style="text-align: right;">62,832</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -896,63 +896,63 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">4+</td>
-<td style="text-align: right;">31,904</td>
+<td style="text-align: right;">32,149</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: left;">2-3</td>
+<td style="text-align: left;">4+</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">2-3</td>
-<td style="text-align: right;">26,543</td>
+<td style="text-align: right;">26,184</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: left;">FALSE</td>
-<td style="text-align: left;">4+</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">2-3</td>
-<td style="text-align: right;">26,195</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: left;">2-3</td>
-<td style="text-align: left;">4+</td>
-<td style="text-align: left;">2-3</td>
-<td style="text-align: right;">24,506</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: left;">1</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">12,558</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: left;">FALSE</td>
 <td style="text-align: left;">2-3</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: right;">10,057</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: left;">FALSE</td>
-<td style="text-align: left;">4+</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">1</td>
-<td style="text-align: right;">4,483</td>
+<td style="text-align: right;">26,110</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: left;">FALSE</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">4+</td>
+<td style="text-align: left;">2-3</td>
+<td style="text-align: right;">24,977</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">3,127</td>
+<td style="text-align: left;">2-3</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">12,992</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">2-3</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">10,177</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">4+</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">4,504</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: left;">2-3</td>
+<td style="text-align: left;">4+</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">3,050</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -960,23 +960,23 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">1,961</td>
+<td style="text-align: right;">1,887</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: left;">TRUE</td>
-<td style="text-align: left;">4+</td>
-<td style="text-align: left;">2-3</td>
-<td style="text-align: left;">0</td>
-<td style="text-align: right;">1,234</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">1,209</td>
+<td style="text-align: right;">1,261</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: left;">4+</td>
+<td style="text-align: left;">2-3</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: right;">1,241</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -984,7 +984,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">718</td>
+<td style="text-align: right;">747</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -992,7 +992,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">127</td>
+<td style="text-align: right;">134</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">TRUE</td>
@@ -1000,7 +1000,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">2-3</td>
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">89</td>
+<td style="text-align: right;">90</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
@@ -1008,7 +1008,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">1</td>
 <td style="text-align: left;">4+</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">56</td>
+<td style="text-align: right;">63</td>
 </tr>
 </tbody>
 </table>
@@ -1071,9 +1071,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">88,802,807</td>
-<td style="text-align: right;">2,743,929</td>
-<td style="text-align: right;">1,805,505</td>
+<td style="text-align: right;">88,796,312</td>
+<td style="text-align: right;">2,745,915</td>
+<td style="text-align: right;">1,810,094</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ever_SORN</td>
@@ -1086,9 +1086,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">59,932,243</td>
-<td style="text-align: right;">21,503,826</td>
-<td style="text-align: right;">11,916,172</td>
+<td style="text-align: right;">59,930,481</td>
+<td style="text-align: right;">21,505,774</td>
+<td style="text-align: right;">11,916,066</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">v5C_issue_date_ever_changed</td>
@@ -1101,9 +1101,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">72,347,750</td>
-<td style="text-align: right;">2,743,929</td>
-<td style="text-align: right;">18,260,562</td>
+<td style="text-align: right;">72,347,994</td>
+<td style="text-align: right;">2,745,915</td>
+<td style="text-align: right;">18,258,412</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">change_in_other_VES_field</td>
@@ -1116,23 +1116,23 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">90,283,739</td>
-<td style="text-align: right;">2,743,929</td>
-<td style="text-align: right;">324,573</td>
+<td style="text-align: right;">90,285,203</td>
+<td style="text-align: right;">2,745,915</td>
+<td style="text-align: right;">321,203</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ever_export_marked</td>
-<td style="text-align: right;">67,839,282</td>
-<td style="text-align: right;">339,515</td>
-<td style="text-align: right;">1,683,713</td>
-<td style="text-align: right;">1,426,572</td>
+<td style="text-align: right;">67,837,416</td>
+<td style="text-align: right;">339,238</td>
+<td style="text-align: right;">1,683,981</td>
+<td style="text-align: right;">1,426,579</td>
 <td style="text-align: right;">559,218</td>
 <td style="text-align: right;">109</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">21,503,826</td>
+<td style="text-align: right;">21,505,774</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
@@ -1165,32 +1165,32 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">different</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">98,522</td>
+<td style="text-align: right;">95,666</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">different</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">89,803</td>
+<td style="text-align: right;">86,652</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">different</td>
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">33,352</td>
+<td style="text-align: right;">32,568</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no_dvla</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">21,503,826</td>
+<td style="text-align: right;">21,505,774</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">same</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">71,195,940</td>
+<td style="text-align: right;">71,201,215</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">same</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">428,182</td>
+<td style="text-align: right;">427,830</td>
 </tr>
 </tbody>
 </table>
@@ -1215,31 +1215,31 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">fuelType_DVLA</td>
-<td style="text-align: right;">224,268</td>
+<td style="text-align: right;">217,477</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engineCapacity_DVLA</td>
-<td style="text-align: right;">221,259</td>
+<td style="text-align: right;">214,470</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">revenueWeight_DVLA</td>
-<td style="text-align: right;">108,737</td>
+<td style="text-align: right;">104,200</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">co2Emissions_DVLA</td>
-<td style="text-align: right;">186,640</td>
+<td style="text-align: right;">179,908</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">euroStatus_DVLA</td>
-<td style="text-align: right;">79,645</td>
+<td style="text-align: right;">75,416</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">typeApproval_DVLA</td>
-<td style="text-align: right;">174,762</td>
+<td style="text-align: right;">168,059</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">wheelplan_DVLA</td>
-<td style="text-align: right;">224,293</td>
+<td style="text-align: right;">217,502</td>
 </tr>
 </tbody>
 </table>

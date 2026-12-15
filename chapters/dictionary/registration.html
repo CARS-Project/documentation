@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -794,7 +794,7 @@ Table&nbsp;34.1: Registration and number plate columns.
 </section>
 <section id="coverage" class="level2" data-number="34.2">
 <h2 data-number="34.2" class="anchored" data-anchor-id="coverage"><span class="header-section-number">34.2</span> Coverage</h2>
-<p>The DVSA registration, and everything decoded from it, is present for every vehicle. The plate’s issue dates are blank only for the 76,240 vehicles whose plate has no dated period, and <code>vanity_plate</code> is blank where either the plate period or the birth date is missing.</p>
+<p>The DVSA registration, and everything decoded from it, is present for every vehicle. The plate’s issue dates are blank only for the 76,242 vehicles whose plate has no dated period, and <code>vanity_plate</code> is blank where either the plate period or the birth date is missing.</p>
 <p>The DVLA registration and <code>plate_ever_changed_VES</code> are present wherever a VES lookup was made: 97% of all vehicles. The lookups were made for every DVSA registration between 2024 and 2026, so they cover almost every vehicle first used up to 2022, fewer of those first used since (92% for 2025), and almost none of those first used in 2026, which were registered after the lookups were made (<a href="#fig-dd-registration" class="quarto-xref">Figure&nbsp;<span>34.1</span></a>).</p>
 <div class="cell" data-layout-align="center">
 <div id="tbl-dd-registration-coverage" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">

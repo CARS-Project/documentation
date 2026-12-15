@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet – Using the CARS vehicle data</title>
+<title>Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet – Using the CARS vehicle data</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -90,7 +90,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Pipeline reports</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Pipeline reports</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -601,9 +601,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Pipeline reports</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/glossary.html">Appendices</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Pipeline reports</a></li><li class="breadcrumb-item"><a href="../reports/suspected_dvla_mismatches.html">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-dvla-mismatches" class="quarto-section-identifier">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></h1>
+<h1 class="title"><span id="sec-dvla-mismatches" class="quarto-section-identifier">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></h1>
 </div>
 
 
@@ -634,9 +634,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p><em>Generated from <code>reports/suspected_dvla_mismatches_README.qmd</code> by the MOT-pipline <code>dvla_mismatch_readme</code> target. Edit the template, not this file.</em></p>
-<p><code>suspected_dvla_mismatches.csv</code> lists 226,280 rows of annualised_with_ves_4.parquet where the attached DVLA Vehicle Enquiry Service (VES) record appears to describe a different vehicle from the DVSA MOT record with the same registration. This is 0.21% of the 105.3M rows that have a VES record.</p>
-<p>A likely cause is a registration that moved to another vehicle (for example a cherished plate), with the VES lookup returning the vehicle that holds the plate now. For example, input row 1,123,723 (<code>SEZ88</code>) is a 2018 Abarth 124 (1,368cc) in the DVSA data, but a 2013 Mercedes-Benz (2,143cc) in VES.</p>
-<p><strong>The VES lookups support this.</strong> The linkage stage queried VES repeatedly and flags a registration whose vehicle changed between queries (<code>plate_ever_changed_VES</code>). Among in-scope vehicles, the flag is set for 13.3% of those whose VES record looks like a different vehicle, against 2.40% of those whose records match. Across every listed row it is set for 13.2%.</p>
+<p><code>suspected_dvla_mismatches.csv</code> lists 219,490 rows of annualised_with_ves_v05_20261214.parquet where the attached DVLA Vehicle Enquiry Service (VES) record appears to describe a different vehicle from the DVSA MOT record with the same registration. This is 0.21% of the 105.3M rows that have a VES record.</p>
+<p>A likely cause is a registration that moved to another vehicle (for example a cherished plate), with the VES lookup returning the vehicle that holds the plate now. For example, input row 71,352,066 (<code>MJ60AYU</code>) is a 2010 Master Morto Home Renault (2,298cc) in the DVSA data, but a 2006 Toyota (998cc) in VES.</p>
+<p><strong>The VES lookups support this.</strong> The linkage stage queried VES repeatedly and flags a registration whose vehicle changed between queries (<code>plate_ever_changed_VES</code>). Among in-scope vehicles, the flag is set for 11.6% of those whose VES record looks like a different vehicle, against 2.41% of those whose records match. Across every listed row it is set for 11.5%.</p>
 <section id="how-rows-were-identified" class="level2">
 <h2 class="anchored" data-anchor-id="how-rows-were-identified">How rows were identified</h2>
 <p>Each row’s DVSA and VES records were compared in three independent ways:</p>
@@ -667,7 +667,7 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>A row is listed unless <strong>the year check passes and so does the make or the engine check</strong>. A make or engine size can be mistyped, but a year more than one year out is another vehicle, most often a cherished plate moved between cars. So a row is listed when the year disagrees, when there is no year to compare, or when neither the make nor the engine agrees (a check that cannot be made is not a pass). The exception is a row where neither the make nor the engine can be compared, in practice a vehicle DVSA has never tested: nothing contradicts the VES record, so an agreeing year is enough.</p>
-<p>Some make pairs are the same vehicle under another name, for example CHRYSLER-JEEP / JEEP, ROVER / AUSTIN, and motorhome converters such as FIAT / AUTO-TRAIL. These pairs were found from the data: a pair counts as the same make when it has at least 20 rows with comparable years, and the years agree for at least 90% of them. The 392 pairs found are in <code>dvla_make_aliases.csv</code>, and agree on year 90–100% of the time. Vehicles with the same make agree 99.90% of the time, while pairs of different makes with at least 20 comparable rows (large enough to have qualified as an alias) agree only 16.4% of the time; for example, the largest such pair, BMW / AUDI, agrees for 15.9%. The figures are in <code>dvla_year_agreement.csv</code> and <code>dvla_different_make_pairs.csv</code>.</p>
+<p>Some make pairs are the same vehicle under another name, for example CHRYSLER-JEEP / JEEP, ROVER / AUSTIN, and motorhome converters such as FIAT / AUTO-TRAIL. These pairs were found from the data: a pair counts as the same make when it has at least 20 rows with comparable years, and the years agree for at least 90% of them. The 392 pairs found are in <code>dvla_make_aliases.csv</code>, and agree on year 90–100% of the time. Vehicles with the same make agree 99.90% of the time, while pairs of different makes with at least 20 comparable rows (large enough to have qualified as an alias) agree only 16.3% of the time; for example, the largest such pair, BMW / AUDI, agrees for 15.3%. The figures are in <code>dvla_year_agreement.csv</code> and <code>dvla_different_make_pairs.csv</code>.</p>
 <p><img src="suspected_dvla_mismatches_README_figures/agreement-1.png" class="img-fluid"></p>
 <p><strong>Figure 1.</strong> The share of input rows with comparable years whose DVSA and VES years agree (the year check above), by whether the two makes are the same, a naming pair found as an alias, or different. Different-make pairs are split into those with at least 20 comparable rows, large enough to have qualified as an alias, and smaller ones, which are mostly misspellings. From <code>dvla_year_agreement.csv</code>. Aliases agree about as often as identical makes, which is the evidence for treating them as one make; genuinely different makes rarely agree.</p>
 </section>
@@ -687,7 +687,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>input_row</code></td>
-<td style="text-align: left;">1-based row number in <code>annualised_with_ves_4.parquet</code></td>
+<td style="text-align: left;">1-based row number in <code>annualised_with_ves_v05_20261214.parquet</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>registration_DVSA</code>, <code>registration_DVLA</code></td>
@@ -796,35 +796,35 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Year disagrees; make and engine agree</td>
-<td style="text-align: right;">51,837</td>
+<td style="text-align: right;">49,320</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Make and year disagree; engine not comparable</td>
-<td style="text-align: right;">43,727</td>
+<td style="text-align: right;">43,521</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Year disagrees; engine not comparable; make agrees</td>
-<td style="text-align: right;">37,124</td>
+<td style="text-align: right;">36,801</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Make, year and engine disagree</td>
-<td style="text-align: right;">33,366</td>
+<td style="text-align: right;">32,582</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Year and engine disagree; make agrees</td>
-<td style="text-align: right;">19,129</td>
+<td style="text-align: right;">17,038</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Make and year disagree; engine agrees</td>
-<td style="text-align: right;">15,857</td>
+<td style="text-align: right;">15,228</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Make and engine disagree; year agrees</td>
-<td style="text-align: right;">11,277</td>
+<td style="text-align: right;">11,052</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Make disagrees; engine not comparable; year agrees</td>
-<td style="text-align: right;">8,692</td>
+<td style="text-align: right;">8,656</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Year and engine not comparable; make agrees</td>
@@ -832,11 +832,11 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;">Year disagrees; make and engine not comparable</td>
-<td style="text-align: right;">1,470</td>
+<td style="text-align: right;">1,491</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Engine disagrees; make not comparable; year agrees</td>
-<td style="text-align: right;">579</td>
+<td style="text-align: right;">578</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Make disagrees; year and engine not comparable</td>
@@ -848,17 +848,17 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;">Year and engine disagree; make not comparable</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: right;">226,280</td>
+<td style="text-align: right;">219,490</td>
 </tr>
 </tbody>
 </table>
 <p><img src="suspected_dvla_mismatches_README_figures/combinations-1.png" class="img-fluid"></p>
 <p><strong>Figure 2.</strong> The table above as a chart: the rows of <code>suspected_dvla_mismatches.csv</code> by which of the make, year and engine checks disagree (<code>make_differs</code>, <code>year_differs</code>, <code>engine_differs</code>). It covers every input row with a VES record, not only the vehicles in the pipeline’s scope.</p>
-<p>Rows where all three checks disagree are almost certainly two different vehicles. Rows with two disagreements, or with the year alone, are likely but not certain; the DVSA record may be the one in error. Rows with no year to compare are listed because they cannot be confirmed, not because anything disagrees. The list includes 31,361 petrol/diesel swaps, and 38,972 DVSA hybrid or electric vehicles that have a petrol or diesel VES record.</p>
+<p>Rows where all three checks disagree are almost certainly two different vehicles. Rows with two disagreements, or with the year alone, are likely but not certain; the DVSA record may be the one in error. Rows with no year to compare are listed because they cannot be confirmed, not because anything disagrees. The list includes 30,027 petrol/diesel swaps, and 38,351 DVSA hybrid or electric vehicles that have a petrol or diesel VES record.</p>
 <p><img src="suspected_dvla_mismatches_README_figures/mismatch-year-1.png" class="img-fluid"></p>
 <p><strong>Figure 3.</strong> The rows of <code>suspected_dvla_mismatches.csv</code> counted by the year of the DVSA <code>manufactureDate_DVSA</code>. Rows with no manufacture date, or one before 1960, are left out.</p>
 

@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -623,7 +623,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The vehicle table is the most detailed CARS product: one row for each of 93,352,241 vehicles. It comes in two versions with the same vehicles and the same values. The <strong>maximal</strong> table, <code>vehicles_enhanced_maximal.parquet</code> (about 16 GB), has all 299 columns. The <strong>simplified</strong> table, <code>vehicles_enhanced_simplified.parquet</code> (about 6 GB), keeps the 101 columns most analyses need: the finished value of each attribute, without the <code>_src</code>, <code>_check</code> and <code>_method</code> columns, the values as supplied, the yearly odometer estimates and arrival and departure flags, the scope flags or the DVLA lookup records. This chapter describes the maximal table; everything in it applies to the columns the simplified table shares. This chapter explains how it is organised and how to read it. Every column is described in the <a href="../chapters/dictionary/index.html">data dictionary</a>.</p>
+<p>The vehicle table is the most detailed CARS product: one row for each of 93,352,321 vehicles. It comes in two versions with the same vehicles and the same values. The <strong>maximal</strong> table, <code>vehicles_enhanced_maximal.parquet</code> (about 16 GB), has all 299 columns. The <strong>simplified</strong> table, <code>vehicles_enhanced_simplified.parquet</code> (about 6 GB), keeps the 101 columns most analyses need: the finished value of each attribute, without the <code>_src</code>, <code>_check</code> and <code>_method</code> columns, the values as supplied, the yearly odometer estimates and arrival and departure flags, the scope flags or the DVLA lookup records. This chapter describes the maximal table; everything in it applies to the columns the simplified table shares. This chapter explains how it is organised and how to read it. Every column is described in the <a href="../chapters/dictionary/index.html">data dictionary</a>.</p>
 <section id="parquet" class="level2" data-number="27.1">
 <h2 data-number="27.1" class="anchored" data-anchor-id="parquet"><span class="header-section-number">27.1</span> Parquet</h2>
 <p>The table is stored as a <a href="https://parquet.apache.org/">Parquet</a> file, a compressed column-based format designed for large tables. You do not need to load the whole file to use it: tools such as DuckDB read only the columns and rows a query needs, so a count of vehicles by fuel reads a few hundred megabytes, not the whole file, and takes seconds. <a href="getting-started.html" class="quarto-xref"><span>Chapter 30</span></a> explains how to set this up.</p>
@@ -649,7 +649,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><code>legit_mileage_YYYY</code></td>
-<td><code>TRUE</code> if the mileage is judged plausible; blank if not assessed</td>
+<td><code>TRUE</code> if the mileage is judged plausible; <code>FALSE</code> if it was judged implausible and removed; blank if there is none</td>
 </tr>
 <tr class="odd">
 <td><code>pca_YYYY</code></td>
@@ -829,10 +829,10 @@ Table&nbsp;27.1: The columns of the vehicle table, by group.
 <p>The table keeps vehicles for which little is known, rather than dropping them, so how complete a column is varies a great deal. The data dictionary gives the share missing for every column. Some patterns to know:</p>
 <ul>
 <li><strong>DVSA columns are nearly complete</strong>, because every vehicle comes from the DVSA download. <code>engineSize_DVSA</code> is the exception, missing for 17.11%.</li>
-<li><strong>DVLA columns are missing for about 23%</strong> of vehicles, those for which no DVLA record was found. Most of these left the register years ago. Some DVLA fields are rare even when a record exists: <code>euroStatus_DVLA</code> is missing for 85.43%.</li>
-<li><strong>The harmonised columns fill most gaps</strong>: <code>co2</code> is missing for 26.14% against 38% for <code>co2Emissions_DVLA</code>, and <code>euro_status</code> for 0% against 85.43%.</li>
+<li><strong>DVLA columns are missing for about 23%</strong> of vehicles, those for which no DVLA record was found. Most of these left the register years ago. Some DVLA fields are rare even when a record exists: <code>euroStatus_DVLA</code> is missing for 85.44%.</li>
+<li><strong>The harmonised columns fill most gaps</strong>: <code>co2</code> is missing for 26.14% against 38% for <code>co2Emissions_DVLA</code>, and <code>euro_status</code> for 0% against 85.44%.</li>
 <li><strong>The RACF columns are blank for every vehicle that is not a car</strong>, and for cars whose model could not be linked: <code>smmt_type</code> is missing for 26.16% of vehicles. So are the VCA columns, which are also blank for cars first used before about 2000 and where VCA did not publish a figure: <code>vca_nox_mg_km</code> is missing for 48.15%.</li>
-<li><strong>Year-by-year columns are blank in most years for most vehicles</strong>, because a vehicle is only on the road for part of the period. <code>mileage_2019</code> is blank for 58.59% of vehicles.</li>
+<li><strong>Year-by-year columns are blank in most years for most vehicles</strong>, because a vehicle is only on the road for part of the period. <code>mileage_2019</code> is blank for 58.6% of vehicles.</li>
 </ul>
 </section>
 <section id="the-vehicles-included" class="level2" data-number="27.6">

@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -677,7 +677,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="#appendix-evidence-and-method">Appendix: evidence and method</a></li>
 <li><a href="#since-the-audit">Since the audit</a></li>
 </ol>
-<p>Counts marked <strong>vehicles</strong> are from the pipeline’s current raw make/model pairs (267,384 pairs, 93.4 million vehicles) with version 1 applied. Counts marked <strong>AI-stage vehicles</strong> are from the MOT-data-analysis summary that the AI was run on. That summary came from an earlier copy of the input file, so its totals differ.</p>
+<p>Counts marked <strong>vehicles</strong> are from the pipeline’s current raw make/model pairs (267,386 pairs, 93.4 million vehicles) with version 1 applied. Counts marked <strong>AI-stage vehicles</strong> are from the MOT-data-analysis summary that the AI was run on. That summary came from an earlier copy of the input file, so its totals differ.</p>
 <hr>
 </section>
 <section id="summary" class="level2">
@@ -732,7 +732,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>4</td>
 <td><strong>The rules and the AI name the same model differently.</strong> Examples: C Class / C-Class, Daily / DAILY, Combo / COMBO, Case IH / Case Ih, BYD / Byd. Rover 214 is “214” from the rules but “200” from the AI.</td>
-<td>10,909 make/model pairs have more than one spelling; 446k vehicles use a minority spelling</td>
+<td>10,910 make/model pairs have more than one spelling; 446k vehicles use a minority spelling</td>
 </tr>
 <tr class="odd">
 <td>5</td>
@@ -926,14 +926,14 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">rules</td>
 <td style="text-align: left;">Skipped: raw text already clean</td>
 <td style="text-align: right;">11,801</td>
-<td style="text-align: right;">62,389,877</td>
+<td style="text-align: right;">62,389,936</td>
 <td style="text-align: right;">66.83</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ai_lookup</td>
 <td style="text-align: left;">Accepted (final / final_no_model)</td>
 <td style="text-align: right;">148,836</td>
-<td style="text-align: right;">28,366,006</td>
+<td style="text-align: right;">28,366,022</td>
 <td style="text-align: right;">30.39</td>
 </tr>
 <tr class="odd">
@@ -946,22 +946,22 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">rules</td>
 <td style="text-align: left;">Pair <strong>not in the AI input</strong> (new spelling or empty-string model)</td>
-<td style="text-align: right;">37,353</td>
-<td style="text-align: right;">1,068,496</td>
+<td style="text-align: right;">37,355</td>
+<td style="text-align: right;">1,068,498</td>
 <td style="text-align: right;">1.14</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">rules</td>
 <td style="text-align: left;">AI answer sent to <strong>review</strong> (rules used)</td>
 <td style="text-align: right;">20,196</td>
-<td style="text-align: right;">221,362</td>
+<td style="text-align: right;">221,367</td>
 <td style="text-align: right;">0.24</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">none</td>
 <td style="text-align: left;">No make</td>
 <td style="text-align: right;">493</td>
-<td style="text-align: right;">28,329</td>
+<td style="text-align: right;">28,327</td>
 <td style="text-align: right;">0.03</td>
 </tr>
 </tbody>
@@ -1086,25 +1086,25 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">Same</td>
 <td style="text-align: right;">75,183</td>
-<td style="text-align: right;">21,417,730</td>
+<td style="text-align: right;">21,417,732</td>
 <td style="text-align: right;">75.50</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">AI missing, rules had a value</td>
 <td style="text-align: right;">2,131</td>
-<td style="text-align: right;">3,076,994</td>
+<td style="text-align: right;">3,077,003</td>
 <td style="text-align: right;">10.85</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Different</td>
 <td style="text-align: right;">44,271</td>
-<td style="text-align: right;">2,833,628</td>
+<td style="text-align: right;">2,833,631</td>
 <td style="text-align: right;">9.99</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Same except case or punctuation</td>
 <td style="text-align: right;">27,251</td>
-<td style="text-align: right;">1,037,654</td>
+<td style="text-align: right;">1,037,656</td>
 <td style="text-align: right;">3.66</td>
 </tr>
 </tbody>
@@ -1209,22 +1209,22 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Raw</td>
-<td style="text-align: right;">267,384</td>
+<td style="text-align: right;">267,386</td>
 <td style="text-align: right;">31,671</td>
 </tr>
 <tr class="even">
 <td>Rules</td>
-<td style="text-align: right;">168,503</td>
+<td style="text-align: right;">168,505</td>
 <td style="text-align: right;">17,140</td>
 </tr>
 <tr class="odd">
 <td>Final</td>
-<td style="text-align: right;">136,015</td>
+<td style="text-align: right;">136,017</td>
 <td style="text-align: right;">16,603</td>
 </tr>
 </tbody>
 </table></li>
-<li><p><strong>Spelling variants:</strong> 10,909 final make/model pairs have more than one spelling that differs only in case, spacing or punctuation. That is 25,378 spellings, with 446k vehicles on a minority spelling. 4,692 of these groups mix spellings from the rules and the AI. The largest:</p></li>
+<li><p><strong>Spelling variants:</strong> 10,910 final make/model pairs have more than one spelling that differs only in case, spacing or punctuation. That is 25,380 spellings, with 446k vehicles on a minority spelling. 4,693 of these groups mix spellings from the rules and the AI. The largest:</p></li>
 </ul>
 <table class="caption-top table">
 <thead>
@@ -1236,7 +1236,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Ford</td>
-<td style="text-align: left;">Transit (1,712,313) / Tran Sit (2)</td>
+<td style="text-align: left;">Transit (1,712,314) / Tran Sit (2)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Mercedes-Benz</td>
@@ -1324,7 +1324,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">420</td>
 <td style="text-align: left;">rules</td>
-<td style="text-align: right;">62,019</td>
+<td style="text-align: right;">62,020</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">4</td>
@@ -1490,7 +1490,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>20,868 rows would join the lookup</strong> (450,688 AI-stage vehicles). Examples: Yamaha MT, Daewoo Leganza, Renault Extra, Mazda E-Series, MG ZS EV derivatives and Kia Shuma.</li>
 <li><strong>420 rows would leave</strong> (5,499 vehicles). The largest group is Kawasaki <code>ZX 1002 K…</code>, mapped to ZX-10R.</li>
-<li><strong>624 rows would change value.</strong> Some changes are improvements (BMW 320D → 3 Series, Suzuki GSXR → GSX-R); others go backwards (Kawasaki ZR 900 → Z900 and back).</li>
+<li><strong>628 rows would change value.</strong> Some changes are improvements (BMW 320D → 3 Series, Suzuki GSXR → GSX-R); others go backwards (Kawasaki ZR 900 → Z900 and back).</li>
 </ul>
 <p>The Pass 2 answers should still be checked before use. Pass 2 returned <code>uncertain</code> for 32,409 of the 60,474 rows.</p>
 </section>
@@ -1500,7 +1500,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>351 makes have spelling variants,</strong> for example Armstrong Siddeley / Armstrong-Siddeley / Armstrong.siddeley, Aston Martin / Aston-Martin, Auto-Trail / Autotrail, and AEC / a e c / Aec.</li>
 <li><strong>Placeholder strings remain:</strong> 5 rows (“n/a”, “None”, “Not Known”, “Not Stated”).</li>
-<li><strong>35 rows have no make.</strong> All are <code>UNKNOWN</code>-type raw makes. The pipeline falls back to the rules for these, so 565,352 vehicles keep make “UNKNOWN”.</li>
+<li><strong>35 rows have no make.</strong> All are <code>UNKNOWN</code>-type raw makes. The pipeline falls back to the rules for these, so 565,354 vehicles keep make “UNKNOWN”.</li>
 <li><strong>722 rows change the make</strong> compared with <code>make_clean</code>.</li>
 </ul>
 <p><strong><code>model_final</code></strong> (38,874 distinct values):</p>
@@ -1743,7 +1743,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Within each make, group <code>model_final</code> by a normalised key (lower case, letters and digits only).</li>
 <li>Use the approved-list spelling where one exists, otherwise the most common spelling by vehicles.</li>
 <li>Do the same for makes, and keep a short list of initialisms (IH, BYD, DAF…).</li>
-<li>This merges 10,909 groups (e.g.&nbsp;C Class / C-Class, Daily / DAILY).</li>
+<li>This merges 10,910 groups (e.g.&nbsp;C Class / C-Class, Daily / DAILY).</li>
 </ul></li>
 <li><strong>Add an overrides file</strong> (<code>inputs/make_model_overrides.csv</code>, keyed on raw make and model, tracked by <code>targets</code>).
 <ul>
@@ -1771,7 +1771,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Review the 20,868 new rows by vehicle count before accepting them; many Pass 2 answers are <code>uncertain</code>.</li>
 <li>Then copy the lookup and record its hash.</li>
 </ul></li>
-<li><strong>Clean the pairs the AI never saw.</strong> After fix 1, run the AI on the remaining new spellings (at most 37,714 pairs, 1.1 million vehicles) so the AI input matches the current parquet.</li>
+<li><strong>Clean the pairs the AI never saw.</strong> After fix 1, run the AI on the remaining new spellings (at most 37,716 pairs, 1.1 million vehicles) so the AI input matches the current parquet.</li>
 </ol>
 </section>
 <section id="changes-to-the-ai-method" class="level3">
@@ -1893,18 +1893,18 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: left;">Model names with more than one spelling</td>
-<td style="text-align: right;">10,909</td>
-<td style="text-align: right;">440</td>
+<td style="text-align: right;">10,910</td>
+<td style="text-align: right;">441</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Vehicles on a minority spelling</td>
-<td style="text-align: right;">445,770</td>
-<td style="text-align: right;">43,123</td>
+<td style="text-align: right;">445,773</td>
+<td style="text-align: right;">43,124</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Vehicles with make “UNKNOWN”</td>
-<td style="text-align: right;">565,352</td>
-<td style="text-align: right;">565,340</td>
+<td style="text-align: right;">565,354</td>
+<td style="text-align: right;">565,342</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Vehicles with a placeholder model (“Unknown”, “N/A”, …)</td>

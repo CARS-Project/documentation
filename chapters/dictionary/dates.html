@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1d8893f3a5441277505c8fe2a3da9b99.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_4.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -1015,7 +1015,7 @@ Figure&nbsp;42.1: Share of vehicles with a value in each date column, by year of
 <li><strong>Top right</strong> shows the single days that are most over-represented compared with an average day of their year. Orange marks dates often used as placeholders, such as 1970-01-01, and yellow 1 January or 31 December, which often mean only the year was recorded. Some spikes are real, such as the registration plate changes in March and September.</li>
 <li><strong>Bottom</strong> shows how dates from 1990 onwards are spread over the week, the month and the year, with an even spread dashed.</li>
 </ul>
-<p>A few things stand out. Many <code>manufactureDate_DVSA</code> values record only the year, as 31 December: 2,423,293 vehicles on a single 31 December in the 1990s. This makes manufacture appear to come after first use for 18% of vehicles. 3,943 vehicles have a first use date of 1970-01-01 and 110 of 1900-01-01 or 1901-01-01, all likely placeholders. <code>lastMotTestDate_DVSA</code> is after the extract date for 7,222,733 vehicles, the never-tested vehicles described above. Registrations cluster in March and September, when new registration plates are issued.</p>
+<p>A few things stand out. Many <code>manufactureDate_DVSA</code> values record only the year, as 31 December: 2,423,298 vehicles on a single 31 December in the 1990s. This makes manufacture appear to come after first use for 18% of vehicles. 3,943 vehicles have a first use date of 1970-01-01 and 110 of 1900-01-01 or 1901-01-01, all likely placeholders. <code>lastMotTestDate_DVSA</code> is after the extract date for 7,222,733 vehicles, the never-tested vehicles described above. Registrations cluster in March and September, when new registration plates are issued.</p>
 <p>The other columns show, by year of first use from 1990, the minimum, lower quartile (Q1), median, upper quartile (Q3) and maximum for numbers, or the share of vehicles with each value, with the less common values grouped as <em>All other values</em> and missing values as <em>Blank</em>.</p>
 <div class="cell" data-layout-align="center">
 <section id="birth_date" class="level3">
