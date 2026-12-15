@@ -40,7 +40,7 @@ per year, `r min(years)` to `r max(years)`:
 | Column | Meaning |
 |---|---|
 | `mileage_YYYY` | Miles driven in the year |
-| `legit_mileage_YYYY` | `TRUE` if the mileage is judged plausible; blank if not assessed |
+| `legit_mileage_YYYY` | `TRUE` if the mileage is judged plausible; `FALSE` if it was judged implausible and removed; blank if there is none |
 | `pca_YYYY` | Postcode area of testing, or `unborn`, `unknown` or `dead` (@sec-lifecycle) |
 
 For example, `mileage_2019` and `pca_2019` describe 2019. Many analyses need

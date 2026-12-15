@@ -134,11 +134,12 @@ stem_kind <- dict_kind(stems, dd$column_type[is_year][match(
   stems, sub("_[0-9]{4}$", "_YYYY", dd$column_name[is_year]))])
 
 numeric_yr <- do.call(rbind, lapply(stems[stem_kind == "numeric"], function(st) {
-  sql <- paste(vapply(years, function(y) {
+  # One query per year: exact quantiles hold every value in memory and cannot
+  # spill, so running all years at once can exceed the memory limit
+  r <- timed(st, do.call(rbind, lapply(years, function(y) {
     x <- as_number(sub("YYYY", y, st), "numeric")
-    quartiles_sql(x, as.character(y), src)
-  }, character(1)), collapse = "\nUNION ALL\n")
-  r <- timed(st, DBI::dbGetQuery(con, sql))
+    DBI::dbGetQuery(con, quartiles_sql(x, as.character(y), src))
+  })))
   if (nrow(r) == 0) return(NULL)
   cbind(column_name = st, kind = "numeric", r)
 }))

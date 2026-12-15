@@ -34,7 +34,7 @@ version is where mistakes come from. Column and file names appear
 
 - Every table is built from **one intermediate file**,
   `outputs/intermediate/churn_base.parquet`, which has **one row per
-  vehicle** (75,500,577 vehicles) and one column per year for location
+  vehicle** (75,500,771 vehicles) and one column per year for location
   and mileage.
 - A vehicle’s location in a year is a **postcode area** (“LS”, “BS”,
   “BT”), or one of three words standing in for “no location recorded”:
@@ -66,10 +66,10 @@ back to the original data.
 
 | Step | File | What it is |
 |----|----|----|
-| Input | `annualised_with_ves_4.parquet` | The vehicle-level annualised MOT table supplied to the project, one row per vehicle, with DVLA (VES) columns attached |
+| Input | `annualised_with_ves_v05_20261214.parquet` | The vehicle-level annualised MOT table supplied to the project, one row per vehicle, with DVLA (VES) columns attached |
 | Stage 1 | `outputs/intermediate/01_core.parquet` | The input narrowed to the columns used, typed, with vehicles outside the scope removed |
-| Stage 2-3 | `outputs/vehicles_enhanced_maximal.parquet` | Cleaned make/model, harmonised fuel, engine size, Euro status and so on (93,352,241 vehicles) |
-| Churn | `outputs/intermediate/churn_base.parquet` | One row per vehicle with the churn measures precomputed (75,500,577 vehicles) |
+| Stage 2-3 | `outputs/vehicles_enhanced_maximal.parquet` | Cleaned make/model, harmonised fuel, engine size, Euro status and so on (93,352,321 vehicles) |
+| Churn | `outputs/intermediate/churn_base.parquet` | One row per vehicle with the churn measures precomputed (75,500,771 vehicles) |
 | Churn | `outputs/tables/churn/*.csv` | The 72 published tables |
 
 “Scope” means a vehicle is kept if it has any recorded mileage, or any
@@ -94,11 +94,11 @@ motorcycles, HGVs, buses - is dropped before any table is built.
 
 | measure                              | n_vehicles | pct_of_input |
 |:-------------------------------------|-----------:|-------------:|
-| vehicles_in_vehicles_enhanced        | 93,352,241 |       100.00 |
-| vehicles_matching_the_class_filter   | 75,500,577 |        80.88 |
-| vehicles_in_churn_base               | 75,500,577 |        80.88 |
-| distinct_identifiers_in_churn_base   | 75,500,577 |        80.88 |
-| vehicles_dropped_by_the_class_filter | 17,851,664 |        19.12 |
+| vehicles_in_vehicles_enhanced        | 93,352,321 |       100.00 |
+| vehicles_matching_the_class_filter   | 75,500,771 |        80.88 |
+| vehicles_in_churn_base               | 75,500,771 |        80.88 |
+| distinct_identifiers_in_churn_base   | 75,500,771 |        80.88 |
+| vehicles_dropped_by_the_class_filter | 17,851,550 |        19.12 |
 
 The body type is the pipeline’s `body_type`: the DfT body type of the
 vehicle’s make and model, else its type approval, else its test class
@@ -166,7 +166,7 @@ values as supplied (the supplied-values mode).
 
 #### Columns of churn_base.parquet {.unnumbered}
 
-`n_missing` counts vehicles with no value (out of 75,500,577). A column
+`n_missing` counts vehicles with no value (out of 75,500,771). A column
 at 0% missing is complete for every vehicle - which for a derived column
 such as `movement_rate` is not the same as being meaningful for every
 vehicle; see section 7.
@@ -177,39 +177,39 @@ vehicle; see section 7.
 
 | column | type | n_present | n_missing | pct_missing | description |
 |:---|:---|---:|---:|---:|:---|
-| registration_DVSA | VARCHAR | 75,500,577 | 0 | 0.00 | Vehicle registration mark as supplied by DVSA, one row per vehicle (a registration can repeat: see dup_vrm in the enhanced table) |
-| test_class | INTEGER | 74,311,700 | 1,188,877 | 1.57 | MOT test class, from the backfilled `test_class` or churn v2’s `test_class_ANON` as configured. Before December 2026 the churn tables kept class 4 (cars and small vans); they now keep a body type instead (`body_type`) |
-| body_type | VARCHAR | 75,500,577 | 0 | 0.00 | DfT body type (Cars, Light goods vehicles, …; see body_type_src in the enhanced table). The churn tables keep `churn.body_type` (Cars) |
-| euro_status | VARCHAR | 75,500,577 | 0 | 0.00 | Euro emissions standard, spellings standardised (`EURO 5 A`); from the harmonised `euro_status` or churn v2’s `euroStatus_DVLA`. The harmonised column is filled from the registration-date schedule where nothing was recorded (methodology.md, Section 5.7), so most vehicles now have one. A harmonised value with no standard says why: `pre_euro`, `no_schedule` or `no_date` |
-| euro_status_src | VARCHAR | 72,084,890 | 3,415,687 | 4.52 | Where the Euro status came from: `dvla` (recorded on this vehicle), `variant` / `model_year_fuel` (the most common recorded value of similar vehicles) or `euro_schedule` (assumed from the date the vehicle was made) |
-| firstUsedDate_DVSA | DATE | 65,440,344 | 10,060,233 | 13.32 | Date of first use as recorded by DVSA |
-| monthOfFirstRegistration_DVLA | DATE | 55,969,623 | 19,530,954 | 25.87 | Month of first registration from the DVLA record, used when DVSA has no date |
-| birth_date | DATE | 75,500,576 | 1 | 0.00 | Earliest of the DVSA first use, registration and manufacture dates |
-| first_use_date | DATE | 75,500,576 | 1 | 0.00 | The date the churn tables treat as the start of the vehicle’s life, per `first_use_source` |
-| fuel_raw | VARCHAR | 75,500,577 | 0 | 0.00 | Fuel as supplied to the churn step: the harmonised `fuel` or churn v2’s `fuel_DVSA` |
-| engine_size | DOUBLE | 75,485,230 | 15,347 | 0.02 | Engine size in cc, as a number. 0 means a fuel with no engine (electric, fuel cells) |
-| first_use_year | BIGINT | 75,500,576 | 1 | 0.00 | Calendar year of `first_use_date` |
-| age_num_2017 | INTEGER | 75,500,576 | 1 | 0.00 | Whole years old at 1 June 2017 |
-| age_num_2022 | INTEGER | 75,500,576 | 1 | 0.00 | Whole years old at 1 June 2022 |
-| n_moves_2007_2017 | INTEGER | 75,500,577 | 0 | 0.00 | Number of year-to-year postcode area changes between 2007 and 2017 |
-| n_obs_2007_2017 | INTEGER | 75,500,577 | 0 | 0.00 | Number of year pairs in 2007-2017 where both years hold a real postcode area |
-| n_moves_2012_2022 | INTEGER | 75,500,577 | 0 | 0.00 | As `n_moves_2007_2017`, for 2012-2022 |
-| n_obs_2012_2022 | INTEGER | 75,500,577 | 0 | 0.00 | As `n_obs_2007_2017`, for 2012-2022 |
-| first_real_pca | VARCHAR | 64,501,958 | 10,998,619 | 14.57 | The earliest year’s real postcode area, scanning 2005 onwards |
-| birth_pca | VARCHAR | 36,005,496 | 39,495,081 | 52.31 | The postcode area the vehicle first appeared in straight after being `unborn` |
-| static_2017 | BOOLEAN | 75,500,577 | 0 | 0.00 | TRUE if the vehicle is in a real postcode area in 2017 and in the same one in 2016 and 2018 |
-| fuel_simple | VARCHAR | 75,500,577 | 0 | 0.00 | Fuel in six groups: Petrol, Diesel, Electric, Hybrid Electric, Plug-in Hybrid Electric and Other. Plug-in hybrids come from the DfT fuel detail (methodology.md, Section 5.5), so they are missing in churn v2 mode, where the fuel is the DVSA one |
-| fuel3 | VARCHAR | 75,500,577 | 0 | 0.00 | Fuel in three groups: Petrol, Diesel, Other |
-| is_ev | BOOLEAN | 75,500,577 | 0 | 0.00 | TRUE for fuel exactly Electric (Electric Diesel counts as a hybrid, not an EV) |
-| engine_band | VARCHAR | 75,485,230 | 15,347 | 0.02 | Engine size in the detailed band set (100cc steps to 3000, then wider) |
-| engine_band100 | VARCHAR | 75,485,230 | 15,347 | 0.02 | Engine size in 100cc bands from 600 to 4000 |
-| engine_band3 | VARCHAR | 75,485,230 | 15,347 | 0.02 | Engine size in three bands |
-| engine_band4 | VARCHAR | 75,485,230 | 15,347 | 0.02 | Engine size in four bands |
-| movement_rate | DOUBLE | 46,672,240 | 28,828,337 | 38.18 | Churn v2 rate: `n_moves_2007_2017 / (age in 2017 - 3)`. The numerator counts moves over up to ten observed year pairs and the denominator is years of life after the third, so the rate is inflated for vehicles under 13 and deflated over 13: it falls with age by construction (see section 5) |
-| movement_rate_window | DOUBLE | 52,105,029 | 23,395,548 | 30.99 | Moves per observed year pair: `n_moves_2007_2017 / n_obs_2007_2017` |
-| movement_rate_2022 | DOUBLE | 59,671,114 | 15,829,463 | 20.97 | As `movement_rate`, measured to 2022 |
-| ever_moved_pca | BOOLEAN | 75,500,577 | 0 | 0.00 | TRUE if any year’s real postcode area differs from `first_real_pca` |
-| caz_cat | VARCHAR | 75,500,577 | 0 | 0.00 | Clean Air Zone proxy from fuel and first use year alone: `petrol_pre2006`, `diesel_pre2015` or `other`. Used by the Set 7 proxy checks; the Set 7 tables add the Euro standard (`caz_status`, computed in Set 7) |
+| registration_DVSA | VARCHAR | 75,500,771 | 0 | 0.00 | Vehicle registration mark as supplied by DVSA, one row per vehicle (a registration can repeat: see dup_vrm in the enhanced table) |
+| test_class | INTEGER | 74,311,922 | 1,188,849 | 1.57 | MOT test class, from the backfilled `test_class` or churn v2’s `test_class_ANON` as configured. Before December 2026 the churn tables kept class 4 (cars and small vans); they now keep a body type instead (`body_type`) |
+| body_type | VARCHAR | 75,500,771 | 0 | 0.00 | DfT body type (Cars, Light goods vehicles, …; see body_type_src in the enhanced table). The churn tables keep `churn.body_type` (Cars) |
+| euro_status | VARCHAR | 75,500,771 | 0 | 0.00 | Euro emissions standard, spellings standardised (`EURO 5 A`); from the harmonised `euro_status` or churn v2’s `euroStatus_DVLA`. The harmonised column is filled from the registration-date schedule where nothing was recorded (methodology.md, Section 5.7), so most vehicles now have one. A harmonised value with no standard says why: `pre_euro`, `no_schedule` or `no_date` |
+| euro_status_src | VARCHAR | 72,085,016 | 3,415,755 | 4.52 | Where the Euro status came from: `dvla` (recorded on this vehicle), `variant` / `model_year_fuel` (the most common recorded value of similar vehicles) or `euro_schedule` (assumed from the date the vehicle was made) |
+| firstUsedDate_DVSA | DATE | 65,440,537 | 10,060,234 | 13.32 | Date of first use as recorded by DVSA |
+| monthOfFirstRegistration_DVLA | DATE | 55,967,985 | 19,532,786 | 25.87 | Month of first registration from the DVLA record, used when DVSA has no date |
+| birth_date | DATE | 75,500,770 | 1 | 0.00 | Earliest of the DVSA first use, registration and manufacture dates |
+| first_use_date | DATE | 75,500,770 | 1 | 0.00 | The date the churn tables treat as the start of the vehicle’s life, per `first_use_source` |
+| fuel_raw | VARCHAR | 75,500,771 | 0 | 0.00 | Fuel as supplied to the churn step: the harmonised `fuel` or churn v2’s `fuel_DVSA` |
+| engine_size | DOUBLE | 75,485,417 | 15,354 | 0.02 | Engine size in cc, as a number. 0 means a fuel with no engine (electric, fuel cells) |
+| first_use_year | BIGINT | 75,500,770 | 1 | 0.00 | Calendar year of `first_use_date` |
+| age_num_2017 | INTEGER | 75,500,770 | 1 | 0.00 | Whole years old at 1 June 2017 |
+| age_num_2022 | INTEGER | 75,500,770 | 1 | 0.00 | Whole years old at 1 June 2022 |
+| n_moves_2007_2017 | INTEGER | 75,500,771 | 0 | 0.00 | Number of year-to-year postcode area changes between 2007 and 2017 |
+| n_obs_2007_2017 | INTEGER | 75,500,771 | 0 | 0.00 | Number of year pairs in 2007-2017 where both years hold a real postcode area |
+| n_moves_2012_2022 | INTEGER | 75,500,771 | 0 | 0.00 | As `n_moves_2007_2017`, for 2012-2022 |
+| n_obs_2012_2022 | INTEGER | 75,500,771 | 0 | 0.00 | As `n_obs_2007_2017`, for 2012-2022 |
+| first_real_pca | VARCHAR | 64,521,773 | 10,978,998 | 14.54 | The earliest year’s real postcode area, scanning 2005 onwards |
+| birth_pca | VARCHAR | 36,022,026 | 39,478,745 | 52.29 | The postcode area the vehicle first appeared in straight after being `unborn` |
+| static_2017 | BOOLEAN | 75,500,771 | 0 | 0.00 | TRUE if the vehicle is in a real postcode area in 2017 and in the same one in 2016 and 2018 |
+| fuel_simple | VARCHAR | 75,500,771 | 0 | 0.00 | Fuel in six groups: Petrol, Diesel, Electric, Hybrid Electric, Plug-in Hybrid Electric and Other. Plug-in hybrids come from the DfT fuel detail (methodology.md, Section 5.5), so they are missing in churn v2 mode, where the fuel is the DVSA one |
+| fuel3 | VARCHAR | 75,500,771 | 0 | 0.00 | Fuel in three groups: Petrol, Diesel, Other |
+| is_ev | BOOLEAN | 75,500,771 | 0 | 0.00 | TRUE for fuel exactly Electric (Electric Diesel counts as a hybrid, not an EV) |
+| engine_band | VARCHAR | 75,485,417 | 15,354 | 0.02 | Engine size in the detailed band set (100cc steps to 3000, then wider) |
+| engine_band100 | VARCHAR | 75,485,417 | 15,354 | 0.02 | Engine size in 100cc bands from 600 to 4000 |
+| engine_band3 | VARCHAR | 75,485,417 | 15,354 | 0.02 | Engine size in three bands |
+| engine_band4 | VARCHAR | 75,485,417 | 15,354 | 0.02 | Engine size in four bands |
+| movement_rate | DOUBLE | 46,672,389 | 28,828,382 | 38.18 | Churn v2 rate: `n_moves_2007_2017 / (age in 2017 - 3)`. The numerator counts moves over up to ten observed year pairs and the denominator is years of life after the third, so the rate is inflated for vehicles under 13 and deflated over 13: it falls with age by construction (see section 5) |
+| movement_rate_window | DOUBLE | 52,110,557 | 23,390,214 | 30.98 | Moves per observed year pair: `n_moves_2007_2017 / n_obs_2007_2017` |
+| movement_rate_2022 | DOUBLE | 59,671,253 | 15,829,518 | 20.97 | As `movement_rate`, measured to 2022 |
+| ever_moved_pca | BOOLEAN | 75,500,771 | 0 | 0.00 | TRUE if any year’s real postcode area differs from `first_real_pca` |
+| caz_cat | VARCHAR | 75,500,771 | 0 | 0.00 | Clean Air Zone proxy from fuel and first use year alone: `petrol_pre2006`, `diesel_pre2015` or `other`. Used by the Set 7 proxy checks; the Set 7 tables add the Euro standard (`caz_status`, computed in Set 7) |
 
 The year columns are described separately below, because there are 41 of
 them.
@@ -234,7 +234,7 @@ One row per year. A vehicle counted under `n_unborn` had not been
 registered yet; under `n_dead`, its last MOT had already passed; under
 `n_unknown`, it was alive but not seen that year - most often a car in
 its first three years, which has no MOT due. `n_real_pca` + `n_unborn` +
-`n_dead` + `n_unknown` equals the full 75,500,577 vehicles in every
+`n_dead` + `n_unknown` equals the full 75,500,771 vehicles in every
 year.
 
 - `n_real_pca`: vehicles with an actual postcode area
@@ -252,27 +252,27 @@ year.
 
 | year | n_real_pca | n_distinct_pca | n_unborn | n_dead | n_unknown | n_pca_null | n_with_mileage | mean_mileage | median_mileage | pct_real_pca | pct_with_mileage |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2005 | 27,746,379 | 119 | 44,942,473 | 0 | 2,811,725 | 0 | NA | NA | NA | 36.75 | NA |
-| 2006 | 30,093,822 | 119 | 42,554,435 | 16,850 | 2,835,470 | 0 | 28,333,312 | 7,887.5 | 6,840 | 39.86 | 37.53 |
-| 2007 | 32,484,605 | 119 | 40,097,019 | 130,846 | 2,788,107 | 0 | 28,794,055 | 7,703.3 | 6,639 | 43.03 | 38.14 |
-| 2008 | 34,157,998 | 119 | 37,932,530 | 676,767 | 2,733,282 | 0 | 28,994,507 | 7,681.9 | 6,625 | 45.24 | 38.40 |
-| 2009 | 34,297,459 | 119 | 35,903,935 | 2,602,783 | 2,696,400 | 0 | 29,056,282 | 7,594.6 | 6,544 | 45.43 | 38.48 |
-| 2010 | 34,413,700 | 119 | 33,860,504 | 4,567,550 | 2,658,823 | 0 | 29,278,368 | 7,475.4 | 6,431 | 45.58 | 38.78 |
-| 2011 | 34,461,450 | 119 | 31,902,306 | 6,507,277 | 2,629,544 | 0 | 29,393,317 | 7,431.4 | 6,391 | 45.64 | 38.93 |
-| 2012 | 34,691,659 | 119 | 29,826,140 | 8,425,078 | 2,557,700 | 0 | 29,677,363 | 7,367.2 | 6,321 | 45.95 | 39.31 |
-| 2013 | 35,220,085 | 119 | 27,514,778 | 10,213,108 | 2,552,606 | 0 | 30,227,485 | 7,342.2 | 6,307 | 46.65 | 40.04 |
-| 2014 | 35,901,970 | 119 | 24,992,612 | 12,017,741 | 2,588,254 | 0 | 31,016,553 | 7,285.8 | 6,263 | 47.55 | 41.08 |
-| 2015 | 36,782,850 | 119 | 22,320,222 | 13,794,971 | 2,602,534 | 0 | 31,851,859 | 7,226.5 | 6,212 | 48.72 | 42.19 |
-| 2016 | 37,765,300 | 119 | 19,589,043 | 15,531,645 | 2,614,589 | 0 | 32,483,569 | 7,191.7 | 6,182 | 50.02 | 43.02 |
-| 2017 | 38,068,383 | 119 | 17,568,969 | 17,233,544 | 2,629,681 | 0 | 32,340,786 | 7,143.7 | 6,154 | 50.42 | 42.84 |
-| 2018 | 38,635,662 | 119 | 14,609,761 | 19,061,226 | 3,193,928 | 0 | 32,715,346 | 7,006.6 | 6,001 | 51.17 | 43.33 |
-| 2019 | 38,951,114 | 119 | 12,261,088 | 21,079,775 | 3,208,600 | 0 | 32,980,798 | 6,180.8 | 5,227 | 51.59 | 43.68 |
-| 2020 | 38,726,105 | 119 | 10,593,993 | 23,193,021 | 2,987,458 | 0 | 33,624,040 | 5,679.4 | 4,681 | 51.29 | 44.53 |
-| 2021 | 38,690,667 | 119 | 8,945,107 | 25,196,614 | 2,668,189 | 0 | 33,765,239 | 6,420.9 | 5,471 | 51.25 | 44.72 |
-| 2022 | 38,115,086 | 119 | 7,394,891 | 27,231,414 | 2,759,186 | 0 | 33,832,980 | 6,617.8 | 5,654 | 50.48 | 44.81 |
-| 2023 | 36,721,237 | 119 | 7,191,788 | 28,740,754 | 2,846,798 | 0 | 32,985,048 | 6,781.4 | 5,807 | 48.64 | 43.69 |
-| 2024 | 35,206,036 | 119 | 5,396,217 | 30,297,529 | 4,600,795 | 0 | 31,228,663 | 6,779.9 | 5,775 | 46.63 | 41.36 |
-| 2025 | 33,265,783 | 119 | 3,500,354 | 31,785,865 | 6,948,575 | 0 | 21,974,830 | 6,710.8 | 5,665 | 44.06 | 29.11 |
+| 2005 | 27,749,620 | 119 | 44,942,343 | 0 | 2,808,808 | 0 | NA | NA | NA | 36.75 | NA |
+| 2006 | 30,097,265 | 119 | 42,554,295 | 16,787 | 2,832,424 | 0 | 28,262,694 | 7,884.7 | 6,836 | 39.86 | 37.43 |
+| 2007 | 32,488,220 | 119 | 40,096,865 | 129,902 | 2,785,784 | 0 | 28,712,463 | 7,701.9 | 6,639 | 43.03 | 38.03 |
+| 2008 | 34,161,684 | 119 | 37,932,379 | 674,892 | 2,731,816 | 0 | 28,905,065 | 7,681.2 | 6,625 | 45.25 | 38.28 |
+| 2009 | 34,300,351 | 119 | 35,903,860 | 2,601,522 | 2,695,038 | 0 | 28,967,760 | 7,594.5 | 6,544 | 45.43 | 38.37 |
+| 2010 | 34,415,663 | 119 | 33,860,399 | 4,567,194 | 2,657,515 | 0 | 29,197,246 | 7,474.2 | 6,429 | 45.58 | 38.67 |
+| 2011 | 34,463,239 | 119 | 31,902,203 | 6,507,077 | 2,628,252 | 0 | 29,309,924 | 7,429.8 | 6,391 | 45.65 | 38.82 |
+| 2012 | 34,693,519 | 119 | 29,826,010 | 8,424,869 | 2,556,373 | 0 | 29,594,015 | 7,365.4 | 6,321 | 45.95 | 39.20 |
+| 2013 | 35,222,000 | 119 | 27,514,557 | 10,212,920 | 2,551,294 | 0 | 30,144,913 | 7,340.5 | 6,304 | 46.65 | 39.93 |
+| 2014 | 35,903,969 | 119 | 24,992,312 | 12,017,645 | 2,586,845 | 0 | 30,935,546 | 7,283.9 | 6,263 | 47.55 | 40.97 |
+| 2015 | 36,785,044 | 119 | 22,319,894 | 13,794,907 | 2,600,926 | 0 | 31,794,515 | 7,225.2 | 6,209 | 48.72 | 42.11 |
+| 2016 | 37,767,683 | 119 | 19,588,749 | 15,531,571 | 2,612,768 | 0 | 32,479,914 | 7,191.9 | 6,182 | 50.02 | 43.02 |
+| 2017 | 38,070,841 | 119 | 17,568,790 | 17,233,449 | 2,627,691 | 0 | 32,336,999 | 7,143.9 | 6,154 | 50.42 | 42.83 |
+| 2018 | 38,638,202 | 119 | 14,609,546 | 19,061,023 | 3,192,000 | 0 | 32,709,644 | 7,006.7 | 6,001 | 51.18 | 43.32 |
+| 2019 | 38,953,725 | 119 | 12,260,824 | 21,079,477 | 3,206,745 | 0 | 32,974,942 | 6,180.9 | 5,227 | 51.59 | 43.67 |
+| 2020 | 38,728,990 | 119 | 10,593,498 | 23,192,629 | 2,985,654 | 0 | 33,621,066 | 5,679.5 | 4,681 | 51.30 | 44.53 |
+| 2021 | 38,705,087 | 119 | 8,933,295 | 25,196,252 | 2,666,137 | 0 | 33,761,083 | 6,421.0 | 5,471 | 51.26 | 44.72 |
+| 2022 | 38,130,350 | 119 | 7,393,659 | 27,231,177 | 2,745,585 | 0 | 33,829,356 | 6,617.8 | 5,654 | 50.50 | 44.81 |
+| 2023 | 36,736,247 | 119 | 7,191,773 | 28,740,502 | 2,832,249 | 0 | 32,981,038 | 6,781.4 | 5,807 | 48.66 | 43.68 |
+| 2024 | 35,220,841 | 119 | 5,396,176 | 30,297,263 | 4,586,491 | 0 | 31,224,146 | 6,779.9 | 5,775 | 46.65 | 41.36 |
+| 2025 | 33,280,099 | 119 | 3,500,355 | 31,785,684 | 6,934,633 | 0 | 21,968,630 | 6,710.8 | 5,668 | 44.08 | 29.10 |
 
 Mileage starts in 2006 because a year’s mileage is the difference
 between two MOT odometer readings, so the first year of data has nothing
@@ -281,7 +281,7 @@ years are still being recorded.
 
 ![](churn_tables_report_figures/coverage-1.png)
 
-**Figure 1.** The table above as a chart: all 75,500,577 churn-base
+**Figure 1.** The table above as a chart: all 75,500,771 churn-base
 vehicles (body type Cars) by their location status in each year
 (`quality/churn_profile/by_year.csv`). `dead` starts two years after a
 vehicle’s last MOT, because the annualisation keeps its postcode area
@@ -324,7 +324,7 @@ The last row is the single most important caveat in this document.
 things other than a move put a vehicle in it:
 
 - **A vehicle not located in the comparison year** (`unknown`) is
-  counted as `different`, not as missing. This is rare: 27,612 vehicles
+  counted as `different`, not as missing. This is rare: 27,578 vehicles
   arrived in an area in 2018 from `unknown` or `dead`.
 - **In Sets 1b and 1c a new vehicle is `different`.** The status
   describes the later year against the earlier one, so a vehicle that
@@ -432,14 +432,14 @@ place; percentages in Set 0 to two.
 ## 6. How complete the variables are {.unnumbered}
 
 The table in section 4.1 gives the exact missing counts. In words, for
-the 75,500,577 vehicles:
+the 75,500,771 vehicles:
 
 - **Location and fuel are never missing.** Every vehicle has a value in
   every `pca_YYYY` column (though 49.6% of 2017’s values are one of the
   three stand-in words), and every vehicle has a fuel group.
-- **Engine size** is missing for 15,347 vehicles (0.0%), so the four
+- **Engine size** is missing for 15,354 vehicles (0.0%), so the four
   engine band columns are missing for exactly the same vehicles.
-- **Euro status** is missing for 3,415,687 vehicles (4.5%); in the
+- **Euro status** is missing for 3,415,755 vehicles (4.5%); in the
   harmonised column these hold the reason instead (`pre_euro`,
   `no_schedule` or `no_date`), so count them by `euro_status_src`, not
   by an empty `euro_status`. That looks like good coverage, but most of
@@ -450,15 +450,15 @@ the 75,500,577 vehicles:
   (methodology.md, Section 5.7). Euro status is used only in Set 7,
   where it decides the Clean Air Zone category together with the first
   use date.
-- **Movement rate** is missing for 28,828,337 vehicles (38.2%) - those
+- **Movement rate** is missing for 28,828,382 vehicles (38.2%) - those
   aged under 4 in 2017, for whom it is not defined.
 - **`birth_pca`** (the area a vehicle first appeared in) is missing for
-  39,495,081 vehicles (52.3%): vehicles already registered before the
+  39,478,745 vehicles (52.3%): vehicles already registered before the
   data starts never have an `unborn`-to-area transition to read it from.
   Set 4’s “born here” columns are only meaningful for recent vehicles.
 - **The dates behind the age calculation** are never missing in the
   combined `first_use_date`, but the individual sources are: DVSA’s own
-  date is missing for 10,060,233 vehicles (13.3%), which is what Set 0
+  date is missing for 10,060,234 vehicles (13.3%), which is what Set 0
   reports on.
 
 ## 7. How the values are distributed {.unnumbered}
@@ -466,7 +466,7 @@ the 75,500,577 vehicles:
 ### Every grouping variable, with its values {.unnumbered}
 
 `(missing)` is a real row here, so each variable’s rows sum to the full
-75,500,577 vehicles. Age and mileage bands are shown as at the year
+75,500,771 vehicles. Age and mileage bands are shown as at the year
 named in the variable; the tables also compute them for other years,
 with a similar shape. `movement_rate_band` bands are the exception to
 the usual rule: they exclude their lower bound and include their upper,
@@ -481,85 +481,85 @@ moves.
 | variable           | value                   | n_vehicles |   pct |
 |:-------------------|:------------------------|-----------:|------:|
 | test_class         | 1                       |        162 |  0.00 |
-| test_class         | 2                       |      1,307 |  0.00 |
+| test_class         | 2                       |      1,308 |  0.00 |
 | test_class         | 3                       |        921 |  0.00 |
-| test_class         | 4                       | 74,275,547 | 98.38 |
+| test_class         | 4                       | 74,275,766 | 98.38 |
 | test_class         | 5                       |        761 |  0.00 |
-| test_class         | 7                       |     33,002 |  0.04 |
-| test_class         | (missing)               |  1,188,877 |  1.57 |
-| fuel_simple        | Petrol                  | 46,778,399 | 61.96 |
-| fuel_simple        | Diesel                  | 21,658,940 | 28.69 |
-| fuel_simple        | Electric                |  2,218,244 |  2.94 |
-| fuel_simple        | Hybrid Electric         |  3,632,984 |  4.81 |
-| fuel_simple        | Plug-in Hybrid Electric |  1,061,225 |  1.41 |
-| fuel_simple        | Other                   |    150,785 |  0.20 |
-| fuel3              | Petrol                  | 46,778,399 | 61.96 |
-| fuel3              | Diesel                  | 21,658,940 | 28.69 |
-| fuel3              | Other                   |  7,063,238 |  9.36 |
-| is_ev              | true                    |  2,218,244 |  2.94 |
-| is_ev              | false                   | 73,282,333 | 97.06 |
-| caz_cat            | petrol_pre2006          | 23,964,875 | 31.74 |
-| caz_cat            | diesel_pre2015          | 15,546,689 | 20.59 |
-| caz_cat            | other                   | 35,989,013 | 47.67 |
-| static_2017        | true                    | 25,131,910 | 33.29 |
-| static_2017        | false                   | 50,368,667 | 66.71 |
-| ever_moved_pca     | true                    | 42,572,209 | 56.39 |
-| ever_moved_pca     | false                   | 32,928,368 | 43.61 |
-| engine_band3       | 0 (electric)            |  2,218,321 |  2.94 |
-| engine_band3       | 1-1400                  | 25,421,309 | 33.67 |
-| engine_band3       | 1400-2000               | 38,758,035 | 51.33 |
-| engine_band3       | \>2000                  |  9,087,565 | 12.04 |
-| engine_band3       | (missing)               |     15,347 |  0.02 |
-| engine_band4       | 0 (electric)            |  2,218,321 |  2.94 |
-| engine_band4       | 1-1400                  | 25,421,309 | 33.67 |
-| engine_band4       | 1400-\<1700             | 17,693,958 | 23.44 |
-| engine_band4       | 1700-2000               | 21,064,077 | 27.90 |
-| engine_band4       | \>2000                  |  9,087,565 | 12.04 |
-| engine_band4       | (missing)               |     15,347 |  0.02 |
-| age_band_2017      | \<0                     | 18,332,825 | 24.28 |
-| age_band_2017      | 0                       |  2,745,854 |  3.64 |
-| age_band_2017      | 1                       |  2,716,888 |  3.60 |
-| age_band_2017      | 2                       |  2,603,658 |  3.45 |
-| age_band_2017      | 3                       |  2,429,111 |  3.22 |
-| age_band_2017      | 4                       |  2,184,727 |  2.89 |
-| age_band_2017      | 5                       |  1,980,516 |  2.62 |
-| age_band_2017      | 6                       |  1,988,821 |  2.63 |
-| age_band_2017      | 7                       |  2,182,948 |  2.89 |
-| age_band_2017      | 8                       |  1,890,860 |  2.50 |
-| age_band_2017      | 9                       |  2,444,726 |  3.24 |
-| age_band_2017      | 10                      |  2,428,224 |  3.22 |
-| age_band_2017      | 11                      |  2,442,844 |  3.24 |
-| age_band_2017      | 12                      |  2,561,034 |  3.39 |
-| age_band_2017      | 13                      |  2,657,380 |  3.52 |
-| age_band_2017      | 14                      |  2,622,564 |  3.47 |
-| age_band_2017      | 15                      |  2,639,528 |  3.50 |
-| age_band_2017      | 16                      |  2,342,723 |  3.10 |
-| age_band_2017      | 17                      |  2,275,286 |  3.01 |
-| age_band_2017      | 18                      |  2,214,323 |  2.93 |
-| age_band_2017      | 19                      |  2,099,098 |  2.78 |
-| age_band_2017      | 20+                     |  9,716,638 | 12.87 |
+| test_class         | 7                       |     33,004 |  0.04 |
+| test_class         | (missing)               |  1,188,849 |  1.57 |
+| fuel_simple        | Petrol                  | 46,778,547 | 61.96 |
+| fuel_simple        | Diesel                  | 21,658,979 | 28.69 |
+| fuel_simple        | Electric                |  2,218,256 |  2.94 |
+| fuel_simple        | Hybrid Electric         |  3,632,983 |  4.81 |
+| fuel_simple        | Plug-in Hybrid Electric |  1,061,224 |  1.41 |
+| fuel_simple        | Other                   |    150,782 |  0.20 |
+| fuel3              | Petrol                  | 46,778,547 | 61.96 |
+| fuel3              | Diesel                  | 21,658,979 | 28.69 |
+| fuel3              | Other                   |  7,063,245 |  9.36 |
+| is_ev              | true                    |  2,218,256 |  2.94 |
+| is_ev              | false                   | 73,282,515 | 97.06 |
+| caz_cat            | petrol_pre2006          | 23,964,997 | 31.74 |
+| caz_cat            | diesel_pre2015          | 15,546,723 | 20.59 |
+| caz_cat            | other                   | 35,989,051 | 47.67 |
+| static_2017        | true                    | 25,133,609 | 33.29 |
+| static_2017        | false                   | 50,367,162 | 66.71 |
+| ever_moved_pca     | true                    | 42,578,663 | 56.40 |
+| ever_moved_pca     | false                   | 32,922,108 | 43.60 |
+| engine_band3       | 0 (electric)            |  2,218,333 |  2.94 |
+| engine_band3       | 1-1400                  | 25,421,360 | 33.67 |
+| engine_band3       | 1400-2000               | 38,758,093 | 51.33 |
+| engine_band3       | \>2000                  |  9,087,631 | 12.04 |
+| engine_band3       | (missing)               |     15,354 |  0.02 |
+| engine_band4       | 0 (electric)            |  2,218,333 |  2.94 |
+| engine_band4       | 1-1400                  | 25,421,360 | 33.67 |
+| engine_band4       | 1400-\<1700             | 17,693,975 | 23.44 |
+| engine_band4       | 1700-2000               | 21,064,118 | 27.90 |
+| engine_band4       | \>2000                  |  9,087,631 | 12.04 |
+| engine_band4       | (missing)               |     15,354 |  0.02 |
+| age_band_2017      | \<0                     | 18,332,877 | 24.28 |
+| age_band_2017      | 0                       |  2,745,844 |  3.64 |
+| age_band_2017      | 1                       |  2,716,892 |  3.60 |
+| age_band_2017      | 2                       |  2,603,643 |  3.45 |
+| age_band_2017      | 3                       |  2,429,125 |  3.22 |
+| age_band_2017      | 4                       |  2,184,716 |  2.89 |
+| age_band_2017      | 5                       |  1,980,500 |  2.62 |
+| age_band_2017      | 6                       |  1,988,822 |  2.63 |
+| age_band_2017      | 7                       |  2,182,945 |  2.89 |
+| age_band_2017      | 8                       |  1,890,865 |  2.50 |
+| age_band_2017      | 9                       |  2,444,727 |  3.24 |
+| age_band_2017      | 10                      |  2,428,230 |  3.22 |
+| age_band_2017      | 11                      |  2,442,853 |  3.24 |
+| age_band_2017      | 12                      |  2,561,043 |  3.39 |
+| age_band_2017      | 13                      |  2,657,382 |  3.52 |
+| age_band_2017      | 14                      |  2,622,568 |  3.47 |
+| age_band_2017      | 15                      |  2,639,532 |  3.50 |
+| age_band_2017      | 16                      |  2,342,727 |  3.10 |
+| age_band_2017      | 17                      |  2,275,291 |  3.01 |
+| age_band_2017      | 18                      |  2,214,334 |  2.93 |
+| age_band_2017      | 19                      |  2,099,106 |  2.78 |
+| age_band_2017      | 20+                     |  9,716,748 | 12.87 |
 | age_band_2017      | (missing)               |          1 |  0.00 |
-| age_band5_2017     | \<0                     | 18,332,825 | 24.28 |
-| age_band5_2017     | 0-3                     | 10,495,511 | 13.90 |
-| age_band5_2017     | 4-5                     |  4,165,243 |  5.52 |
-| age_band5_2017     | 6-8                     |  6,062,629 |  8.03 |
-| age_band5_2017     | 9-17                    | 22,414,309 | 29.69 |
-| age_band5_2017     | 18+                     | 14,030,059 | 18.58 |
+| age_band5_2017     | \<0                     | 18,332,877 | 24.28 |
+| age_band5_2017     | 0-3                     | 10,495,504 | 13.90 |
+| age_band5_2017     | 4-5                     |  4,165,216 |  5.52 |
+| age_band5_2017     | 6-8                     |  6,062,632 |  8.03 |
+| age_band5_2017     | 9-17                    | 22,414,353 | 29.69 |
+| age_band5_2017     | 18+                     | 14,030,188 | 18.58 |
 | age_band5_2017     | (missing)               |          1 |  0.00 |
-| mileage_band3_2017 | \<5k                    | 12,791,167 | 16.94 |
-| mileage_band3_2017 | 5-12k                   | 14,906,779 | 19.74 |
-| mileage_band3_2017 | \>12k                   |  4,642,840 |  6.15 |
-| mileage_band3_2017 | (missing)               | 43,159,791 | 57.16 |
-| movement_rate_band | 0                       | 22,445,045 | 29.73 |
-| movement_rate_band | (0-0.1\]                |  5,415,378 |  7.17 |
-| movement_rate_band | (0.1-0.2\]              |  6,422,891 |  8.51 |
-| movement_rate_band | (0.2-0.3\]              |  3,801,691 |  5.04 |
-| movement_rate_band | (0.3-0.4\]              |  3,048,381 |  4.04 |
-| movement_rate_band | (0.4-0.5\]              |  2,444,726 |  3.24 |
-| movement_rate_band | (0.5-0.75\]             |  1,517,181 |  2.01 |
-| movement_rate_band | (0.75-1\]               |  1,358,792 |  1.80 |
-| movement_rate_band | \>1                     |    218,155 |  0.29 |
-| movement_rate_band | (missing)               | 28,828,337 | 38.18 |
+| mileage_band3_2017 | \<5k                    | 12,788,954 | 16.94 |
+| mileage_band3_2017 | 5-12k                   | 14,905,552 | 19.74 |
+| mileage_band3_2017 | \>12k                   |  4,642,493 |  6.15 |
+| mileage_band3_2017 | (missing)               | 43,163,772 | 57.17 |
+| movement_rate_band | 0                       | 22,444,153 | 29.73 |
+| movement_rate_band | (0-0.1\]                |  5,415,639 |  7.17 |
+| movement_rate_band | (0.1-0.2\]              |  6,423,306 |  8.51 |
+| movement_rate_band | (0.2-0.3\]              |  3,801,817 |  5.04 |
+| movement_rate_band | (0.3-0.4\]              |  3,048,470 |  4.04 |
+| movement_rate_band | (0.4-0.5\]              |  2,444,791 |  3.24 |
+| movement_rate_band | (0.5-0.75\]             |  1,517,194 |  2.01 |
+| movement_rate_band | (0.75-1\]               |  1,358,858 |  1.80 |
+| movement_rate_band | \>1                     |    218,161 |  0.29 |
+| movement_rate_band | (missing)               | 28,828,382 | 38.18 |
 
 ### The two detailed engine size band sets {.unnumbered}
 
@@ -570,70 +570,70 @@ appear as zero-filled columns in the tables themselves.
 
 | variable       | value        | n_vehicles |   pct |
 |:---------------|:-------------|-----------:|------:|
-| engine_band    | 0 (electric) |  2,218,321 |  2.94 |
-| engine_band    | 1-1000       |  6,412,805 |  8.49 |
-| engine_band    | 1000-1100    |    323,547 |  0.43 |
-| engine_band    | 1100-1200    |  4,692,696 |  6.22 |
-| engine_band    | 1200-1300    |  5,564,378 |  7.37 |
-| engine_band    | 1300-1400    |  8,427,883 | 11.16 |
-| engine_band    | 1400-1500    |  5,535,328 |  7.33 |
-| engine_band    | 1500-1600    | 11,123,295 | 14.73 |
-| engine_band    | 1600-1700    |  1,035,335 |  1.37 |
-| engine_band    | 1700-1800    |  5,074,204 |  6.72 |
-| engine_band    | 1800-1900    |  1,932,690 |  2.56 |
-| engine_band    | 1900-2000    | 13,882,959 | 18.39 |
-| engine_band    | 2000-2100    |    236,538 |  0.31 |
-| engine_band    | 2100-2200    |  1,722,702 |  2.28 |
-| engine_band    | 2200-2300    |    589,027 |  0.78 |
-| engine_band    | 2300-2400    |    279,874 |  0.37 |
-| engine_band    | 2400-2500    |  1,740,067 |  2.30 |
-| engine_band    | 2500-2600    |    207,542 |  0.27 |
-| engine_band    | 2600-2700    |    204,054 |  0.27 |
-| engine_band    | 2700-2800    |    355,537 |  0.47 |
-| engine_band    | 2800-2900    |    122,514 |  0.16 |
+| engine_band    | 0 (electric) |  2,218,333 |  2.94 |
+| engine_band    | 1-1000       |  6,412,834 |  8.49 |
+| engine_band    | 1000-1100    |    323,549 |  0.43 |
+| engine_band    | 1100-1200    |  4,692,700 |  6.22 |
+| engine_band    | 1200-1300    |  5,564,383 |  7.37 |
+| engine_band    | 1300-1400    |  8,427,894 | 11.16 |
+| engine_band    | 1400-1500    |  5,535,336 |  7.33 |
+| engine_band    | 1500-1600    | 11,123,300 | 14.73 |
+| engine_band    | 1600-1700    |  1,035,339 |  1.37 |
+| engine_band    | 1700-1800    |  5,074,222 |  6.72 |
+| engine_band    | 1800-1900    |  1,932,698 |  2.56 |
+| engine_band    | 1900-2000    | 13,882,969 | 18.39 |
+| engine_band    | 2000-2100    |    236,543 |  0.31 |
+| engine_band    | 2100-2200    |  1,722,708 |  2.28 |
+| engine_band    | 2200-2300    |    589,038 |  0.78 |
+| engine_band    | 2300-2400    |    279,873 |  0.37 |
+| engine_band    | 2400-2500    |  1,740,070 |  2.30 |
+| engine_band    | 2500-2600    |    207,550 |  0.27 |
+| engine_band    | 2600-2700    |    204,056 |  0.27 |
+| engine_band    | 2700-2800    |    355,539 |  0.47 |
+| engine_band    | 2800-2900    |    122,517 |  0.16 |
 | engine_band    | 2900-3000    |  2,227,763 |  2.95 |
-| engine_band    | 3000-4000    |    978,113 |  1.30 |
-| engine_band    | 4000-5000    |    385,761 |  0.51 |
-| engine_band    | 5000+        |    212,297 |  0.28 |
-| engine_band    | (missing)    |     15,347 |  0.02 |
-| engine_band100 | 0 (electric) |  2,218,321 |  2.94 |
-| engine_band100 | 1-600        |     44,971 |  0.06 |
-| engine_band100 | 600-700      |     67,003 |  0.09 |
-| engine_band100 | 700-800      |     78,165 |  0.10 |
-| engine_band100 | 800-900      |    333,199 |  0.44 |
-| engine_band100 | 900-1000     |  5,889,467 |  7.80 |
-| engine_band100 | 1000-1100    |    323,547 |  0.43 |
-| engine_band100 | 1100-1200    |  4,692,696 |  6.22 |
-| engine_band100 | 1200-1300    |  5,564,378 |  7.37 |
-| engine_band100 | 1300-1400    |  8,427,883 | 11.16 |
-| engine_band100 | 1400-1500    |  5,535,328 |  7.33 |
-| engine_band100 | 1500-1600    | 11,123,295 | 14.73 |
-| engine_band100 | 1600-1700    |  1,035,335 |  1.37 |
-| engine_band100 | 1700-1800    |  5,074,204 |  6.72 |
-| engine_band100 | 1800-1900    |  1,932,690 |  2.56 |
-| engine_band100 | 1900-2000    | 13,882,959 | 18.39 |
-| engine_band100 | 2000-2100    |    236,538 |  0.31 |
-| engine_band100 | 2100-2200    |  1,722,702 |  2.28 |
-| engine_band100 | 2200-2300    |    589,027 |  0.78 |
-| engine_band100 | 2300-2400    |    279,874 |  0.37 |
-| engine_band100 | 2400-2500    |  1,740,067 |  2.30 |
-| engine_band100 | 2500-2600    |    207,542 |  0.27 |
-| engine_band100 | 2600-2700    |    204,054 |  0.27 |
-| engine_band100 | 2700-2800    |    355,537 |  0.47 |
-| engine_band100 | 2800-2900    |    122,514 |  0.16 |
+| engine_band    | 3000-4000    |    978,130 |  1.30 |
+| engine_band    | 4000-5000    |    385,763 |  0.51 |
+| engine_band    | 5000+        |    212,310 |  0.28 |
+| engine_band    | (missing)    |     15,354 |  0.02 |
+| engine_band100 | 0 (electric) |  2,218,333 |  2.94 |
+| engine_band100 | 1-600        |     44,984 |  0.06 |
+| engine_band100 | 600-700      |     67,013 |  0.09 |
+| engine_band100 | 700-800      |     78,168 |  0.10 |
+| engine_band100 | 800-900      |    333,200 |  0.44 |
+| engine_band100 | 900-1000     |  5,889,469 |  7.80 |
+| engine_band100 | 1000-1100    |    323,549 |  0.43 |
+| engine_band100 | 1100-1200    |  4,692,700 |  6.22 |
+| engine_band100 | 1200-1300    |  5,564,383 |  7.37 |
+| engine_band100 | 1300-1400    |  8,427,894 | 11.16 |
+| engine_band100 | 1400-1500    |  5,535,336 |  7.33 |
+| engine_band100 | 1500-1600    | 11,123,300 | 14.73 |
+| engine_band100 | 1600-1700    |  1,035,339 |  1.37 |
+| engine_band100 | 1700-1800    |  5,074,222 |  6.72 |
+| engine_band100 | 1800-1900    |  1,932,698 |  2.56 |
+| engine_band100 | 1900-2000    | 13,882,969 | 18.39 |
+| engine_band100 | 2000-2100    |    236,543 |  0.31 |
+| engine_band100 | 2100-2200    |  1,722,708 |  2.28 |
+| engine_band100 | 2200-2300    |    589,038 |  0.78 |
+| engine_band100 | 2300-2400    |    279,873 |  0.37 |
+| engine_band100 | 2400-2500    |  1,740,070 |  2.30 |
+| engine_band100 | 2500-2600    |    207,550 |  0.27 |
+| engine_band100 | 2600-2700    |    204,056 |  0.27 |
+| engine_band100 | 2700-2800    |    355,539 |  0.47 |
+| engine_band100 | 2800-2900    |    122,517 |  0.16 |
 | engine_band100 | 2900-3000    |  2,227,763 |  2.95 |
-| engine_band100 | 3000-3100    |     59,916 |  0.08 |
-| engine_band100 | 3100-3200    |    129,477 |  0.17 |
+| engine_band100 | 3000-3100    |     59,919 |  0.08 |
+| engine_band100 | 3100-3200    |    129,479 |  0.17 |
 | engine_band100 | 3200-3300    |    162,424 |  0.22 |
-| engine_band100 | 3300-3400    |     41,968 |  0.06 |
-| engine_band100 | 3400-3500    |    141,360 |  0.19 |
-| engine_band100 | 3500-3600    |     78,766 |  0.10 |
-| engine_band100 | 3600-3700    |     65,981 |  0.09 |
-| engine_band100 | 3700-3800    |     32,761 |  0.04 |
-| engine_band100 | 3800-3900    |     32,123 |  0.04 |
-| engine_band100 | 3900-4000    |    233,337 |  0.31 |
-| engine_band100 | 4000+        |    598,058 |  0.79 |
-| engine_band100 | (missing)    |     15,347 |  0.02 |
+| engine_band100 | 3300-3400    |     41,969 |  0.06 |
+| engine_band100 | 3400-3500    |    141,362 |  0.19 |
+| engine_band100 | 3500-3600    |     78,767 |  0.10 |
+| engine_band100 | 3600-3700    |     65,984 |  0.09 |
+| engine_band100 | 3700-3800    |     32,763 |  0.04 |
+| engine_band100 | 3800-3900    |     32,124 |  0.04 |
+| engine_band100 | 3900-4000    |    233,339 |  0.31 |
+| engine_band100 | 4000+        |    598,073 |  0.79 |
+| engine_band100 | (missing)    |     15,354 |  0.02 |
 
 ### Engine size itself, by fuel {.unnumbered}
 
@@ -646,28 +646,28 @@ respectively.
 | engine_size   | fuel_simple             | n_vehicles |
 |:--------------|:------------------------|-----------:|
 | (missing)     | Hybrid Electric         |      7,746 |
-| (missing)     | Petrol                  |      4,511 |
-| (missing)     | Diesel                  |      3,005 |
+| (missing)     | Petrol                  |      4,515 |
+| (missing)     | Diesel                  |      3,008 |
 | (missing)     | Other                   |         85 |
-| 0 (no engine) | Electric                |  2,218,244 |
+| 0 (no engine) | Electric                |  2,218,256 |
 | 0 (no engine) | Other                   |         77 |
 | 1-49          | Petrol                  |      1,618 |
 | 1-49          | Diesel                  |        529 |
 | 1-49          | Hybrid Electric         |         46 |
 | 1-49          | Other                   |         24 |
 | 1-49          | Plug-in Hybrid Electric |          9 |
-| 50-599        | Petrol                  |     39,890 |
-| 50-599        | Diesel                  |      2,644 |
+| 50-599        | Petrol                  |     39,902 |
+| 50-599        | Diesel                  |      2,645 |
 | 50-599        | Hybrid Electric         |        140 |
 | 50-599        | Other                   |         69 |
 | 50-599        | Plug-in Hybrid Electric |          2 |
-| 600-7000      | Petrol                  | 46,725,302 |
-| 600-7000      | Diesel                  | 21,649,869 |
-| 600-7000      | Hybrid Electric         |  3,625,008 |
-| 600-7000      | Plug-in Hybrid Electric |  1,061,211 |
-| 600-7000      | Other                   |    150,235 |
-| over 7000     | Petrol                  |      7,078 |
-| over 7000     | Diesel                  |      2,893 |
+| 600-7000      | Petrol                  | 46,725,433 |
+| 600-7000      | Diesel                  | 21,649,903 |
+| 600-7000      | Hybrid Electric         |  3,625,007 |
+| 600-7000      | Plug-in Hybrid Electric |  1,061,210 |
+| 600-7000      | Other                   |    150,232 |
+| over 7000     | Petrol                  |      7,079 |
+| over 7000     | Diesel                  |      2,894 |
 | over 7000     | Other                   |        295 |
 | over 7000     | Hybrid Electric         |         44 |
 | over 7000     | Plug-in Hybrid Electric |          3 |
@@ -689,12 +689,12 @@ the rate should be read alongside the windowed version.
 
 | measure                   | n_vehicles |
 |:--------------------------|-----------:|
-| vehicles                  | 75,500,577 |
-| with_movement_rate        | 46,672,240 |
-| with_movement_rate_window | 52,105,029 |
-| with_movement_rate_2022   | 59,671,114 |
-| rate_above_1              |    218,155 |
-| rate_exactly_0            | 22,445,045 |
+| vehicles                  | 75,500,771 |
+| with_movement_rate        | 46,672,389 |
+| with_movement_rate_window | 52,110,557 |
+| with_movement_rate_2022   | 59,671,253 |
+| rate_above_1              |    218,161 |
+| rate_exactly_0            | 22,444,153 |
 
 ## 8. The populations the tables are built from {.unnumbered}
 
@@ -703,7 +703,7 @@ use.
 
 ### Populations {.unnumbered}
 
-`pct_of_base` is the share of the 75,500,577 vehicles in the churn base.
+`pct_of_base` is the share of the 75,500,771 vehicles in the churn base.
 A table built on `real_pca_2017_age4plus` is answering a question about
 a 2017 cohort, and tells you nothing about vehicles that arrived later
 or were never observed in 2017.
@@ -715,13 +715,13 @@ or were never observed in 2017.
 
 | population | used_by | n_vehicles | pct_of_base |
 |:---|:---|---:|---:|
-| all_vehicles | the whole churn base | 75,500,577 | 100.00 |
-| real_pca_2017 | Sets 1a2, 5 (rows) | 38,068,383 | 50.42 |
-| real_pca_2017_age4plus | Sets 2, 3, 6 (the 2017 cohort) | 27,091,130 | 35.88 |
-| d17_with_movement_rate | Sets 2 and 6 movement rate columns | 27,091,130 | 35.88 |
-| real_pca_set7_base | Set 7 (base year 2016) | 37,765,300 | 50.02 |
-| ev_real_pca_2017 | Set 4 (2017 columns) | 40,860 | 0.05 |
-| real_pca_2022 | Set 4 (2022 columns) | 38,115,086 | 50.48 |
+| all_vehicles | the whole churn base | 75,500,771 | 100.00 |
+| real_pca_2017 | Sets 1a2, 5 (rows) | 38,070,841 | 50.42 |
+| real_pca_2017_age4plus | Sets 2, 3, 6 (the 2017 cohort) | 27,092,292 | 35.88 |
+| d17_with_movement_rate | Sets 2 and 6 movement rate columns | 27,092,292 | 35.88 |
+| real_pca_set7_base | Set 7 (base year 2016) | 37,767,683 | 50.02 |
+| ev_real_pca_2017 | Set 4 (2017 columns) | 40,886 | 0.05 |
+| real_pca_2022 | Set 4 (2022 columns) | 38,130,350 | 50.50 |
 
 A row keyed by a postcode area is only written for *real* areas in Sets
 2 to 7: `dead`, `unborn` and `unknown` are not areas and get no row.
@@ -743,7 +743,7 @@ not all back-filled yet); grey areas have no vehicles in the table.
 
 - **Question.** How much of the age calculation rests on DVSA’s own
   date?
-- **Vehicles.** All 75,500,577.
+- **Vehicles.** All 75,500,771.
 - **Variables.** `firstUsedDate_DVSA`, `monthOfFirstRegistration_DVLA`,
   `birth_date`.
 - **Grouping.** None. Four counts, one per source, by the first rule
@@ -767,7 +767,7 @@ base, labelled with the vehicles behind each share.
   later year?
 - **Vehicles.** All of them, including those whose reference-year
   location is `dead`, `unborn` or `unknown` - except in `set1a2`, which
-  keeps only vehicles in a real area in 2017 (38,068,383 vehicles).
+  keeps only vehicles in a real area in 2017 (38,070,841 vehicles).
 - **Variables.** `pca_YYYY` for every year, `test_class`, and age for
   the `age4plus` variants.
 - **Grouping.** Row = reference-year postcode area (plus test class).
@@ -807,7 +807,7 @@ base, labelled with the vehicles behind each share.
 
 ![](churn_tables_report_figures/set1a2-1.png)
 
-**Figure 3.** The 38,068,383 vehicles in a real postcode area in 2017,
+**Figure 3.** The 38,070,841 vehicles in a real postcode area in 2017,
 by their status against their 2017 area in every year: the `set1a2`
 counts summed over areas, as a share of the cohort. `different` includes
 `unknown`, vehicles not located that year.
@@ -878,7 +878,7 @@ floor: only those the DfT fuel detail identifies are counted
 **Part 2: the share of a 2017 cohort that stayed put.**
 
 - **Vehicles.** The 2017 cohort: in a real area in 2017 **and** aged 4
-  or over (27,091,130 vehicles, 35.9% of the base). Every “static” and
+  or over (27,092,292 vehicles, 35.9% of the base). Every “static” and
   “movement rate” number in Sets 2, 3 and 6 uses this same cohort.
 - **Variables.** `static_2017`, and the 2017 values of age band, mileage
   band, fuel and engine band.
@@ -904,7 +904,7 @@ floor: only those the DfT fuel detail identifies are counted
 
 - **Question.** For each area, where did its 2017 vehicles come from,
   and where did they go?
-- **Vehicles.** In a real area in 2017, **all ages** (38,068,383
+- **Vehicles.** In a real area in 2017, **all ages** (38,070,841
   vehicles) - note this is a wider population than Set 2 part 2.
 - **Variables.** Status in 2016 and in 2018 against 2017; mileage 2017;
   age 2017; `fuel3`; `engine_band4`; `movement_rate`.
@@ -956,9 +956,9 @@ but those years are not.
 - **Question.** Where are the EVs, where did they come from, and do they
   move differently?
 - **Vehicles.** Two groups, joined on the area: columns beginning
-  `ev_2017_` describe EVs in a real area in 2017 (40,860 vehicles);
+  `ev_2017_` describe EVs in a real area in 2017 (40,886 vehicles);
   columns beginning `ev_2022_`, `nonev_` or `all_` describe every
-  vehicle in a real area in 2022 (38,115,086).
+  vehicle in a real area in 2022 (38,130,350).
 - **Variables.** `is_ev` (fuel exactly Electric - Electric Diesel counts
   as a hybrid and is excluded), `pca_YYYY`, `birth_pca`,
   `ever_moved_pca`, `mileage_2022`, `movement_rate_2022`.
@@ -995,7 +995,7 @@ vehicles older than the data.
 
 - **Question.** Do vehicles that arrive in a new area drive more or less
   than those that stayed?
-- **Vehicles.** In a real area in 2017 (38,068,383), split into three
+- **Vehicles.** In a real area in 2017 (38,070,841), split into three
   groups by their 2016 state: `stayed_2016_2017` (real area in 2016,
   same as 2017), `arrived_from_other_pca_2016` (real area in 2016,
   different), and `unborn_2016`. Vehicles `unknown` or `dead` in 2016
@@ -1027,7 +1027,7 @@ stayers.
 - **Question.** The same questions as Set 2 part 2, but measured by how
   often a vehicle moves rather than by whether it sat still across three
   years.
-- **Vehicles.** The same 2017 cohort (27,091,130 vehicles).
+- **Vehicles.** The same 2017 cohort (27,092,292 vehicles).
 - **Variables.** `movement_rate` and `movement_rate_window`, by age
   band, mileage band, fuel and engine band.
 - **Grouping.** One row per category, and seven pairwise
@@ -1045,7 +1045,7 @@ stayers.
 
 ![](churn_tables_report_figures/set26-1.png)
 
-**Figure 15.** For the 27,091,130 vehicles in a real area in 2017 and
+**Figure 15.** For the 27,092,292 vehicles in a real area in 2017 and
 aged 4+, by category of six characteristics: the share static 2016-2018
 (`prop_static` in `set2_static_by_*.csv`), with 95% Wilson intervals
 that are mostly narrower than the points, and the windowed and
@@ -1137,7 +1137,7 @@ than 1,000 vehicles.
   London from October 2017). 7A counts every category from 2016 to 2022
   and the non-compliant categories again in 2024; 7D follows the 2016
   vehicles to the end year, 2024, the last complete year (the final data
-  year still has most of its MOT tests to come). In 2016, 37,765,300
+  year still has most of its MOT tests to come). In 2016, 37,767,683
   vehicles were in a real area.
 - **Variables.** `caz_status` is worked out in Set 7 from fuel, first
   use year and the Euro standard. Both conditions of the charging rule
@@ -1210,9 +1210,9 @@ than 1,000 vehicles.
     lags the last MOT.
   - `set7_check_caz_status_change.csv` - how the Euro condition changes
     the date-only category, by where the Euro status came from. Of the
-    10,123,701 petrol vehicles first used before 2006, 401,054 are Euro
-    4 or later and move to `other`. Of the 11,813,560 diesels first used
-    before 2015, 522,186 are Euro 6 and move. Almost all of these moves
+    10,124,226 petrol vehicles first used before 2006, 400,776 are Euro
+    4 or later and move to `other`. Of the 11,814,293 diesels first used
+    before 2015, 522,270 are Euro 6 and move. Almost all of these moves
     rest on a recorded or borrowed standard. Where the standard was
     assumed from the date (`euro_schedule`), the Euro condition repeats
     the date test and moves almost nothing. The categories therefore
@@ -1304,7 +1304,7 @@ index written alongside the tables.
 | set1c_pca_vehicle_counts_change_from_year-1_age4plus.csv | SET1C | 778 | 78 | 145.4 |
 | set1c_pca_vehicle_counts_change_from_year-2_age4plus.csv | SET1C | 691 | 74 | 125.8 |
 | set1d_pca_flows_year-1.csv | SET1D | 2,261 | 11 | 135.5 |
-| set2_cross_age_engine4_long.csv | SET2 | 85 | 5 | 3.1 |
+| set2_cross_age_engine4_long.csv | SET2 | 85 | 5 | 3.0 |
 | set2_cross_age_engine4_wide_prop.csv | SET2 | 17 | 6 | 0.8 |
 | set2_cross_age_fuel_long.csv | SET2 | 93 | 5 | 3.2 |
 | set2_cross_age_fuel_wide_prop.csv | SET2 | 17 | 7 | 0.9 |
@@ -1323,7 +1323,7 @@ index written alongside the tables.
 | set2_pca_engine_size_4band_vehicle_counts_by_year.csv | SET2 | 2,380 | 8 | 95.5 |
 | set2_pca_engine_size_vehicle_counts_by_year.csv | SET2 | 2,380 | 29 | 327.6 |
 | set2_pca_fuel_type_vehicle_counts_by_year.csv | SET2 | 2,380 | 8 | 90.2 |
-| set2_pca_mileageband_vehicle_counts_by_year.csv | SET2 | 2,380 | 30 | 352.5 |
+| set2_pca_mileageband_vehicle_counts_by_year.csv | SET2 | 2,380 | 30 | 352.4 |
 | set2_static_by_ageband.csv | SET2 | 17 | 4 | 0.5 |
 | set2_static_by_engine_100cc.csv | SET2 | 37 | 4 | 1.2 |
 | set2_static_by_engine_3band.csv | SET2 | 4 | 4 | 0.2 |
@@ -1363,7 +1363,7 @@ index written alongside the tables.
 | set7_check_caz_status_change.csv | SET7 | 22 | 4 | 1.1 |
 | set7a_pca_caz_categories.csv | SET7A | 136 | 60 | 54.7 |
 | set7a_pca_caz_category_by_year_long.csv | SET7A | 3,128 | 9 | 235.0 |
-| set7d_noncompliant_2016_destinations_2024.csv | SET7D | 137 | 130 | 110.3 |
+| set7d_noncompliant_2016_destinations_2024.csv | SET7D | 137 | 130 | 110.4 |
 | set7e_noncompliant_change_from_year-1.csv | SET7E | 139 | 80 | 47.2 |
 | set7e_noncompliant_flows_year-1.csv | SET7E | 2,584 | 14 | 202.9 |
 

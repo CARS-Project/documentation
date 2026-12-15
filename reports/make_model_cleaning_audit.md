@@ -31,7 +31,7 @@ has since replaced both with the DfT vehicle licensing naming scheme
 8.  [Since the audit](#since-the-audit)
 
 Counts marked **vehicles** are from the pipeline’s current raw
-make/model pairs (267,384 pairs, 93.4 million vehicles) with version 1
+make/model pairs (267,386 pairs, 93.4 million vehicles) with version 1
 applied. Counts marked **AI-stage vehicles** are from the
 MOT-data-analysis summary that the AI was run on. That summary came from
 an earlier copy of the input file, so its totals differ.
@@ -72,7 +72,7 @@ The main problems, in order of impact:
 | 1 | **The lookup was frozen before Pass 2 (the web-evidence pass) had run.** It was written at 19:00 on 07 July 2026; Pass 2 then processed 60,474 rows until 22:43 on 10 July 2026. Re-scoring the finished Pass 2 file adds 20,868 raw pairs to the lookup. | ~451k AI-stage vehicles fall back to the rules |
 | 2 | **Some high-volume errors were accepted.** Examples: Audi A6 became “A6 Allroad”; MINI/MINI became “Cooper”; Mercedes GLA became “CLA Class”; Volvo 400 Series became “440”; Rover 618/211 became “1/2 Series”; Dacia Logan became “Logan MCV”. | ~902k vehicles in the examples in 4.5 alone |
 | 3 | **The routing accepts repeated mistakes.** “Strong support” counts how many raw spellings the AI mapped to the same answer, so a consistent error supports itself. 96,641 accepted rows rest on this rule alone. | 552 off-reference make/model pairs accepted this way |
-| 4 | **The rules and the AI name the same model differently.** Examples: C Class / C-Class, Daily / DAILY, Combo / COMBO, Case IH / Case Ih, BYD / Byd. Rover 214 is “214” from the rules but “200” from the AI. | 10,909 make/model pairs have more than one spelling; 446k vehicles use a minority spelling |
+| 4 | **The rules and the AI name the same model differently.** Examples: C Class / C-Class, Daily / DAILY, Combo / COMBO, Case IH / Case Ih, BYD / Byd. Rover 214 is “214” from the rules but “200” from the AI. | 10,910 make/model pairs have more than one spelling; 446k vehicles use a minority spelling |
 | 5 | **Missing values are handled inconsistently.** The AI leaves `UNKNOWN` models blank but the rules keep “Unknown”. An `UNKNOWN` make stays “UNKNOWN” because the pipeline falls back to the rules. Empty-string models never match the lookup. | 365k vehicles with a placeholder model; 565k with make “UNKNOWN”; 539k with model “” |
 | 6 | **Derivatives are partial and sometimes invented.** Casing is mixed, and 5,552 accepted derivatives contain words that are not in the raw text. For example, every Land Rover Defender gets derivative “110”. | 339k AI-stage vehicles |
 | 7 | **The lookup’s provenance can’t be reproduced.** The lookup, the pass files and the benchmark are not in git. The scripts were committed after the run, and resumed runs mixed prompt versions. | Whole lookup |
@@ -157,12 +157,12 @@ The routing order matters for several findings below:
 
 | Source in the pipeline | What happened at the AI stage | Pairs | Vehicles | % vehicles |
 |:---|:---|---:|---:|---:|
-| rules | Skipped: raw text already clean | 11,801 | 62,389,877 | 66.83 |
-| ai_lookup | Accepted (final / final_no_model) | 148,836 | 28,366,006 | 30.39 |
+| rules | Skipped: raw text already clean | 11,801 | 62,389,936 | 66.83 |
+| ai_lookup | Accepted (final / final_no_model) | 148,836 | 28,366,022 | 30.39 |
 | rules | AI answer **unresolved** (rules used) | 48,705 | 1,278,171 | 1.37 |
-| rules | Pair **not in the AI input** (new spelling or empty-string model) | 37,353 | 1,068,496 | 1.14 |
-| rules | AI answer sent to **review** (rules used) | 20,196 | 221,362 | 0.24 |
-| none | No make | 493 | 28,329 | 0.03 |
+| rules | Pair **not in the AI input** (new spelling or empty-string model) | 37,355 | 1,068,498 | 1.14 |
+| rules | AI answer sent to **review** (rules used) | 20,196 | 221,367 | 0.24 |
+| none | No make | 493 | 28,327 | 0.03 |
 
 About 2.6 million vehicles (2.8%) are labelled `rules` but only because
 the AI result was rejected or never produced. These are the least
@@ -223,10 +223,10 @@ only):
 
 | Model comparison                |  Pairs |   Vehicles | % vehicles |
 |:--------------------------------|-------:|-----------:|-----------:|
-| Same                            | 75,183 | 21,417,730 |      75.50 |
-| AI missing, rules had a value   |  2,131 |  3,076,994 |      10.85 |
-| Different                       | 44,271 |  2,833,628 |       9.99 |
-| Same except case or punctuation | 27,251 |  1,037,654 |       3.66 |
+| Same                            | 75,183 | 21,417,732 |      75.50 |
+| AI missing, rules had a value   |  2,131 |  3,077,003 |      10.85 |
+| Different                       | 44,271 |  2,833,631 |       9.99 |
+| Same except case or punctuation | 27,251 |  1,037,656 |       3.66 |
 
 The AI changed the make for 3,382 pairs (85k vehicles). Most changes are
 sensible, such as LEYLAND DAF, CHRYSLER-JEEP → Jeep and ENFIELD → Royal
@@ -300,18 +300,18 @@ for these reasons:
 
   | Stage | Make + model pairs |  Makes |
   |-------|-------------------:|-------:|
-  | Raw   |            267,384 | 31,671 |
-  | Rules |            168,503 | 17,140 |
-  | Final |            136,015 | 16,603 |
+  | Raw   |            267,386 | 31,671 |
+  | Rules |            168,505 | 17,140 |
+  | Final |            136,017 | 16,603 |
 
-- **Spelling variants:** 10,909 final make/model pairs have more than
+- **Spelling variants:** 10,910 final make/model pairs have more than
   one spelling that differs only in case, spacing or punctuation. That
-  is 25,378 spellings, with 446k vehicles on a minority spelling. 4,692
+  is 25,380 spellings, with 446k vehicles on a minority spelling. 4,693
   of these groups mix spellings from the rules and the AI. The largest:
 
 | Make          | Spellings (vehicles)                              |
 |:--------------|:--------------------------------------------------|
-| Ford          | Transit (1,712,313) / Tran Sit (2)                |
+| Ford          | Transit (1,712,314) / Tran Sit (2)                |
 | Mercedes-Benz | C Class (716,459) / C-Class (39,138)              |
 | Ford          | Ka (675,480) / Ka+ (5,546) / k a (1)              |
 | Mercedes-Benz | A Class (558,653) / A-Class (7,299)               |
@@ -336,7 +336,7 @@ for these reasons:
 |      2 | 214        | ai_lookup |   14,413 |
 |      2 | 2 Series   | ai_lookup |   13,662 |
 |      4 | 400        | ai_lookup |  195,890 |
-|      4 | 420        | rules     |   62,019 |
+|      4 | 420        | rules     |   62,020 |
 |      4 | 416        | rules     |    9,444 |
 |      4 | 4 Series   | ai_lookup |    1,568 |
 |      6 | 600        | ai_lookup |   76,265 |
@@ -419,7 +419,7 @@ Re-running the same finalise logic on the finished file gives:
   ZS EV derivatives and Kia Shuma.
 - **420 rows would leave** (5,499 vehicles). The largest group is
   Kawasaki `ZX 1002 K…`, mapped to ZX-10R.
-- **624 rows would change value.** Some changes are improvements (BMW
+- **628 rows would change value.** Some changes are improvements (BMW
   320D → 3 Series, Suzuki GSXR → GSX-R); others go backwards (Kawasaki
   ZR 900 → Z900 and back).
 
@@ -436,7 +436,7 @@ The Pass 2 answers should still be checked before use. Pass 2 returned
 - **Placeholder strings remain:** 5 rows (“n/a”, “None”, “Not Known”,
   “Not Stated”).
 - **35 rows have no make.** All are `UNKNOWN`-type raw makes. The
-  pipeline falls back to the rules for these, so 565,352 vehicles keep
+  pipeline falls back to the rules for these, so 565,354 vehicles keep
   make “UNKNOWN”.
 - **722 rows change the make** compared with `make_clean`.
 
@@ -587,7 +587,7 @@ tracks which have been done.
       most common spelling by vehicles.
     - Do the same for makes, and keep a short list of initialisms (IH,
       BYD, DAF…).
-    - This merges 10,909 groups (e.g. C Class / C-Class, Daily / DAILY).
+    - This merges 10,910 groups (e.g. C Class / C-Class, Daily / DAILY).
 4.  **Add an overrides file** (`inputs/make_model_overrides.csv`, keyed
     on raw make and model, tracked by `targets`).
     - Apply it last.
@@ -611,7 +611,7 @@ tracks which have been done.
       many Pass 2 answers are `uncertain`.
     - Then copy the lookup and record its hash.
 8.  **Clean the pairs the AI never saw.** After fix 1, run the AI on the
-    remaining new spellings (at most 37,714 pairs, 1.1 million vehicles)
+    remaining new spellings (at most 37,716 pairs, 1.1 million vehicles)
     so the AI input matches the current parquet.
 
 ### 6.3 Changes to the AI method
@@ -741,9 +741,9 @@ On the same raw pairs, version 1 against version 2:
 | Measure | Version 1 | Version 2 |
 |:---|---:|---:|
 | Vehicles from the AI lookup or an override (%) | 30.4 | 38.3 |
-| Model names with more than one spelling | 10,909 | 440 |
-| Vehicles on a minority spelling | 445,770 | 43,123 |
-| Vehicles with make “UNKNOWN” | 565,352 | 565,340 |
+| Model names with more than one spelling | 10,910 | 441 |
+| Vehicles on a minority spelling | 445,773 | 43,124 |
+| Vehicles with make “UNKNOWN” | 565,354 | 565,342 |
 | Vehicles with a placeholder model (“Unknown”, “N/A”, …) | 365,318 | 1,244 |
 | Vehicles with an empty-string model | 538,514 | 538,487 |
 | Vehicles with “N Series” on a non-BMW make | 37,184 | 0 |
