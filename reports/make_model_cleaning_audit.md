@@ -31,7 +31,7 @@ has since replaced both with the DfT vehicle licensing naming scheme
 8.  [Since the audit](#since-the-audit)
 
 Counts marked **vehicles** are from the pipeline’s current raw
-make/model pairs (267,386 pairs, 93.4 million vehicles) with version 1
+make/model pairs (261,316 pairs, 93.0 million vehicles) with version 1
 applied. Counts marked **AI-stage vehicles** are from the
 MOT-data-analysis summary that the AI was run on. That summary came from
 an earlier copy of the input file, so its totals differ.
@@ -44,15 +44,15 @@ an earlier copy of the input file, so its totals differ.
 but version 1 of the AI lookup has systematic problems that affect over
 a million vehicles and are easy to fix.**
 
-- **Most vehicles never need the AI.** 66.8% of vehicles have a raw make
+- **Most vehicles never need the AI.** 67.0% of vehicles have a raw make
   and model that the rules already clean to an AutoTrader reference name
   (Ford Fiesta, Vauxhall Astra and so on). These are reliable.
-- **The AI lookup supplies the result for 30.4% of vehicles** (55.7% of
+- **The AI lookup supplies the result for 30.2% of vehicles** (56.9% of
   raw pairs). It adds real value:
   - it decodes BMW badges to a series (1.58 million vehicles)
   - it removes trim and engine text from modern DVSA model strings
     (`PUMA ST-LINE MHEV` becomes Puma)
-  - it sets placeholder models such as `UNKNOWN` to missing (3.1 million
+  - it sets placeholder models such as `UNKNOWN` to missing (2.8 million
     vehicles)
   - it fixes a number of rule errors.
 - **Accuracy of the AI results was roughly 94% by vehicle** in the
@@ -72,8 +72,8 @@ The main problems, in order of impact:
 | 1 | **The lookup was frozen before Pass 2 (the web-evidence pass) had run.** It was written at 19:00 on 07 July 2026; Pass 2 then processed 60,474 rows until 22:43 on 10 July 2026. Re-scoring the finished Pass 2 file adds 20,868 raw pairs to the lookup. | ~451k AI-stage vehicles fall back to the rules |
 | 2 | **Some high-volume errors were accepted.** Examples: Audi A6 became “A6 Allroad”; MINI/MINI became “Cooper”; Mercedes GLA became “CLA Class”; Volvo 400 Series became “440”; Rover 618/211 became “1/2 Series”; Dacia Logan became “Logan MCV”. | ~902k vehicles in the examples in 4.5 alone |
 | 3 | **The routing accepts repeated mistakes.** “Strong support” counts how many raw spellings the AI mapped to the same answer, so a consistent error supports itself. 96,641 accepted rows rest on this rule alone. | 552 off-reference make/model pairs accepted this way |
-| 4 | **The rules and the AI name the same model differently.** Examples: C Class / C-Class, Daily / DAILY, Combo / COMBO, Case IH / Case Ih, BYD / Byd. Rover 214 is “214” from the rules but “200” from the AI. | 10,910 make/model pairs have more than one spelling; 446k vehicles use a minority spelling |
-| 5 | **Missing values are handled inconsistently.** The AI leaves `UNKNOWN` models blank but the rules keep “Unknown”. An `UNKNOWN` make stays “UNKNOWN” because the pipeline falls back to the rules. Empty-string models never match the lookup. | 365k vehicles with a placeholder model; 565k with make “UNKNOWN”; 539k with model “” |
+| 4 | **The rules and the AI name the same model differently.** Examples: C Class / C-Class, Daily / DAILY, Combo / COMBO, Case IH / Case Ih, BYD / Byd. Rover 214 is “214” from the rules but “200” from the AI. | 10,516 make/model pairs have more than one spelling; 441k vehicles use a minority spelling |
+| 5 | **Missing values are handled inconsistently.** The AI leaves `UNKNOWN` models blank but the rules keep “Unknown”. An `UNKNOWN` make stays “UNKNOWN” because the pipeline falls back to the rules. Empty-string models never match the lookup. | 360k vehicles with a placeholder model; 504k with make “UNKNOWN”; 527k with model “” |
 | 6 | **Derivatives are partial and sometimes invented.** Casing is mixed, and 5,552 accepted derivatives contain words that are not in the raw text. For example, every Land Rover Defender gets derivative “110”. | 339k AI-stage vehicles |
 | 7 | **The lookup’s provenance can’t be reproduced.** The lookup, the pass files and the benchmark are not in git. The scripts were committed after the run, and resumed runs mixed prompt versions. | Whole lookup |
 
@@ -157,12 +157,12 @@ The routing order matters for several findings below:
 
 | Source in the pipeline | What happened at the AI stage | Pairs | Vehicles | % vehicles |
 |:---|:---|---:|---:|---:|
-| rules | Skipped: raw text already clean | 11,801 | 62,389,936 | 66.83 |
-| ai_lookup | Accepted (final / final_no_model) | 148,836 | 28,366,022 | 30.39 |
-| rules | AI answer **unresolved** (rules used) | 48,705 | 1,278,171 | 1.37 |
-| rules | Pair **not in the AI input** (new spelling or empty-string model) | 37,355 | 1,068,498 | 1.14 |
-| rules | AI answer sent to **review** (rules used) | 20,196 | 221,367 | 0.24 |
-| none | No make | 493 | 28,327 | 0.03 |
+| rules | Skipped: raw text already clean | 11,795 | 62,320,646 | 67.05 |
+| ai_lookup | Accepted (final / final_no_model) | 148,671 | 28,070,056 | 30.20 |
+| rules | AI answer **unresolved** (rules used) | 48,590 | 1,266,210 | 1.36 |
+| rules | Pair **not in the AI input** (new spelling or empty-string model) | 31,626 | 1,046,276 | 1.13 |
+| rules | AI answer sent to **review** (rules used) | 20,141 | 219,289 | 0.24 |
+| none | No make | 493 | 28,299 | 0.03 |
 
 About 2.6 million vehicles (2.8%) are labelled `rules` but only because
 the AI result was rejected or never produced. These are the least
@@ -203,13 +203,13 @@ audit):
 
 - **BMW numeric badges become series** (`118I M SPORT AUTO` → 1 Series).
   This covers 1.58 million vehicles.
-- **Rover 216/416/620 become the 200/400/600 lines** (439k vehicles),
+- **Rover 216/416/620 become the 200/400/600 lines** (438k vehicles),
   though see 3.4.
 - **Trim, engine and body text is stripped from modern DVSA model
   strings** (`TRANSIT CUSTOM 280LIMITD EBLUE`,
   `YARIS CROSS EXCEL HEV AUTO`).
 - **Placeholder models (`UNKNOWN`, `N/A`, `NOT STATED`) become
-  missing,** for 3.1 million vehicles.
+  missing,** for 2.8 million vehicles.
 - **It corrects some rule errors:**
   - Suzuki GSF600 (rules: GS600)
   - Yamaha YZF (rules: YZF-R1)
@@ -223,12 +223,12 @@ only):
 
 | Model comparison                |  Pairs |   Vehicles | % vehicles |
 |:--------------------------------|-------:|-----------:|-----------:|
-| Same                            | 75,183 | 21,417,732 |      75.50 |
-| AI missing, rules had a value   |  2,131 |  3,077,003 |      10.85 |
-| Different                       | 44,271 |  2,833,631 |       9.99 |
-| Same except case or punctuation | 27,251 |  1,037,656 |       3.66 |
+| Same                            | 75,120 | 21,379,464 |      76.16 |
+| AI missing, rules had a value   |  2,130 |  2,838,909 |      10.11 |
+| Different                       | 44,205 |  2,825,113 |      10.06 |
+| Same except case or punctuation | 27,216 |  1,026,570 |       3.66 |
 
-The AI changed the make for 3,382 pairs (85k vehicles). Most changes are
+The AI changed the make for 3,375 pairs (84k vehicles). Most changes are
 sensible, such as LEYLAND DAF, CHRYSLER-JEEP → Jeep and ENFIELD → Royal
 Enfield. A few swap a brand for its importer (PULSE → Wellhouse).
 
@@ -237,8 +237,8 @@ list):**
 
 | Source    | Make in reference | Make + model in reference | Model missing |
 |:----------|:------------------|:--------------------------|:--------------|
-| ai_lookup | 97.2%             | 78.7%                     | 10.8%         |
-| rules     | 99.7%             | 96.0%                     | 0.0%          |
+| ai_lookup | 97.5%             | 79.4%                     | 10.1%         |
+| rules     | 99.7%             | 96.1%                     | 0.0%          |
 
 A lower match rate is expected for the AI rows. They include
 motorcycles, HGVs, tractors and old vehicles that AutoTrader does not
@@ -300,29 +300,29 @@ for these reasons:
 
   | Stage | Make + model pairs |  Makes |
   |-------|-------------------:|-------:|
-  | Raw   |            267,386 | 31,671 |
-  | Rules |            168,505 | 17,140 |
-  | Final |            136,017 | 16,603 |
+  | Raw   |            261,316 | 30,751 |
+  | Rules |            163,471 | 16,520 |
+  | Final |            130,963 | 15,976 |
 
-- **Spelling variants:** 10,910 final make/model pairs have more than
+- **Spelling variants:** 10,516 final make/model pairs have more than
   one spelling that differs only in case, spacing or punctuation. That
-  is 25,380 spellings, with 446k vehicles on a minority spelling. 4,693
+  is 24,465 spellings, with 441k vehicles on a minority spelling. 4,524
   of these groups mix spellings from the rules and the AI. The largest:
 
 | Make          | Spellings (vehicles)                              |
 |:--------------|:--------------------------------------------------|
-| Ford          | Transit (1,712,314) / Tran Sit (2)                |
-| Mercedes-Benz | C Class (716,459) / C-Class (39,138)              |
-| Ford          | Ka (675,480) / Ka+ (5,546) / k a (1)              |
-| Mercedes-Benz | A Class (558,653) / A-Class (7,299)               |
-| Mercedes-Benz | E Class (462,501) / E-Class (37,855) / Eclass (1) |
-| Honda         | CR-V (325,523) / CRV (121)                        |
+| Ford          | Transit (1,710,839) / Tran Sit (2)                |
+| Mercedes-Benz | C Class (716,399) / C-Class (38,934)              |
+| Ford          | Ka (675,403) / Ka+ (5,542) / k a (1)              |
+| Mercedes-Benz | A Class (558,643) / A-Class (7,284)               |
+| Mercedes-Benz | E Class (462,398) / E-Class (37,650) / Eclass (1) |
+| Honda         | CR-V (325,285) / CRV (120)                        |
 | Hyundai       | i10 (320,726) / I10 (7)                           |
-| Vauxhall      | Combo (263,580) / COMBO (55,521)                  |
-| Hyundai       | TUCSON (308,440) / Tucson (305)                   |
+| Vauxhall      | Combo (263,524) / COMBO (55,517)                  |
+| Hyundai       | TUCSON (308,438) / Tucson (305)                   |
 | Toyota        | AYGO (287,652) / Aygo (4)                         |
 
-- **Makes:** 899 makes have spelling variants, including Case IH / Case
+- **Makes:** 852 makes have spelling variants, including Case IH / Case
   Ih, BYD / Byd and Austin-Healey / Austin Healey. Make casing is only
   canonicalised within the AI stage, and model casing not at all.
 - **Different granularity for the same vehicles.** **Rover:** the 200,
@@ -331,26 +331,26 @@ for these reasons:
 
 | Family | Model name | Source    | Vehicles |
 |-------:|:-----------|:----------|---------:|
-|      2 | 214        | rules     |  185,773 |
-|      2 | 200        | ai_lookup |  161,594 |
-|      2 | 214        | ai_lookup |   14,413 |
-|      2 | 2 Series   | ai_lookup |   13,662 |
-|      4 | 400        | ai_lookup |  195,890 |
-|      4 | 420        | rules     |   62,020 |
-|      4 | 416        | rules     |    9,444 |
-|      4 | 4 Series   | ai_lookup |    1,568 |
-|      6 | 600        | ai_lookup |   76,265 |
-|      6 | 1 Series   | ai_lookup |   15,472 |
-|      6 | 620        | rules     |      498 |
-|      6 | 623 Sli    | rules     |      134 |
+|      2 | 214        | rules     |  185,202 |
+|      2 | 200        | ai_lookup |  161,058 |
+|      2 | 214        | ai_lookup |   14,231 |
+|      2 | 2 Series   | ai_lookup |   13,591 |
+|      4 | 400        | ai_lookup |  195,350 |
+|      4 | 420        | rules     |   61,905 |
+|      4 | 416        | rules     |    9,359 |
+|      4 | 4 Series   | ai_lookup |    1,559 |
+|      6 | 600        | ai_lookup |   76,020 |
+|      6 | 1 Series   | ai_lookup |   15,452 |
+|      6 | 620        | rules     |      494 |
+|      6 | 623 Sli    | rules     |      131 |
 
 **BMW:** badges usually become a series, but 65k AI vehicles keep a
 badge as the model (“520D”, “320i”, “M340I”, “320D M Sport”). **Land
 Rover:** “Velar” and “Range Rover Velar” both appear. Any analysis by
 model for these makes will split one model across two names. - **“N
 Series” on non-BMW makes:** the BMW badge rule in the prompt leaks to
-other makes. Rover has 1/2/4 Series (32k vehicles), Mercedes-Benz has
-1–8 Series (5,327), and there are small numbers for Volvo, Ford, Fiat
+other makes. Rover has 1/2/4 Series (31k vehicles), Mercedes-Benz has
+1–8 Series (5,264), and there are small numbers for Volvo, Ford, Fiat
 and VW.
 
 ------------------------------------------------------------------------
@@ -392,7 +392,7 @@ and VW.
 | Raw keys with leading/trailing spaces | make 420; model 1,553 (kept deliberately, as the join is exact) |
 | Raw keys with control characters | make 4; model 12 (may not survive a CSV round trip) |
 | Non-ASCII | raw 9; finals 5 |
-| Rows usable by the pipeline | 148,836 of 164,508. **9,022 of the 15,672 unused rows have a missing model** (see 4.6). |
+| Rows usable by the pipeline | 148,671 of 164,508. **9,022 of the 15,837 unused rows have a missing model** (see 4.6). |
 | Status mix at the AI stage | final 155,229 (source: reference 86,531, knowledge 64,215, uncertain 3,899, blank 584); final_no_model 9,284 |
 
 `make_clean`/`model_clean` in the file are the AI stage’s copies,
@@ -436,7 +436,7 @@ The Pass 2 answers should still be checked before use. Pass 2 returned
 - **Placeholder strings remain:** 5 rows (“n/a”, “None”, “Not Known”,
   “Not Stated”).
 - **35 rows have no make.** All are `UNKNOWN`-type raw makes. The
-  pipeline falls back to the rules for these, so 565,354 vehicles keep
+  pipeline falls back to the rules for these, so 503,726 vehicles keep
   make “UNKNOWN”.
 - **722 rows change the make** compared with `make_clean`.
 
@@ -462,7 +462,7 @@ The Pass 2 answers should still be checked before use. Pass 2 returned
 - **5,552 accepted derivatives are less than half made of words from the
   raw text** (339k AI-stage vehicles). Some are reasonable expansions
   (`S-A` → S tronic). Others are invented:
-  - LAND ROVER `DEFENDER` → derivative “110” (180,804 vehicles)
+  - LAND ROVER `DEFENDER` → derivative “110” (180,443 vehicles)
   - ROVER `CITYROVER` → “Select”
   - MERCEDES-BENZ `312` → model “320”, derivative “CE Cabriolet 2dr
     Petrol Automatic (217 bhp)”
@@ -473,20 +473,20 @@ The Pass 2 answers should still be checked before use. Pass 2 returned
 
 | Raw make / model | Pipeline vehicles | v1 result | Should be | Why it got through | Version 2 result |
 |:---|:---|:---|:---|:---|:---|
-| MINI / MINI | 426,749 | Cooper | missing model or “Mini” | Rules list maps MINI to Cooper; exact reference hit; 426 variants | Mini |
-| AUDI / A6 | 245,907 | A6 Allroad | A6 | In reference, fidelity 0.5 | A6 |
+| MINI / MINI | 426,737 | Cooper | missing model or “Mini” | Rules list maps MINI to Cooper; exact reference hit; 426 variants | Mini |
+| AUDI / A6 | 245,882 | A6 Allroad | A6 | In reference, fidelity 0.5 | A6 |
 | MERCEDES-BENZ / GLA | 67,074 | GLA | GLA Class | Rules list error; reference hit; 349 variants | GLA |
-| VOLVO / 400 SERIES | 64,370 | 440 | 400 Series | Rules list error; reference hit | 400 Series |
+| VOLVO / 400 SERIES | 63,991 | 440 | 400 Series | Rules list error; reference hit | 400 Series |
 | DACIA / LOGAN | 16,110 | Logan MCV | Logan | In reference, fidelity 0.5 (the prompt’s own counter-example) | Logan |
-| KAWASAKI / ZX-6R | 18,579 | Ninja ZX-6R | ZX-6R | In reference, fidelity 0.67 | ZX6R |
-| ROVER / 618 | 14,859 | 1 Series | 600 | 19 variants (strong support) | 600 |
-| MERCEDES-BENZ / 308 D | 12,930 | 380 | 308 | Rules list error; AI answer sent to review | 308D |
-| ROVER / 211 | 10,591 | 2 Series | 200 | 8 variants, make known | 200 |
+| KAWASAKI / ZX-6R | 18,576 | Ninja ZX-6R | ZX-6R | In reference, fidelity 0.67 | ZX6R |
+| ROVER / 618 | 14,844 | 1 Series | 600 | 19 variants (strong support) | 600 |
+| MERCEDES-BENZ / 308 D | 12,893 | 380 | 308 | Rules list error; AI answer sent to review | 308D |
+| ROVER / 211 | 10,587 | 2 Series | 200 | 8 variants, make known | 200 |
 | MG / HS EXCITE S-A | 5,778 | GS | HS | Rules prefix error carried through | HS |
-| KIA / MENTOR | 5,355 | Mentor II | Mentor | In reference, fidelity 0.5 | Mentor |
+| KIA / MENTOR | 5,345 | Mentor II | Mentor | In reference, fidelity 0.5 | Mentor |
 | BMW / 520D SE AUTO | 4,059 | 520D | 5 Series | Knowledge answer; 31 variants | 5 Series |
 | BMW / M340I XDRIVE MHEV AUTO | 6,536 | M340I | 3 Series | Knowledge answer; 4 variants | 3 Series |
-| MERCEDES-BENZ / 312 | 2,825 | 320 | 312 (Sprinter / T1) | 33 variants | 312 |
+| MERCEDES-BENZ / 312 | 2,824 | 320 | 312 (Sprinter / T1) | 33 variants | 312 |
 | KAWASAKI / KLE 650 A9F | 342 | KLE500 | KLE650 | Rules prefix error carried through | KLE650 |
 | BMW / R1300 | 1 | K 1300 | R 1300 | \- | K 1300 |
 
@@ -502,15 +502,15 @@ copied the rule value. The last column shows version 2 of the lookup
   and wrote the lookup with a missing model, while the pipeline keeps
   `""` and missing apart when it joins. As a result:
   - 9,022 unused lookup rows have a missing model
-  - 17,751 raw pairs (533k vehicles) keep `model_final = ""` from the
+  - 17,247 raw pairs (521k vehicles) keep `model_final = ""` from the
     rules
-  - for 9,013 of these pairs (61k vehicles) the lookup has an answer
+  - for 9,006 of these pairs (59k vehicles) the lookup has an answer
     that is never used.
 - **Missing AI makes fall back to the rules.** `make_final` takes the
   rules value when the AI make is missing, which turns a deliberate “no
-  make” back into “UNKNOWN” (565k vehicles).
+  make” back into “UNKNOWN” (504k vehicles).
 - **Placeholders depend on the source.** Pairs that miss the lookup keep
-  the rules’ “Unknown”, “-”, “Na” and “Not Stated” (365k vehicles, 1,004
+  the rules’ “Unknown”, “-”, “Na” and “Not Stated” (360k vehicles, 999
   pairs of “Unknown” alone), while lookup pairs have a blank model.
 - **`derivative_final` exists only for lookup rows.** It is always
   missing for `rules` rows, so any trim text in raw models that fall
@@ -551,8 +551,8 @@ their weaknesses matter as much as the AI’s.
   is silent.
 - **Placeholders are not recognised.** “Unknown”, “N/A”, “-” and “Not
   Stated” pass through as models.
-- **Values the lists don’t cover are just title-cased.** 2.58 million
-  rules vehicles (4.0%) end with a make/model not in the reference, for
+- **Values the lists don’t cover are just title-cased.** 2.55 million
+  rules vehicles (3.9%) end with a make/model not in the reference, for
   example “Cb1100sf-y”, “Zx600-J1” and “Sv 650 Sk3”. `toTitleCase` also
   produces artefacts such as “b Mw”, “n Issan”, “Ya Ma Ha” and “l t”
   (small numbers).
@@ -573,7 +573,7 @@ tracks which have been done.
 1.  **Normalise blanks before cleaning and joining.**
     - Trim make and model, and set empty or punctuation-only values to
       NULL, in both `make_model_distinct()` and the vehicle join.
-    - This recovers the unused lookup rows and removes the 539k vehicles
+    - This recovers the unused lookup rows and removes the 527k vehicles
       with `model_final = ""`.
 2.  **Handle placeholders in one place, after both sources.**
     - Map models in {Unknown, N/A, Na, Not Stated, Not Known, None, -,
@@ -587,7 +587,7 @@ tracks which have been done.
       most common spelling by vehicles.
     - Do the same for makes, and keep a short list of initialisms (IH,
       BYD, DAF…).
-    - This merges 10,910 groups (e.g. C Class / C-Class, Daily / DAILY).
+    - This merges 10,516 groups (e.g. C Class / C-Class, Daily / DAILY).
 4.  **Add an overrides file** (`inputs/make_model_overrides.csv`, keyed
     on raw make and model, tracked by `targets`).
     - Apply it last.
@@ -611,7 +611,7 @@ tracks which have been done.
       many Pass 2 answers are `uncertain`.
     - Then copy the lookup and record its hash.
 8.  **Clean the pairs the AI never saw.** After fix 1, run the AI on the
-    remaining new spellings (at most 37,716 pairs, 1.1 million vehicles)
+    remaining new spellings (at most 31,987 pairs, 1.1 million vehicles)
     so the AI input matches the current parquet.
 
 ### 6.3 Changes to the AI method
@@ -740,14 +740,14 @@ On the same raw pairs, version 1 against version 2:
 
 | Measure | Version 1 | Version 2 |
 |:---|---:|---:|
-| Vehicles from the AI lookup or an override (%) | 30.4 | 38.3 |
-| Model names with more than one spelling | 10,910 | 441 |
-| Vehicles on a minority spelling | 445,773 | 43,124 |
-| Vehicles with make “UNKNOWN” | 565,354 | 565,342 |
-| Vehicles with a placeholder model (“Unknown”, “N/A”, …) | 365,318 | 1,244 |
-| Vehicles with an empty-string model | 538,514 | 538,487 |
-| Vehicles with “N Series” on a non-BMW make | 37,184 | 0 |
-| BMW numeric badges not decoded to a series (vehicles) | 82,702 | 2,122 |
+| Vehicles from the AI lookup or an override (%) | 30.2 | 38.2 |
+| Model names with more than one spelling | 10,516 | 440 |
+| Vehicles on a minority spelling | 441,281 | 43,109 |
+| Vehicles with make “UNKNOWN” | 503,726 | 503,714 |
+| Vehicles with a placeholder model (“Unknown”, “N/A”, …) | 359,979 | 1,222 |
+| Vehicles with an empty-string model | 526,906 | 526,879 |
+| Vehicles with “N Series” on a non-BMW make | 37,002 | 0 |
+| BMW numeric badges not decoded to a series (vehicles) | 82,298 | 2,117 |
 | Benchmark make + model agreement (%) | 76 | 80.7 |
 
 Of the 16 notable errors in Section 4.5 present in the current data, 14

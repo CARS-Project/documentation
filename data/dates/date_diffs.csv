@@ -1,87 +1,86 @@
 "column_name","partner","bin","n_vehicles"
-"birth_date","first_use_date","1-5 years later",45204
-"birth_date","first_use_date","> 5 years earlier",682507
-"birth_date","first_use_date","1 month-1 year later",55325
-"birth_date","first_use_date","Same day",80494934
-"birth_date","first_use_date","> 5 years later",29858
-"birth_date","first_use_date","1 month-1 year earlier",1362021
-"birth_date","first_use_date","1 day-1 month later",10442669
-"birth_date","first_use_date","1-5 years earlier",116980
-"birth_date","first_use_date","1 day-1 month earlier",122700
-"first_use_date","registrationDate_DVSA","1-5 years later",112106
-"first_use_date","registrationDate_DVSA","> 5 years earlier",78772
-"first_use_date","registrationDate_DVSA","1 month-1 year later",738188
-"first_use_date","registrationDate_DVSA","Same day",80227115
-"first_use_date","registrationDate_DVSA","> 5 years later",624334
-"first_use_date","registrationDate_DVSA","1 month-1 year earlier",181406
-"first_use_date","registrationDate_DVSA","Partner missing",68786
-"first_use_date","registrationDate_DVSA","1 day-1 month later",60258
-"first_use_date","registrationDate_DVSA","1-5 years earlier",84006
-"first_use_date","registrationDate_DVSA","1 day-1 month earlier",11177227
-"firstUsedDate_DVSA","registrationDate_DVSA","1-5 years later",61606
-"firstUsedDate_DVSA","registrationDate_DVSA","> 5 years earlier",40245
-"firstUsedDate_DVSA","registrationDate_DVSA","1 month-1 year later",704980
-"firstUsedDate_DVSA","registrationDate_DVSA","Same day",75475394
-"firstUsedDate_DVSA","registrationDate_DVSA","> 5 years later",414246
-"firstUsedDate_DVSA","registrationDate_DVSA","1 month-1 year earlier",49460
-"firstUsedDate_DVSA","registrationDate_DVSA","Partner missing",328
-"firstUsedDate_DVSA","registrationDate_DVSA","1-5 years earlier",36318
-"firstUsedDate_DVSA","registrationDate_DVSA","1 day-1 month later",45399
-"firstUsedDate_DVSA","registrationDate_DVSA","1 day-1 month earlier",7488
-"registrationDate_DVSA","manufactureDate_DVSA","1-5 years later",41597
-"registrationDate_DVSA","manufactureDate_DVSA","> 5 years earlier",7479
-"registrationDate_DVSA","manufactureDate_DVSA","1 month-1 year later",741539
-"registrationDate_DVSA","manufactureDate_DVSA","Same day",75179313
-"registrationDate_DVSA","manufactureDate_DVSA","> 5 years later",105917
-"registrationDate_DVSA","manufactureDate_DVSA","1 month-1 year earlier",15895657
-"registrationDate_DVSA","manufactureDate_DVSA","Partner missing",479818
-"registrationDate_DVSA","manufactureDate_DVSA","1 day-1 month later",110631
-"registrationDate_DVSA","manufactureDate_DVSA","1-5 years earlier",4643
-"registrationDate_DVSA","manufactureDate_DVSA","1 day-1 month earlier",716818
-"manufactureDate_DVSA","firstUsedDate_DVSA","1-5 years later",6362
-"manufactureDate_DVSA","firstUsedDate_DVSA","> 5 years earlier",430842
-"manufactureDate_DVSA","firstUsedDate_DVSA","1 month-1 year later",12973273
-"manufactureDate_DVSA","firstUsedDate_DVSA","Same day",62679696
-"manufactureDate_DVSA","firstUsedDate_DVSA","> 5 years later",6508
-"manufactureDate_DVSA","firstUsedDate_DVSA","Partner missing",16073756
-"manufactureDate_DVSA","firstUsedDate_DVSA","1 month-1 year earlier",45286
-"manufactureDate_DVSA","firstUsedDate_DVSA","1 day-1 month later",575586
-"manufactureDate_DVSA","firstUsedDate_DVSA","1-5 years earlier",63554
-"manufactureDate_DVSA","firstUsedDate_DVSA","1 day-1 month earlier",14398
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1-5 years later",143608
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","> 5 years earlier",199514
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 month-1 year later",152002
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","Same day",57130438
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","> 5 years later",209704
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","Partner missing",13210556
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 month-1 year earlier",659382
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1-5 years earlier",46384
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 day-1 month later",43115
-"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 day-1 month earlier",51841
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1-5 years later",136416
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","> 5 years earlier",277
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1 month-1 year later",73379
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","Same day",1596
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","> 5 years later",716756
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1 month-1 year earlier",80
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","Partner missing",3
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1 day-1 month later",3313
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1-5 years earlier",293
-"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1 day-1 month earlier",21
-"first_test_date_DVSA","first_use_date","1-5 years later",57099358
-"first_test_date_DVSA","first_use_date","> 5 years earlier",739
-"first_test_date_DVSA","first_use_date","1 month-1 year later",259196
-"first_test_date_DVSA","first_use_date","Same day",9825
-"first_test_date_DVSA","first_use_date","> 5 years later",20581825
-"first_test_date_DVSA","first_use_date","1 month-1 year earlier",39062
-"first_test_date_DVSA","first_use_date","Partner missing",123
-"first_test_date_DVSA","first_use_date","1 day-1 month later",39469
-"first_test_date_DVSA","first_use_date","1-5 years earlier",3775
-"first_test_date_DVSA","first_use_date","1 day-1 month earlier",98479
-"final_test_date_DVSA","first_test_date_DVSA","1-5 years later",20071261
-"final_test_date_DVSA","first_test_date_DVSA","1 month-1 year later",2472084
-"final_test_date_DVSA","first_test_date_DVSA","Same day",4160608
-"final_test_date_DVSA","first_test_date_DVSA","> 5 years later",50399261
-"final_test_date_DVSA","first_test_date_DVSA","1 day-1 month later",1028637
-"lastMotTestDate_DVSA","final_test_date_DVSA","Same day",78131851
-"lastMotTestDate_DVSA","final_test_date_DVSA","Partner missing",9354529
+"birth_date","first_use_date","> 5 years earlier",429748
+"birth_date","first_use_date","Same day",80314606
+"birth_date","first_use_date","1 month-1 year earlier",1293501
+"birth_date","first_use_date","1 day-1 month later",10743937
+"birth_date","first_use_date","1-5 years earlier",64822
+"birth_date","first_use_date","1 day-1 month earlier",104001
+"first_use_date","registrationDate_DVSA","1-5 years later",60243
+"first_use_date","registrationDate_DVSA","> 5 years earlier",48585
+"first_use_date","registrationDate_DVSA","1 month-1 year later",703855
+"first_use_date","registrationDate_DVSA","Same day",80005867
+"first_use_date","registrationDate_DVSA","> 5 years later",373847
+"first_use_date","registrationDate_DVSA","1 month-1 year earlier",128893
+"first_use_date","registrationDate_DVSA","Partner missing",65684
+"first_use_date","registrationDate_DVSA","1-5 years earlier",38696
+"first_use_date","registrationDate_DVSA","1 day-1 month later",45230
+"first_use_date","registrationDate_DVSA","1 day-1 month earlier",11479715
+"firstUsedDate_DVSA","registrationDate_DVSA","1-5 years later",60243
+"firstUsedDate_DVSA","registrationDate_DVSA","> 5 years earlier",40153
+"firstUsedDate_DVSA","registrationDate_DVSA","1 month-1 year later",703855
+"firstUsedDate_DVSA","registrationDate_DVSA","Same day",75429311
+"firstUsedDate_DVSA","registrationDate_DVSA","> 5 years later",373847
+"firstUsedDate_DVSA","registrationDate_DVSA","1 month-1 year earlier",48683
+"firstUsedDate_DVSA","registrationDate_DVSA","Partner missing",322
+"firstUsedDate_DVSA","registrationDate_DVSA","1 day-1 month later",45230
+"firstUsedDate_DVSA","registrationDate_DVSA","1-5 years earlier",36208
+"firstUsedDate_DVSA","registrationDate_DVSA","1 day-1 month earlier",7467
+"registrationDate_DVSA","manufactureDate_DVSA","1-5 years later",41543
+"registrationDate_DVSA","manufactureDate_DVSA","> 5 years earlier",7469
+"registrationDate_DVSA","manufactureDate_DVSA","1 month-1 year later",741491
+"registrationDate_DVSA","manufactureDate_DVSA","Same day",74812808
+"registrationDate_DVSA","manufactureDate_DVSA","> 5 years later",103883
+"registrationDate_DVSA","manufactureDate_DVSA","1 month-1 year earlier",15869421
+"registrationDate_DVSA","manufactureDate_DVSA","Partner missing",477527
+"registrationDate_DVSA","manufactureDate_DVSA","1 day-1 month later",110625
+"registrationDate_DVSA","manufactureDate_DVSA","1-5 years earlier",4639
+"registrationDate_DVSA","manufactureDate_DVSA","1 day-1 month earlier",715525
+"manufactureDate_DVSA","firstUsedDate_DVSA","1-5 years later",6293
+"manufactureDate_DVSA","firstUsedDate_DVSA","> 5 years earlier",388893
+"manufactureDate_DVSA","firstUsedDate_DVSA","1 month-1 year later",12945879
+"manufactureDate_DVSA","firstUsedDate_DVSA","Same day",62664934
+"manufactureDate_DVSA","firstUsedDate_DVSA","> 5 years later",6483
+"manufactureDate_DVSA","firstUsedDate_DVSA","Partner missing",15765035
+"manufactureDate_DVSA","firstUsedDate_DVSA","1 month-1 year earlier",44552
+"manufactureDate_DVSA","firstUsedDate_DVSA","1-5 years earlier",62188
+"manufactureDate_DVSA","firstUsedDate_DVSA","1 day-1 month later",574261
+"manufactureDate_DVSA","firstUsedDate_DVSA","1 day-1 month earlier",14249
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1-5 years later",7177
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","> 5 years earlier",12581
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 month-1 year later",3913
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","Same day",56928415
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","> 5 years later",15925
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","Partner missing",13038633
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 month-1 year earlier",418910
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1-5 years earlier",1000
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 day-1 month later",991
+"monthOfFirstRegistration_DVLA","firstUsedDate_DVSA","1 day-1 month earlier",31076
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1-5 years later",48287
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","> 5 years earlier",1
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1 month-1 year later",25775
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","Same day",1301
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","> 5 years later",336966
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","Partner missing",1
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1 month-1 year earlier",1
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1 day-1 month later",823
+"monthOfFirstDvlaRegistration_DVLA","monthOfFirstRegistration_DVLA","1-5 years earlier",4
+"first_test_date_DVSA","first_use_date","1-5 years later",57094449
+"first_test_date_DVSA","first_use_date","> 5 years earlier",403
+"first_test_date_DVSA","first_use_date","1 month-1 year later",256985
+"first_test_date_DVSA","first_use_date","Same day",9266
+"first_test_date_DVSA","first_use_date","> 5 years later",20526695
+"first_test_date_DVSA","first_use_date","1 month-1 year earlier",28818
+"first_test_date_DVSA","first_use_date","Partner missing",161
+"first_test_date_DVSA","first_use_date","1 day-1 month later",36485
+"first_test_date_DVSA","first_use_date","1-5 years earlier",2252
+"first_test_date_DVSA","first_use_date","1 day-1 month earlier",83251
+"final_test_date_DVSA","first_test_date_DVSA","1-5 years later",20062210
+"final_test_date_DVSA","first_test_date_DVSA","1 month-1 year later",2469681
+"final_test_date_DVSA","first_test_date_DVSA","Same day",4092521
+"final_test_date_DVSA","first_test_date_DVSA","> 5 years later",50394933
+"final_test_date_DVSA","first_test_date_DVSA","1 day-1 month later",1019420
+"lastMotTestDate_DVSA","final_test_date_DVSA","1-5 years later",36
+"lastMotTestDate_DVSA","final_test_date_DVSA","1 month-1 year later",34
+"lastMotTestDate_DVSA","final_test_date_DVSA","Same day",78038688
+"lastMotTestDate_DVSA","final_test_date_DVSA","Partner missing",9349966
+"lastMotTestDate_DVSA","final_test_date_DVSA","1 day-1 month later",7

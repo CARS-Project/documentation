@@ -1,9 +1,9 @@
 "measure","n_vehicles"
-"input_rows",138238617
-"in_scope",93352321
-"scope_mileage",77265716
-"scope_pca",75460311
-"scope_born",59048376
-"scope_dvla_activity",71808828
+"input_rows",138238590
+"in_scope",92950776
+"scope_mileage",77265581
+"scope_pca",75360919
+"scope_born",59048328
+"scope_dvla_activity",70431763
 "duplicated_vrm_rows",0
-"distinct_vrm",93352321
+"distinct_vrm",92950776

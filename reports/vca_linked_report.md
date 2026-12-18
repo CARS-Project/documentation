@@ -22,10 +22,10 @@ This chapter is `outputs/reports/vca_linked_report.md` from the MOT-pipline repo
 - **Almost every listing names a DfT model.** 99.8% of the listings were
   matched to a DfT make and generic model with the pipeline’s own
   make/model matcher (Section 2).
-- **Almost every car links.** Of the 35,141,257 cars first used from
-  2003 that were located in 2023, 92.2% link to their own variant (make,
+- **Almost every car links.** Of the 33,283,893 cars first used from
+  2003 that were located in 2023, 92.0% link to their own variant (make,
   generic model, fuel group and engine size) in a guide of their year or
-  one either side, and 96.6% once the nearest guide is allowed. 0.1% do
+  one either side, and 96.5% once the nearest guide is allowed. 0.1% do
   not link at all.
 - **Manufacturers missing from the guides.** VCA’s data is supplied by
   the manufacturers voluntarily, and VW, Audi, BMW, MINI, Skoda, Porsche
@@ -35,12 +35,12 @@ This chapter is `outputs/reports/vca_linked_report.md` from the MOT-pipline repo
   in 2020-2023, 28.4% are linked this way.
 - **The link is right.** For petrol cars first used up to 2017 and
   linked at their own variant, the VES CO2 is within 10% of the VCA NEDC
-  CO2 for 89.1%-96.0% of cars each year, and for those first used from
-  2021 within 10% of the WLTP CO2 for 89.7%-97.6%.
+  CO2 for 88.9%-96.0% of cars each year, and for those first used from
+  2021 within 10% of the WLTP CO2 for 89.8%-97.6%.
 - **It improves on what the pipeline has.** The Euro status of most
   older cars is assumed from the date they were made. In the years
   before a new standard became compulsory VCA’s sub-standard often
-  differs (agreement 50% in 2005, 69% in 2010 and 60% in 2015): many
+  differs (agreement 48% in 2005, 69% in 2010 and 58% in 2015): many
   cars on sale already met the new standard. And VCA lists some models
   only as plug-in hybrids that the MOT data records as ordinary hybrids
   (Section 4.4).
@@ -98,33 +98,33 @@ Real driving NOx (RDE) exists only for cars type-approved from 2019.
 
 | euro_standard | fuel_group | n_vehicles | n_nox | mean_nox | median_nox | mean_pm | mean_rde_nox |
 |---:|:---|---:|---:|---:|---:|---:|---:|
-| 1 | D | 35,862 | 2,006 | 510.5 | 583.0 | 49.91 | 168.0 |
-| 2 | D | 86,789 | 43,262 | 537.9 | 600.0 | 38.96 | 168.0 |
-| 3 | D | 820,674 | 820,588 | 373.7 | 400.0 | 29.71 | 168.0 |
-| 4 | D | 2,925,610 | 2,516,510 | 212.8 | 198.5 | 12.19 | 162.0 |
-| 5 | D | 3,854,005 | 3,853,912 | 143.2 | 143.0 | 1.12 | 148.5 |
-| 6 | D | 5,472,188 | 5,472,181 | 59.4 | 51.0 | 0.38 | 152.4 |
-| 3 | HD | 3 | 0 | NA | NA | NA | NA |
+| 1 | D | 25,117 | 1,109 | 557.2 | 600.0 | 56.29 | NA |
+| 2 | D | 51,787 | 22,789 | 520.3 | 550.0 | 39.78 | NA |
+| 3 | D | 590,707 | 590,643 | 378.9 | 400.0 | 30.74 | NA |
+| 4 | D | 2,512,636 | 2,145,099 | 211.1 | 197.0 | 11.98 | 150.0 |
+| 5 | D | 3,755,521 | 3,755,507 | 141.8 | 142.0 | 1.01 | 171.5 |
+| 6 | D | 5,367,618 | 5,367,618 | 59.6 | 51.0 | 0.38 | 152.4 |
+| 3 | HD | 1 | 0 | NA | NA | NA | NA |
 | 4 | HD | 1 | 0 | NA | NA | NA | NA |
-| 5 | HD | 5,209 | 5,209 | 155.7 | 158.0 | 0.48 | NA |
-| 6 | HD | 79,673 | 79,673 | 35.8 | 39.5 | 0.40 | 132.0 |
-| 2 | HP | 19 | 9 | 32.0 | 32.0 | NA | NA |
-| 3 | HP | 4,067 | 3,938 | 18.5 | 10.0 | NA | NA |
-| 4 | HP | 34,382 | 34,174 | 11.2 | 10.0 | NA | 60.0 |
-| 5 | HP | 156,532 | 156,090 | 8.4 | 6.0 | NA | 60.0 |
-| 6 | HP | 1,118,107 | 1,117,846 | 9.2 | 6.0 | 0.31 | 69.6 |
-| 1 | P | 116,726 | 1,502 | 38.3 | 35.0 | NA | 60.0 |
-| 2 | P | 385,972 | 2,385 | 28.1 | 29.0 | 0.40 | 76.5 |
-| 3 | P | 2,070,326 | 514,039 | 30.6 | 29.0 | 0.38 | 94.4 |
-| 4 | P | 4,623,042 | 3,821,803 | 27.3 | 25.5 | 0.50 | 92.9 |
-| 5 | P | 4,920,720 | 4,920,115 | 24.2 | 24.5 | 1.30 | 89.3 |
-| 6 | P | 8,701,613 | 8,701,590 | 22.0 | 21.0 | 0.78 | 71.5 |
+| 5 | HD | 4,946 | 4,946 | 155.8 | 158.0 | 0.49 | NA |
+| 6 | HD | 79,537 | 79,537 | 35.7 | 39.5 | 0.40 | 132.0 |
+| 2 | HP | 16 | 8 | 32.0 | 32.0 | NA | NA |
+| 3 | HP | 3,742 | 3,642 | 18.4 | 10.0 | NA | NA |
+| 4 | HP | 33,069 | 32,882 | 11.2 | 10.0 | NA | 60.0 |
+| 5 | HP | 163,567 | 163,123 | 8.2 | 6.0 | NA | 60.0 |
+| 6 | HP | 1,104,800 | 1,104,548 | 9.3 | 6.0 | 0.31 | 69.6 |
+| 1 | P | 95,936 | 1,181 | 38.4 | 35.0 | NA | NA |
+| 2 | P | 291,979 | 1,769 | 28.7 | 29.0 | 0.40 | 93.0 |
+| 3 | P | 1,594,293 | 418,038 | 30.8 | 30.0 | 0.38 | 100.9 |
+| 4 | P | 4,167,324 | 3,362,782 | 27.0 | 25.0 | 0.49 | 88.5 |
+| 5 | P | 4,917,650 | 4,917,116 | 24.0 | 24.0 | 1.30 | 88.0 |
+| 6 | P | 8,460,426 | 8,460,414 | 22.0 | 21.0 | 0.78 | 71.6 |
 | 8 | P | 1 | 0 | NA | NA | NA | NA |
 | 2 | PHEV | 1 | 0 | NA | NA | NA | NA |
-| 3 | PHEV | 57 | 0 | NA | NA | NA | NA |
-| 4 | PHEV | 3,595 | 0 | NA | NA | NA | NA |
-| 5 | PHEV | 18,955 | 18,953 | 3.0 | 3.0 | NA | NA |
-| 6 | PHEV | 314,394 | 314,392 | 10.5 | 10.0 | 0.39 | 71.0 |
+| 3 | PHEV | 53 | 0 | NA | NA | NA | NA |
+| 4 | PHEV | 3,549 | 0 | NA | NA | NA | NA |
+| 5 | PHEV | 18,804 | 18,802 | 3.0 | 3.0 | NA | NA |
+| 6 | PHEV | 312,489 | 312,489 | 10.5 | 10.0 | 0.39 | 71.0 |
 
 ### 5.2 By postcode area {.unnumbered}
 
@@ -149,16 +149,16 @@ not where it is driven). Every area is in `vca_by_area.csv`.
 
 | pca | n_vehicles | n_linked | mean_nox | mean_pm | diesel_share | n_with_mileage | total_km | lab_nox_kg | lab_pm_kg | km_weighted_nox | pct_linked |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| LD | 27,549 | 26,771 | 93.5 | 3.80 | 0.49 | 23,553 | 272,286,180 | 20,482 | 497.0 | 79.5 | 97.2 |
-| DT | 129,583 | 125,423 | 89.0 | 3.99 | 0.39 | 109,945 | 1,136,464,104 | 82,830 | 2,130.7 | 79.1 | 96.8 |
-| BT | 1,122,987 | 1,105,030 | 87.6 | 2.83 | 0.58 | 933,550 | 11,983,866,282 | 912,312 | 17,049.8 | 78.7 | 98.4 |
-| TR | 199,637 | 194,140 | 90.4 | 3.82 | 0.42 | 169,692 | 1,794,137,934 | 130,502 | 3,350.5 | 77.9 | 97.2 |
-| PL | 338,879 | 331,029 | 86.8 | 3.40 | 0.43 | 291,131 | 3,065,820,063 | 223,149 | 5,192.4 | 77.5 | 97.7 |
-| TA | 215,055 | 208,740 | 88.4 | 3.69 | 0.41 | 185,254 | 1,965,473,881 | 141,676 | 3,471.1 | 77.4 | 97.1 |
-| LL | 325,948 | 318,629 | 86.0 | 3.29 | 0.45 | 278,740 | 3,172,522,656 | 226,278 | 5,032.5 | 75.1 | 97.8 |
-| TQ | 168,000 | 162,600 | 84.1 | 3.56 | 0.38 | 145,146 | 1,419,725,998 | 97,732 | 2,356.4 | 74.7 | 96.8 |
-| HR | 128,888 | 125,135 | 86.8 | 3.51 | 0.43 | 111,326 | 1,237,036,248 | 86,149 | 2,077.1 | 73.6 | 97.1 |
-| EX | 372,470 | 362,136 | 84.0 | 3.45 | 0.40 | 324,412 | 3,481,219,616 | 239,417 | 5,944.5 | 73.5 | 97.2 |
+| LD | 25,559 | 24,974 | 87.8 | 3.42 | 0.49 | 23,477 | 271,990,976 | 20,370 | 497.0 | 79.3 | 97.7 |
+| DT | 119,703 | 116,448 | 83.9 | 3.62 | 0.39 | 109,712 | 1,135,473,470 | 82,450 | 2,131.3 | 79.0 | 97.3 |
+| BT | 1,049,656 | 1,034,800 | 83.5 | 2.47 | 0.58 | 933,236 | 11,981,485,938 | 911,315 | 17,032.9 | 78.6 | 98.6 |
+| TR | 184,531 | 180,207 | 84.5 | 3.43 | 0.42 | 169,377 | 1,792,420,278 | 129,693 | 3,348.0 | 77.6 | 97.7 |
+| PL | 314,896 | 308,751 | 81.8 | 3.05 | 0.43 | 290,597 | 3,063,054,465 | 221,819 | 5,192.1 | 77.3 | 98.0 |
+| TA | 200,065 | 195,012 | 83.2 | 3.34 | 0.41 | 184,926 | 1,964,028,792 | 140,986 | 3,469.0 | 77.2 | 97.5 |
+| LL | 302,682 | 297,038 | 81.0 | 2.92 | 0.45 | 278,371 | 3,170,946,942 | 225,472 | 5,030.6 | 75.0 | 98.1 |
+| TQ | 156,210 | 151,973 | 79.3 | 3.25 | 0.38 | 144,823 | 1,418,173,755 | 97,120 | 2,360.8 | 74.5 | 97.3 |
+| HR | 120,436 | 117,493 | 81.7 | 3.17 | 0.43 | 111,089 | 1,235,795,265 | 85,688 | 2,076.2 | 73.4 | 97.6 |
+| EX | 348,609 | 340,418 | 79.0 | 3.13 | 0.40 | 323,803 | 3,478,229,664 | 238,169 | 5,945.7 | 73.3 | 97.7 |
 
 ![](vca_linked_report_figures/area-maps-1.png)
 

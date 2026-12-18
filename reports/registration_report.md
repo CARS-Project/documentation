@@ -23,16 +23,16 @@ build.
 - **Counted like for like, the MOT data holds about as many cars and
   vans as DfT.** A vehicle counts as part of the year-end MOT stock if
   it has a postcode area in the year and an MOT after it. On that basis
-  there are 33,687,422 cars in 2022 against 33,187,308 licensed in DfT’s
-  statistics: a ratio of 1.02, and between 1.00 and 1.03 in every year
-  from 2014 to 2022. For vans the range is 0.96 to 1.00.
+  there are 33,665,690 cars in 2022 against 33,187,308 licensed in DfT’s
+  statistics: a ratio of 1.01, and between 1.00 and 1.02 in every year
+  from 2014 to 2022. For vans the range is 0.97 to 1.00.
 - **The comparison the mileage and quality reports used to make
   overstates cars and understates motorcycles.** Their count kept every
-  vehicle with a postcode area, including vehicles carried on for two
-  years after their last MOT. They also divided by DfT’s licensed *plus*
-  SORN count, and SORN vehicles have no MOT. That gives 1.04 for cars
-  and 0.60 for motorcycles in 2022, against 1.02 and 0.97 like for like
-  (section 3).
+  vehicle with a postcode area, including vehicles kept for a year after
+  their last MOT while its certificate was still valid on 1 July. They
+  also divided by DfT’s licensed *plus* SORN count, and SORN vehicles
+  have no MOT. That gives 0.98 for cars and 0.55 for motorcycles in
+  2022, against 1.01 and 0.97 like for like (section 3).
 - **Most of the apparent motorcycle shortfall is in DfT’s count, not the
   MOT data.** DfT’s SORN motorcycles grew from 746,761 in 2014 to
   1,521,447 in 2025. That is more than the 1,360,270 licensed ones. A
@@ -44,19 +44,19 @@ build.
   and old bikes**:
   - **Bikes over 40 have been exempt from the MOT since May 2018.** In
     2022 DfT had 140,337 licensed motorcycles aged 40 or more; the MOT
-    stock had 10,496.
+    stock had 10,503.
   - **About one bike in 9 never reaches an MOT.** Of the motorcycles
-    first used from 2012 to 2021, 89% of DfT’s count at age one ever
+    first used from 2012 to 2021, 88% of DfT’s count at age one ever
     appear in the MOT data, against 103% of cars. The missing bikes are
     mostly small (mopeds, 125cc scooters and learner bikes from low-cost
     makes) or are enduro and trials bikes registered for the road but
     ridden off it (section 7).
   - **Fewer small bikes are tested each year.** Motorcycles of up to
-    125cc in the MOT stock fell from 420,076 in 2014 to 294,924 in 2022.
+    125cc in the MOT stock fell from 420,038 in 2014 to 294,909 in 2022.
     DfT’s licensed count of them went from 374,346 to 369,983 over the
     same years.
   - **Some taxed bikes have no valid MOT.** Of the taxed motorcycles
-    aged 3 to 39, 7.3% had no valid MOT when the DVLA record was read,
+    aged 3 to 39, 7.4% had no valid MOT when the DVLA record was read,
     against 2.3% of cars.
 - **Seasonal SORN works the other way.** 13% of the motorcycles still
   being tested were SORN when the DVLA record was read, against 2% of
@@ -127,12 +127,12 @@ recorded as Diesel by DVSA.
 
 | fuel_simple             |  mot_stock | dft_licensed |  dft_sorn | stock_to_licensed |
 |:------------------------|-----------:|-------------:|----------:|------------------:|
-| Petrol                  | 19,319,087 |   19,099,791 | 2,345,809 |              1.01 |
-| Diesel                  | 12,009,156 |   11,746,622 | 1,021,709 |              1.02 |
-| Hybrid Electric         |  1,365,534 |    1,271,160 |    12,047 |              1.07 |
-| Plug-in Hybrid Electric |    328,147 |      413,759 |     5,457 |              0.79 |
-| Electric                |    618,597 |      628,984 |     4,919 |              0.98 |
-| Other                   |     46,901 |       26,992 |    15,914 |              1.74 |
+| Petrol                  | 19,313,390 |   19,099,791 | 2,345,809 |              1.01 |
+| Diesel                  | 11,987,797 |   11,746,622 | 1,021,709 |              1.02 |
+| Hybrid Electric         |  1,365,382 |    1,271,160 |    12,047 |              1.07 |
+| Plug-in Hybrid Electric |    328,163 |      413,759 |     5,457 |              0.79 |
+| Electric                |    618,729 |      628,984 |     4,919 |              0.98 |
+| Other                   |     52,229 |       26,992 |    15,914 |              1.93 |
 
 ![](registration_report_figures/engine-motorcycles-1.png)
 
@@ -155,12 +155,12 @@ often never tested at all (section 7).
 
 | engine | stock_2014 | licensed_2014 | ratio_2014 | stock_2022 | licensed_2022 | sorn_2022 | ratio_2022 |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| Up to 50cc | 111,673 | 100,350 | 1.11 | 32,631 | 59,909 | 141,693 | 0.54 |
-| 51-125cc | 308,403 | 273,996 | 1.13 | 262,293 | 310,074 | 276,107 | 0.85 |
-| 126-500cc | 175,602 | 185,155 | 0.95 | 134,676 | 236,396 | 238,358 | 0.57 |
-| 501-1,000cc | 635,752 | 463,717 | 1.37 | 564,965 | 487,219 | 485,529 | 1.16 |
-| Over 1,000cc | 266,571 | 206,266 | 1.29 | 317,496 | 256,527 | 176,544 | 1.24 |
-| Electric | 692 | 912 | 0.76 | 7,490 | 13,438 | 4,467 | 0.56 |
+| Up to 50cc | 111,662 | 100,350 | 1.11 | 32,630 | 59,909 | 141,693 | 0.54 |
+| 51-125cc | 308,376 | 273,996 | 1.13 | 262,279 | 310,074 | 276,107 | 0.85 |
+| 126-500cc | 175,565 | 185,155 | 0.95 | 134,671 | 236,396 | 238,358 | 0.57 |
+| 501-1,000cc | 635,674 | 463,717 | 1.37 | 564,940 | 487,219 | 485,529 | 1.16 |
+| Over 1,000cc | 266,532 | 206,266 | 1.29 | 317,471 | 256,527 | 176,544 | 1.24 |
+| Electric | 697 | 912 | 0.76 | 7,491 | 13,438 | 4,467 | 0.56 |
 
 <a id="quality-registration-cohorts"></a>
 
@@ -189,7 +189,8 @@ The two sources place vehicles differently:
 
 - **The MOT data** puts a vehicle in the postcode area of the station
   that tested it. For the years before its first test this is the first
-  test’s area; for the two years after its last, the last test’s area.
+  test’s area; for the year after its last, when that test’s certificate
+  is still valid on 1 July, the last test’s area.
 - **DfT** puts it at the registered keeper’s address. Company and lease
   vehicles are therefore counted where the company is registered, and
   vehicles with no usable address go in a “Miscellaneous” row (661,433
@@ -275,26 +276,26 @@ or sends many elsewhere (red).
 
 | pca | mot_stock | dft_licensed | ratio | difference_from_gb | difference_private_only | dft_company_share |
 |:---|---:|---:|---:|:---|:---|:---|
-| NW | 241,973 | 151,134 | 1.60 | 55% | 59% | 11% |
-| CH | 370,278 | 247,535 | 1.50 | 45% | 39% | 5% |
-| SL | 234,722 | 389,471 | 0.60 | -42% | 5% | 49% |
-| W | 97,289 | 144,637 | 0.67 | -35% | -29% | 16% |
-| SN | 282,984 | 413,127 | 0.68 | -34% | -5% | 37% |
-| CR | 224,815 | 164,613 | 1.37 | 32% | 26% | 4% |
-| SK | 363,950 | 511,149 | 0.71 | -31% | 5% | 40% |
-| SM | 70,022 | 95,689 | 0.73 | -29% | -33% | 3% |
-| MK | 355,251 | 472,684 | 0.75 | -27% | 7% | 38% |
-| BL | 259,957 | 197,650 | 1.32 | 27% | 34% | 14% |
-| SW | 172,148 | 225,608 | 0.76 | -26% | -28% | 6% |
-| LS | 364,651 | 450,482 | 0.81 | -22% | -1% | 28% |
-| HG | 97,795 | 78,375 | 1.25 | 21% | 19% | 7% |
-| PA | 162,681 | 193,061 | 0.84 | -19% | 0% | 26% |
-| L | 367,421 | 434,507 | 0.85 | -18% | -20% | 7% |
-| GU | 453,011 | 527,041 | 0.86 | -17% | -7% | 19% |
-| LD | 24,607 | 28,503 | 0.86 | -17% | -20% | 5% |
-| BB | 274,485 | 229,065 | 1.20 | 16% | 12% | 5% |
-| EN | 195,693 | 163,593 | 1.20 | 16% | 10% | 4% |
-| LU | 205,241 | 172,314 | 1.19 | 15% | 9% | 4% |
+| NW | 241,954 | 151,134 | 1.60 | 55% | 59% | 11% |
+| CH | 370,062 | 247,535 | 1.49 | 45% | 39% | 5% |
+| SL | 234,623 | 389,471 | 0.60 | -42% | 5% | 49% |
+| W | 97,270 | 144,637 | 0.67 | -35% | -29% | 16% |
+| SN | 282,696 | 413,127 | 0.68 | -34% | -5% | 37% |
+| CR | 224,782 | 164,613 | 1.37 | 32% | 26% | 4% |
+| SK | 363,731 | 511,149 | 0.71 | -31% | 5% | 40% |
+| SM | 70,012 | 95,689 | 0.73 | -29% | -33% | 3% |
+| MK | 355,112 | 472,684 | 0.75 | -27% | 7% | 38% |
+| BL | 259,874 | 197,650 | 1.31 | 27% | 34% | 14% |
+| SW | 172,122 | 225,608 | 0.76 | -26% | -28% | 6% |
+| LS | 364,514 | 450,482 | 0.81 | -22% | -1% | 28% |
+| HG | 97,728 | 78,375 | 1.25 | 21% | 19% | 7% |
+| PA | 162,609 | 193,061 | 0.84 | -19% | 0% | 26% |
+| L | 367,309 | 434,507 | 0.85 | -18% | -20% | 7% |
+| GU | 452,594 | 527,041 | 0.86 | -17% | -7% | 19% |
+| LD | 24,522 | 28,503 | 0.86 | -17% | -20% | 5% |
+| BB | 274,353 | 229,065 | 1.20 | 16% | 12% | 5% |
+| EN | 195,633 | 163,593 | 1.20 | 16% | 10% | 4% |
+| LU | 205,175 | 172,314 | 1.19 | 15% | 9% | 4% |
 
 ### Areas in one source only, 2022 {.unnumbered}
 

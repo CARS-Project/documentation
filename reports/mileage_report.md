@@ -19,12 +19,12 @@ the subject of the registration report
 
 ## Summary {.unnumbered}
 
-- **Vehicles observed in 2022:** 45,033,210, of which 38,130,350 (84.7%)
-  are cars. 39,484,250 (87.7%) have an annual mileage for the year.
-- **Average annual mileage of cars:** 6,624 miles in 2022, against 7,898
+- **Vehicles observed in 2022:** 42,352,991, of which 35,820,173 (84.6%)
+  are cars. 39,484,095 (93.2%) have an annual mileage for the year.
+- **Average annual mileage of cars:** 6,627 miles in 2022, against 7,899
   in
   2006. 
-- **Average age of cars:** 9.0 years in 2022, against 6.3 in
+- **Average age of cars:** 8.5 years in 2022, against 6.3 in
   2006. 
 - **Years shown:** charts over time cover 2005 to 2025. Maps and other
   single-year figures show 2022 at the latest: vehicles under three have
@@ -39,10 +39,11 @@ the subject of the registration report
 - `observed`: a vehicle is counted in a year when `pca_YYYY` is a
   postcode area (not `unborn`, `dead` or `unknown`). That is not always
   a test that year: the annualisation copies a vehicle’s first-test area
-  back to its first registration, and carries its last-test area forward
-  for two years after its last MOT (methodology.md, Section 3.3). So
-  vehicles under three appear once their first test is in the data, and
-  scrapped vehicles stay counted for about two years.
+  back to its first registration, and keeps its last-test area into the
+  next year when that test’s certificate is still valid on 1 July
+  (methodology.md, Section 3.3). So vehicles under three appear once
+  their first test is in the data, and a vehicle scrapped after a test
+  taken from July on stays counted for one more year.
 - `annual mileage`: The annualised `mileage_YYYY`. Averages use only
   mileage flagged as plausible (`legit_mileage_YYYY` is TRUE). The
   annualisation has already removed the mileage it flagged as
@@ -68,9 +69,9 @@ back to the original data.
 
 | Step | File | What it is |
 |:---|:---|:---|
-| Input | `annualised_with_ves_v05_20261214.parquet` | The vehicle-level annualised MOT table supplied to the project, one row per vehicle, with DVLA (VES) columns attached |
+| Input | `annualised_with_ves_v06_20261217.parquet` | The vehicle-level annualised MOT table supplied to the project, one row per vehicle, with DVLA (VES) columns attached |
 | Stage 1 | `outputs/intermediate/01_core.parquet` | The input narrowed to the columns used, typed, with vehicles outside the scope removed |
-| Stages 2-3 | `outputs/vehicles_enhanced_maximal.parquet` | Cleaned make/model, harmonised fuel, engine size, body type and Euro status (93,352,321 vehicles) |
+| Stages 2-3 | `outputs/vehicles_enhanced_maximal.parquet` | Cleaned make/model, harmonised fuel, engine size, body type and Euro status (92,950,776 vehicles) |
 | Mileage | `outputs/tables/mileage/*.csv` | The 10 published tables that sections 2 to 5 describe |
 | Mileage | `outputs/quality/mileage_profile/*.csv` | The measurements in this document |
 
@@ -115,14 +116,14 @@ bounds on what any single year holds.
 
 | measure                                      | n_vehicles | pct_of_vehicles |
 |:---------------------------------------------|-----------:|----------------:|
-| vehicles_in_vehicles_enhanced                | 93,352,321 |          100.00 |
-| vehicles_with_mileage_in_any_year            | 77,335,835 |           82.84 |
-| vehicles_with_plausible_mileage_in_any_year  | 77,335,835 |           82.84 |
-| vehicles_with_mileage_removed_in_any_year    |  5,113,961 |            5.48 |
-| vehicles_in_a_real_postcode_area_in_any_year | 75,459,146 |           80.83 |
-| vehicles_with_no_body_type                   |  2,927,128 |            3.14 |
-| vehicles_with_no_first_use_date              |        123 |            0.00 |
-| vehicles_with_no_test_class                  |  5,506,284 |            5.90 |
+| vehicles_in_vehicles_enhanced                | 92,950,776 |          100.00 |
+| vehicles_with_mileage_in_any_year            | 77,328,755 |           83.19 |
+| vehicles_with_plausible_mileage_in_any_year  | 77,328,755 |           83.19 |
+| vehicles_with_mileage_removed_in_any_year    |  5,104,855 |            5.49 |
+| vehicles_in_a_real_postcode_area_in_any_year | 75,359,752 |           81.07 |
+| vehicles_with_no_body_type                   |  2,667,403 |            2.87 |
+| vehicles_with_no_first_use_date              |        161 |            0.00 |
+| vehicles_with_no_test_class                  |  5,231,196 |            5.63 |
 
 ### 1.3 The settings these tables were built with {.unnumbered}
 
@@ -158,8 +159,8 @@ with different fuel labels (section 5.1).
 | mileage_by_test_class_wide.csv | 7 | 23 | MOT test class, one column per year | The total mileage of the long table, pivoted |
 | mileage_by_fuel_year_long.csv | 126 | 4 | year x fuel group | Vehicles and total mileage by the harmonised fuel group (fuel_simple, as in the churn tables) |
 | mileage_by_fuel_wide.csv | 6 | 22 | fuel group, one column per year | The total mileage of the long table, pivoted |
-| mileage_by_pca_year_body_fuel.csv | 52,573 | 15 | year x pca_YYYY x body type x fuel group | The area table behind the report: vehicles, mileage coverage, mileage, the negative and over-50,000 tails, and age |
-| mileage_by_age_year_body_fuel.csv | 19,655 | 8 | year x body type x fuel group x age | Observed vehicles and their plausible mileage by age, for vehicles in a real postcode area |
+| mileage_by_pca_year_body_fuel.csv | 51,717 | 15 | year x pca_YYYY x body type x fuel group | The area table behind the report: vehicles, mileage coverage, mileage, the negative and over-50,000 tails, and age |
+| mileage_by_age_year_body_fuel.csv | 19,558 | 8 | year x body type x fuel group x age | Observed vehicles and their plausible mileage by age, for vehicles in a real postcode area |
 | mileage_distribution_by_year_body.csv | 7,497 | 5 | year x body type x plausibility flag x mileage band | Recorded mileage in bands of 1,000 to 50,000, then wider |
 | README_outputs.csv | NA | NA | one row per file | The index written with the tables |
 
@@ -173,7 +174,7 @@ pivoted, one column per year, carrying total mileage only.
 | column | description | n_blank | pct_blank |
 |:---|:---|---:|---:|
 | year | Calendar year the row describes | 0 | 0.00 |
-| body_type | DfT body type of the vehicle (R/assemble.R) | 2,725 | 13.86 |
+| body_type | DfT body type of the vehicle (R/assemble.R) | 2,746 | 14.04 |
 | fuel_simple | Fuel in six groups, including Plug-in Hybrid Electric | 0 | 0.00 |
 | age | Whole years at 1 June of the year since first use, as in the churn tables, capped at 40; -1 holds every negative age (first used after 1 June) | 0 | 0.00 |
 | n_vehicles | Vehicles in the group | 0 | 0.00 |
@@ -220,7 +221,7 @@ pivoted, one column per year, carrying total mileage only.
 |:---|:---|---:|---:|
 | year | Calendar year the row describes | 0 | 0.00 |
 | pca | Postcode area in that year, or unborn / dead / unknown where none was recorded | 0 | 0.00 |
-| body_type | DfT body type of the vehicle (R/assemble.R) | 1,415 | 2.69 |
+| body_type | DfT body type of the vehicle (R/assemble.R) | 956 | 1.85 |
 | fuel_simple | Fuel in six groups, including Plug-in Hybrid Electric | 0 | 0.00 |
 | n_vehicles | Vehicles in the group | 0 | 0.00 |
 | n_with_mileage | Of those, how many have a mileage recorded that year | 0 | 0.00 |
@@ -288,11 +289,12 @@ section 4.2. Every recorded mileage is therefore plausible mileage.
 
 **A postcode area** is `pca_YYYY`: either a real area, or one of
 `unborn` (before the vehicle existed), `dead` (after its last MOT, which
-begins about two years after the last test because the annualisation
-carries the area forward) or `unknown` (a year inside its life with no
-area recorded, including the code `XX`. Most `unknown` vehicles were
-never MOT tested: with no last MOT year they are never `dead`, so they
-stay `unknown` from birth to the end of the data; see
+begins the year after the last test, or a year later when that test’s
+certificate is still valid on 1 July, because the annualisation keeps
+the area while it is) or `unknown` (a year inside its life with no area
+recorded, including the code `XX`. Most `unknown` vehicles were never
+MOT tested: with no last MOT year they are never `dead`, so they stay
+`unknown` from birth to the end of the data; see
 `quality/pca_unknown_by_year.csv`). “Observed” in this report means a
 real area, not necessarily a test.
 
@@ -324,57 +326,57 @@ wider bands, with negative mileage at -1000.
 
 | mileage_from | label         | n_vehicle_years |  pct |
 |-------------:|:--------------|----------------:|-----:|
-|            0 | 0-1,000       |      65,651,203 | 8.75 |
-|        1,000 | 1,000-2,000   |      55,094,106 | 7.34 |
-|        2,000 | 2,000-3,000   |      60,069,481 | 8.01 |
-|        3,000 | 3,000-4,000   |      63,962,523 | 8.53 |
-|        4,000 | 4,000-5,000   |      65,608,879 | 8.74 |
-|        5,000 | 5,000-6,000   |      64,355,984 | 8.58 |
-|        6,000 | 6,000-7,000   |      60,252,755 | 8.03 |
-|        7,000 | 7,000-8,000   |      54,289,721 | 7.24 |
-|        8,000 | 8,000-9,000   |      47,153,132 | 6.28 |
-|        9,000 | 9,000-10,000  |      39,877,953 | 5.32 |
-|       10,000 | 10,000-11,000 |      32,783,608 | 4.37 |
-|       11,000 | 11,000-12,000 |      26,540,969 | 3.54 |
-|       12,000 | 12,000-13,000 |      21,260,040 | 2.83 |
-|       13,000 | 13,000-14,000 |      16,925,410 | 2.26 |
-|       14,000 | 14,000-15,000 |      13,484,437 | 1.80 |
-|       15,000 | 15,000-16,000 |      10,738,177 | 1.43 |
-|       16,000 | 16,000-17,000 |       8,588,796 | 1.15 |
-|       17,000 | 17,000-18,000 |       6,918,100 | 0.92 |
-|       18,000 | 18,000-19,000 |       5,625,920 | 0.75 |
-|       19,000 | 19,000-20,000 |       4,609,947 | 0.61 |
-|       20,000 | 20,000-21,000 |       3,800,819 | 0.51 |
-|       21,000 | 21,000-22,000 |       3,160,679 | 0.42 |
-|       22,000 | 22,000-23,000 |       2,653,435 | 0.35 |
-|       23,000 | 23,000-24,000 |       2,242,044 | 0.30 |
-|       24,000 | 24,000-25,000 |       1,910,565 | 0.26 |
-|       25,000 | 25,000-26,000 |       1,634,437 | 0.22 |
-|       26,000 | 26,000-27,000 |       1,404,427 | 0.19 |
-|       27,000 | 27,000-28,000 |       1,215,328 | 0.16 |
-|       28,000 | 28,000-29,000 |       1,055,193 | 0.14 |
-|       29,000 | 29,000-30,000 |         920,601 | 0.12 |
-|       30,000 | 30,000-31,000 |         803,285 | 0.11 |
-|       31,000 | 31,000-32,000 |         700,076 | 0.09 |
-|       32,000 | 32,000-33,000 |         616,027 | 0.08 |
-|       33,000 | 33,000-34,000 |         544,110 | 0.07 |
-|       34,000 | 34,000-35,000 |         478,812 | 0.06 |
-|       35,000 | 35,000-36,000 |         424,888 | 0.06 |
-|       36,000 | 36,000-37,000 |         375,664 | 0.05 |
-|       37,000 | 37,000-38,000 |         334,092 | 0.04 |
-|       38,000 | 38,000-39,000 |         296,724 | 0.04 |
-|       39,000 | 39,000-40,000 |         264,589 | 0.04 |
-|       40,000 | 40,000-41,000 |         237,708 | 0.03 |
-|       41,000 | 41,000-42,000 |         212,478 | 0.03 |
-|       42,000 | 42,000-43,000 |         192,024 | 0.03 |
-|       43,000 | 43,000-44,000 |         171,911 | 0.02 |
-|       44,000 | 44,000-45,000 |         156,597 | 0.02 |
-|       45,000 | 45,000-46,000 |         141,855 | 0.02 |
-|       46,000 | 46,000-47,000 |         129,509 | 0.02 |
-|       47,000 | 47,000-48,000 |         118,646 | 0.02 |
-|       48,000 | 48,000-49,000 |         109,514 | 0.01 |
-|       49,000 | 49,000-50,000 |         101,099 | 0.01 |
-|       50,000 | 50,000-99,999 |         105,256 | 0.01 |
+|            0 | 0-1,000       |      65,609,156 | 8.74 |
+|        1,000 | 1,000-2,000   |      55,093,699 | 7.34 |
+|        2,000 | 2,000-3,000   |      60,068,931 | 8.01 |
+|        3,000 | 3,000-4,000   |      63,961,892 | 8.53 |
+|        4,000 | 4,000-5,000   |      65,608,151 | 8.74 |
+|        5,000 | 5,000-6,000   |      64,355,564 | 8.58 |
+|        6,000 | 6,000-7,000   |      60,252,364 | 8.03 |
+|        7,000 | 7,000-8,000   |      54,289,441 | 7.24 |
+|        8,000 | 8,000-9,000   |      47,152,885 | 6.28 |
+|        9,000 | 9,000-10,000  |      39,877,765 | 5.32 |
+|       10,000 | 10,000-11,000 |      32,783,432 | 4.37 |
+|       11,000 | 11,000-12,000 |      26,540,720 | 3.54 |
+|       12,000 | 12,000-13,000 |      21,259,785 | 2.83 |
+|       13,000 | 13,000-14,000 |      16,925,206 | 2.26 |
+|       14,000 | 14,000-15,000 |      13,484,176 | 1.80 |
+|       15,000 | 15,000-16,000 |      10,737,982 | 1.43 |
+|       16,000 | 16,000-17,000 |       8,588,648 | 1.15 |
+|       17,000 | 17,000-18,000 |       6,917,892 | 0.92 |
+|       18,000 | 18,000-19,000 |       5,625,724 | 0.75 |
+|       19,000 | 19,000-20,000 |       4,609,753 | 0.61 |
+|       20,000 | 20,000-21,000 |       3,800,654 | 0.51 |
+|       21,000 | 21,000-22,000 |       3,160,452 | 0.42 |
+|       22,000 | 22,000-23,000 |       2,653,285 | 0.35 |
+|       23,000 | 23,000-24,000 |       2,241,884 | 0.30 |
+|       24,000 | 24,000-25,000 |       1,910,407 | 0.26 |
+|       25,000 | 25,000-26,000 |       1,634,282 | 0.22 |
+|       26,000 | 26,000-27,000 |       1,404,263 | 0.19 |
+|       27,000 | 27,000-28,000 |       1,215,197 | 0.16 |
+|       28,000 | 28,000-29,000 |       1,055,038 | 0.14 |
+|       29,000 | 29,000-30,000 |         920,505 | 0.12 |
+|       30,000 | 30,000-31,000 |         803,161 | 0.11 |
+|       31,000 | 31,000-32,000 |         699,966 | 0.09 |
+|       32,000 | 32,000-33,000 |         615,894 | 0.08 |
+|       33,000 | 33,000-34,000 |         543,997 | 0.07 |
+|       34,000 | 34,000-35,000 |         478,755 | 0.06 |
+|       35,000 | 35,000-36,000 |         424,767 | 0.06 |
+|       36,000 | 36,000-37,000 |         375,545 | 0.05 |
+|       37,000 | 37,000-38,000 |         333,979 | 0.04 |
+|       38,000 | 38,000-39,000 |         296,622 | 0.04 |
+|       39,000 | 39,000-40,000 |         264,505 | 0.04 |
+|       40,000 | 40,000-41,000 |         237,632 | 0.03 |
+|       41,000 | 41,000-42,000 |         212,395 | 0.03 |
+|       42,000 | 42,000-43,000 |         191,957 | 0.03 |
+|       43,000 | 43,000-44,000 |         171,811 | 0.02 |
+|       44,000 | 44,000-45,000 |         156,501 | 0.02 |
+|       45,000 | 45,000-46,000 |         141,807 | 0.02 |
+|       46,000 | 46,000-47,000 |         129,422 | 0.02 |
+|       47,000 | 47,000-48,000 |         118,573 | 0.02 |
+|       48,000 | 48,000-49,000 |         109,474 | 0.01 |
+|       49,000 | 49,000-50,000 |         101,028 | 0.01 |
+|       50,000 | 50,000-99,999 |         105,192 | 0.01 |
 
 ## 4. How complete the variables are {.unnumbered}
 
@@ -382,11 +384,11 @@ wider bands, with negative mileage at -1000.
 
 | column | type | n_missing | pct_missing | description |
 |:---|:---|---:|---:|:---|
-| test_class | INTEGER | 5,506,284 | 5.90 | Harmonised MOT test class; the test class tables are grouped by it |
-| body_type | VARCHAR | 2,927,128 | 3.14 | DfT body type; the area tables are grouped by it |
+| test_class | INTEGER | 5,231,196 | 5.63 | Harmonised MOT test class; the test class tables are grouped by it |
+| body_type | VARCHAR | 2,667,403 | 2.87 | DfT body type; the area tables are grouped by it |
 | fuel_simple | VARCHAR | 0 | 0.00 | Harmonised fuel group; the fuel and area tables are grouped by it |
-| first_use_date | DATE | 123 | 0.00 | First use date, which every age in the tables is measured from |
-| body_type_src | VARCHAR | 2,927,128 | 3.14 | How the body type was decided |
+| first_use_date | DATE | 161 | 0.00 | First use date, which every age in the tables is measured from |
+| body_type_src | VARCHAR | 2,667,403 | 2.87 | How the body type was decided |
 | fuel_src | VARCHAR | 0 | 0.00 | Where the harmonised fuel came from |
 | total_mileage | INTEGER | 0 | 0.00 | Sum of annual mileage over all years |
 
@@ -410,27 +412,27 @@ the published tables.
 
 | year | n_vehicles | n_real_pca | n_with_mileage | n_legit_mileage | n_unassessed_mileage | n_mileage_removed | mean_legit_mileage |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| 2005 | 93,352,321 | 31,890,814 | 32,452,752 | 32,452,752 | 0 | 218,725 | 8,670.4 |
-| 2006 | 93,352,321 | 34,664,396 | 32,735,312 | 32,735,312 | 0 | 541,103 | 7,839.4 |
-| 2007 | 93,352,321 | 37,492,560 | 33,362,375 | 33,362,375 | 0 | 545,480 | 7,666.2 |
-| 2008 | 93,352,321 | 39,498,165 | 33,674,380 | 33,674,380 | 0 | 527,435 | 7,647.0 |
-| 2009 | 93,352,321 | 39,689,081 | 33,746,331 | 33,746,331 | 0 | 515,834 | 7,574.5 |
-| 2010 | 93,352,321 | 39,868,130 | 34,011,749 | 34,011,749 | 0 | 540,551 | 7,457.7 |
-| 2011 | 93,352,321 | 40,000,358 | 34,169,721 | 34,169,721 | 0 | 571,336 | 7,418.4 |
-| 2012 | 93,352,321 | 40,324,608 | 34,487,669 | 34,487,669 | 0 | 520,621 | 7,373.0 |
-| 2013 | 93,352,321 | 40,946,581 | 35,114,700 | 35,114,700 | 0 | 449,110 | 7,361.0 |
-| 2014 | 93,352,321 | 41,739,261 | 36,047,684 | 36,047,684 | 0 | 436,351 | 7,310.3 |
-| 2015 | 93,352,321 | 42,826,695 | 37,105,128 | 37,105,128 | 0 | 397,347 | 7,257.4 |
-| 2016 | 93,352,321 | 44,041,507 | 37,960,662 | 37,960,662 | 0 | 358,508 | 7,237.2 |
-| 2017 | 93,352,321 | 44,440,999 | 37,795,641 | 37,795,641 | 0 | 333,007 | 7,197.9 |
-| 2018 | 93,352,321 | 45,204,045 | 38,279,976 | 38,279,976 | 0 | 317,630 | 7,064.9 |
-| 2019 | 93,352,321 | 45,686,599 | 38,650,340 | 38,650,340 | 0 | 283,619 | 6,308.7 |
-| 2020 | 93,352,321 | 45,534,317 | 39,525,908 | 39,525,908 | 0 | 302,900 | 5,905.6 |
-| 2021 | 93,352,321 | 45,686,134 | 39,827,085 | 39,827,085 | 0 | 253,213 | 6,580.8 |
-| 2022 | 93,352,321 | 45,033,210 | 39,931,328 | 39,931,328 | 0 | 238,072 | 6,759.7 |
-| 2023 | 93,352,321 | 43,408,595 | 38,901,210 | 38,901,210 | 0 | 224,156 | 6,913.5 |
-| 2024 | 93,352,321 | 41,590,370 | 36,728,440 | 36,728,440 | 0 | 211,842 | 6,883.6 |
-| 2025 | 93,352,321 | 39,143,414 | 25,795,142 | 25,795,142 | 0 | 147,847 | 6,775.6 |
+| 2005 | 92,950,776 | 31,790,392 | 32,448,679 | 32,448,679 | 0 | 216,030 | 8,671.3 |
+| 2006 | 92,950,776 | 34,552,824 | 32,732,254 | 32,732,254 | 0 | 539,343 | 7,840.0 |
+| 2007 | 92,950,776 | 35,849,881 | 33,359,574 | 33,359,574 | 0 | 543,992 | 7,666.7 |
+| 2008 | 92,950,776 | 36,263,416 | 33,671,641 | 33,671,641 | 0 | 526,093 | 7,647.5 |
+| 2009 | 92,950,776 | 36,387,400 | 33,743,697 | 33,743,697 | 0 | 514,478 | 7,574.9 |
+| 2010 | 92,950,776 | 36,550,369 | 34,008,681 | 34,008,681 | 0 | 539,193 | 7,458.3 |
+| 2011 | 92,950,776 | 36,815,092 | 34,167,343 | 34,167,343 | 0 | 569,693 | 7,418.9 |
+| 2012 | 92,950,776 | 37,211,120 | 34,486,660 | 34,486,660 | 0 | 518,241 | 7,373.2 |
+| 2013 | 92,950,776 | 37,825,714 | 35,114,076 | 35,114,076 | 0 | 446,806 | 7,361.1 |
+| 2014 | 92,950,776 | 38,673,180 | 36,046,336 | 36,046,336 | 0 | 434,737 | 7,310.6 |
+| 2015 | 92,950,776 | 39,843,537 | 37,102,639 | 37,102,639 | 0 | 396,978 | 7,257.9 |
+| 2016 | 92,950,776 | 41,092,943 | 37,958,298 | 37,958,298 | 0 | 358,176 | 7,237.7 |
+| 2017 | 92,950,776 | 41,219,360 | 37,788,156 | 37,788,156 | 0 | 332,532 | 7,198.6 |
+| 2018 | 92,950,776 | 41,572,952 | 38,272,820 | 38,272,820 | 0 | 317,434 | 7,064.8 |
+| 2019 | 92,950,776 | 42,027,267 | 38,643,469 | 38,643,469 | 0 | 283,490 | 6,308.5 |
+| 2020 | 92,950,776 | 41,877,128 | 39,525,329 | 39,525,329 | 0 | 302,916 | 5,905.6 |
+| 2021 | 92,950,776 | 42,621,654 | 39,826,830 | 39,826,830 | 0 | 253,088 | 6,580.8 |
+| 2022 | 92,950,776 | 42,352,991 | 39,931,100 | 39,931,100 | 0 | 238,042 | 6,759.7 |
+| 2023 | 92,950,776 | 40,714,473 | 38,901,061 | 38,901,061 | 0 | 224,153 | 6,913.5 |
+| 2024 | 92,950,776 | 38,798,863 | 36,728,391 | 36,728,391 | 0 | 211,765 | 6,883.6 |
+| 2025 | 92,950,776 | 36,053,059 | 25,795,082 | 25,795,082 | 0 | 147,805 | 6,775.6 |
 
 ![](mileage_report_figures/profile-coverage-1.png)
 
@@ -441,7 +443,7 @@ the table above). Bottom: every in-scope vehicle each year by its
 postcode area status (`pca_YYYY`). Both are summed from
 `mileage_by_pca_year_body_fuel.csv`.
 
-The `unknown` group grows from 5,283,304 vehicles in 2005 to 12,626,767
+The `unknown` group grows from 4,981,977 vehicles in 2005 to 12,385,467
 in 2025, so a larger share of the fleet each year has no location at
 all. Those vehicles are in the vehicle counts but in none of the
 postcode area rows.
@@ -459,13 +461,13 @@ billions of miles.
 
 | value | n_vehicle_years | pct_of_vehicle_years | total_mileage_bn | pct_of_mileage |
 |:---|---:|---:|---:|---:|
-| Cars | 1,585,516,191 | 80.88 | 4,573.45 | 84.97 |
-| Light goods vehicles | 197,035,398 | 10.05 | 730.86 | 13.58 |
-| Motorcycles | 84,434,427 | 4.31 | 45.10 | 0.84 |
-| (none) | 61,469,688 | 3.14 | 9.02 | 0.17 |
-| Heavy goods vehicles | 16,765,350 | 0.86 | 6.49 | 0.12 |
-| Other vehicles | 11,974,704 | 0.61 | 10.47 | 0.19 |
-| Buses and coaches | 3,202,983 | 0.16 | 7.24 | 0.13 |
+| Cars | 1,582,264,446 | 81.06 | 4,569.88 | 84.90 |
+| Light goods vehicles | 197,854,545 | 10.14 | 734.07 | 13.64 |
+| Motorcycles | 83,935,761 | 4.30 | 45.09 | 0.84 |
+| (none) | 56,015,463 | 2.87 | 9.28 | 0.17 |
+| Heavy goods vehicles | 16,757,181 | 0.86 | 6.45 | 0.12 |
+| Other vehicles | 11,941,398 | 0.61 | 10.47 | 0.19 |
+| Buses and coaches | 3,197,502 | 0.16 | 7.23 | 0.13 |
 
 #### Fuel group (`fuel_simple`, harmonised) {.unnumbered}
 
@@ -476,12 +478,12 @@ billions of miles.
 
 | value | n_vehicle_years | pct_of_vehicle_years | total_mileage_bn | pct_of_mileage |
 |:---|---:|---:|---:|---:|
-| Petrol | 1,094,061,129 | 55.81 | 2,526.73 | 46.94 |
-| Diesel | 703,487,358 | 35.88 | 2,704.09 | 50.24 |
-| Hybrid Electric | 77,625,135 | 3.96 | 88.91 | 1.65 |
-| Electric | 57,605,877 | 2.94 | 29.63 | 0.55 |
-| Plug-in Hybrid Electric | 22,887,312 | 1.17 | 19.69 | 0.37 |
-| Other | 4,731,930 | 0.24 | 13.58 | 0.25 |
+| Petrol | 1,087,410,009 | 55.71 | 2,526.36 | 46.94 |
+| Diesel | 701,464,533 | 35.94 | 2,704.02 | 50.24 |
+| Hybrid Electric | 77,619,108 | 3.98 | 88.88 | 1.65 |
+| Electric | 57,584,772 | 2.95 | 29.64 | 0.55 |
+| Plug-in Hybrid Electric | 22,887,543 | 1.17 | 19.69 | 0.37 |
+| Other | 5,000,331 | 0.26 | 13.87 | 0.26 |
 
 #### MOT test class (`test_class`, harmonised) {.unnumbered}
 
@@ -492,13 +494,13 @@ billions of miles.
 
 | value | n_vehicle_years | pct_of_vehicle_years | total_mileage_bn | pct_of_mileage |
 |:---|---:|---:|---:|---:|
-| Cars, Vans and Small Motorhomes | 696,338,202 | 92.81 | 5,081.94 | 94.41 |
-| Motorcycles over 200cc | 22,126,358 | 2.95 | 31.25 | 0.58 |
-| Light Goods Vehicles | 18,571,489 | 2.48 | 224.06 | 4.16 |
-| Motorcycles up to 200cc | 8,403,603 | 1.12 | 13.70 | 0.25 |
-| (none) | 3,550,333 | 0.47 | 22.52 | 0.42 |
-| Minibuses and Larger Passenger Vehicles | 997,730 | 0.13 | 8.71 | 0.16 |
-| Three-wheeled vehicles up to 450kg | 315,818 | 0.04 | 0.46 | 0.01 |
+| Cars, Vans and Small Motorhomes | 696,274,352 | 92.81 | 5,081.58 | 94.41 |
+| Motorcycles over 200cc | 22,111,847 | 2.95 | 31.24 | 0.58 |
+| Light Goods Vehicles | 18,570,358 | 2.48 | 224.04 | 4.16 |
+| Motorcycles up to 200cc | 8,400,960 | 1.12 | 13.70 | 0.25 |
+| (none) | 3,581,928 | 0.48 | 22.76 | 0.42 |
+| Minibuses and Larger Passenger Vehicles | 996,823 | 0.13 | 8.70 | 0.16 |
+| Three-wheeled vehicles up to 450kg | 315,848 | 0.04 | 0.46 | 0.01 |
 
 #### Fuel group, every recorded mileage (`fuel_simple`) {.unnumbered}
 
@@ -509,12 +511,12 @@ billions of miles.
 
 | value | n_vehicle_years | pct_of_vehicle_years | total_mileage_bn | pct_of_mileage |
 |:---|---:|---:|---:|---:|
-| Petrol | 443,236,482 | 59.07 | 2,526.73 | 46.94 |
-| Diesel | 288,875,407 | 38.50 | 2,704.09 | 50.24 |
-| Hybrid Electric | 10,368,534 | 1.38 | 88.91 | 1.65 |
-| Electric | 3,828,329 | 0.51 | 29.63 | 0.55 |
-| Plug-in Hybrid Electric | 2,107,715 | 0.28 | 19.69 | 0.37 |
-| Other | 1,887,066 | 0.25 | 13.58 | 0.25 |
+| Petrol | 443,126,395 | 59.06 | 2,526.36 | 46.94 |
+| Diesel | 288,867,986 | 38.50 | 2,704.02 | 50.24 |
+| Hybrid Electric | 10,366,243 | 1.38 | 88.88 | 1.65 |
+| Electric | 3,830,510 | 0.51 | 29.64 | 0.55 |
+| Plug-in Hybrid Electric | 2,107,866 | 0.28 | 19.69 | 0.37 |
+| Other | 1,953,116 | 0.26 | 13.87 | 0.26 |
 
 ![](mileage_report_figures/profile-shares-1.png)
 
@@ -541,32 +543,32 @@ an MOT, so the youngest ages are thin at the end of the series; section
 
 | age | n_vehicles | n_legit_mileage | mean_legit_mileage |
 |----:|-----------:|----------------:|-------------------:|
-|   0 | 47,415,118 |      47,188,836 |            9,125.4 |
-|   1 | 50,180,865 |      49,926,032 |           10,111.8 |
-|   2 | 53,173,276 |      51,959,836 |            9,447.9 |
-|   3 | 55,416,887 |      53,302,265 |            8,803.2 |
-|   4 | 56,457,160 |      53,563,937 |            8,418.1 |
-|   5 | 55,978,473 |      52,763,874 |            8,054.5 |
-|   6 | 55,514,127 |      51,953,895 |            7,701.5 |
-|   7 | 54,314,462 |      50,183,340 |            7,358.5 |
-|   8 | 52,946,625 |      47,686,022 |            7,011.0 |
-|   9 | 50,421,990 |      43,692,249 |            6,667.1 |
-|  10 | 47,647,201 |      39,036,641 |            6,343.3 |
-|  11 | 44,327,275 |      33,770,667 |            6,027.2 |
-|  12 | 40,436,197 |      28,322,947 |            5,699.0 |
-|  13 | 35,510,576 |      22,795,403 |            5,376.5 |
-|  14 | 30,392,360 |      18,007,967 |            5,048.0 |
-|  15 | 25,081,380 |      13,891,325 |            4,703.5 |
-|  16 | 19,909,378 |      10,538,624 |            4,343.9 |
-|  17 | 15,305,202 |       7,836,571 |            3,984.0 |
-|  18 | 11,306,298 |       5,759,410 |            3,609.2 |
-|  19 |  8,203,297 |       4,251,341 |            3,236.1 |
-|  20 |  5,960,055 |       3,200,066 |            2,873.2 |
-|  21 |  4,285,094 |       2,405,299 |            2,548.6 |
-|  22 |  3,135,364 |       1,858,880 |            2,246.6 |
-|  23 |  2,348,417 |       1,471,887 |            1,977.6 |
-|  24 |  1,844,915 |       1,223,764 |            1,752.4 |
-|  25 |  1,484,898 |       1,028,029 |            1,588.5 |
+|   0 | 47,403,337 |      47,183,042 |            9,125.2 |
+|   1 | 50,170,791 |      49,920,325 |           10,111.9 |
+|   2 | 53,155,134 |      51,954,459 |            9,448.1 |
+|   3 | 55,305,146 |      53,301,385 |            8,803.0 |
+|   4 | 55,677,057 |      53,562,621 |            8,417.9 |
+|   5 | 54,940,866 |      52,763,614 |            8,054.2 |
+|   6 | 54,493,739 |      51,953,433 |            7,701.2 |
+|   7 | 53,162,530 |      50,182,329 |            7,358.1 |
+|   8 | 51,463,023 |      47,683,439 |            7,010.7 |
+|   9 | 48,416,483 |      43,691,684 |            6,666.8 |
+|  10 | 44,791,857 |      39,036,130 |            6,343.0 |
+|  11 | 40,325,086 |      33,770,570 |            6,027.0 |
+|  12 | 35,267,381 |      28,321,472 |            5,698.9 |
+|  13 | 29,546,067 |      22,795,961 |            5,376.4 |
+|  14 | 24,145,524 |      18,008,656 |            5,047.9 |
+|  15 | 19,157,212 |      13,892,127 |            4,703.5 |
+|  16 | 14,732,483 |      10,538,556 |            4,343.9 |
+|  17 | 11,103,508 |       7,837,452 |            3,984.1 |
+|  18 |  8,134,074 |       5,760,211 |            3,609.4 |
+|  19 |  5,933,077 |       4,252,023 |            3,236.4 |
+|  20 |  4,383,595 |       3,200,162 |            2,873.5 |
+|  21 |  3,228,640 |       2,405,841 |            2,549.0 |
+|  22 |  2,434,834 |       1,859,301 |            2,246.9 |
+|  23 |  1,880,907 |       1,472,247 |            1,977.9 |
+|  24 |  1,522,302 |       1,223,914 |            1,752.5 |
+|  25 |  1,256,172 |       1,028,309 |            1,588.8 |
 
 ## 6. The fleet over time {.unnumbered}
 
@@ -591,13 +593,13 @@ not yet observed in those years, rather than vehicles leaving the fleet.
 
 | body_type            |       2006 |       2010 |       2015 |       2020 |       2022 |
 |:---------------------|-----------:|-----------:|-----------:|-----------:|-----------:|
-| Cars                 | 30,097,265 | 34,415,663 | 36,785,044 | 38,728,990 | 38,130,350 |
-| Light goods vehicles |  2,872,021 |  3,517,292 |  4,088,155 |  4,879,651 |  5,093,987 |
-| Motorcycles          |  1,562,233 |  1,773,765 |  1,752,781 |  1,702,702 |  1,614,499 |
-| Unknown              |     49,326 |     47,084 |     55,847 |     60,964 |     51,316 |
-| Heavy goods vehicles |      9,287 |     19,244 |     36,029 |     51,568 |     50,380 |
-| Other vehicles       |     49,692 |     58,584 |     59,888 |     53,600 |     47,316 |
-| Buses and coaches    |     24,572 |     36,498 |     48,951 |     56,842 |     45,362 |
+| Cars                 | 29,961,999 | 31,454,975 | 34,139,111 | 35,578,332 | 35,820,173 |
+| Light goods vehicles |  2,902,495 |  3,292,069 |  3,886,398 |  4,565,239 |  4,877,779 |
+| Motorcycles          |  1,559,370 |  1,646,613 |  1,624,011 |  1,536,137 |  1,479,029 |
+| Unknown              |     46,266 |     48,258 |     57,320 |     52,165 |     47,183 |
+| Heavy goods vehicles |      8,585 |     18,335 |     34,890 |     47,266 |     46,737 |
+| Buses and coaches    |     24,501 |     34,676 |     46,734 |     52,004 |     41,463 |
+| Other vehicles       |     49,608 |     55,443 |     55,073 |     45,985 |     40,627 |
 
 ## 7. Annual mileage {.unnumbered}
 
@@ -647,13 +649,13 @@ Miles per vehicle per year, plausible mileage only.
 
 | body_type            |   2006 |   2010 |   2015 |   2020 |   2022 |
 |:---------------------|-------:|-------:|-------:|-------:|-------:|
-| Buses and coaches    | 12,215 | 11,049 |  9,612 |  5,698 |  7,228 |
-| Cars                 |  7,898 |  7,501 |  7,245 |  5,641 |  6,624 |
-| Heavy goods vehicles | 14,867 | 13,651 | 15,661 | 13,107 | 12,154 |
-| Light goods vehicles | 11,059 | 10,531 | 10,000 |  9,136 |  9,398 |
-| Motorcycles          |  1,677 |  1,476 |  1,390 |  1,232 |  1,501 |
-| Other vehicles       | 12,384 | 13,044 | 11,355 |  5,698 | 10,330 |
-| Unknown              |  9,663 | 11,774 | 12,438 |  6,563 |  9,979 |
+| Buses and coaches    | 12,214 | 11,071 |  9,617 |  5,703 |  7,230 |
+| Cars                 |  7,899 |  7,502 |  7,248 |  5,643 |  6,627 |
+| Heavy goods vehicles | 14,854 | 13,621 | 15,626 | 13,046 | 12,093 |
+| Light goods vehicles | 11,010 | 10,481 |  9,953 |  9,099 |  9,366 |
+| Motorcycles          |  1,677 |  1,475 |  1,390 |  1,232 |  1,501 |
+| Other vehicles       | 12,386 | 13,049 | 11,363 |  5,703 | 10,341 |
+| Unknown              |  9,670 | 11,781 | 12,467 |  6,695 | 10,061 |
 
 ## 8. Age {.unnumbered}
 

@@ -1,25 +1,25 @@
 "body_type","body_type_src","n_vehicles"
-"Buses and coaches","type_approval",95845
-"Buses and coaches","model",43046
-"Buses and coaches","test_class",12419
-"Buses and coaches","genmodel",1213
-"Cars","model",39017235
-"Cars","type_approval",31479023
-"Cars","genmodel",4588228
-"Cars","test_class",416285
-"Heavy goods vehicles","type_approval",571543
-"Heavy goods vehicles","model",200758
-"Heavy goods vehicles","genmodel",26049
-"Light goods vehicles","type_approval",5599820
-"Light goods vehicles","model",2840370
-"Light goods vehicles","genmodel",926799
-"Light goods vehicles","test_class",15649
-"Motorcycles","model",2136833
-"Motorcycles","type_approval",788533
-"Motorcycles","genmodel",706050
-"Motorcycles","test_class",389271
-"Other vehicles","model",330410
-"Other vehicles","type_approval",177745
-"Other vehicles","genmodel",51576
-"Other vehicles","test_class",10493
-,,2927128
+"Buses and coaches","type_approval",95571
+"Buses and coaches","model",43030
+"Buses and coaches","test_class",12453
+"Buses and coaches","genmodel",1208
+"Cars","model",38944704
+"Cars","type_approval",28999352
+"Cars","genmodel",6974967
+"Cars","test_class",426903
+"Heavy goods vehicles","type_approval",571423
+"Heavy goods vehicles","model",200456
+"Heavy goods vehicles","genmodel",26082
+"Light goods vehicles","type_approval",5308551
+"Light goods vehicles","model",2838052
+"Light goods vehicles","genmodel",1259123
+"Light goods vehicles","test_class",15919
+"Motorcycles","model",2126239
+"Motorcycles","type_approval",750226
+"Motorcycles","genmodel",734728
+"Motorcycles","test_class",385748
+"Other vehicles","model",330024
+"Other vehicles","type_approval",176865
+"Other vehicles","genmodel",51259
+"Other vehicles","test_class",10490
+,,2667403
