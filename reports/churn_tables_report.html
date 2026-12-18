@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -693,10 +693,10 @@ ul.task-list li input[type="checkbox"] {
 <section id="the-short-version" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-short-version">2. The short version</h2>
 <ul>
-<li>Every table is built from <strong>one intermediate file</strong>, <code>outputs/intermediate/churn_base.parquet</code>, which has <strong>one row per vehicle</strong> (75,500,771 vehicles) and one column per year for location and mileage.</li>
+<li>Every table is built from <strong>one intermediate file</strong>, <code>outputs/intermediate/churn_base.parquet</code>, which has <strong>one row per vehicle</strong> (75,345,926 vehicles) and one column per year for location and mileage.</li>
 <li>A vehicle’s location in a year is a <strong>postcode area</strong> (“LS”, “BS”, “BT”), or one of three words standing in for “no location recorded”: <code>unborn</code>, <code>dead</code>, <code>unknown</code>.</li>
 <li>Almost every table counts vehicles <strong>grouped by postcode area</strong>, and splits them either by year or by a characteristic (age, mileage, fuel, engine size, emissions category).</li>
-<li>The biggest limitation is not missing data in the usual sense: it is what a “location” is. The annualisation gives a vehicle a postcode area in every year from its first registration to two years after its last MOT: the years before the first MOT (at age three) copy the first test’s area, and the two years after the last one carry it on. So a vehicle’s area in a year is not always a year in which it was tested there, and a scrapped vehicle stays in its area’s stock for about two years (section 5 and section 12). In 2019, the best covered year, 51.6% of the churn-base vehicles had a postcode area.</li>
+<li>The biggest limitation is not missing data in the usual sense: it is what a “location” is. The annualisation gives a vehicle a postcode area in every year from its first registration to the last year in which it holds a valid MOT certificate on 1 July: the years before the first MOT (at age three) copy the first test’s area, and a last test taken from July on carries the area into the next year. So a vehicle’s area in a year is not always a year in which it was tested there, and a vehicle scrapped after a summer or autumn test stays in its area’s stock for one more year (section 5 and section 12). In 2021, the best covered year, 47.9% of the churn-base vehicles had a postcode area.</li>
 <li>The pipeline cross-checks every count that two tables should agree on (<code>outputs/quality/cross_checks.csv</code>, summarised in the data quality report): the Set 2 stock, Set 1b, Set 1d, Set 3, Set 4, Set 7A, 7B and 7C totals all reconcile with the churn base.</li>
 </ul>
 </section>
@@ -721,7 +721,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Input</td>
-<td><code>annualised_with_ves_v05_20261214.parquet</code></td>
+<td><code>annualised_with_ves_v06_20261217.parquet</code></td>
 <td>The vehicle-level annualised MOT table supplied to the project, one row per vehicle, with DVLA (VES) columns attached</td>
 </tr>
 <tr class="even">
@@ -732,12 +732,12 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Stage 2-3</td>
 <td><code>outputs/vehicles_enhanced_maximal.parquet</code></td>
-<td>Cleaned make/model, harmonised fuel, engine size, Euro status and so on (93,352,321 vehicles)</td>
+<td>Cleaned make/model, harmonised fuel, engine size, Euro status and so on (92,950,776 vehicles)</td>
 </tr>
 <tr class="even">
 <td>Churn</td>
 <td><code>outputs/intermediate/churn_base.parquet</code></td>
-<td>One row per vehicle with the churn measures precomputed (75,500,771 vehicles)</td>
+<td>One row per vehicle with the churn measures precomputed (75,345,926 vehicles)</td>
 </tr>
 <tr class="odd">
 <td>Churn</td>
@@ -771,28 +771,28 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">vehicles_in_vehicles_enhanced</td>
-<td style="text-align: right;">93,352,321</td>
+<td style="text-align: right;">92,950,776</td>
 <td style="text-align: right;">100.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">vehicles_matching_the_class_filter</td>
-<td style="text-align: right;">75,500,771</td>
-<td style="text-align: right;">80.88</td>
+<td style="text-align: right;">75,345,926</td>
+<td style="text-align: right;">81.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">vehicles_in_churn_base</td>
-<td style="text-align: right;">75,500,771</td>
-<td style="text-align: right;">80.88</td>
+<td style="text-align: right;">75,345,926</td>
+<td style="text-align: right;">81.06</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">distinct_identifiers_in_churn_base</td>
-<td style="text-align: right;">75,500,771</td>
-<td style="text-align: right;">80.88</td>
+<td style="text-align: right;">75,345,926</td>
+<td style="text-align: right;">81.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">vehicles_dropped_by_the_class_filter</td>
-<td style="text-align: right;">17,851,550</td>
-<td style="text-align: right;">19.12</td>
+<td style="text-align: right;">17,604,850</td>
+<td style="text-align: right;">18.94</td>
 </tr>
 </tbody>
 </table>
@@ -894,7 +894,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="every-column-with-how-often-it-is-missing">4.1 Every column, with how often it is missing</h3>
 <section id="columns-of-churn_base.parquet" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="columns-of-churn_base.parquet">Columns of churn_base.parquet</h4>
-<p><code>n_missing</code> counts vehicles with no value (out of 75,500,771). A column at 0% missing is complete for every vehicle - which for a derived column such as <code>movement_rate</code> is not the same as being meaningful for every vehicle; see section 7.</p>
+<p><code>n_missing</code> counts vehicles with no value (out of 75,345,926). A column at 0% missing is complete for every vehicle - which for a derived column such as <code>movement_rate</code> is not the same as being meaningful for every vehicle; see section 7.</p>
 <ul>
 <li><code>n_present</code>: vehicles with a value</li>
 <li><code>n_missing</code>: vehicles with no value</li>
@@ -923,7 +923,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">registration_DVSA</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Vehicle registration mark as supplied by DVSA, one row per vehicle (a registration can repeat: see dup_vrm in the enhanced table)</td>
@@ -931,15 +931,15 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">74,311,922</td>
-<td style="text-align: right;">1,188,849</td>
+<td style="text-align: right;">74,165,587</td>
+<td style="text-align: right;">1,180,339</td>
 <td style="text-align: right;">1.57</td>
 <td style="text-align: left;">MOT test class, from the backfilled <code>test_class</code> or churn v2’s <code>test_class_ANON</code> as configured. Before December 2026 the churn tables kept class 4 (cars and small vans); they now keep a body type instead (<code>body_type</code>)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">body_type</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">DfT body type (Cars, Light goods vehicles, …; see body_type_src in the enhanced table). The churn tables keep <code>churn.body_type</code> (Cars)</td>
@@ -947,7 +947,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">euro_status</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Euro emissions standard, spellings standardised (<code>EURO 5 A</code>); from the harmonised <code>euro_status</code> or churn v2’s <code>euroStatus_DVLA</code>. The harmonised column is filled from the registration-date schedule where nothing was recorded (methodology.md, Section 5.7), so most vehicles now have one. A harmonised value with no standard says why: <code>pre_euro</code>, <code>no_schedule</code> or <code>no_date</code></td>
@@ -955,47 +955,47 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">euro_status_src</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">72,085,016</td>
-<td style="text-align: right;">3,415,755</td>
-<td style="text-align: right;">4.52</td>
+<td style="text-align: right;">71,994,183</td>
+<td style="text-align: right;">3,351,743</td>
+<td style="text-align: right;">4.45</td>
 <td style="text-align: left;">Where the Euro status came from: <code>dvla</code> (recorded on this vehicle), <code>variant</code> / <code>model_year_fuel</code> (the most common recorded value of similar vehicles) or <code>euro_schedule</code> (assumed from the date the vehicle was made)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">firstUsedDate_DVSA</td>
 <td style="text-align: left;">DATE</td>
-<td style="text-align: right;">65,440,537</td>
-<td style="text-align: right;">10,060,234</td>
-<td style="text-align: right;">13.32</td>
+<td style="text-align: right;">65,344,653</td>
+<td style="text-align: right;">10,001,273</td>
+<td style="text-align: right;">13.27</td>
 <td style="text-align: left;">Date of first use as recorded by DVSA</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">monthOfFirstRegistration_DVLA</td>
 <td style="text-align: left;">DATE</td>
-<td style="text-align: right;">55,967,985</td>
-<td style="text-align: right;">19,532,786</td>
-<td style="text-align: right;">25.87</td>
+<td style="text-align: right;">55,269,790</td>
+<td style="text-align: right;">20,076,136</td>
+<td style="text-align: right;">26.65</td>
 <td style="text-align: left;">Month of first registration from the DVLA record, used when DVSA has no date</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">birth_date</td>
 <td style="text-align: left;">DATE</td>
-<td style="text-align: right;">75,500,770</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">75,345,922</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Earliest of the DVSA first use, registration and manufacture dates</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">first_use_date</td>
 <td style="text-align: left;">DATE</td>
-<td style="text-align: right;">75,500,770</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">75,345,922</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">The date the churn tables treat as the start of the vehicle’s life, per <code>first_use_source</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuel_raw</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Fuel as supplied to the churn step: the harmonised <code>fuel</code> or churn v2’s <code>fuel_DVSA</code></td>
@@ -1003,39 +1003,39 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">engine_size</td>
 <td style="text-align: left;">DOUBLE</td>
-<td style="text-align: right;">75,485,417</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">75,331,819</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 <td style="text-align: left;">Engine size in cc, as a number. 0 means a fuel with no engine (electric, fuel cells)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">first_use_year</td>
 <td style="text-align: left;">BIGINT</td>
-<td style="text-align: right;">75,500,770</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">75,345,922</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Calendar year of <code>first_use_date</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_num_2017</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">75,500,770</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">75,345,922</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Whole years old at 1 June 2017</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_num_2022</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">75,500,770</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">75,345,922</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Whole years old at 1 June 2022</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">n_moves_2007_2017</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Number of year-to-year postcode area changes between 2007 and 2017</td>
@@ -1043,7 +1043,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">n_obs_2007_2017</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Number of year pairs in 2007-2017 where both years hold a real postcode area</td>
@@ -1051,7 +1051,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">n_moves_2012_2022</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">As <code>n_moves_2007_2017</code>, for 2012-2022</td>
@@ -1059,7 +1059,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">n_obs_2012_2022</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">As <code>n_obs_2007_2017</code>, for 2012-2022</td>
@@ -1067,23 +1067,23 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">first_real_pca</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">64,521,773</td>
-<td style="text-align: right;">10,978,998</td>
-<td style="text-align: right;">14.54</td>
+<td style="text-align: right;">64,396,613</td>
+<td style="text-align: right;">10,949,313</td>
+<td style="text-align: right;">14.53</td>
 <td style="text-align: left;">The earliest year’s real postcode area, scanning 2005 onwards</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">birth_pca</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">36,022,026</td>
-<td style="text-align: right;">39,478,745</td>
-<td style="text-align: right;">52.29</td>
+<td style="text-align: right;">36,014,503</td>
+<td style="text-align: right;">39,331,423</td>
+<td style="text-align: right;">52.20</td>
 <td style="text-align: left;">The postcode area the vehicle first appeared in straight after being <code>unborn</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">static_2017</td>
 <td style="text-align: left;">BOOLEAN</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">TRUE if the vehicle is in a real postcode area in 2017 and in the same one in 2016 and 2018</td>
@@ -1091,7 +1091,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">fuel_simple</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Fuel in six groups: Petrol, Diesel, Electric, Hybrid Electric, Plug-in Hybrid Electric and Other. Plug-in hybrids come from the DfT fuel detail (methodology.md, Section 5.5), so they are missing in churn v2 mode, where the fuel is the DVSA one</td>
@@ -1099,7 +1099,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">fuel3</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Fuel in three groups: Petrol, Diesel, Other</td>
@@ -1107,7 +1107,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">is_ev</td>
 <td style="text-align: left;">BOOLEAN</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">TRUE for fuel exactly Electric (Electric Diesel counts as a hybrid, not an EV)</td>
@@ -1115,63 +1115,63 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,485,417</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">75,331,819</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 <td style="text-align: left;">Engine size in the detailed band set (100cc steps to 3000, then wider)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,485,417</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">75,331,819</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 <td style="text-align: left;">Engine size in 100cc bands from 600 to 4000</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band3</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,485,417</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">75,331,819</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 <td style="text-align: left;">Engine size in three bands</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band4</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,485,417</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">75,331,819</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 <td style="text-align: left;">Engine size in four bands</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">movement_rate</td>
 <td style="text-align: left;">DOUBLE</td>
-<td style="text-align: right;">46,672,389</td>
-<td style="text-align: right;">28,828,382</td>
-<td style="text-align: right;">38.18</td>
+<td style="text-align: right;">46,525,059</td>
+<td style="text-align: right;">28,820,867</td>
+<td style="text-align: right;">38.25</td>
 <td style="text-align: left;">Churn v2 rate: <code>n_moves_2007_2017 / (age in 2017 - 3)</code>. The numerator counts moves over up to ten observed year pairs and the denominator is years of life after the third, so the rate is inflated for vehicles under 13 and deflated over 13: it falls with age by construction (see section 5)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">movement_rate_window</td>
 <td style="text-align: left;">DOUBLE</td>
-<td style="text-align: right;">52,110,557</td>
-<td style="text-align: right;">23,390,214</td>
-<td style="text-align: right;">30.98</td>
+<td style="text-align: right;">49,179,569</td>
+<td style="text-align: right;">26,166,357</td>
+<td style="text-align: right;">34.73</td>
 <td style="text-align: left;">Moves per observed year pair: <code>n_moves_2007_2017 / n_obs_2007_2017</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">movement_rate_2022</td>
 <td style="text-align: left;">DOUBLE</td>
-<td style="text-align: right;">59,671,253</td>
-<td style="text-align: right;">15,829,518</td>
-<td style="text-align: right;">20.97</td>
+<td style="text-align: right;">59,508,483</td>
+<td style="text-align: right;">15,837,443</td>
+<td style="text-align: right;">21.02</td>
 <td style="text-align: left;">As <code>movement_rate</code>, measured to 2022</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ever_moved_pca</td>
 <td style="text-align: left;">BOOLEAN</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">TRUE if any year’s real postcode area differs from <code>first_real_pca</code></td>
@@ -1179,7 +1179,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">caz_cat</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">Clean Air Zone proxy from fuel and first use year alone: <code>petrol_pre2006</code>, <code>diesel_pre2015</code> or <code>other</code>. Used by the Set 7 proxy checks; the Set 7 tables add the Euro standard (<code>caz_status</code>, computed in Set 7)</td>
@@ -1231,7 +1231,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="coverage-year-by-year">4.2 Coverage year by year</h3>
 <section id="location-and-mileage-coverage-by-year" class="level4 unnumbered">
 <h4 class="unnumbered anchored" data-anchor-id="location-and-mileage-coverage-by-year">Location and mileage coverage by year</h4>
-<p>One row per year. A vehicle counted under <code>n_unborn</code> had not been registered yet; under <code>n_dead</code>, its last MOT had already passed; under <code>n_unknown</code>, it was alive but not seen that year - most often a car in its first three years, which has no MOT due. <code>n_real_pca</code> + <code>n_unborn</code> + <code>n_dead</code> + <code>n_unknown</code> equals the full 75,500,771 vehicles in every year.</p>
+<p>One row per year. A vehicle counted under <code>n_unborn</code> had not been registered yet; under <code>n_dead</code>, its last MOT had already passed; under <code>n_unknown</code>, it was alive but not seen that year - most often a car in its first three years, which has no MOT due. <code>n_real_pca</code> + <code>n_unborn</code> + <code>n_dead</code> + <code>n_unknown</code> equals the full 75,345,926 vehicles in every year.</p>
 <ul>
 <li><code>n_real_pca</code>: vehicles with an actual postcode area</li>
 <li><code>n_distinct_pca</code>: how many different postcode areas appear</li>
@@ -1279,303 +1279,303 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
-<td style="text-align: right;">27,749,620</td>
+<td style="text-align: right;">27,624,674</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">44,942,343</td>
+<td style="text-align: right;">44,938,904</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2,808,808</td>
+<td style="text-align: right;">2,782,348</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">NA</td>
 <td style="text-align: right;">NA</td>
 <td style="text-align: right;">NA</td>
-<td style="text-align: right;">36.75</td>
+<td style="text-align: right;">36.66</td>
 <td style="text-align: right;">NA</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
-<td style="text-align: right;">30,097,265</td>
+<td style="text-align: right;">29,961,999</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">42,554,295</td>
-<td style="text-align: right;">16,787</td>
-<td style="text-align: right;">2,832,424</td>
+<td style="text-align: right;">42,551,375</td>
+<td style="text-align: right;">21,610</td>
+<td style="text-align: right;">2,810,942</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">28,262,694</td>
-<td style="text-align: right;">7,884.7</td>
+<td style="text-align: right;">28,220,549</td>
+<td style="text-align: right;">7,884.8</td>
 <td style="text-align: right;">6,836</td>
-<td style="text-align: right;">39.86</td>
-<td style="text-align: right;">37.43</td>
+<td style="text-align: right;">39.77</td>
+<td style="text-align: right;">37.45</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
-<td style="text-align: right;">32,488,220</td>
+<td style="text-align: right;">30,989,885</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">40,096,865</td>
-<td style="text-align: right;">129,902</td>
-<td style="text-align: right;">2,785,784</td>
+<td style="text-align: right;">40,094,378</td>
+<td style="text-align: right;">1,494,462</td>
+<td style="text-align: right;">2,767,201</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">28,712,463</td>
-<td style="text-align: right;">7,701.9</td>
+<td style="text-align: right;">28,672,435</td>
+<td style="text-align: right;">7,702.7</td>
 <td style="text-align: right;">6,639</td>
-<td style="text-align: right;">43.03</td>
-<td style="text-align: right;">38.03</td>
+<td style="text-align: right;">41.13</td>
+<td style="text-align: right;">38.05</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
-<td style="text-align: right;">34,161,684</td>
+<td style="text-align: right;">31,243,739</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">37,932,379</td>
-<td style="text-align: right;">674,892</td>
-<td style="text-align: right;">2,731,816</td>
+<td style="text-align: right;">37,930,257</td>
+<td style="text-align: right;">3,457,157</td>
+<td style="text-align: right;">2,714,773</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">28,905,065</td>
-<td style="text-align: right;">7,681.2</td>
-<td style="text-align: right;">6,625</td>
-<td style="text-align: right;">45.25</td>
-<td style="text-align: right;">38.28</td>
+<td style="text-align: right;">28,867,348</td>
+<td style="text-align: right;">7,682.5</td>
+<td style="text-align: right;">6,628</td>
+<td style="text-align: right;">41.47</td>
+<td style="text-align: right;">38.31</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
-<td style="text-align: right;">34,300,351</td>
+<td style="text-align: right;">31,343,672</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">35,903,860</td>
-<td style="text-align: right;">2,601,522</td>
-<td style="text-align: right;">2,695,038</td>
+<td style="text-align: right;">35,901,951</td>
+<td style="text-align: right;">5,420,666</td>
+<td style="text-align: right;">2,679,637</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">28,967,760</td>
-<td style="text-align: right;">7,594.5</td>
-<td style="text-align: right;">6,544</td>
-<td style="text-align: right;">45.43</td>
-<td style="text-align: right;">38.37</td>
+<td style="text-align: right;">28,931,573</td>
+<td style="text-align: right;">7,595.8</td>
+<td style="text-align: right;">6,548</td>
+<td style="text-align: right;">41.60</td>
+<td style="text-align: right;">38.40</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
-<td style="text-align: right;">34,415,663</td>
+<td style="text-align: right;">31,454,975</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">33,860,399</td>
-<td style="text-align: right;">4,567,194</td>
-<td style="text-align: right;">2,657,515</td>
+<td style="text-align: right;">33,858,659</td>
+<td style="text-align: right;">7,388,882</td>
+<td style="text-align: right;">2,643,410</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">29,197,246</td>
-<td style="text-align: right;">7,474.2</td>
-<td style="text-align: right;">6,429</td>
-<td style="text-align: right;">45.58</td>
-<td style="text-align: right;">38.67</td>
+<td style="text-align: right;">29,161,787</td>
+<td style="text-align: right;">7,475.8</td>
+<td style="text-align: right;">6,431</td>
+<td style="text-align: right;">41.75</td>
+<td style="text-align: right;">38.70</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
-<td style="text-align: right;">34,463,239</td>
+<td style="text-align: right;">31,625,726</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">31,902,203</td>
-<td style="text-align: right;">6,507,077</td>
-<td style="text-align: right;">2,628,252</td>
+<td style="text-align: right;">31,900,621</td>
+<td style="text-align: right;">9,204,290</td>
+<td style="text-align: right;">2,615,289</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">29,309,924</td>
-<td style="text-align: right;">7,429.8</td>
-<td style="text-align: right;">6,391</td>
-<td style="text-align: right;">45.65</td>
-<td style="text-align: right;">38.82</td>
+<td style="text-align: right;">29,275,889</td>
+<td style="text-align: right;">7,432.1</td>
+<td style="text-align: right;">6,395</td>
+<td style="text-align: right;">41.97</td>
+<td style="text-align: right;">38.86</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
-<td style="text-align: right;">34,693,519</td>
+<td style="text-align: right;">31,945,046</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">29,826,010</td>
-<td style="text-align: right;">8,424,869</td>
-<td style="text-align: right;">2,556,373</td>
+<td style="text-align: right;">29,824,601</td>
+<td style="text-align: right;">11,031,793</td>
+<td style="text-align: right;">2,544,486</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">29,594,015</td>
-<td style="text-align: right;">7,365.4</td>
+<td style="text-align: right;">29,560,760</td>
+<td style="text-align: right;">7,367.6</td>
 <td style="text-align: right;">6,321</td>
-<td style="text-align: right;">45.95</td>
-<td style="text-align: right;">39.20</td>
+<td style="text-align: right;">42.40</td>
+<td style="text-align: right;">39.23</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
-<td style="text-align: right;">35,222,000</td>
+<td style="text-align: right;">32,473,061</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">27,514,557</td>
-<td style="text-align: right;">10,212,920</td>
-<td style="text-align: right;">2,551,294</td>
+<td style="text-align: right;">27,513,301</td>
+<td style="text-align: right;">12,818,227</td>
+<td style="text-align: right;">2,541,337</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">30,144,913</td>
-<td style="text-align: right;">7,340.5</td>
-<td style="text-align: right;">6,304</td>
-<td style="text-align: right;">46.65</td>
-<td style="text-align: right;">39.93</td>
+<td style="text-align: right;">30,111,772</td>
+<td style="text-align: right;">7,342.9</td>
+<td style="text-align: right;">6,307</td>
+<td style="text-align: right;">43.10</td>
+<td style="text-align: right;">39.96</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">35,903,969</td>
+<td style="text-align: right;">33,189,785</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">24,992,312</td>
-<td style="text-align: right;">12,017,645</td>
-<td style="text-align: right;">2,586,845</td>
+<td style="text-align: right;">24,991,289</td>
+<td style="text-align: right;">14,587,146</td>
+<td style="text-align: right;">2,577,706</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">30,935,546</td>
-<td style="text-align: right;">7,283.9</td>
-<td style="text-align: right;">6,263</td>
-<td style="text-align: right;">47.55</td>
-<td style="text-align: right;">40.97</td>
+<td style="text-align: right;">30,902,248</td>
+<td style="text-align: right;">7,286.5</td>
+<td style="text-align: right;">6,267</td>
+<td style="text-align: right;">44.05</td>
+<td style="text-align: right;">41.01</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">36,785,044</td>
+<td style="text-align: right;">34,139,111</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">22,319,894</td>
-<td style="text-align: right;">13,794,907</td>
-<td style="text-align: right;">2,600,926</td>
+<td style="text-align: right;">22,318,988</td>
+<td style="text-align: right;">16,295,498</td>
+<td style="text-align: right;">2,592,329</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">31,794,515</td>
-<td style="text-align: right;">7,225.2</td>
-<td style="text-align: right;">6,209</td>
-<td style="text-align: right;">48.72</td>
-<td style="text-align: right;">42.11</td>
+<td style="text-align: right;">31,761,081</td>
+<td style="text-align: right;">7,228.1</td>
+<td style="text-align: right;">6,212</td>
+<td style="text-align: right;">45.31</td>
+<td style="text-align: right;">42.15</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">37,767,683</td>
+<td style="text-align: right;">35,153,652</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">19,588,749</td>
-<td style="text-align: right;">15,531,571</td>
-<td style="text-align: right;">2,612,768</td>
+<td style="text-align: right;">19,588,040</td>
+<td style="text-align: right;">18,001,390</td>
+<td style="text-align: right;">2,602,844</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">32,479,914</td>
-<td style="text-align: right;">7,191.9</td>
-<td style="text-align: right;">6,182</td>
-<td style="text-align: right;">50.02</td>
-<td style="text-align: right;">43.02</td>
+<td style="text-align: right;">32,447,642</td>
+<td style="text-align: right;">7,194.9</td>
+<td style="text-align: right;">6,185</td>
+<td style="text-align: right;">46.66</td>
+<td style="text-align: right;">43.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">38,070,841</td>
+<td style="text-align: right;">35,220,088</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">17,568,790</td>
-<td style="text-align: right;">17,233,449</td>
-<td style="text-align: right;">2,627,691</td>
+<td style="text-align: right;">17,573,641</td>
+<td style="text-align: right;">19,932,129</td>
+<td style="text-align: right;">2,620,068</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">32,336,999</td>
-<td style="text-align: right;">7,143.9</td>
-<td style="text-align: right;">6,154</td>
-<td style="text-align: right;">50.42</td>
-<td style="text-align: right;">42.83</td>
+<td style="text-align: right;">32,301,175</td>
+<td style="text-align: right;">7,147.4</td>
+<td style="text-align: right;">6,158</td>
+<td style="text-align: right;">46.74</td>
+<td style="text-align: right;">42.87</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">38,638,202</td>
+<td style="text-align: right;">35,449,574</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">14,609,546</td>
-<td style="text-align: right;">19,061,023</td>
-<td style="text-align: right;">3,192,000</td>
+<td style="text-align: right;">14,609,222</td>
+<td style="text-align: right;">22,097,250</td>
+<td style="text-align: right;">3,189,880</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">32,709,644</td>
-<td style="text-align: right;">7,006.7</td>
+<td style="text-align: right;">32,675,298</td>
+<td style="text-align: right;">7,009.4</td>
 <td style="text-align: right;">6,001</td>
-<td style="text-align: right;">51.18</td>
-<td style="text-align: right;">43.32</td>
+<td style="text-align: right;">47.05</td>
+<td style="text-align: right;">43.37</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">38,953,725</td>
+<td style="text-align: right;">35,781,140</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">12,260,824</td>
-<td style="text-align: right;">21,079,477</td>
-<td style="text-align: right;">3,206,745</td>
+<td style="text-align: right;">12,260,610</td>
+<td style="text-align: right;">24,098,166</td>
+<td style="text-align: right;">3,206,010</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">32,974,942</td>
-<td style="text-align: right;">6,180.9</td>
-<td style="text-align: right;">5,227</td>
-<td style="text-align: right;">51.59</td>
-<td style="text-align: right;">43.67</td>
+<td style="text-align: right;">32,942,320</td>
+<td style="text-align: right;">6,183.0</td>
+<td style="text-align: right;">5,230</td>
+<td style="text-align: right;">47.49</td>
+<td style="text-align: right;">43.72</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">38,728,990</td>
+<td style="text-align: right;">35,578,332</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">10,593,498</td>
-<td style="text-align: right;">23,192,629</td>
-<td style="text-align: right;">2,985,654</td>
+<td style="text-align: right;">10,593,359</td>
+<td style="text-align: right;">26,188,047</td>
+<td style="text-align: right;">2,986,188</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">33,621,066</td>
-<td style="text-align: right;">5,679.5</td>
-<td style="text-align: right;">4,681</td>
-<td style="text-align: right;">51.30</td>
-<td style="text-align: right;">44.53</td>
+<td style="text-align: right;">33,595,008</td>
+<td style="text-align: right;">5,681.6</td>
+<td style="text-align: right;">4,685</td>
+<td style="text-align: right;">47.22</td>
+<td style="text-align: right;">44.59</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">38,705,087</td>
+<td style="text-align: right;">36,069,930</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">8,933,295</td>
-<td style="text-align: right;">25,196,252</td>
-<td style="text-align: right;">2,666,137</td>
+<td style="text-align: right;">8,933,360</td>
+<td style="text-align: right;">27,679,616</td>
+<td style="text-align: right;">2,663,020</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">33,761,083</td>
-<td style="text-align: right;">6,421.0</td>
+<td style="text-align: right;">33,736,544</td>
+<td style="text-align: right;">6,423.5</td>
 <td style="text-align: right;">5,471</td>
-<td style="text-align: right;">51.26</td>
-<td style="text-align: right;">44.72</td>
+<td style="text-align: right;">47.87</td>
+<td style="text-align: right;">44.78</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">38,130,350</td>
+<td style="text-align: right;">35,820,173</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">7,393,659</td>
-<td style="text-align: right;">27,231,177</td>
-<td style="text-align: right;">2,745,585</td>
+<td style="text-align: right;">7,393,674</td>
+<td style="text-align: right;">29,390,663</td>
+<td style="text-align: right;">2,741,416</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">33,829,356</td>
-<td style="text-align: right;">6,617.8</td>
+<td style="text-align: right;">33,806,202</td>
+<td style="text-align: right;">6,620.4</td>
 <td style="text-align: right;">5,654</td>
-<td style="text-align: right;">50.50</td>
-<td style="text-align: right;">44.81</td>
+<td style="text-align: right;">47.54</td>
+<td style="text-align: right;">44.87</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">36,736,247</td>
+<td style="text-align: right;">34,478,982</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">7,191,773</td>
-<td style="text-align: right;">28,740,502</td>
-<td style="text-align: right;">2,832,249</td>
+<td style="text-align: right;">7,191,868</td>
+<td style="text-align: right;">30,846,615</td>
+<td style="text-align: right;">2,828,461</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">32,981,038</td>
-<td style="text-align: right;">6,781.4</td>
-<td style="text-align: right;">5,807</td>
-<td style="text-align: right;">48.66</td>
-<td style="text-align: right;">43.68</td>
+<td style="text-align: right;">32,959,429</td>
+<td style="text-align: right;">6,784.0</td>
+<td style="text-align: right;">5,811</td>
+<td style="text-align: right;">45.76</td>
+<td style="text-align: right;">43.74</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">35,220,841</td>
+<td style="text-align: right;">32,929,988</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">5,396,176</td>
-<td style="text-align: right;">30,297,263</td>
-<td style="text-align: right;">4,586,491</td>
+<td style="text-align: right;">5,396,286</td>
+<td style="text-align: right;">32,435,857</td>
+<td style="text-align: right;">4,583,795</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">31,224,146</td>
-<td style="text-align: right;">6,779.9</td>
+<td style="text-align: right;">31,204,441</td>
+<td style="text-align: right;">6,782.4</td>
 <td style="text-align: right;">5,775</td>
-<td style="text-align: right;">46.65</td>
-<td style="text-align: right;">41.36</td>
+<td style="text-align: right;">43.71</td>
+<td style="text-align: right;">41.41</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">33,280,099</td>
+<td style="text-align: right;">30,761,369</td>
 <td style="text-align: right;">119</td>
-<td style="text-align: right;">3,500,355</td>
-<td style="text-align: right;">31,785,684</td>
-<td style="text-align: right;">6,934,633</td>
+<td style="text-align: right;">3,500,434</td>
+<td style="text-align: right;">34,152,688</td>
+<td style="text-align: right;">6,931,435</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">21,968,630</td>
-<td style="text-align: right;">6,710.8</td>
+<td style="text-align: right;">21,955,669</td>
+<td style="text-align: right;">6,713.1</td>
 <td style="text-align: right;">5,668</td>
-<td style="text-align: right;">44.08</td>
-<td style="text-align: right;">29.10</td>
+<td style="text-align: right;">40.83</td>
+<td style="text-align: right;">29.14</td>
 </tr>
 </tbody>
 </table>
 <p>Mileage starts in 2006 because a year’s mileage is the difference between two MOT odometer readings, so the first year of data has nothing to subtract from. The last year or two usually look thin: MOTs for those years are still being recorded.</p>
 <p><img src="churn_tables_report_figures/coverage-1.png" class="img-fluid"></p>
-<p><strong>Figure 1.</strong> The table above as a chart: all 75,500,771 churn-base vehicles (body type Cars) by their location status in each year (<code>quality/churn_profile/by_year.csv</code>). <code>dead</code> starts two years after a vehicle’s last MOT, because the annualisation keeps its postcode area for two years after it.</p>
+<p><strong>Figure 1.</strong> The table above as a chart: all 75,345,926 churn-base vehicles (body type Cars) by their location status in each year (<code>quality/churn_profile/by_year.csv</code>). <code>dead</code> starts the year after a vehicle’s last MOT, or the year after that when the last test’s certificate is still valid on 1 July.</p>
 </section>
 </section>
 </section>
@@ -1623,7 +1623,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>The last row is the single most important caveat in this document. <code>different</code> means “not demonstrably in the same place”, not “moved”. Two things other than a move put a vehicle in it:</p>
 <ul>
-<li><strong>A vehicle not located in the comparison year</strong> (<code>unknown</code>) is counted as <code>different</code>, not as missing. This is rare: 27,578 vehicles arrived in an area in 2018 from <code>unknown</code> or <code>dead</code>.</li>
+<li><strong>A vehicle not located in the comparison year</strong> (<code>unknown</code>) is counted as <code>different</code>, not as missing. This is rare: 28,704 vehicles arrived in an area in 2018 from <code>unknown</code> or <code>dead</code>.</li>
 <li><strong>In Sets 1b and 1c a new vehicle is <code>different</code>.</strong> The status describes the later year against the earlier one, so a vehicle that was <code>unborn</code> a year earlier and is now in an area is <code>different</code> - it did not move, it was registered. In 2018, 2.32M of the 7.85M <code>different</code> vehicles in Set 1b (lag 1) were new vehicles; 5.50M had moved from another area. <strong>Set 1d</strong> separates these flows; use it for any statement about moving.</li>
 </ul>
 <p><strong>A move</strong> - a change of postcode area between two consecutive years where <strong>both</strong> years hold a real postcode area. A vehicle going LS → <code>unknown</code> → BD is recorded as <strong>no moves</strong>, because neither pair of consecutive years has two real areas. This makes the move counts conservative: real moves across a gap in observation are not counted.</p>
@@ -1633,8 +1633,8 @@ ul.task-list li input[type="checkbox"] {
 <li>The annualisation back-fills a vehicle’s postcode area into the years before its first MOT, so those years are “located” and a move between them can be counted (though, being copies, they rarely show one). The numerator therefore counts moves over up to ten year pairs (2007-2017) while the denominator counts years of life after the third.</li>
 <li>For a vehicle aged 4 the denominator is 1 but there are about 4.5 observed year pairs; for a vehicle aged 20 it is 17 but there are at most 10.</li>
 </ul>
-<p>In this build the mean movement rate falls from 0.47 at age 4 to 0.05 at age 20 and over, while the windowed rate stays between 0.1 and 0.2 at every age: the fall is produced by the formula, not by the vehicles. The movement rate is larger than the windowed rate below age 13 and smaller above it. <strong>Windowed movement rate</strong> divides by the number of year pairs where both years hold a real area (<code>n_moves_2007_2017 / n_obs_2007_2017</code>), so it measures moves per observed year and is the one to quote. Note that the observed pairs include the back-filled years before the first MOT and the two years after the last one, in which no move can appear, so even the windowed rate understates the rate at which vehicles that are on the road change area.</p>
-<p><strong>Static</strong> - a vehicle in a real postcode area in 2017 that was in the <em>same</em> area in 2016 and 2018. A vehicle <code>unknown</code> in 2016 is therefore not static, even if it never moved: non-static mixes movers with vehicles not located in 2016 or 2018 (or dead by 2018). Of the 2017 cohort aged 4+, 64.8% were static.</p>
+<p>In this build the mean movement rate falls from 0.47 at age 4 to 0.05 at age 20 and over, while the windowed rate stays between 0.1 and 0.2 at every age: the fall is produced by the formula, not by the vehicles. The movement rate is larger than the windowed rate below age 13 and smaller above it. <strong>Windowed movement rate</strong> divides by the number of year pairs where both years hold a real area (<code>n_moves_2007_2017 / n_obs_2007_2017</code>), so it measures moves per observed year and is the one to quote. Note that the observed pairs include the back-filled years before the first MOT and the year after the last one when its certificate is still valid on 1 July, in which no move can appear, so even the windowed rate understates the rate at which vehicles that are on the road change area.</p>
+<p><strong>Static</strong> - a vehicle in a real postcode area in 2017 that was in the <em>same</em> area in 2016 and 2018. A vehicle <code>unknown</code> in 2016 is therefore not static, even if it never moved: non-static mixes movers with vehicles not located in 2016 or 2018 (or dead by 2018). Of the 2017 cohort aged 4+, 60.8% were static.</p>
 <p><strong>Bands</strong> - every band includes its lower bound and excludes its upper bound. Engine size 2000cc falls in <code>1700-2000</code>; 2001cc falls in <code>&gt;2000</code>. Mileage 12,000 falls in <code>&gt;12k</code>, not <code>5-12k</code>. Engine size 0 has a band of its own, 0 (electric), because the harmonised engine size is 0 for the fuels with no engine; the lowest size band starts at 1cc and says so.</p>
 <p>Every band set used anywhere in the churn tables is spelled out here, so that a column heading in a CSV can always be traced back to a rule:</p>
 <section id="every-band-set" class="level3 unnumbered">
@@ -1751,21 +1751,21 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="how-complete-the-variables-are" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="how-complete-the-variables-are">6. How complete the variables are</h2>
-<p>The table in section 4.1 gives the exact missing counts. In words, for the 75,500,771 vehicles:</p>
+<p>The table in section 4.1 gives the exact missing counts. In words, for the 75,345,926 vehicles:</p>
 <ul>
-<li><strong>Location and fuel are never missing.</strong> Every vehicle has a value in every <code>pca_YYYY</code> column (though 49.6% of 2017’s values are one of the three stand-in words), and every vehicle has a fuel group.</li>
-<li><strong>Engine size</strong> is missing for 15,354 vehicles (0.0%), so the four engine band columns are missing for exactly the same vehicles.</li>
-<li><strong>Euro status</strong> is missing for 3,415,755 vehicles (4.5%); in the harmonised column these hold the reason instead (<code>pre_euro</code>, <code>no_schedule</code> or <code>no_date</code>), so count them by <code>euro_status_src</code>, not by an empty <code>euro_status</code>. That looks like good coverage, but most of it is an assumption rather than a record: the register holds a Euro status for only a minority of vehicles, and where it holds none the enhanced table fills in the standard that was compulsory for new registrations of that body type when the vehicle was made (methodology.md, Section 5.7). Euro status is used only in Set 7, where it decides the Clean Air Zone category together with the first use date.</li>
-<li><strong>Movement rate</strong> is missing for 28,828,382 vehicles (38.2%) - those aged under 4 in 2017, for whom it is not defined.</li>
-<li><strong><code>birth_pca</code></strong> (the area a vehicle first appeared in) is missing for 39,478,745 vehicles (52.3%): vehicles already registered before the data starts never have an <code>unborn</code>-to-area transition to read it from. Set 4’s “born here” columns are only meaningful for recent vehicles.</li>
-<li><strong>The dates behind the age calculation</strong> are never missing in the combined <code>first_use_date</code>, but the individual sources are: DVSA’s own date is missing for 10,060,234 vehicles (13.3%), which is what Set 0 reports on.</li>
+<li><strong>Location and fuel are never missing.</strong> Every vehicle has a value in every <code>pca_YYYY</code> column (though 53.3% of 2017’s values are one of the three stand-in words), and every vehicle has a fuel group.</li>
+<li><strong>Engine size</strong> is missing for 14,107 vehicles (0.0%), so the four engine band columns are missing for exactly the same vehicles.</li>
+<li><strong>Euro status</strong> is missing for 3,351,743 vehicles (4.4%); in the harmonised column these hold the reason instead (<code>pre_euro</code>, <code>no_schedule</code> or <code>no_date</code>), so count them by <code>euro_status_src</code>, not by an empty <code>euro_status</code>. That looks like good coverage, but most of it is an assumption rather than a record: the register holds a Euro status for only a minority of vehicles, and where it holds none the enhanced table fills in the standard that was compulsory for new registrations of that body type when the vehicle was made (methodology.md, Section 5.7). Euro status is used only in Set 7, where it decides the Clean Air Zone category together with the first use date.</li>
+<li><strong>Movement rate</strong> is missing for 28,820,867 vehicles (38.3%) - those aged under 4 in 2017, for whom it is not defined.</li>
+<li><strong><code>birth_pca</code></strong> (the area a vehicle first appeared in) is missing for 39,331,423 vehicles (52.2%): vehicles already registered before the data starts never have an <code>unborn</code>-to-area transition to read it from. Set 4’s “born here” columns are only meaningful for recent vehicles.</li>
+<li><strong>The dates behind the age calculation</strong> are never missing in the combined <code>first_use_date</code>, but the individual sources are: DVSA’s own date is missing for 10,001,273 vehicles (13.3%), which is what Set 0 reports on.</li>
 </ul>
 </section>
 <section id="how-the-values-are-distributed" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="how-the-values-are-distributed">7. How the values are distributed</h2>
 <section id="every-grouping-variable-with-its-values" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="every-grouping-variable-with-its-values">Every grouping variable, with its values</h3>
-<p><code>(missing)</code> is a real row here, so each variable’s rows sum to the full 75,500,771 vehicles. Age and mileage bands are shown as at the year named in the variable; the tables also compute them for other years, with a similar shape. <code>movement_rate_band</code> bands are the exception to the usual rule: they exclude their lower bound and include their upper, so <code>(0-0.1]</code> means more than 0 and up to 0.1, and <code>0</code> means exactly no moves.</p>
+<p><code>(missing)</code> is a real row here, so each variable’s rows sum to the full 75,345,926 vehicles. Age and mileage bands are shown as at the year named in the variable; the tables also compute them for other years, with a similar shape. <code>movement_rate_band</code> bands are the exception to the usual rule: they exclude their lower bound and include their upper, so <code>(0-0.1]</code> means more than 0 and up to 0.1, and <code>0</code> means exactly no moves.</p>
 <ul>
 <li><code>variable</code>: the variable being described</li>
 <li><code>value</code>: one of its values, or <code>(missing)</code></li>
@@ -1785,482 +1785,482 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">162</td>
+<td style="text-align: right;">161</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">1,308</td>
+<td style="text-align: right;">1,110</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">3</td>
-<td style="text-align: right;">921</td>
+<td style="text-align: right;">874</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">4</td>
-<td style="text-align: right;">74,275,766</td>
-<td style="text-align: right;">98.38</td>
+<td style="text-align: right;">74,131,107</td>
+<td style="text-align: right;">98.39</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">5</td>
-<td style="text-align: right;">761</td>
+<td style="text-align: right;">759</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">7</td>
-<td style="text-align: right;">33,004</td>
+<td style="text-align: right;">31,576</td>
 <td style="text-align: right;">0.04</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">1,188,849</td>
+<td style="text-align: right;">1,180,339</td>
 <td style="text-align: right;">1.57</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuel_simple</td>
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">46,778,547</td>
-<td style="text-align: right;">61.96</td>
+<td style="text-align: right;">46,671,654</td>
+<td style="text-align: right;">61.94</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuel_simple</td>
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">21,658,979</td>
-<td style="text-align: right;">28.69</td>
+<td style="text-align: right;">21,599,197</td>
+<td style="text-align: right;">28.67</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuel_simple</td>
 <td style="text-align: left;">Electric</td>
-<td style="text-align: right;">2,218,256</td>
+<td style="text-align: right;">2,217,984</td>
 <td style="text-align: right;">2.94</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuel_simple</td>
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">3,632,983</td>
-<td style="text-align: right;">4.81</td>
+<td style="text-align: right;">3,633,457</td>
+<td style="text-align: right;">4.82</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuel_simple</td>
 <td style="text-align: left;">Plug-in Hybrid Electric</td>
-<td style="text-align: right;">1,061,224</td>
+<td style="text-align: right;">1,061,234</td>
 <td style="text-align: right;">1.41</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuel_simple</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">150,782</td>
-<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">162,400</td>
+<td style="text-align: right;">0.22</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuel3</td>
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">46,778,547</td>
-<td style="text-align: right;">61.96</td>
+<td style="text-align: right;">46,671,654</td>
+<td style="text-align: right;">61.94</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuel3</td>
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">21,658,979</td>
-<td style="text-align: right;">28.69</td>
+<td style="text-align: right;">21,599,197</td>
+<td style="text-align: right;">28.67</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuel3</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">7,063,245</td>
-<td style="text-align: right;">9.36</td>
+<td style="text-align: right;">7,075,075</td>
+<td style="text-align: right;">9.39</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">is_ev</td>
 <td style="text-align: left;">true</td>
-<td style="text-align: right;">2,218,256</td>
+<td style="text-align: right;">2,217,984</td>
 <td style="text-align: right;">2.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">is_ev</td>
 <td style="text-align: left;">false</td>
-<td style="text-align: right;">73,282,515</td>
+<td style="text-align: right;">73,127,942</td>
 <td style="text-align: right;">97.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">caz_cat</td>
 <td style="text-align: left;">petrol_pre2006</td>
-<td style="text-align: right;">23,964,997</td>
-<td style="text-align: right;">31.74</td>
+<td style="text-align: right;">23,876,791</td>
+<td style="text-align: right;">31.69</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">caz_cat</td>
 <td style="text-align: left;">diesel_pre2015</td>
-<td style="text-align: right;">15,546,723</td>
-<td style="text-align: right;">20.59</td>
+<td style="text-align: right;">15,487,940</td>
+<td style="text-align: right;">20.56</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">caz_cat</td>
 <td style="text-align: left;">other</td>
-<td style="text-align: right;">35,989,051</td>
-<td style="text-align: right;">47.67</td>
+<td style="text-align: right;">35,981,195</td>
+<td style="text-align: right;">47.75</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">static_2017</td>
 <td style="text-align: left;">true</td>
-<td style="text-align: right;">25,133,609</td>
-<td style="text-align: right;">33.29</td>
+<td style="text-align: right;">22,261,470</td>
+<td style="text-align: right;">29.55</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">static_2017</td>
 <td style="text-align: left;">false</td>
-<td style="text-align: right;">50,367,162</td>
-<td style="text-align: right;">66.71</td>
+<td style="text-align: right;">53,084,456</td>
+<td style="text-align: right;">70.45</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ever_moved_pca</td>
 <td style="text-align: left;">true</td>
-<td style="text-align: right;">42,578,663</td>
-<td style="text-align: right;">56.40</td>
+<td style="text-align: right;">42,546,847</td>
+<td style="text-align: right;">56.47</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ever_moved_pca</td>
 <td style="text-align: left;">false</td>
-<td style="text-align: right;">32,922,108</td>
-<td style="text-align: right;">43.60</td>
+<td style="text-align: right;">32,799,079</td>
+<td style="text-align: right;">43.53</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band3</td>
 <td style="text-align: left;">0 (electric)</td>
-<td style="text-align: right;">2,218,333</td>
+<td style="text-align: right;">2,218,066</td>
 <td style="text-align: right;">2.94</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band3</td>
 <td style="text-align: left;">1-1400</td>
-<td style="text-align: right;">25,421,360</td>
-<td style="text-align: right;">33.67</td>
+<td style="text-align: right;">25,353,670</td>
+<td style="text-align: right;">33.65</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band3</td>
 <td style="text-align: left;">1400-2000</td>
-<td style="text-align: right;">38,758,093</td>
-<td style="text-align: right;">51.33</td>
+<td style="text-align: right;">38,758,414</td>
+<td style="text-align: right;">51.44</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band3</td>
 <td style="text-align: left;">&gt;2000</td>
-<td style="text-align: right;">9,087,631</td>
-<td style="text-align: right;">12.04</td>
+<td style="text-align: right;">9,001,669</td>
+<td style="text-align: right;">11.95</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band3</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band4</td>
 <td style="text-align: left;">0 (electric)</td>
-<td style="text-align: right;">2,218,333</td>
+<td style="text-align: right;">2,218,066</td>
 <td style="text-align: right;">2.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band4</td>
 <td style="text-align: left;">1-1400</td>
-<td style="text-align: right;">25,421,360</td>
-<td style="text-align: right;">33.67</td>
+<td style="text-align: right;">25,353,670</td>
+<td style="text-align: right;">33.65</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band4</td>
 <td style="text-align: left;">1400-&lt;1700</td>
-<td style="text-align: right;">17,693,975</td>
-<td style="text-align: right;">23.44</td>
+<td style="text-align: right;">17,699,586</td>
+<td style="text-align: right;">23.49</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band4</td>
 <td style="text-align: left;">1700-2000</td>
-<td style="text-align: right;">21,064,118</td>
-<td style="text-align: right;">27.90</td>
+<td style="text-align: right;">21,058,828</td>
+<td style="text-align: right;">27.95</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band4</td>
 <td style="text-align: left;">&gt;2000</td>
-<td style="text-align: right;">9,087,631</td>
-<td style="text-align: right;">12.04</td>
+<td style="text-align: right;">9,001,669</td>
+<td style="text-align: right;">11.95</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band4</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">&lt;0</td>
-<td style="text-align: right;">18,332,877</td>
-<td style="text-align: right;">24.28</td>
+<td style="text-align: right;">18,336,067</td>
+<td style="text-align: right;">24.34</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">2,745,844</td>
+<td style="text-align: right;">2,742,147</td>
 <td style="text-align: right;">3.64</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">2,716,892</td>
+<td style="text-align: right;">2,714,526</td>
 <td style="text-align: right;">3.60</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">2</td>
-<td style="text-align: right;">2,603,643</td>
+<td style="text-align: right;">2,601,492</td>
 <td style="text-align: right;">3.45</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">3</td>
-<td style="text-align: right;">2,429,125</td>
+<td style="text-align: right;">2,426,631</td>
 <td style="text-align: right;">3.22</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">4</td>
-<td style="text-align: right;">2,184,716</td>
-<td style="text-align: right;">2.89</td>
+<td style="text-align: right;">2,183,491</td>
+<td style="text-align: right;">2.90</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">5</td>
-<td style="text-align: right;">1,980,500</td>
-<td style="text-align: right;">2.62</td>
+<td style="text-align: right;">1,979,717</td>
+<td style="text-align: right;">2.63</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">6</td>
-<td style="text-align: right;">1,988,822</td>
-<td style="text-align: right;">2.63</td>
+<td style="text-align: right;">1,987,647</td>
+<td style="text-align: right;">2.64</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">7</td>
-<td style="text-align: right;">2,182,945</td>
-<td style="text-align: right;">2.89</td>
+<td style="text-align: right;">2,181,656</td>
+<td style="text-align: right;">2.90</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">8</td>
-<td style="text-align: right;">1,890,865</td>
-<td style="text-align: right;">2.50</td>
+<td style="text-align: right;">1,890,249</td>
+<td style="text-align: right;">2.51</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">9</td>
-<td style="text-align: right;">2,444,727</td>
+<td style="text-align: right;">2,443,266</td>
 <td style="text-align: right;">3.24</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">10</td>
-<td style="text-align: right;">2,428,230</td>
+<td style="text-align: right;">2,426,613</td>
 <td style="text-align: right;">3.22</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">11</td>
-<td style="text-align: right;">2,442,853</td>
+<td style="text-align: right;">2,440,821</td>
 <td style="text-align: right;">3.24</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">12</td>
-<td style="text-align: right;">2,561,043</td>
+<td style="text-align: right;">2,557,637</td>
 <td style="text-align: right;">3.39</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">13</td>
-<td style="text-align: right;">2,657,382</td>
+<td style="text-align: right;">2,652,186</td>
 <td style="text-align: right;">3.52</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">14</td>
-<td style="text-align: right;">2,622,568</td>
+<td style="text-align: right;">2,618,018</td>
 <td style="text-align: right;">3.47</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">15</td>
-<td style="text-align: right;">2,639,532</td>
+<td style="text-align: right;">2,635,403</td>
 <td style="text-align: right;">3.50</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">16</td>
-<td style="text-align: right;">2,342,727</td>
-<td style="text-align: right;">3.10</td>
+<td style="text-align: right;">2,344,221</td>
+<td style="text-align: right;">3.11</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">17</td>
-<td style="text-align: right;">2,275,291</td>
+<td style="text-align: right;">2,265,396</td>
 <td style="text-align: right;">3.01</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">18</td>
-<td style="text-align: right;">2,214,334</td>
-<td style="text-align: right;">2.93</td>
+<td style="text-align: right;">2,194,125</td>
+<td style="text-align: right;">2.91</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">19</td>
-<td style="text-align: right;">2,099,106</td>
-<td style="text-align: right;">2.78</td>
+<td style="text-align: right;">2,088,713</td>
+<td style="text-align: right;">2.77</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">20+</td>
-<td style="text-align: right;">9,716,748</td>
-<td style="text-align: right;">12.87</td>
+<td style="text-align: right;">9,635,900</td>
+<td style="text-align: right;">12.79</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band_2017</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band5_2017</td>
 <td style="text-align: left;">&lt;0</td>
-<td style="text-align: right;">18,332,877</td>
-<td style="text-align: right;">24.28</td>
+<td style="text-align: right;">18,336,067</td>
+<td style="text-align: right;">24.34</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band5_2017</td>
 <td style="text-align: left;">0-3</td>
-<td style="text-align: right;">10,495,504</td>
-<td style="text-align: right;">13.90</td>
+<td style="text-align: right;">10,484,796</td>
+<td style="text-align: right;">13.92</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band5_2017</td>
 <td style="text-align: left;">4-5</td>
-<td style="text-align: right;">4,165,216</td>
-<td style="text-align: right;">5.52</td>
+<td style="text-align: right;">4,163,208</td>
+<td style="text-align: right;">5.53</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band5_2017</td>
 <td style="text-align: left;">6-8</td>
-<td style="text-align: right;">6,062,632</td>
-<td style="text-align: right;">8.03</td>
+<td style="text-align: right;">6,059,552</td>
+<td style="text-align: right;">8.04</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band5_2017</td>
 <td style="text-align: left;">9-17</td>
-<td style="text-align: right;">22,414,353</td>
-<td style="text-align: right;">29.69</td>
+<td style="text-align: right;">22,383,561</td>
+<td style="text-align: right;">29.71</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">age_band5_2017</td>
 <td style="text-align: left;">18+</td>
-<td style="text-align: right;">14,030,188</td>
-<td style="text-align: right;">18.58</td>
+<td style="text-align: right;">13,918,738</td>
+<td style="text-align: right;">18.47</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">age_band5_2017</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">mileage_band3_2017</td>
 <td style="text-align: left;">&lt;5k</td>
-<td style="text-align: right;">12,788,954</td>
+<td style="text-align: right;">12,763,360</td>
 <td style="text-align: right;">16.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">mileage_band3_2017</td>
 <td style="text-align: left;">5-12k</td>
-<td style="text-align: right;">14,905,552</td>
-<td style="text-align: right;">19.74</td>
+<td style="text-align: right;">14,896,734</td>
+<td style="text-align: right;">19.77</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">mileage_band3_2017</td>
 <td style="text-align: left;">&gt;12k</td>
-<td style="text-align: right;">4,642,493</td>
-<td style="text-align: right;">6.15</td>
+<td style="text-align: right;">4,641,081</td>
+<td style="text-align: right;">6.16</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">mileage_band3_2017</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">43,163,772</td>
-<td style="text-align: right;">57.17</td>
+<td style="text-align: right;">43,044,751</td>
+<td style="text-align: right;">57.13</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">22,444,153</td>
-<td style="text-align: right;">29.73</td>
+<td style="text-align: right;">22,323,466</td>
+<td style="text-align: right;">29.63</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(0-0.1]</td>
-<td style="text-align: right;">5,415,639</td>
+<td style="text-align: right;">5,405,975</td>
 <td style="text-align: right;">7.17</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(0.1-0.2]</td>
-<td style="text-align: right;">6,423,306</td>
+<td style="text-align: right;">6,414,741</td>
 <td style="text-align: right;">8.51</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(0.2-0.3]</td>
-<td style="text-align: right;">3,801,817</td>
+<td style="text-align: right;">3,797,890</td>
 <td style="text-align: right;">5.04</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(0.3-0.4]</td>
-<td style="text-align: right;">3,048,470</td>
+<td style="text-align: right;">3,046,427</td>
 <td style="text-align: right;">4.04</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(0.4-0.5]</td>
-<td style="text-align: right;">2,444,791</td>
+<td style="text-align: right;">2,443,625</td>
 <td style="text-align: right;">3.24</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(0.5-0.75]</td>
-<td style="text-align: right;">1,517,194</td>
+<td style="text-align: right;">1,516,326</td>
 <td style="text-align: right;">2.01</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(0.75-1]</td>
-<td style="text-align: right;">1,358,858</td>
+<td style="text-align: right;">1,358,541</td>
 <td style="text-align: right;">1.80</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">&gt;1</td>
-<td style="text-align: right;">218,161</td>
+<td style="text-align: right;">218,068</td>
 <td style="text-align: right;">0.29</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">movement_rate_band</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">28,828,382</td>
-<td style="text-align: right;">38.18</td>
+<td style="text-align: right;">28,820,867</td>
+<td style="text-align: right;">38.25</td>
 </tr>
 </tbody>
 </table>
@@ -2281,385 +2281,385 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">0 (electric)</td>
-<td style="text-align: right;">2,218,333</td>
+<td style="text-align: right;">2,218,066</td>
 <td style="text-align: right;">2.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1-1000</td>
-<td style="text-align: right;">6,412,834</td>
-<td style="text-align: right;">8.49</td>
+<td style="text-align: right;">6,405,168</td>
+<td style="text-align: right;">8.50</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1000-1100</td>
-<td style="text-align: right;">323,549</td>
+<td style="text-align: right;">322,076</td>
 <td style="text-align: right;">0.43</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1100-1200</td>
-<td style="text-align: right;">4,692,700</td>
+<td style="text-align: right;">4,685,306</td>
 <td style="text-align: right;">6.22</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1200-1300</td>
-<td style="text-align: right;">5,564,383</td>
-<td style="text-align: right;">7.37</td>
+<td style="text-align: right;">5,557,465</td>
+<td style="text-align: right;">7.38</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1300-1400</td>
-<td style="text-align: right;">8,427,894</td>
-<td style="text-align: right;">11.16</td>
+<td style="text-align: right;">8,383,655</td>
+<td style="text-align: right;">11.13</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1400-1500</td>
-<td style="text-align: right;">5,535,336</td>
-<td style="text-align: right;">7.33</td>
+<td style="text-align: right;">5,559,479</td>
+<td style="text-align: right;">7.38</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1500-1600</td>
-<td style="text-align: right;">11,123,300</td>
-<td style="text-align: right;">14.73</td>
+<td style="text-align: right;">11,108,744</td>
+<td style="text-align: right;">14.74</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1600-1700</td>
-<td style="text-align: right;">1,035,339</td>
+<td style="text-align: right;">1,031,363</td>
 <td style="text-align: right;">1.37</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1700-1800</td>
-<td style="text-align: right;">5,074,222</td>
-<td style="text-align: right;">6.72</td>
+<td style="text-align: right;">5,085,808</td>
+<td style="text-align: right;">6.75</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1800-1900</td>
-<td style="text-align: right;">1,932,698</td>
+<td style="text-align: right;">1,926,186</td>
 <td style="text-align: right;">2.56</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">1900-2000</td>
-<td style="text-align: right;">13,882,969</td>
-<td style="text-align: right;">18.39</td>
+<td style="text-align: right;">13,876,519</td>
+<td style="text-align: right;">18.42</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2000-2100</td>
-<td style="text-align: right;">236,543</td>
+<td style="text-align: right;">232,483</td>
 <td style="text-align: right;">0.31</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2100-2200</td>
-<td style="text-align: right;">1,722,708</td>
+<td style="text-align: right;">1,721,030</td>
 <td style="text-align: right;">2.28</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2200-2300</td>
-<td style="text-align: right;">589,038</td>
+<td style="text-align: right;">586,925</td>
 <td style="text-align: right;">0.78</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2300-2400</td>
-<td style="text-align: right;">279,873</td>
+<td style="text-align: right;">277,828</td>
 <td style="text-align: right;">0.37</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2400-2500</td>
-<td style="text-align: right;">1,740,070</td>
-<td style="text-align: right;">2.30</td>
+<td style="text-align: right;">1,686,370</td>
+<td style="text-align: right;">2.24</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2500-2600</td>
-<td style="text-align: right;">207,550</td>
+<td style="text-align: right;">201,374</td>
 <td style="text-align: right;">0.27</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2600-2700</td>
-<td style="text-align: right;">204,056</td>
+<td style="text-align: right;">203,090</td>
 <td style="text-align: right;">0.27</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2700-2800</td>
-<td style="text-align: right;">355,539</td>
+<td style="text-align: right;">353,621</td>
 <td style="text-align: right;">0.47</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2800-2900</td>
-<td style="text-align: right;">122,517</td>
+<td style="text-align: right;">120,338</td>
 <td style="text-align: right;">0.16</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">2900-3000</td>
-<td style="text-align: right;">2,227,763</td>
+<td style="text-align: right;">2,224,550</td>
 <td style="text-align: right;">2.95</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">3000-4000</td>
-<td style="text-align: right;">978,130</td>
-<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">972,567</td>
+<td style="text-align: right;">1.29</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">4000-5000</td>
-<td style="text-align: right;">385,763</td>
+<td style="text-align: right;">383,086</td>
 <td style="text-align: right;">0.51</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">5000+</td>
-<td style="text-align: right;">212,310</td>
+<td style="text-align: right;">208,722</td>
 <td style="text-align: right;">0.28</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">0 (electric)</td>
-<td style="text-align: right;">2,218,333</td>
+<td style="text-align: right;">2,218,066</td>
 <td style="text-align: right;">2.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1-600</td>
-<td style="text-align: right;">44,984</td>
+<td style="text-align: right;">43,887</td>
 <td style="text-align: right;">0.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">600-700</td>
-<td style="text-align: right;">67,013</td>
+<td style="text-align: right;">66,508</td>
 <td style="text-align: right;">0.09</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">700-800</td>
-<td style="text-align: right;">78,168</td>
+<td style="text-align: right;">77,582</td>
 <td style="text-align: right;">0.10</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">800-900</td>
-<td style="text-align: right;">333,200</td>
+<td style="text-align: right;">332,399</td>
 <td style="text-align: right;">0.44</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">900-1000</td>
-<td style="text-align: right;">5,889,469</td>
-<td style="text-align: right;">7.80</td>
+<td style="text-align: right;">5,884,792</td>
+<td style="text-align: right;">7.81</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1000-1100</td>
-<td style="text-align: right;">323,549</td>
+<td style="text-align: right;">322,076</td>
 <td style="text-align: right;">0.43</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1100-1200</td>
-<td style="text-align: right;">4,692,700</td>
+<td style="text-align: right;">4,685,306</td>
 <td style="text-align: right;">6.22</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1200-1300</td>
-<td style="text-align: right;">5,564,383</td>
-<td style="text-align: right;">7.37</td>
+<td style="text-align: right;">5,557,465</td>
+<td style="text-align: right;">7.38</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1300-1400</td>
-<td style="text-align: right;">8,427,894</td>
-<td style="text-align: right;">11.16</td>
+<td style="text-align: right;">8,383,655</td>
+<td style="text-align: right;">11.13</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1400-1500</td>
-<td style="text-align: right;">5,535,336</td>
-<td style="text-align: right;">7.33</td>
+<td style="text-align: right;">5,559,479</td>
+<td style="text-align: right;">7.38</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1500-1600</td>
-<td style="text-align: right;">11,123,300</td>
-<td style="text-align: right;">14.73</td>
+<td style="text-align: right;">11,108,744</td>
+<td style="text-align: right;">14.74</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1600-1700</td>
-<td style="text-align: right;">1,035,339</td>
+<td style="text-align: right;">1,031,363</td>
 <td style="text-align: right;">1.37</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1700-1800</td>
-<td style="text-align: right;">5,074,222</td>
-<td style="text-align: right;">6.72</td>
+<td style="text-align: right;">5,085,808</td>
+<td style="text-align: right;">6.75</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1800-1900</td>
-<td style="text-align: right;">1,932,698</td>
+<td style="text-align: right;">1,926,186</td>
 <td style="text-align: right;">2.56</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">1900-2000</td>
-<td style="text-align: right;">13,882,969</td>
-<td style="text-align: right;">18.39</td>
+<td style="text-align: right;">13,876,519</td>
+<td style="text-align: right;">18.42</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2000-2100</td>
-<td style="text-align: right;">236,543</td>
+<td style="text-align: right;">232,483</td>
 <td style="text-align: right;">0.31</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2100-2200</td>
-<td style="text-align: right;">1,722,708</td>
+<td style="text-align: right;">1,721,030</td>
 <td style="text-align: right;">2.28</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2200-2300</td>
-<td style="text-align: right;">589,038</td>
+<td style="text-align: right;">586,925</td>
 <td style="text-align: right;">0.78</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2300-2400</td>
-<td style="text-align: right;">279,873</td>
+<td style="text-align: right;">277,828</td>
 <td style="text-align: right;">0.37</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2400-2500</td>
-<td style="text-align: right;">1,740,070</td>
-<td style="text-align: right;">2.30</td>
+<td style="text-align: right;">1,686,370</td>
+<td style="text-align: right;">2.24</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2500-2600</td>
-<td style="text-align: right;">207,550</td>
+<td style="text-align: right;">201,374</td>
 <td style="text-align: right;">0.27</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2600-2700</td>
-<td style="text-align: right;">204,056</td>
+<td style="text-align: right;">203,090</td>
 <td style="text-align: right;">0.27</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2700-2800</td>
-<td style="text-align: right;">355,539</td>
+<td style="text-align: right;">353,621</td>
 <td style="text-align: right;">0.47</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2800-2900</td>
-<td style="text-align: right;">122,517</td>
+<td style="text-align: right;">120,338</td>
 <td style="text-align: right;">0.16</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">2900-3000</td>
-<td style="text-align: right;">2,227,763</td>
+<td style="text-align: right;">2,224,550</td>
 <td style="text-align: right;">2.95</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3000-3100</td>
-<td style="text-align: right;">59,919</td>
+<td style="text-align: right;">58,217</td>
 <td style="text-align: right;">0.08</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3100-3200</td>
-<td style="text-align: right;">129,479</td>
+<td style="text-align: right;">129,082</td>
 <td style="text-align: right;">0.17</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3200-3300</td>
-<td style="text-align: right;">162,424</td>
-<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">161,956</td>
+<td style="text-align: right;">0.21</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3300-3400</td>
-<td style="text-align: right;">41,969</td>
+<td style="text-align: right;">41,724</td>
 <td style="text-align: right;">0.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3400-3500</td>
-<td style="text-align: right;">141,362</td>
+<td style="text-align: right;">140,461</td>
 <td style="text-align: right;">0.19</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3500-3600</td>
-<td style="text-align: right;">78,767</td>
+<td style="text-align: right;">77,652</td>
 <td style="text-align: right;">0.10</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3600-3700</td>
-<td style="text-align: right;">65,984</td>
+<td style="text-align: right;">65,587</td>
 <td style="text-align: right;">0.09</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3700-3800</td>
-<td style="text-align: right;">32,763</td>
+<td style="text-align: right;">32,670</td>
 <td style="text-align: right;">0.04</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3800-3900</td>
-<td style="text-align: right;">32,124</td>
+<td style="text-align: right;">31,629</td>
 <td style="text-align: right;">0.04</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">3900-4000</td>
-<td style="text-align: right;">233,339</td>
+<td style="text-align: right;">233,589</td>
 <td style="text-align: right;">0.31</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">4000+</td>
-<td style="text-align: right;">598,073</td>
+<td style="text-align: right;">591,808</td>
 <td style="text-align: right;">0.79</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_band100</td>
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: right;">15,354</td>
+<td style="text-align: right;">14,107</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 </tbody>
@@ -2679,43 +2679,43 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">7,746</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: right;">6,097</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(missing)</td>
-<td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">4,515</td>
+<td style="text-align: left;">Hybrid Electric</td>
+<td style="text-align: right;">4,342</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(missing)</td>
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">3,008</td>
+<td style="text-align: right;">3,530</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(missing)</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">85</td>
+<td style="text-align: right;">138</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">0 (no engine)</td>
 <td style="text-align: left;">Electric</td>
-<td style="text-align: right;">2,218,256</td>
+<td style="text-align: right;">2,217,984</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">0 (no engine)</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">77</td>
+<td style="text-align: right;">82</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1-49</td>
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">1,618</td>
+<td style="text-align: right;">1,528</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1-49</td>
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">529</td>
+<td style="text-align: right;">512</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1-49</td>
@@ -2725,7 +2725,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">1-49</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">24</td>
+<td style="text-align: right;">27</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">1-49</td>
@@ -2735,22 +2735,22 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">50-599</td>
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">39,902</td>
+<td style="text-align: right;">38,931</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">50-599</td>
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">2,645</td>
+<td style="text-align: right;">2,614</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">50-599</td>
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">140</td>
+<td style="text-align: right;">139</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">50-599</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">69</td>
+<td style="text-align: right;">79</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">50-599</td>
@@ -2760,47 +2760,47 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">600-7000</td>
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">46,725,433</td>
+<td style="text-align: right;">46,618,390</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">600-7000</td>
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">21,649,903</td>
+<td style="text-align: right;">21,589,721</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">600-7000</td>
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">3,625,007</td>
+<td style="text-align: right;">3,628,885</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">600-7000</td>
 <td style="text-align: left;">Plug-in Hybrid Electric</td>
-<td style="text-align: right;">1,061,210</td>
+<td style="text-align: right;">1,061,220</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">600-7000</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">150,232</td>
+<td style="text-align: right;">161,790</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">over 7000</td>
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">7,079</td>
+<td style="text-align: right;">6,708</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">over 7000</td>
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">2,894</td>
+<td style="text-align: right;">2,820</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">over 7000</td>
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">295</td>
+<td style="text-align: right;">284</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">over 7000</td>
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">44</td>
+<td style="text-align: right;">45</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">over 7000</td>
@@ -2831,27 +2831,27 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">vehicles</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">with_movement_rate</td>
-<td style="text-align: right;">46,672,389</td>
+<td style="text-align: right;">46,525,059</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">with_movement_rate_window</td>
-<td style="text-align: right;">52,110,557</td>
+<td style="text-align: right;">49,179,569</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">with_movement_rate_2022</td>
-<td style="text-align: right;">59,671,253</td>
+<td style="text-align: right;">59,508,483</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">rate_above_1</td>
-<td style="text-align: right;">218,161</td>
+<td style="text-align: right;">218,068</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">rate_exactly_0</td>
-<td style="text-align: right;">22,444,153</td>
+<td style="text-align: right;">22,323,466</td>
 </tr>
 </tbody>
 </table>
@@ -2862,7 +2862,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Different tables count different vehicles. These are the populations in use.</p>
 <section id="populations" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="populations">Populations</h3>
-<p><code>pct_of_base</code> is the share of the 75,500,771 vehicles in the churn base. A table built on <code>real_pca_2017_age4plus</code> is answering a question about a 2017 cohort, and tells you nothing about vehicles that arrived later or were never observed in 2017.</p>
+<p><code>pct_of_base</code> is the share of the 75,345,926 vehicles in the churn base. A table built on <code>real_pca_2017_age4plus</code> is answering a question about a 2017 cohort, and tells you nothing about vehicles that arrived later or were never observed in 2017.</p>
 <ul>
 <li><code>population</code>: the filter applied before grouping</li>
 <li><code>used_by</code>: which tables use it</li>
@@ -2888,44 +2888,44 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">all_vehicles</td>
 <td style="text-align: left;">the whole churn base</td>
-<td style="text-align: right;">75,500,771</td>
+<td style="text-align: right;">75,345,926</td>
 <td style="text-align: right;">100.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">real_pca_2017</td>
 <td style="text-align: left;">Sets 1a2, 5 (rows)</td>
-<td style="text-align: right;">38,070,841</td>
-<td style="text-align: right;">50.42</td>
+<td style="text-align: right;">35,220,088</td>
+<td style="text-align: right;">46.74</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">real_pca_2017_age4plus</td>
 <td style="text-align: left;">Sets 2, 3, 6 (the 2017 cohort)</td>
-<td style="text-align: right;">27,092,292</td>
-<td style="text-align: right;">35.88</td>
+<td style="text-align: right;">24,253,156</td>
+<td style="text-align: right;">32.19</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">d17_with_movement_rate</td>
 <td style="text-align: left;">Sets 2 and 6 movement rate columns</td>
-<td style="text-align: right;">27,092,292</td>
-<td style="text-align: right;">35.88</td>
+<td style="text-align: right;">24,253,156</td>
+<td style="text-align: right;">32.19</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">real_pca_set7_base</td>
 <td style="text-align: left;">Set 7 (base year 2016)</td>
-<td style="text-align: right;">37,767,683</td>
-<td style="text-align: right;">50.02</td>
+<td style="text-align: right;">35,153,652</td>
+<td style="text-align: right;">46.66</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ev_real_pca_2017</td>
 <td style="text-align: left;">Set 4 (2017 columns)</td>
-<td style="text-align: right;">40,886</td>
+<td style="text-align: right;">40,661</td>
 <td style="text-align: right;">0.05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">real_pca_2022</td>
 <td style="text-align: left;">Set 4 (2022 columns)</td>
-<td style="text-align: right;">38,130,350</td>
-<td style="text-align: right;">50.50</td>
+<td style="text-align: right;">35,820,173</td>
+<td style="text-align: right;">47.54</td>
 </tr>
 </tbody>
 </table>
@@ -2939,7 +2939,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="set-0---where-the-first-use-date-came-from">Set 0 - where the first use date came from</h3>
 <ul>
 <li><strong>Question.</strong> How much of the age calculation rests on DVSA’s own date?</li>
-<li><strong>Vehicles.</strong> All 75,500,771.</li>
+<li><strong>Vehicles.</strong> All 75,345,926.</li>
 <li><strong>Variables.</strong> <code>firstUsedDate_DVSA</code>, <code>monthOfFirstRegistration_DVLA</code>, <code>birth_date</code>.</li>
 <li><strong>Grouping.</strong> None. Four counts, one per source, by the first rule that applies: DVSA’s date if present, else DVLA’s first registration, else <code>birth_date</code>, else none.</li>
 <li><strong>Arithmetic.</strong> <code>pct</code> is the count over all vehicles, to two decimals. <code>n_differs_from_v1_birthDate</code>, on the first row only, counts vehicles whose DVSA first use date is not the same day as <code>birth_date</code>.</li>
@@ -2952,7 +2952,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="set-1---who-is-still-where-they-were">Set 1 - who is still where they were</h3>
 <ul>
 <li><strong>Question.</strong> Of the vehicles in area X in a reference year, how many are in the same area, a different one, dead or not yet born, in each later year?</li>
-<li><strong>Vehicles.</strong> All of them, including those whose reference-year location is <code>dead</code>, <code>unborn</code> or <code>unknown</code> - except in <code>set1a2</code>, which keeps only vehicles in a real area in 2017 (38,070,841 vehicles).</li>
+<li><strong>Vehicles.</strong> All of them, including those whose reference-year location is <code>dead</code>, <code>unborn</code> or <code>unknown</code> - except in <code>set1a2</code>, which keeps only vehicles in a real area in 2017 (35,220,088 vehicles).</li>
 <li><strong>Variables.</strong> <code>pca_YYYY</code> for every year, <code>test_class</code>, and age for the <code>age4plus</code> variants.</li>
 <li><strong>Grouping.</strong> Row = reference-year postcode area (plus test class). For each year, every vehicle is labelled <code>same</code>, <code>different</code>, <code>dead</code> or <code>unborn</code> against the reference year, and the labels are counted.</li>
 <li><strong>Arithmetic.</strong> Counts only. The table is then pivoted so each status-and-year pair becomes a column, named <code>status_year</code> (for example <code>same_2019</code>), ordered by year then status, with missing combinations as 0.</li>
@@ -2967,11 +2967,11 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Traps.</strong> <code>unknown</code> is inside <code>different</code>, and in 1b and 1c so are new vehicles (section 5): 1b’s <code>different</code> is not a count of movers - Set 1d’s <code>in_moved</code> is. The <code>test_class</code> column splits each area by MOT test class (cars are almost all class 4, a few are missing a class); sum over it for an area total.</li>
 </ul>
 <p><img src="churn_tables_report_figures/set1a2-1.png" class="img-fluid"></p>
-<p><strong>Figure 3.</strong> The 38,070,841 vehicles in a real postcode area in 2017, by their status against their 2017 area in every year: the <code>set1a2</code> counts summed over areas, as a share of the cohort. <code>different</code> includes <code>unknown</code>, vehicles not located that year.</p>
+<p><strong>Figure 3.</strong> The 35,220,088 vehicles in a real postcode area in 2017, by their status against their 2017 area in every year: the <code>set1a2</code> counts summed over areas, as a share of the cohort. <code>different</code> includes <code>unknown</code>, vehicles not located that year.</p>
 <p><img src="churn_tables_report_figures/set1b-1.png" class="img-fluid"></p>
 <p><strong>Figure 4.</strong> For each year and lag, <code>different</code> / (<code>different</code> + <code>same</code>), summed over the rows of Sets 1b and 1c whose row (the later year’s area) is a real postcode area. <code>different</code> includes new vehicles and vehicles seen again after a gap, not only movers; Set 1d, in the next figure, separates them.</p>
 <p><img src="churn_tables_report_figures/set1d-1.png" class="img-fluid"></p>
-<p><strong>Figure 5.</strong> The year-on-year flows of <code>set1d_pca_flows_year-1.csv</code> summed over all areas, with the flows into areas above zero and those out of them below. Nationally the two <code>moved</code> flows are equal. The <code>dead</code> flow lags scrapping by about two years, because the annualisation keeps a postcode area for two years after the last MOT, and new vehicles of the last two or three years are missing until their first MOT is in the data.</p>
+<p><strong>Figure 5.</strong> The year-on-year flows of <code>set1d_pca_flows_year-1.csv</code> summed over all areas, with the flows into areas above zero and those out of them below. Nationally the two <code>moved</code> flows are equal. The <code>dead</code> flow lags the last MOT by up to a year, because the annualisation keeps a postcode area into the year after the last test while its certificate is valid on 1 July, and new vehicles of the last two or three years are missing until their first MOT is in the data.</p>
 <p><img src="churn_tables_report_figures/set1d-map-1.png" class="img-fluid"></p>
 <p><strong>Figure 6.</strong> Net migration between postcode areas in 2022: (<code>in_moved</code> - <code>out_moved</code>) / <code>stock_prev</code> for each area in <code>set1d_pca_flows_year-1.csv</code>. New and scrapped vehicles are left out. The colour scale runs from -3% to +3%.</p>
 </section>
@@ -2992,7 +2992,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Figure 8.</strong> The share of each postcode area’s located vehicles in 2022 that are Electric or Plug-in Hybrid Electric, from <code>set2_pca_fuel_type_vehicle_counts_by_year.csv</code>. Plug-in hybrids are a floor: only those the DfT fuel detail identifies are counted (methodology.md, Section 5.5).</p>
 <p><strong>Part 2: the share of a 2017 cohort that stayed put.</strong></p>
 <ul>
-<li><strong>Vehicles.</strong> The 2017 cohort: in a real area in 2017 <strong>and</strong> aged 4 or over (27,092,292 vehicles, 35.9% of the base). Every “static” and “movement rate” number in Sets 2, 3 and 6 uses this same cohort.</li>
+<li><strong>Vehicles.</strong> The 2017 cohort: in a real area in 2017 <strong>and</strong> aged 4 or over (24,253,156 vehicles, 32.2% of the base). Every “static” and “movement rate” number in Sets 2, 3 and 6 uses this same cohort.</li>
 <li><strong>Variables.</strong> <code>static_2017</code>, and the 2017 values of age band, mileage band, fuel and engine band.</li>
 <li><strong>Grouping.</strong> One row per category, or one row per pair of categories for the cross-tabulations.</li>
 <li><strong>Arithmetic.</strong> <code>n_total</code> is the vehicles in the category; <code>n_static</code> those in the same area in 2016, 2017 and 2018; <code>prop_static</code> is one divided by the other. Vehicles whose category is unknown are <strong>excluded</strong> here, rather than given an <code>NA</code> column.</li>
@@ -3004,7 +3004,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="set-3---what-a-2017-areas-stock-is-made-of">Set 3 - what a 2017 area’s stock is made of</h3>
 <ul>
 <li><strong>Question.</strong> For each area, where did its 2017 vehicles come from, and where did they go?</li>
-<li><strong>Vehicles.</strong> In a real area in 2017, <strong>all ages</strong> (38,070,841 vehicles) - note this is a wider population than Set 2 part 2.</li>
+<li><strong>Vehicles.</strong> In a real area in 2017, <strong>all ages</strong> (35,220,088 vehicles) - note this is a wider population than Set 2 part 2.</li>
 <li><strong>Variables.</strong> Status in 2016 and in 2018 against 2017; mileage 2017; age 2017; <code>fuel3</code>; <code>engine_band4</code>; <code>movement_rate</code>.</li>
 <li><strong>Grouping.</strong> One row per postcode area.</li>
 <li><strong>Arithmetic.</strong> <code>total_vehicles_2017</code> is the row’s whole stock. The nine columns from <code>same16_same18</code> to <code>same16_dead18</code> are a full 3 × 3 table of 2016 status against 2018 status, so <strong>they add up to the total</strong>, and <code>residual_other</code> is the total minus those nine (it should be 0; the pipeline prints a warning if any row’s is not). The remaining columns are counts in mileage, fuel, engine and age bands, plus average age, average mileage and average movement rate. <code>arrived_and_left_2016_2018</code> repeats one of the nine cells under an older name.</li>
@@ -3022,12 +3022,12 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="set-4---electric-vehicles-by-area">Set 4 - electric vehicles by area</h3>
 <ul>
 <li><strong>Question.</strong> Where are the EVs, where did they come from, and do they move differently?</li>
-<li><strong>Vehicles.</strong> Two groups, joined on the area: columns beginning <code>ev_2017_</code> describe EVs in a real area in 2017 (40,886 vehicles); columns beginning <code>ev_2022_</code>, <code>nonev_</code> or <code>all_</code> describe every vehicle in a real area in 2022 (38,130,350).</li>
+<li><strong>Vehicles.</strong> Two groups, joined on the area: columns beginning <code>ev_2017_</code> describe EVs in a real area in 2017 (40,661 vehicles); columns beginning <code>ev_2022_</code>, <code>nonev_</code> or <code>all_</code> describe every vehicle in a real area in 2022 (35,820,173).</li>
 <li><strong>Variables.</strong> <code>is_ev</code> (fuel exactly Electric - Electric Diesel counts as a hybrid and is excluded), <code>pca_YYYY</code>, <code>birth_pca</code>, <code>ever_moved_pca</code>, <code>mileage_2022</code>, <code>movement_rate_2022</code>.</li>
 <li><strong>Grouping.</strong> One row per postcode area, sorted by 2022 EV count, highest first.</li>
 <li><strong>Arithmetic.</strong> Counts, plus <code>mean_movement_rate_2022</code> averaged over the <code>n_2022_age4plus</code> vehicles old enough to have a rate. Two groups of columns each split a total exactly: <code>ev_2017_left_by_2022 = ev_2017_moved_pca_by_2022 + ev_2017_dead_or_unknown_2022</code> and <code>ev_present_2022 = ev_2022_born_here_never_moved + ev_2022_born_here_but_moved + ev_2022_not_born_in_this_pca</code>.</li>
 <li><strong>File.</strong> <code>set4_electric_vehicles_by_pca.csv</code>.</li>
-<li><strong>Traps.</strong> <code>ever_moved_pca</code> looks at every year, so a move <em>after</em> 2022 still keeps a vehicle out of <code>born_here_never_moved</code>. And <code>birth_pca</code> is unknown for 52.3% of vehicles, all of them older ones, so “born here” is only a fair measure for recent EVs.</li>
+<li><strong>Traps.</strong> <code>ever_moved_pca</code> looks at every year, so a move <em>after</em> 2022 still keeps a vehicle out of <code>born_here_never_moved</code>. And <code>birth_pca</code> is unknown for 52.2% of vehicles, all of them older ones, so “born here” is only a fair measure for recent EVs.</li>
 </ul>
 <p><img src="churn_tables_report_figures/set4-map-1.png" class="img-fluid"></p>
 <p><strong>Figure 12.</strong> The battery electric share of each postcode area’s located vehicles in 2022: <code>ev_present_2022</code> / (<code>ev_present_2022</code> + <code>nonev_present_2022</code>) in <code>set4_electric_vehicles_by_pca.csv</code>. Plug-in hybrids are not EVs here.</p>
@@ -3038,7 +3038,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="set-5---does-moving-area-change-mileage">Set 5 - does moving area change mileage?</h3>
 <ul>
 <li><strong>Question.</strong> Do vehicles that arrive in a new area drive more or less than those that stayed?</li>
-<li><strong>Vehicles.</strong> In a real area in 2017 (38,070,841), split into three groups by their 2016 state: <code>stayed_2016_2017</code> (real area in 2016, same as 2017), <code>arrived_from_other_pca_2016</code> (real area in 2016, different), and <code>unborn_2016</code>. Vehicles <code>unknown</code> or <code>dead</code> in 2016 fall into none of the three and are dropped.</li>
+<li><strong>Vehicles.</strong> In a real area in 2017 (35,220,088), split into three groups by their 2016 state: <code>stayed_2016_2017</code> (real area in 2016, same as 2017), <code>arrived_from_other_pca_2016</code> (real area in 2016, different), and <code>unborn_2016</code>. Vehicles <code>unknown</code> or <code>dead</code> in 2016 fall into none of the three and are dropped.</li>
 <li><strong>Variables.</strong> <code>mileage_2016</code>, <code>mileage_2017</code>, and the 3-band mileage grouping.</li>
 <li><strong>Grouping.</strong> One row per group - three rows in total, not one per area.</li>
 <li><strong>Arithmetic.</strong> Average mileage in each year (over vehicles with a recorded mileage, so the three groups have different denominators), plus counts in the <code>&lt;5k</code>, <code>5-12k</code> and <code>&gt;12k</code> bands for both years, and the two denominators, <code>n_with_mileage_2016</code> and <code>n_with_mileage_2017</code>. A vehicle new in 2017 has almost never a 2016 mileage, so <code>unborn_2016</code>’s 2016 average is over a handful of vehicles and should not be quoted.</li>
@@ -3052,7 +3052,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="unnumbered anchored" data-anchor-id="set-6---movement-rates-by-characteristic">Set 6 - movement rates by characteristic</h3>
 <ul>
 <li><strong>Question.</strong> The same questions as Set 2 part 2, but measured by how often a vehicle moves rather than by whether it sat still across three years.</li>
-<li><strong>Vehicles.</strong> The same 2017 cohort (27,092,292 vehicles).</li>
+<li><strong>Vehicles.</strong> The same 2017 cohort (24,253,156 vehicles).</li>
 <li><strong>Variables.</strong> <code>movement_rate</code> and <code>movement_rate_window</code>, by age band, mileage band, fuel and engine band.</li>
 <li><strong>Grouping.</strong> One row per category, and seven pairwise cross-tabulations.</li>
 <li><strong>Arithmetic.</strong> <code>n_total</code> is the vehicles in the category; <code>n_with_rate</code> those with a movement rate; the two means are averaged over <code>n_with_rate</code>, <strong>not</strong> over <code>n_total</code>.</li>
@@ -3060,7 +3060,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Which rate to quote.</strong> The windowed one. <code>mean_movement_rate</code> falls with age by construction (section 5), so a table by age band, or by anything correlated with age (mileage, fuel, engine size), shows that artefact rather than a difference in behaviour. The first figure below draws the two side by side.</li>
 </ul>
 <p><img src="churn_tables_report_figures/set26-1.png" class="img-fluid"></p>
-<p><strong>Figure 15.</strong> For the 27,092,292 vehicles in a real area in 2017 and aged 4+, by category of six characteristics: the share static 2016-2018 (<code>prop_static</code> in <code>set2_static_by_*.csv</code>), with 95% Wilson intervals that are mostly narrower than the points, and the windowed and unwindowed mean movement rates (<code>set6_moverate_by_*.csv</code>). The unwindowed rate falls with age by construction (section 5); the windowed rate does not.</p>
+<p><strong>Figure 15.</strong> For the 24,253,156 vehicles in a real area in 2017 and aged 4+, by category of six characteristics: the share static 2016-2018 (<code>prop_static</code> in <code>set2_static_by_*.csv</code>), with 95% Wilson intervals that are mostly narrower than the points, and the windowed and unwindowed mean movement rates (<code>set6_moverate_by_*.csv</code>). The unwindowed rate falls with age by construction (section 5); the windowed rate does not.</p>
 <p><img src="churn_tables_report_figures/cross-1.png" class="img-fluid"></p>
 <p><strong>Figure 16.</strong> The same 2017 cohort cross-tabulated age band by mileage band (3 bands): the share static in each cell (left, <code>set2_cross_age_mileage3_long.csv</code>) and its windowed movement rate (right, <code>set6_cross_age_mileage3_long.csv</code>). * marks cells with fewer than 1,000 vehicles.</p>
 <p><img src="churn_tables_report_figures/cross-2.png" class="img-fluid"></p>
@@ -3091,7 +3091,7 @@ ul.task-list li input[type="checkbox"] {
 <li>All other: every other area</li>
 </ul>
 The Partial London, clean air zone and Scottish LEZ areas are repeated after their group row (<code>geography = partial_london_pca</code>, <code>caz_pca</code>, <code>scottish_lez_pca</code>). <code>set7_area_definitions.csv</code> lists the schemes, their class and when they began charging or penalising cars, and the config <code>set7</code> section holds the lists. <strong>Sum the <code>pca</code> rows only</strong>; the other rows group or repeat them. The group rows add up to the <code>pca</code> rows.</li>
-<li><strong>Years.</strong> 2016 is the base year, before the London T-charge (announced in February 2017, charging pre-Euro 4 vehicles in central London from October 2017). 7A counts every category from 2016 to 2022 and the non-compliant categories again in 2024; 7D follows the 2016 vehicles to the end year, 2024, the last complete year (the final data year still has most of its MOT tests to come). In 2016, 37,767,683 vehicles were in a real area.</li>
+<li><strong>Years.</strong> 2016 is the base year, before the London T-charge (announced in February 2017, charging pre-Euro 4 vehicles in central London from October 2017). 7A counts every category from 2016 to 2022 and the non-compliant categories again in 2024; 7D follows the 2016 vehicles to the end year, 2024, the last complete year (the final data year still has most of its MOT tests to come). In 2016, 35,153,652 vehicles were in a real area.</li>
 <li><strong>Variables.</strong> <code>caz_status</code> is worked out in Set 7 from fuel, first use year and the Euro standard. Both conditions of the charging rule must hold:
 <ul>
 <li><strong>petrol</strong> first used before 2006 and not Euro 4 or later → <code>petrol_pre2006_not_euro4</code></li>
@@ -3116,11 +3116,11 @@ These add up to the row: <code>n_left_fleet + n_same_area</code> + the moved cou
 <ul>
 <li><code>n_unknown</code> = <code>n_vehicles_YYYY</code>.</li>
 </ul>
-Each subset gives its count, and for each year the vehicles with a mileage (<code>n_with_mileage_YYYY</code>) with their average and total. Those cover different vehicles in the two years: fewer vehicles have an end-year mileage, so the end-year total falls further than the mileage driven did, and count × average does not give the total. For a like-for-like comparison use the <code>_both</code> columns, which take only the vehicles with a mileage in both years (<code>n_with_mileage_both</code>). <code>n_no_mileage_YYYY_*</code> counts the vehicles located in the end year but with no mileage that year: an area is carried forward for two years after a vehicle’s last MOT, so most of these are past their last test and will be <code>dead</code> a year or two later. An empty subset has no average.</li>
+Each subset gives its count, and for each year the vehicles with a mileage (<code>n_with_mileage_YYYY</code>) with their average and total. Those cover different vehicles in the two years: fewer vehicles have an end-year mileage, so the end-year total falls further than the mileage driven did, and count × average does not give the total. For a like-for-like comparison use the <code>_both</code> columns, which take only the vehicles with a mileage in both years (<code>n_with_mileage_both</code>). <code>n_no_mileage_YYYY_*</code> counts the vehicles located in the end year but with no mileage that year: an area is kept into the year after a vehicle’s last MOT while its certificate is valid on 1 July, so many of these are past their last test and will be <code>dead</code> a year later. An empty subset has no average.</li>
 <li><code>set7e_noncompliant_change_from_year-1.csv</code> - Set 1b (lag 1) for the non-compliant vehicles at the Set 7 rows, every year: <code>same</code> were in the same area (or group) a year earlier, <code>different</code> anywhere else or nowhere. <code>geography = status</code> rows are the vehicles <code>dead</code>, <code>unborn</code> or <code>unknown</code> that year.</li>
 <li><code>set7e_noncompliant_flows_year-1.csv</code> - Set 1d for the same vehicles and rows: <code>different</code> split into moved in, new and reappeared, and the outflows into moved, dead and unobserved; both years’ stock reconcile exactly. The last two years are provisional, as <code>dead</code> lags the last MOT.</li>
-<li><code>set7_check_caz_status_change.csv</code> - how the Euro condition changes the date-only category, by where the Euro status came from. Of the 10,124,226 petrol vehicles first used before 2006, 400,776 are Euro 4 or later and move to <code>other</code>. Of the 11,814,293 diesels first used before 2015, 522,270 are Euro 6 and move. Almost all of these moves rest on a recorded or borrowed standard. Where the standard was assumed from the date (<code>euro_schedule</code>), the Euro condition repeats the date test and moves almost nothing. The categories therefore partly reflect which vehicles have a recorded standard.</li>
-<li><code>set7_check_caz_category_vs_eurostatus.csv</code> and <code>set7_check_caz_proxy_agreement_by_source.csv</code> - checks of the date-only proxy (<code>caz_cat</code>) against the Euro standard. Only <code>dvla</code> (recorded on the vehicle) and <code>variant</code> / <code>model_year_fuel</code> (the recorded value of similar vehicles) test the proxy independently. Of the <code>petrol_pre2006</code> cars with one of those standards, only 10.2% are below Euro 4; for <code>diesel_pre2015</code> the figure is 77.7%.</li>
+<li><code>set7_check_caz_status_change.csv</code> - how the Euro condition changes the date-only category, by where the Euro status came from. Of the 8,284,526 petrol vehicles first used before 2006, 319,238 are Euro 4 or later and move to <code>other</code>. Of the 11,152,523 diesels first used before 2015, 524,262 are Euro 6 and move. Almost all of these moves rest on a recorded or borrowed standard. Where the standard was assumed from the date (<code>euro_schedule</code>), the Euro condition repeats the date test and moves almost nothing. The categories therefore partly reflect which vehicles have a recorded standard.</li>
+<li><code>set7_check_caz_category_vs_eurostatus.csv</code> and <code>set7_check_caz_proxy_agreement_by_source.csv</code> - checks of the date-only proxy (<code>caz_cat</code>) against the Euro standard. Only <code>dvla</code> (recorded on the vehicle) and <code>variant</code> / <code>model_year_fuel</code> (the recorded value of similar vehicles) test the proxy independently. Of the <code>petrol_pre2006</code> cars with one of those standards, only 0.8% are below Euro 4; for <code>diesel_pre2015</code> the figure is 67.7%.</li>
 </ul></li>
 <li><strong>Traps.</strong>
 <ul>
@@ -3135,7 +3135,7 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <p><img src="churn_tables_report_figures/set7a-map-1.png" class="img-fluid"></p>
 <p><strong>Figure 24.</strong> The share of each postcode area’s located vehicles in 2022 that are petrol first used before 2006 and not Euro 4+, or diesel first used before 2015 and not Euro 6+ (<code>set7a_pca_caz_category_by_year_long.csv</code>).</p>
 <p><img src="churn_tables_report_figures/set7d-1.png" class="img-fluid"></p>
-<p><strong>Figure 25.</strong> For the All and group rows of <code>set7d_noncompliant_2016_destinations_2024.csv</code>. Staying is judged at the row’s own geography, so a move inside a group is staying, and All other spans most of the country. Most of the vehicles still there with no 2024 mileage are past their last MOT and carried forward, so leaving the fleet is understated by about that much.</p>
+<p><strong>Figure 25.</strong> For the All and group rows of <code>set7d_noncompliant_2016_destinations_2024.csv</code>. Staying is judged at the row’s own geography, so a move inside a group is staying, and All other spans most of the country. Most of the vehicles still there with no 2024 mileage are past their last MOT, kept in the area while their last certificate is valid, so leaving the fleet is understated by about that much.</p>
 <p><img src="churn_tables_report_figures/set7e-1.png" class="img-fluid"></p>
 <p><strong>Figure 26.</strong> From the group rows of <code>set7e_noncompliant_flows_year-1.csv</code>: of the non-compliant vehicles in a group a year earlier, the share that moved out of it or were <code>dead</code>. Years right of the dotted line are provisional, as <code>dead</code> lags the last MOT by up to two years.</p>
 <p><img src="churn_tables_report_figures/set7-check-1.png" class="img-fluid"></p>
@@ -3189,58 +3189,58 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <tr class="odd">
 <td style="text-align: left;">set1a_pca_vehicle_counts_change_from_2017.csv</td>
 <td style="text-align: left;">SET1A</td>
-<td style="text-align: right;">565</td>
+<td style="text-align: right;">541</td>
 <td style="text-align: right;">82</td>
-<td style="text-align: right;">129.3</td>
+<td style="text-align: right;">124.4</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set1a2_pca_vehicle_counts_change_from_2017_cohort_only.csv</td>
 <td style="text-align: left;">SET1A2</td>
-<td style="text-align: right;">545</td>
+<td style="text-align: right;">521</td>
 <td style="text-align: right;">82</td>
-<td style="text-align: right;">124.2</td>
+<td style="text-align: right;">119.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set1b_pca_vehicle_counts_change_from_year-1.csv</td>
 <td style="text-align: left;">SET1B</td>
-<td style="text-align: right;">783</td>
+<td style="text-align: right;">681</td>
 <td style="text-align: right;">78</td>
-<td style="text-align: right;">147.7</td>
+<td style="text-align: right;">131.4</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set1b_pca_vehicle_counts_change_from_year-2.csv</td>
 <td style="text-align: left;">SET1B</td>
-<td style="text-align: right;">696</td>
+<td style="text-align: right;">673</td>
 <td style="text-align: right;">74</td>
-<td style="text-align: right;">128.4</td>
+<td style="text-align: right;">124.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set1b_pca_vehicle_counts_change_from_year-3.csv</td>
 <td style="text-align: left;">SET1B</td>
-<td style="text-align: right;">673</td>
+<td style="text-align: right;">667</td>
 <td style="text-align: right;">70</td>
-<td style="text-align: right;">118.4</td>
+<td style="text-align: right;">117.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set1c_pca_vehicle_counts_change_from_year-1_age4plus.csv</td>
 <td style="text-align: left;">SET1C</td>
-<td style="text-align: right;">778</td>
+<td style="text-align: right;">671</td>
 <td style="text-align: right;">78</td>
-<td style="text-align: right;">145.4</td>
+<td style="text-align: right;">128.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set1c_pca_vehicle_counts_change_from_year-2_age4plus.csv</td>
 <td style="text-align: left;">SET1C</td>
-<td style="text-align: right;">691</td>
+<td style="text-align: right;">661</td>
 <td style="text-align: right;">74</td>
-<td style="text-align: right;">125.8</td>
+<td style="text-align: right;">120.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set1d_pca_flows_year-1.csv</td>
 <td style="text-align: left;">SET1D</td>
 <td style="text-align: right;">2,261</td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">135.5</td>
+<td style="text-align: right;">135.9</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set2_cross_age_engine4_long.csv</td>
@@ -3345,42 +3345,42 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <td style="text-align: left;">SET2</td>
 <td style="text-align: right;">2,380</td>
 <td style="text-align: right;">24</td>
-<td style="text-align: right;">304.3</td>
+<td style="text-align: right;">301.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set2_pca_engine_size_100cc_vehicle_counts_by_year.csv</td>
 <td style="text-align: left;">SET2</td>
 <td style="text-align: right;">2,380</td>
 <td style="text-align: right;">40</td>
-<td style="text-align: right;">429.2</td>
+<td style="text-align: right;">426.2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set2_pca_engine_size_4band_vehicle_counts_by_year.csv</td>
 <td style="text-align: left;">SET2</td>
 <td style="text-align: right;">2,380</td>
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">95.5</td>
+<td style="text-align: right;">95.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set2_pca_engine_size_vehicle_counts_by_year.csv</td>
 <td style="text-align: left;">SET2</td>
 <td style="text-align: right;">2,380</td>
 <td style="text-align: right;">29</td>
-<td style="text-align: right;">327.6</td>
+<td style="text-align: right;">325.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set2_pca_fuel_type_vehicle_counts_by_year.csv</td>
 <td style="text-align: left;">SET2</td>
 <td style="text-align: right;">2,380</td>
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">90.2</td>
+<td style="text-align: right;">89.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set2_pca_mileageband_vehicle_counts_by_year.csv</td>
 <td style="text-align: left;">SET2</td>
 <td style="text-align: right;">2,380</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">352.4</td>
+<td style="text-align: right;">352.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set2_static_by_ageband.csv</td>
@@ -3450,7 +3450,7 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <td style="text-align: left;">SET3</td>
 <td style="text-align: right;">119</td>
 <td style="text-align: right;">40</td>
-<td style="text-align: right;">27.2</td>
+<td style="text-align: right;">27.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set4_electric_vehicles_by_pca.csv</td>
@@ -3520,7 +3520,7 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <td style="text-align: left;">SET6</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">38</td>
-<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">1.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set6_cross_fuel_engine4_long.csv</td>
@@ -3623,9 +3623,9 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <tr class="odd">
 <td style="text-align: left;">set7_check_caz_category_vs_eurostatus.csv</td>
 <td style="text-align: left;">SET7</td>
-<td style="text-align: right;">190</td>
+<td style="text-align: right;">167</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">6.7</td>
+<td style="text-align: right;">5.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set7_check_caz_proxy_agreement_by_source.csv</td>
@@ -3637,44 +3637,44 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <tr class="odd">
 <td style="text-align: left;">set7_check_caz_status_change.csv</td>
 <td style="text-align: left;">SET7</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">20</td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">1.1</td>
+<td style="text-align: right;">1.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set7a_pca_caz_categories.csv</td>
 <td style="text-align: left;">SET7A</td>
 <td style="text-align: right;">136</td>
 <td style="text-align: right;">60</td>
-<td style="text-align: right;">54.7</td>
+<td style="text-align: right;">54.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set7a_pca_caz_category_by_year_long.csv</td>
 <td style="text-align: left;">SET7A</td>
 <td style="text-align: right;">3,128</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">235.0</td>
+<td style="text-align: right;">234.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set7d_noncompliant_2016_destinations_2024.csv</td>
 <td style="text-align: left;">SET7D</td>
 <td style="text-align: right;">137</td>
 <td style="text-align: right;">130</td>
-<td style="text-align: right;">110.4</td>
+<td style="text-align: right;">109.7</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">set7e_noncompliant_change_from_year-1.csv</td>
 <td style="text-align: left;">SET7E</td>
 <td style="text-align: right;">139</td>
 <td style="text-align: right;">80</td>
-<td style="text-align: right;">47.2</td>
+<td style="text-align: right;">46.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set7e_noncompliant_flows_year-1.csv</td>
 <td style="text-align: left;">SET7E</td>
 <td style="text-align: right;">2,584</td>
 <td style="text-align: right;">14</td>
-<td style="text-align: right;">202.9</td>
+<td style="text-align: right;">202.8</td>
 </tr>
 </tbody>
 </table>
@@ -3788,7 +3788,7 @@ Each subset gives its count, and for each year the vehicles with a mileage (<cod
 <tr class="odd">
 <td style="text-align: left;">set7d_noncompliant_YYYY_destinations_YYYY.csv</td>
 <td style="text-align: left;">Set 7D</td>
-<td style="text-align: left;">Non-compliant vehicles (petrol pre-2006 not Euro 4+, diesel pre-2015 not Euro 6+) in an area in set7.base_year, followed to set7.end_year: count and base-year mileage, those gone (dead), those still in the row, those that moved into Inner London / Outer London / Partial London / Clean air zones / Scottish LEZ / Northern Ireland / All other from outside it, those that moved within the kind of area they were in, and those not located (alive, but no area that year); these add up to the row. Each subset has the vehicles with a mileage each year, the average and total over them, like-for-like figures over the vehicles with a mileage in both years, and those located in the end year with no mileage (mostly past their last MOT, as areas are carried forward two years); All row first, sum geography = pca rows only</td>
+<td style="text-align: left;">Non-compliant vehicles (petrol pre-2006 not Euro 4+, diesel pre-2015 not Euro 6+) in an area in set7.base_year, followed to set7.end_year: count and base-year mileage, those gone (dead), those still in the row, those that moved into Inner London / Outer London / Partial London / Clean air zones / Scottish LEZ / Northern Ireland / All other from outside it, those that moved within the kind of area they were in, and those not located (alive, but no area that year); these add up to the row. Each subset has the vehicles with a mileage each year, the average and total over them, like-for-like figures over the vehicles with a mileage in both years, and those located in the end year with no mileage (mostly past their last MOT, as an area is kept into the year after the last test while its certificate is valid on 1 July); All row first, sum geography = pca rows only</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">set7e_noncompliant_change_from_year-1.csv</td>
@@ -3834,10 +3834,10 @@ targets::tar_make(names = tidyselect::starts_with("churn"))</code></pre>
 <ol type="1">
 <li><strong><code>different</code> includes <code>unknown</code>.</strong> In Set 1 and among Set 7B’s leavers, a vehicle that was simply not seen counts as not being in the same place (Set 7B shows these separately as <code>unknown</code>).</li>
 <li><strong>Moves are only counted between two observed years.</strong> A move across a gap in observation is invisible, so move counts and movement rates are floors, not estimates.</li>
-<li><strong>A location is not always an observation.</strong> A car under three has no MOT, and the annualisation copies its first test’s postcode area back to its first registration; after the last MOT, the area is carried on for two years before the vehicle becomes <code>dead</code>. So a young vehicle cannot be seen to move before its first test, and a scrapped vehicle stays in its area’s stock for about two years. Against DfT’s licensed + SORN counts, the cars aged 3+ located in a postcode area are 6-19% too many, depending on the year (data quality report, cross-checks). The last two or three years of data are also incomplete, because recent first tests are not yet back-filled. <em>(Figures measured when this was written, on the build of 16 October 2026, commit <code>802557f</code>; not updated with each build.)</em></li>
+<li><strong>A location is not always an observation.</strong> A car under three has no MOT, and the annualisation copies its first test’s postcode area back to its first registration; after a last MOT taken from July on, the area is kept for one more year, while the certificate is still valid on 1 July, before the vehicle becomes <code>dead</code>. So a young vehicle cannot be seen to move before its first test, and a vehicle scrapped after such a test stays in its area’s stock for a year. The cars aged 3+ located in a postcode area are compared with DfT’s licensed + SORN counts in the data quality report (<code>quality/dft_stock_by_year.csv</code>). The last two or three years of data are also incomplete, because recent first tests are not yet back-filled.</li>
 <li><strong><code>movement_rate</code> falls with age by construction.</strong> Use the windowed rate for any comparison across ages or characteristics (section 5).</li>
 <li><strong>Set 1b’s <code>different</code> includes new vehicles</strong>, about 30% of it in a typical year. Use Set 1d’s <code>in_moved</code> and <code>out_moved</code> for moves. <em>(Figures measured when this was written, on the build of 16 October 2026, commit <code>802557f</code>; not updated with each build.)</em></li>
-<li><strong>Sets 2 part 2, 3 and 6 are about a 2017 cohort</strong> (35.9% to 50.4% of all vehicles, depending on the table). They say nothing about vehicles that arrived afterwards.</li>
+<li><strong>Sets 2 part 2, 3 and 6 are about a 2017 cohort</strong> (32.2% to 46.7% of all vehicles, depending on the table). They say nothing about vehicles that arrived afterwards.</li>
 <li><strong>Unknown characteristics are handled two ways.</strong> Wide tables put them in an <code>NA</code> column; per-category tables drop them. Totals between the two differ by exactly that amount.</li>
 <li><strong>Averages skip missing values rather than treating them as zero.</strong> An average mileage is over vehicles with a recorded mileage; divide the count columns yourself if you want a per-vehicle figure over everybody.</li>
 <li><strong>Northern Ireland is one area, <code>BT</code>.</strong> It is included unless <code>exclude_ni_rows</code> is <code>TRUE</code> (currently FALSE).</li>

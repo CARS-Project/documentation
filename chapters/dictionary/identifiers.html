@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -626,7 +626,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong><code>vehicle_id</code></strong> is the row number in the linked input file (<a href="../topics/sources.html" class="quarto-xref"><span>Chapter 8</span></a>). It is unique within one version of the data but <strong>not stable between versions</strong>: a new delivery renumbers the vehicles (<a href="../pitfalls.html" class="quarto-xref"><span>Chapter 29</span></a>). To follow a vehicle across versions, join on the registration instead (<a href="registration.html" class="quarto-xref"><span>Chapter 34</span></a>).</li>
 <li><strong><code>dup_vrm</code></strong> flags a DVSA registration that appears on more than one row. Duplicates are kept and flagged rather than dropped, because it is not known which row is right.</li>
-<li><strong>The <code>scope_</code> flags</strong> record the evidence that the vehicle existed at some point from 2005. A vehicle is kept if any of the four is <code>TRUE</code>; the 138.2 million input rows become 93.4 million in-scope vehicles. The flags are not exclusive, and a vehicle often meets several.</li>
+<li><strong>The <code>scope_</code> flags</strong> record the evidence that the vehicle existed at some point from 2005. A vehicle is kept if any of the four is <code>TRUE</code>; the 138.2 million input rows become 93.0 million in-scope vehicles. The flags are not exclusive, and a vehicle often meets several.</li>
 </ul>
 <p>How identifiers are assigned is set out in <a href="../../chapters/topics/identifiers.html#method-identifiers">Identifiers and duplicates</a>, and the scope rules in <a href="../../chapters/topics/coverage.html#method-scope">Scope: which vehicles are kept</a>. <a href="../topics/pipeline.html" class="quarto-xref"><span>Chapter 9</span></a> explains why the table keeps vehicles for which little is known.</p>
 <div class="cell" data-layout-align="center">

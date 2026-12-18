@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -662,7 +662,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Revenue weight, the maximum permitted gross mass (kg): DVLA (same vehicle only), else the most common value of vehicles with the same make/model/birth year/fuel/engine size (variant), else of the same make/model/birth year/fuel (model_year_fuel); see revenue_weight_src</td>
-<td style="text-align: left;">32.18%</td>
+<td style="text-align: left;">38.1%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/backfill.html#quality-sources">Quality</a></td>
 </tr>
 <tr class="even">
@@ -671,7 +671,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Source of the matching harmonised column: dvsa or dvla (recorded), variant (same make/model/birth year/fuel/engine size) or model_year_fuel (same make/model/birth year/fuel)</td>
-<td style="text-align: left;">32.18%</td>
+<td style="text-align: left;">38.1%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/backfill.html#quality-sources">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -680,7 +680,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">69.51%</td>
+<td style="text-align: left;">69.35%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a></td>
 </tr>
 <tr class="even">
@@ -689,7 +689,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">EU mass in running order (kg): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">25.7%</td>
+<td style="text-align: left;">25.54%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="odd">
@@ -698,7 +698,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">RDW kerb mass (kg): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">23.02%</td>
+<td style="text-align: left;">22.87%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="even">
@@ -707,7 +707,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">RDW length (mm): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">49.22%</td>
+<td style="text-align: left;">49.08%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="odd">
@@ -716,7 +716,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">RDW width (mm): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">60.55%</td>
+<td style="text-align: left;">60.47%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="even">
@@ -725,7 +725,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">RDW height (mm): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">39.84%</td>
+<td style="text-align: left;">39.67%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="odd">
@@ -734,7 +734,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">Wheelbase (mm): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">28.29%</td>
+<td style="text-align: left;">28.14%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="even">
@@ -743,7 +743,7 @@ Table&nbsp;39.1: Mass and size columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">EU footprint, wheelbase x track (m2): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">28.93%</td>
+<td style="text-align: left;">28.78%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 </tbody>
@@ -771,7 +771,7 @@ Table&nbsp;39.1: Mass and size columns.
 </section>
 <section id="coverage" class="level2" data-number="39.2">
 <h2 data-number="39.2" class="anchored" data-anchor-id="coverage"><span class="header-section-number">39.2</span> Coverage</h2>
-<p>The revenue weight is the least complete of the DVLA attributes. The DVLA records it for only 30% of vehicles, even though a VES record was found for far more, and most of those with a value were first used since 2010 (<a href="#fig-dd-mass" class="quarto-xref">Figure&nbsp;<span>39.1</span></a>). The backfill raises coverage to 68%, but only to 47% for vehicles first used before 2000, as few similar vehicles of that age have a recorded value to copy.</p>
+<p>The revenue weight is the least complete of the DVLA attributes. The DVLA records it for only 31% of vehicles, even though a VES record was found for far more, and most of those with a value were first used since 2010 (<a href="#fig-dd-mass" class="quarto-xref">Figure&nbsp;<span>39.1</span></a>). The backfill raises coverage to 62%, but only to 33% for vehicles first used before 2000, as few similar vehicles of that age have a recorded value to copy.</p>
 <p>Because most values are filled rather than recorded, check results that depend on mass against the recorded values only (<code>revenue_weight_src = 'dvla'</code>; <a href="../pitfalls.html" class="quarto-xref"><span>Chapter 29</span></a>).</p>
 <p>The RACF columns are present only for cars whose model was linked and whose linked RACF rows have a plausible value. The EU mass and footprint and the RDW kerb mass are present for most cars: <code>mass_kg</code> for 74% of all vehicles. The RDW length and width are present for fewer (<code>length_mm</code> for 51%), as fewer models were matched to those fields of the register.</p>
 <div class="cell" data-layout-align="center">
@@ -804,82 +804,82 @@ Table&nbsp;39.2: Share of vehicles with a value, by year of first use.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>revenue_weight</code></td>
-<td style="text-align: right;">67.8%</td>
-<td style="text-align: right;">46.9%</td>
-<td style="text-align: right;">71.7%</td>
-<td style="text-align: right;">75.0%</td>
-<td style="text-align: right;">72.2%</td>
+<td style="text-align: right;">61.9%</td>
+<td style="text-align: right;">32.7%</td>
+<td style="text-align: right;">66.3%</td>
+<td style="text-align: right;">71.2%</td>
+<td style="text-align: right;">70.8%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>revenue_weight_src</code></td>
-<td style="text-align: right;">67.8%</td>
-<td style="text-align: right;">46.9%</td>
-<td style="text-align: right;">71.7%</td>
-<td style="text-align: right;">75.0%</td>
-<td style="text-align: right;">72.2%</td>
+<td style="text-align: right;">61.9%</td>
+<td style="text-align: right;">32.7%</td>
+<td style="text-align: right;">66.3%</td>
+<td style="text-align: right;">71.2%</td>
+<td style="text-align: right;">70.8%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>revenueWeight_DVLA</code></td>
-<td style="text-align: right;">30.5%</td>
-<td style="text-align: right;">6.3%</td>
-<td style="text-align: right;">12.7%</td>
+<td style="text-align: right;">30.7%</td>
+<td style="text-align: right;">6.1%</td>
+<td style="text-align: right;">12.6%</td>
 <td style="text-align: right;">51.3%</td>
-<td style="text-align: right;">53.8%</td>
+<td style="text-align: right;">54.9%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>mass_kg</code></td>
-<td style="text-align: right;">74.3%</td>
-<td style="text-align: right;">65.7%</td>
-<td style="text-align: right;">79.2%</td>
-<td style="text-align: right;">80.2%</td>
-<td style="text-align: right;">64.5%</td>
+<td style="text-align: right;">74.5%</td>
+<td style="text-align: right;">66.0%</td>
+<td style="text-align: right;">79.3%</td>
+<td style="text-align: right;">80.4%</td>
+<td style="text-align: right;">64.6%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>kerb_weight_kg</code></td>
-<td style="text-align: right;">77.0%</td>
-<td style="text-align: right;">75.8%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">80.3%</td>
-<td style="text-align: right;">64.7%</td>
+<td style="text-align: right;">77.1%</td>
+<td style="text-align: right;">76.1%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">80.5%</td>
+<td style="text-align: right;">64.8%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>length_mm</code></td>
-<td style="text-align: right;">50.8%</td>
-<td style="text-align: right;">24.1%</td>
-<td style="text-align: right;">47.3%</td>
-<td style="text-align: right;">64.6%</td>
-<td style="text-align: right;">63.3%</td>
+<td style="text-align: right;">50.9%</td>
+<td style="text-align: right;">24.2%</td>
+<td style="text-align: right;">47.4%</td>
+<td style="text-align: right;">64.8%</td>
+<td style="text-align: right;">63.4%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>width_mm</code></td>
 <td style="text-align: right;">39.5%</td>
-<td style="text-align: right;">9.7%</td>
+<td style="text-align: right;">9.5%</td>
 <td style="text-align: right;">19.2%</td>
-<td style="text-align: right;">66.6%</td>
+<td style="text-align: right;">66.7%</td>
 <td style="text-align: right;">62.3%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>height_mm</code></td>
-<td style="text-align: right;">60.2%</td>
-<td style="text-align: right;">26.4%</td>
-<td style="text-align: right;">63.6%</td>
-<td style="text-align: right;">76.6%</td>
-<td style="text-align: right;">63.4%</td>
+<td style="text-align: right;">60.3%</td>
+<td style="text-align: right;">26.5%</td>
+<td style="text-align: right;">63.7%</td>
+<td style="text-align: right;">76.8%</td>
+<td style="text-align: right;">63.5%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>wheelbase_mm</code></td>
-<td style="text-align: right;">71.7%</td>
-<td style="text-align: right;">63.0%</td>
-<td style="text-align: right;">78.3%</td>
-<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">71.9%</td>
+<td style="text-align: right;">63.3%</td>
+<td style="text-align: right;">78.4%</td>
+<td style="text-align: right;">80.2%</td>
 <td style="text-align: right;">54.6%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>footprint_m2</code></td>
-<td style="text-align: right;">71.1%</td>
-<td style="text-align: right;">61.6%</td>
-<td style="text-align: right;">77.2%</td>
-<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">71.2%</td>
+<td style="text-align: right;">61.9%</td>
+<td style="text-align: right;">77.3%</td>
+<td style="text-align: right;">80.1%</td>
 <td style="text-align: right;">54.5%</td>
 </tr>
 </tbody>

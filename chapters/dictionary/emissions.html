@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -671,7 +671,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">CO2 emissions (g/km): DVLA (same vehicle only), else variant, else model_year_fuel backfill (see co2_src). A recorded 0 is kept only for Electric and Fuel Cells vehicles; for anything else it is impossible, so it is cleared before the backfill and the vehicle is filled from similar vehicles (see co2_check)</td>
-<td style="text-align: left;">26.14%</td>
+<td style="text-align: left;">29.33%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/backfill.html#quality-sources">Quality</a></td>
 </tr>
 <tr class="even">
@@ -680,7 +680,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Source of the matching harmonised column: dvsa or dvla (recorded), variant (same make/model/birth year/fuel/engine size) or model_year_fuel (same make/model/birth year/fuel)</td>
-<td style="text-align: left;">26.14%</td>
+<td style="text-align: left;">29.33%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/backfill.html#quality-sources">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -698,7 +698,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">38%</td>
+<td style="text-align: left;">38.26%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/dvla-record.html#quality-ves-ignored">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -716,7 +716,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Source of euro_status: dvla (recorded), variant or model_year_fuel (backfilled from similar vehicles), or euro_schedule (the standard that was compulsory for new registrations of that body type when the vehicle was made)</td>
-<td style="text-align: left;">8.84%</td>
+<td style="text-align: left;">8.52%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/emissions.html#method-euro-status">Method</a> · <a href="../../chapters/topics/emissions.html#quality-euro-coverage">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -725,7 +725,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Euro emission standard number parsed from euro_status (Roman numerals converted)</td>
-<td style="text-align: left;">8.84%</td>
+<td style="text-align: left;">8.52%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/fuel-engine.html#method-derived-fields">Method</a> · <a href="../../chapters/topics/emissions.html#quality-euro-coverage">Quality</a></td>
 </tr>
 <tr class="even">
@@ -743,7 +743,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">85.44%</td>
+<td style="text-align: left;">85.18%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/emissions.html#method-euro-status">Method</a></td>
 </tr>
 <tr class="even">
@@ -752,7 +752,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">92.84%</td>
+<td style="text-align: left;">92.65%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/emissions.html">Topic</a></td>
 </tr>
 <tr class="odd">
@@ -761,7 +761,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">EU NEDC CO2 (g/km): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">34.62%</td>
+<td style="text-align: left;">34.5%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="even">
@@ -770,7 +770,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">EU WLTP CO2 (g/km): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">85.35%</td>
+<td style="text-align: left;">85.31%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="odd">
@@ -779,7 +779,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">EU energy use (Wh/km): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">91.79%</td>
+<td style="text-align: left;">91.76%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="even">
@@ -788,7 +788,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">EU electric range (km): fleet-weighted mean over the linked RACF rows with a plausible value. A value for the model, not a measurement of this car</td>
-<td style="text-align: left;">94.46%</td>
+<td style="text-align: left;">94.44%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 <tr class="odd">
@@ -797,7 +797,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">Most common VCA Euro sub-standard of the listings (3, 4, 5, 6, 6b, 6c, 6d-TEMP, 6d, 6e, 6e-bis, 6e-bis-FCM, 6 (BEV)); only from the car’s own variant or model in a guide of its own years</td>
-<td style="text-align: left;">48.14%</td>
+<td style="text-align: left;">47.91%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -806,7 +806,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA lab NOx (mg/km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">48.15%</td>
+<td style="text-align: left;">48.05%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -815,7 +815,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">Which VCA group gave vca_nox_mg_km: variant, model or euro_fuel. An attribute the car’s own group lacks (VCA did not publish it in that guide) comes from the next group</td>
-<td style="text-align: left;">48.15%</td>
+<td style="text-align: left;">48.05%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -824,7 +824,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">Interquartile range of VCA lab NOx over the listings (mg/km)</td>
-<td style="text-align: left;">48.28%</td>
+<td style="text-align: left;">48.18%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -833,7 +833,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA lab CO (mg/km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">38.32%</td>
+<td style="text-align: left;">38.07%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -842,7 +842,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA lab total hydrocarbons (mg/km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">59.08%</td>
+<td style="text-align: left;">59%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -851,7 +851,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA lab hydrocarbons + NOx (mg/km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">55.53%</td>
+<td style="text-align: left;">55.46%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -860,7 +860,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA lab particulate mass (mg/km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">64.43%</td>
+<td style="text-align: left;">64.26%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -869,7 +869,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA real driving emissions NOx, whole test (mg/km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">82.42%</td>
+<td style="text-align: left;">82.32%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -878,7 +878,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA real driving emissions NOx, urban (mg/km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">82.42%</td>
+<td style="text-align: left;">82.32%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -887,7 +887,7 @@ Table&nbsp;41.1: Emissions columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA pass-by noise (dB(A)): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">34.08%</td>
+<td style="text-align: left;">33.85%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 </tbody>
@@ -915,13 +915,13 @@ Table&nbsp;41.1: Emissions columns.
 </section>
 <section id="coverage" class="level2" data-number="41.2">
 <h2 data-number="41.2" class="anchored" data-anchor-id="coverage"><span class="header-section-number">41.2</span> Coverage</h2>
-<p>CO<sub>2</sub> has been recorded since vehicle tax began to depend on it, for cars registered from March 2001, so the DVLA figure is almost never present for vehicles first used before then (<a href="#fig-dd-emissions" class="quarto-xref">Figure&nbsp;<span>41.1</span></a>). The backfill cannot help here, as similar vehicles of the same age have no figure either: <code>co2</code> is present for only 9% of vehicles first used before 2000, against 93% of those first used in the 2010s. The DVLA figure dips again for the newest vehicles, not yet looked up in the VES (<a href="dvla-status.html" class="quarto-xref"><span>Chapter 45</span></a>), and the backfill fills most of that gap.</p>
-<p>The DVLA recorded a Euro status for only 15% of vehicles, almost all first used since 2018. The backfill and the assumed standard raise this to 91% with a standard (<code>euro_standard</code>), but most of the values are therefore not records. For cars, 61% of Euro statuses are assumed from the date. <code>euro_status</code> is never blank: where no standard applies it says why instead, <code>pre_euro</code> for vehicles made before the first standard of their class (in 1992 for cars), <code>no_schedule</code> for body types with no Euro schedule and <code>no_date</code> where the vehicle has no date to place it. <code>euro_standard</code> is blank for these.</p>
+<p>CO<sub>2</sub> has been recorded since vehicle tax began to depend on it, for cars registered from March 2001, so the DVLA figure is almost never present for vehicles first used before then (<a href="#fig-dd-emissions" class="quarto-xref">Figure&nbsp;<span>41.1</span></a>). The backfill cannot help here, as similar vehicles of the same age have no figure either: <code>co2</code> is present for only 0% of vehicles first used before 2000, against 93% of those first used in the 2010s. The DVLA figure dips again for the newest vehicles, not yet looked up in the VES (<a href="dvla-status.html" class="quarto-xref"><span>Chapter 45</span></a>), and the backfill fills most of that gap.</p>
+<p>The DVLA recorded a Euro status for only 15% of vehicles, almost all first used since 2018. The backfill and the assumed standard raise this to 91% with a standard (<code>euro_standard</code>), but most of the values are therefore not records. For cars, 65% of Euro statuses are assumed from the date. <code>euro_status</code> is never blank: where no standard applies it says why instead, <code>pre_euro</code> for vehicles made before the first standard of their class (in 1992 for cars), <code>no_schedule</code> for body types with no Euro schedule and <code>no_date</code> where the vehicle has no date to place it. <code>euro_standard</code> is blank for these.</p>
 <p><code>realDrivingEmissions_DVLA</code>, the DVLA’s Real Driving Emissions (RDE) field, is present only for some vehicles first used since 2019, and is not used by the pipeline.</p>
 <p>The RACF columns are present only for cars whose model was linked and whose linked RACF rows have a plausible value, and their coverage follows the test each figure comes from:</p>
 <ul>
 <li><strong>NEDC CO<sub>2</sub></strong> applies to cars approved before the WLTP test replaced it, so <code>co2_nedc</code> is present for most cars first used up to 2020 and <code>co2_wltp</code> for most of those first used from 2018 (62% of vehicles first used in 2022). Cars first used from 2018 to 2020 often have both.</li>
-<li><strong>Energy use and electric range</strong> apply only to plug-in cars, so they are present for 5.5% of vehicles, rising for the newest.</li>
+<li><strong>Energy use and electric range</strong> apply only to plug-in cars, so they are present for 5.6% of vehicles, rising for the newest.</li>
 </ul>
 <p>The VCA columns are present only for linked cars first used from about 2000, and each pollutant only where VCA published it:</p>
 <ul>
@@ -959,19 +959,19 @@ Table&nbsp;41.2: Share of vehicles with a value, by year of first use.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>co2</code></td>
-<td style="text-align: right;">73.9%</td>
-<td style="text-align: right;">8.6%</td>
-<td style="text-align: right;">87.2%</td>
+<td style="text-align: right;">70.7%</td>
+<td style="text-align: right;">0.3%</td>
+<td style="text-align: right;">81.6%</td>
 <td style="text-align: right;">92.6%</td>
-<td style="text-align: right;">91.9%</td>
+<td style="text-align: right;">92.3%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>co2_src</code></td>
-<td style="text-align: right;">73.9%</td>
-<td style="text-align: right;">8.6%</td>
-<td style="text-align: right;">87.2%</td>
+<td style="text-align: right;">70.7%</td>
+<td style="text-align: right;">0.3%</td>
+<td style="text-align: right;">81.6%</td>
 <td style="text-align: right;">92.6%</td>
-<td style="text-align: right;">91.9%</td>
+<td style="text-align: right;">92.3%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>co2_check</code></td>
@@ -983,11 +983,11 @@ Table&nbsp;41.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>co2Emissions_DVLA</code></td>
-<td style="text-align: right;">62.0%</td>
-<td style="text-align: right;">1.2%</td>
-<td style="text-align: right;">56.5%</td>
-<td style="text-align: right;">96.0%</td>
-<td style="text-align: right;">81.6%</td>
+<td style="text-align: right;">61.7%</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">55.6%</td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;">82.8%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>euro_status</code></td>
@@ -999,19 +999,19 @@ Table&nbsp;41.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>euro_status_src</code></td>
-<td style="text-align: right;">91.2%</td>
-<td style="text-align: right;">68.0%</td>
-<td style="text-align: right;">96.8%</td>
+<td style="text-align: right;">91.5%</td>
+<td style="text-align: right;">68.6%</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">97.3%</td>
 <td style="text-align: right;">97.2%</td>
-<td style="text-align: right;">96.9%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>euro_standard</code></td>
-<td style="text-align: right;">91.2%</td>
-<td style="text-align: right;">68.0%</td>
-<td style="text-align: right;">96.8%</td>
+<td style="text-align: right;">91.5%</td>
+<td style="text-align: right;">68.6%</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">97.3%</td>
 <td style="text-align: right;">97.2%</td>
-<td style="text-align: right;">96.9%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>euro_check</code></td>
@@ -1023,47 +1023,47 @@ Table&nbsp;41.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>euroStatus_DVLA</code></td>
-<td style="text-align: right;">14.6%</td>
+<td style="text-align: right;">14.8%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">9.7%</td>
-<td style="text-align: right;">67.4%</td>
+<td style="text-align: right;">68.9%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>realDrivingEmissions_DVLA</code></td>
-<td style="text-align: right;">7.2%</td>
+<td style="text-align: right;">7.4%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
-<td style="text-align: right;">0.5%</td>
-<td style="text-align: right;">41.1%</td>
+<td style="text-align: right;">0.4%</td>
+<td style="text-align: right;">42.1%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>co2_nedc</code></td>
-<td style="text-align: right;">65.4%</td>
-<td style="text-align: right;">61.0%</td>
-<td style="text-align: right;">78.8%</td>
-<td style="text-align: right;">79.9%</td>
+<td style="text-align: right;">65.5%</td>
+<td style="text-align: right;">61.2%</td>
+<td style="text-align: right;">78.9%</td>
+<td style="text-align: right;">80.0%</td>
 <td style="text-align: right;">19.3%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>co2_wltp</code></td>
-<td style="text-align: right;">14.6%</td>
+<td style="text-align: right;">14.7%</td>
 <td style="text-align: right;">0.2%</td>
 <td style="text-align: right;">0.2%</td>
 <td style="text-align: right;">16.7%</td>
-<td style="text-align: right;">54.5%</td>
+<td style="text-align: right;">54.6%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>e_consumption_wh_km</code></td>
 <td style="text-align: right;">8.2%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
-<td style="text-align: right;">8.9%</td>
-<td style="text-align: right;">31.7%</td>
+<td style="text-align: right;">9.0%</td>
+<td style="text-align: right;">31.8%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>e_range_km</code></td>
-<td style="text-align: right;">5.5%</td>
+<td style="text-align: right;">5.6%</td>
 <td style="text-align: right;">0.1%</td>
 <td style="text-align: right;">0.1%</td>
 <td style="text-align: right;">0.2%</td>
@@ -1071,91 +1071,91 @@ Table&nbsp;41.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_euro_substandard</code></td>
-<td style="text-align: right;">51.9%</td>
+<td style="text-align: right;">52.1%</td>
 <td style="text-align: right;">0.0%</td>
-<td style="text-align: right;">55.4%</td>
-<td style="text-align: right;">79.7%</td>
 <td style="text-align: right;">55.5%</td>
+<td style="text-align: right;">79.8%</td>
+<td style="text-align: right;">55.8%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_nox_mg_km</code></td>
-<td style="text-align: right;">51.9%</td>
-<td style="text-align: right;">1.3%</td>
-<td style="text-align: right;">44.6%</td>
-<td style="text-align: right;">80.9%</td>
-<td style="text-align: right;">71.6%</td>
+<td style="text-align: right;">52.0%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">44.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">71.8%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_nox_from</code></td>
-<td style="text-align: right;">51.9%</td>
-<td style="text-align: right;">1.3%</td>
-<td style="text-align: right;">44.6%</td>
-<td style="text-align: right;">80.9%</td>
-<td style="text-align: right;">71.6%</td>
+<td style="text-align: right;">52.0%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">44.4%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">71.8%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_nox_iqr_mg_km</code></td>
-<td style="text-align: right;">51.7%</td>
-<td style="text-align: right;">1.3%</td>
-<td style="text-align: right;">44.2%</td>
-<td style="text-align: right;">80.9%</td>
-<td style="text-align: right;">71.6%</td>
+<td style="text-align: right;">51.8%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">44.0%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">71.8%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_co_mg_km</code></td>
-<td style="text-align: right;">61.7%</td>
+<td style="text-align: right;">61.9%</td>
 <td style="text-align: right;">8.1%</td>
-<td style="text-align: right;">71.4%</td>
-<td style="text-align: right;">80.9%</td>
-<td style="text-align: right;">71.7%</td>
+<td style="text-align: right;">71.5%</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">72.0%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_thc_mg_km</code></td>
-<td style="text-align: right;">40.9%</td>
+<td style="text-align: right;">41.0%</td>
 <td style="text-align: right;">0.0%</td>
-<td style="text-align: right;">30.4%</td>
-<td style="text-align: right;">61.9%</td>
-<td style="text-align: right;">70.2%</td>
+<td style="text-align: right;">30.2%</td>
+<td style="text-align: right;">62.0%</td>
+<td style="text-align: right;">70.4%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_thc_nox_mg_km</code></td>
 <td style="text-align: right;">44.5%</td>
-<td style="text-align: right;">1.3%</td>
-<td style="text-align: right;">43.0%</td>
-<td style="text-align: right;">60.3%</td>
-<td style="text-align: right;">69.1%</td>
+<td style="text-align: right;">1.2%</td>
+<td style="text-align: right;">43.1%</td>
+<td style="text-align: right;">60.1%</td>
+<td style="text-align: right;">69.3%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_pm_mg_km</code></td>
-<td style="text-align: right;">35.6%</td>
+<td style="text-align: right;">35.7%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">14.0%</td>
-<td style="text-align: right;">62.0%</td>
-<td style="text-align: right;">69.1%</td>
+<td style="text-align: right;">62.1%</td>
+<td style="text-align: right;">69.3%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_rde_nox_mg_km</code></td>
-<td style="text-align: right;">17.6%</td>
+<td style="text-align: right;">17.7%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">15.6%</td>
-<td style="text-align: right;">74.4%</td>
+<td style="text-align: right;">74.6%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_rde_nox_urban_mg_km</code></td>
-<td style="text-align: right;">17.6%</td>
+<td style="text-align: right;">17.7%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">15.6%</td>
-<td style="text-align: right;">74.4%</td>
+<td style="text-align: right;">74.6%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_noise_db</code></td>
-<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">66.2%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">81.3%</td>
-<td style="text-align: right;">76.4%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">81.4%</td>
+<td style="text-align: right;">76.6%</td>
 </tr>
 </tbody>
 </table>

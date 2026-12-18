@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -708,7 +708,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DfT VEH0220</td>
 <td style="text-align: left;">Fuel as the DfT vehicle licensing statistics record it for this make and model (VEH0220), which unlike DVSA and DVLA separates plug-in hybrids from other hybrids. NA where the make/model has no DfT vehicles of this fuel group, or where no one DfT fuel is common enough to choose (see fuel_DFT_src)</td>
-<td style="text-align: left;">5.54%</td>
+<td style="text-align: left;">5.28%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/fuel-engine.html#method-plug-in-hybrids">Method</a> · <a href="../../chapters/topics/fuel-engine.html#quality-plug-in-coverage">Quality</a></td>
 </tr>
 <tr class="even">
@@ -717,7 +717,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">How fuel_DFT was found: dft_model (the DfT model string’s most common fuel of this group), dft_genmodel (the generic model’s), ambiguous_model / ambiguous_genmodel (a match, but no single DfT fuel reaches the checks.dft_fuel_share threshold) or no_reference</td>
-<td style="text-align: left;">0.14%</td>
+<td style="text-align: left;">0.16%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/fuel-engine.html#method-plug-in-hybrids">Method</a> · <a href="../../chapters/topics/fuel-engine.html#quality-plug-in-coverage">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -735,7 +735,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">23.06%</td>
+<td style="text-align: left;">24.22%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/fuel-engine.html#method-fuel">Method</a> · <a href="../../chapters/topics/fuel-engine.html#quality-fuel-changes">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -771,7 +771,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">DVSA</td>
 <td style="text-align: left;">As supplied by DVSA</td>
-<td style="text-align: left;">17.11%</td>
+<td style="text-align: left;">16.84%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/fuel-engine.html#method-engine-size">Method</a></td>
 </tr>
 <tr class="odd">
@@ -780,7 +780,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">24.05%</td>
+<td style="text-align: left;">25.18%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/fuel-engine.html#method-engine-size">Method</a></td>
 </tr>
 <tr class="even">
@@ -789,7 +789,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">Most common VCA powertrain of the listings (ICE, Micro hybrid, MHEV, HEV, PHEV, REEV, BEV)</td>
-<td style="text-align: left;">34.08%</td>
+<td style="text-align: left;">33.85%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -798,7 +798,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA engine power (kW): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">84.42%</td>
+<td style="text-align: left;">84.34%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -807,7 +807,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">Most common VCA gearbox of the listings (Manual, Automatic, Dual-clutch, …)</td>
-<td style="text-align: left;">34.49%</td>
+<td style="text-align: left;">34.25%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -816,7 +816,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">Share of the listings with an automatic gearbox (automated manuals and CVTs count as automatic)</td>
-<td style="text-align: left;">34.08%</td>
+<td style="text-align: left;">33.85%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -825,7 +825,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">Share of the listings whose gearbox code states all- or four-wheel drive (most codes say nothing)</td>
-<td style="text-align: left;">34.08%</td>
+<td style="text-align: left;">33.85%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -834,7 +834,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA NEDC urban fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">48.59%</td>
+<td style="text-align: left;">48.43%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -843,7 +843,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA NEDC extra-urban fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">48.56%</td>
+<td style="text-align: left;">48.4%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -852,7 +852,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA NEDC combined fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">48.48%</td>
+<td style="text-align: left;">48.32%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -861,7 +861,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA WLTP low phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">86.73%</td>
+<td style="text-align: left;">86.66%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -870,7 +870,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA WLTP medium phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">86.73%</td>
+<td style="text-align: left;">86.66%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -879,7 +879,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA WLTP high phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">86.73%</td>
+<td style="text-align: left;">86.66%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -888,7 +888,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA WLTP extra-high phase fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">86.73%</td>
+<td style="text-align: left;">86.66%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="even">
@@ -897,7 +897,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA WLTP combined fuel use (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">86.73%</td>
+<td style="text-align: left;">86.66%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 <tr class="odd">
@@ -906,7 +906,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <td style="text-align: left;">DOUBLE</td>
 <td style="text-align: left;">VCA (pipeline link)</td>
 <td style="text-align: left;">VCA WLTP weighted combined fuel use, plug-in hybrids (l/100km): median over the listings of the car’s link group (or the next group where that one has no value). A type-approval value for the model, not a measurement of the car</td>
-<td style="text-align: left;">89.91%</td>
+<td style="text-align: left;">89.85%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vca.html#method-vca">Method</a></td>
 </tr>
 </tbody>
@@ -935,7 +935,7 @@ Table&nbsp;40.1: Fuel and engine columns.
 <section id="coverage" class="level2" data-number="40.2">
 <h2 data-number="40.2" class="anchored" data-anchor-id="coverage"><span class="header-section-number">40.2</span> Coverage</h2>
 <p>The harmonised fuel is never blank: <code>fuel_DVSA</code> is supplied for every vehicle, and 98.5% of harmonised values are the DVSA value unchanged. A fuel of <code>Other</code> or a <code>fuel_check</code> of <code>unknown_fuel</code> or <code>no_reference</code> means the fuel is not really known, or could not be checked.</p>
-<p><code>fuel_DFT</code> is present for 94% of vehicles, those whose model is found in the DfT statistics with a fuel of the same group. It is lower for the oldest vehicles (90% of those first used before 2000), as for the model match itself (<a href="make-model.html" class="quarto-xref"><span>Chapter 35</span></a>).</p>
+<p><code>fuel_DFT</code> is present for 95% of vehicles, those whose model is found in the DfT statistics with a fuel of the same group. It is lower for the oldest vehicles (91% of those first used before 2000), as for the model match itself (<a href="make-model.html" class="quarto-xref"><span>Chapter 35</span></a>).</p>
 <p>The engine size shows most clearly why the harmonised columns are worth using (<a href="#fig-dd-fuel-engine" class="quarto-xref">Figure&nbsp;<span>40.1</span></a>). The DVSA engine size comes from the MOT history, so it is missing for vehicles that have not yet been tested: only 1% of vehicles first used in 2024 have one. The DVLA engine capacity fills most of these, but is itself missing for older vehicles with no VES record. Combining them, and filling the rest from similar vehicles, gives <code>engine_cc</code> for 99.1% of vehicles, at every age.</p>
 <p>The VCA columns are present only for linked cars first used from about 2000. Fuel use follows the test cycle: the NEDC figures are present for cars first used up to 2018, the WLTP figures for those first used from 2020 (63% of vehicles first used in 2022), and either for 2019. <code>vca_engine_kw</code> is present for only 16% of vehicles, as engine power is missing from most guides.</p>
 <div class="cell" data-layout-align="center">
@@ -1000,16 +1000,16 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>fuel_DFT</code></td>
-<td style="text-align: right;">94.5%</td>
-<td style="text-align: right;">90.1%</td>
+<td style="text-align: right;">94.7%</td>
+<td style="text-align: right;">90.7%</td>
+<td style="text-align: right;">95.8%</td>
 <td style="text-align: right;">95.7%</td>
-<td style="text-align: right;">95.6%</td>
-<td style="text-align: right;">95.3%</td>
+<td style="text-align: right;">95.5%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>fuel_DFT_src</code></td>
+<td style="text-align: right;">99.8%</td>
 <td style="text-align: right;">99.9%</td>
-<td style="text-align: right;">100.0%</td>
 <td style="text-align: right;">99.7%</td>
 <td style="text-align: right;">99.9%</td>
 <td style="text-align: right;">99.9%</td>
@@ -1024,27 +1024,27 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>fuelType_DVLA</code></td>
-<td style="text-align: right;">76.9%</td>
-<td style="text-align: right;">61.9%</td>
-<td style="text-align: right;">64.8%</td>
-<td style="text-align: right;">96.3%</td>
-<td style="text-align: right;">81.9%</td>
+<td style="text-align: right;">75.8%</td>
+<td style="text-align: right;">58.2%</td>
+<td style="text-align: right;">63.2%</td>
+<td style="text-align: right;">95.7%</td>
+<td style="text-align: right;">83.1%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>engine_cc</code></td>
 <td style="text-align: right;">99.1%</td>
 <td style="text-align: right;">97.9%</td>
-<td style="text-align: right;">99.4%</td>
+<td style="text-align: right;">99.3%</td>
 <td style="text-align: right;">99.6%</td>
-<td style="text-align: right;">99.2%</td>
+<td style="text-align: right;">99.3%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>engine_cc_src</code></td>
 <td style="text-align: right;">99.1%</td>
 <td style="text-align: right;">97.9%</td>
-<td style="text-align: right;">99.4%</td>
+<td style="text-align: right;">99.3%</td>
 <td style="text-align: right;">99.6%</td>
-<td style="text-align: right;">99.2%</td>
+<td style="text-align: right;">99.3%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>engine_check</code></td>
@@ -1056,82 +1056,82 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>engineSize_DVSA</code></td>
-<td style="text-align: right;">82.9%</td>
-<td style="text-align: right;">84.2%</td>
-<td style="text-align: right;">94.9%</td>
-<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">83.2%</td>
+<td style="text-align: right;">85.0%</td>
+<td style="text-align: right;">95.1%</td>
+<td style="text-align: right;">93.7%</td>
 <td style="text-align: right;">39.7%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>engineCapacity_DVLA</code></td>
-<td style="text-align: right;">75.9%</td>
-<td style="text-align: right;">59.6%</td>
-<td style="text-align: right;">64.1%</td>
-<td style="text-align: right;">95.6%</td>
-<td style="text-align: right;">81.3%</td>
+<td style="text-align: right;">74.8%</td>
+<td style="text-align: right;">56.0%</td>
+<td style="text-align: right;">62.5%</td>
+<td style="text-align: right;">95.1%</td>
+<td style="text-align: right;">82.5%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_powertrain</code></td>
-<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">66.2%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">81.3%</td>
-<td style="text-align: right;">76.4%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">81.4%</td>
+<td style="text-align: right;">76.6%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_engine_kw</code></td>
-<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">15.7%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">8.1%</td>
-<td style="text-align: right;">76.4%</td>
+<td style="text-align: right;">76.6%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_gearbox</code></td>
-<td style="text-align: right;">65.5%</td>
+<td style="text-align: right;">65.8%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">74.3%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">81.3%</td>
+<td style="text-align: right;">74.6%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_share_automatic</code></td>
-<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">66.2%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">81.3%</td>
-<td style="text-align: right;">76.4%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">81.4%</td>
+<td style="text-align: right;">76.6%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_share_awd</code></td>
-<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">66.2%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">81.3%</td>
-<td style="text-align: right;">76.4%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">81.4%</td>
+<td style="text-align: right;">76.6%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_nedc_urban_l_100km</code></td>
-<td style="text-align: right;">51.4%</td>
+<td style="text-align: right;">51.6%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">76.6%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">76.8%</td>
 <td style="text-align: right;">0.0%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_nedc_extra_urban_l_100km</code></td>
-<td style="text-align: right;">51.4%</td>
+<td style="text-align: right;">51.6%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">76.7%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">76.8%</td>
 <td style="text-align: right;">0.0%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_nedc_comb_l_100km</code></td>
-<td style="text-align: right;">51.5%</td>
+<td style="text-align: right;">51.7%</td>
 <td style="text-align: right;">9.4%</td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">77.0%</td>
+<td style="text-align: right;">81.2%</td>
+<td style="text-align: right;">77.1%</td>
 <td style="text-align: right;">0.0%</td>
 </tr>
 <tr class="even">
@@ -1140,7 +1140,7 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">8.0%</td>
-<td style="text-align: right;">63.1%</td>
+<td style="text-align: right;">63.3%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_wltp_medium_l_100km</code></td>
@@ -1148,7 +1148,7 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">8.0%</td>
-<td style="text-align: right;">63.1%</td>
+<td style="text-align: right;">63.3%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_wltp_high_l_100km</code></td>
@@ -1156,7 +1156,7 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">8.0%</td>
-<td style="text-align: right;">63.1%</td>
+<td style="text-align: right;">63.3%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_wltp_extra_high_l_100km</code></td>
@@ -1164,7 +1164,7 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">8.0%</td>
-<td style="text-align: right;">63.1%</td>
+<td style="text-align: right;">63.3%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>vca_wltp_comb_l_100km</code></td>
@@ -1172,15 +1172,15 @@ Table&nbsp;40.2: Share of vehicles with a value, by year of first use.
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">8.0%</td>
-<td style="text-align: right;">63.1%</td>
+<td style="text-align: right;">63.3%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>vca_wltp_comb_weighted_l_100km</code></td>
-<td style="text-align: right;">10.1%</td>
+<td style="text-align: right;">10.2%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">7.9%</td>
-<td style="text-align: right;">44.6%</td>
+<td style="text-align: right;">44.8%</td>
 </tr>
 </tbody>
 </table>

@@ -84,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -566,7 +566,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -707,12 +707,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="summary" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="summary">Summary</h2>
 <ul>
-<li><strong>Vehicles observed in 2022:</strong> 45,033,210, of which 38,130,350 (84.7%) are cars. 39,484,250 (87.7%) have an annual mileage for the year.</li>
-<li><strong>Average annual mileage of cars:</strong> 6,624 miles in 2022, against 7,898 in
+<li><strong>Vehicles observed in 2022:</strong> 42,352,991, of which 35,820,173 (84.6%) are cars. 39,484,095 (93.2%) have an annual mileage for the year.</li>
+<li><strong>Average annual mileage of cars:</strong> 6,627 miles in 2022, against 7,899 in
 <ol start="2006" type="1">
 <li></li>
 </ol></li>
-<li><strong>Average age of cars:</strong> 9.0 years in 2022, against 6.3 in
+<li><strong>Average age of cars:</strong> 8.5 years in 2022, against 6.3 in
 <ol start="2006" type="1">
 <li></li>
 </ol></li>
@@ -720,7 +720,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Definitions used throughout:</strong></p>
 <ul>
-<li><code>observed</code>: a vehicle is counted in a year when <code>pca_YYYY</code> is a postcode area (not <code>unborn</code>, <code>dead</code> or <code>unknown</code>). That is not always a test that year: the annualisation copies a vehicle’s first-test area back to its first registration, and carries its last-test area forward for two years after its last MOT (methodology.md, Section 3.3). So vehicles under three appear once their first test is in the data, and scrapped vehicles stay counted for about two years.</li>
+<li><code>observed</code>: a vehicle is counted in a year when <code>pca_YYYY</code> is a postcode area (not <code>unborn</code>, <code>dead</code> or <code>unknown</code>). That is not always a test that year: the annualisation copies a vehicle’s first-test area back to its first registration, and keeps its last-test area into the next year when that test’s certificate is still valid on 1 July (methodology.md, Section 3.3). So vehicles under three appear once their first test is in the data, and a vehicle scrapped after a test taken from July on stays counted for one more year.</li>
 <li><code>annual mileage</code>: The annualised <code>mileage_YYYY</code>. Averages use only mileage flagged as plausible (<code>legit_mileage_YYYY</code> is TRUE). The annualisation has already removed the mileage it flagged as implausible; section 6 counts it.</li>
 <li><code>age</code>: whole years at 1 June of the year since first use, as in the churn tables.</li>
 <li><code>body type</code>: the DfT body type from make and model matching (methodology.md, Section 4.6). <code>Other</code> groups buses and coaches, heavy goods vehicles, other vehicles and vehicles with no body type.</li>
@@ -749,7 +749,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Input</td>
-<td style="text-align: left;"><code>annualised_with_ves_v05_20261214.parquet</code></td>
+<td style="text-align: left;"><code>annualised_with_ves_v06_20261217.parquet</code></td>
 <td style="text-align: left;">The vehicle-level annualised MOT table supplied to the project, one row per vehicle, with DVLA (VES) columns attached</td>
 </tr>
 <tr class="even">
@@ -760,7 +760,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td style="text-align: left;">Stages 2-3</td>
 <td style="text-align: left;"><code>outputs/vehicles_enhanced_maximal.parquet</code></td>
-<td style="text-align: left;">Cleaned make/model, harmonised fuel, engine size, body type and Euro status (93,352,321 vehicles)</td>
+<td style="text-align: left;">Cleaned make/model, harmonised fuel, engine size, body type and Euro status (92,950,776 vehicles)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Mileage</td>
@@ -809,43 +809,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">vehicles_in_vehicles_enhanced</td>
-<td style="text-align: right;">93,352,321</td>
+<td style="text-align: right;">92,950,776</td>
 <td style="text-align: right;">100.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">vehicles_with_mileage_in_any_year</td>
-<td style="text-align: right;">77,335,835</td>
-<td style="text-align: right;">82.84</td>
+<td style="text-align: right;">77,328,755</td>
+<td style="text-align: right;">83.19</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">vehicles_with_plausible_mileage_in_any_year</td>
-<td style="text-align: right;">77,335,835</td>
-<td style="text-align: right;">82.84</td>
+<td style="text-align: right;">77,328,755</td>
+<td style="text-align: right;">83.19</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">vehicles_with_mileage_removed_in_any_year</td>
-<td style="text-align: right;">5,113,961</td>
-<td style="text-align: right;">5.48</td>
+<td style="text-align: right;">5,104,855</td>
+<td style="text-align: right;">5.49</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">vehicles_in_a_real_postcode_area_in_any_year</td>
-<td style="text-align: right;">75,459,146</td>
-<td style="text-align: right;">80.83</td>
+<td style="text-align: right;">75,359,752</td>
+<td style="text-align: right;">81.07</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">vehicles_with_no_body_type</td>
-<td style="text-align: right;">2,927,128</td>
-<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">2,667,403</td>
+<td style="text-align: right;">2.87</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">vehicles_with_no_first_use_date</td>
-<td style="text-align: right;">123</td>
+<td style="text-align: right;">161</td>
 <td style="text-align: right;">0.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">vehicles_with_no_test_class</td>
-<td style="text-align: right;">5,506,284</td>
-<td style="text-align: right;">5.90</td>
+<td style="text-align: right;">5,231,196</td>
+<td style="text-align: right;">5.63</td>
 </tr>
 </tbody>
 </table>
@@ -987,14 +987,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td style="text-align: left;">mileage_by_pca_year_body_fuel.csv</td>
-<td style="text-align: right;">52,573</td>
+<td style="text-align: right;">51,717</td>
 <td style="text-align: right;">15</td>
 <td style="text-align: left;">year x pca_YYYY x body type x fuel group</td>
 <td style="text-align: left;">The area table behind the report: vehicles, mileage coverage, mileage, the negative and over-50,000 tails, and age</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">mileage_by_age_year_body_fuel.csv</td>
-<td style="text-align: right;">19,655</td>
+<td style="text-align: right;">19,558</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: left;">year x body type x fuel group x age</td>
 <td style="text-align: left;">Observed vehicles and their plausible mileage by age, for vehicles in a real postcode area</td>
@@ -1046,8 +1046,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td style="text-align: left;">body_type</td>
 <td style="text-align: left;">DfT body type of the vehicle (R/assemble.R)</td>
-<td style="text-align: right;">2,725</td>
-<td style="text-align: right;">13.86</td>
+<td style="text-align: right;">2,746</td>
+<td style="text-align: right;">14.04</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuel_simple</td>
@@ -1283,8 +1283,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td style="text-align: left;">body_type</td>
 <td style="text-align: left;">DfT body type of the vehicle (R/assemble.R)</td>
-<td style="text-align: right;">1,415</td>
-<td style="text-align: right;">2.69</td>
+<td style="text-align: right;">956</td>
+<td style="text-align: right;">1.85</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuel_simple</td>
@@ -1565,7 +1565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-vocabulary-pedantically" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-vocabulary-pedantically">3. The vocabulary, pedantically</h2>
 <p><strong><code>legit_mileage</code></strong> is the annualisation’s judgement, and it has three states, not two. <code>TRUE</code> is a mileage it judged plausible. A blank is a vehicle with no mileage to judge. <code>FALSE</code> means it judged the mileage implausible and <strong>removed it</strong>, so a <code>FALSE</code> row never carries a mileage; <code>n_mileage_removed</code> counts those vehicles, year by year in section 4.2. Every recorded mileage is therefore plausible mileage.</p>
-<p><strong>A postcode area</strong> is <code>pca_YYYY</code>: either a real area, or one of <code>unborn</code> (before the vehicle existed), <code>dead</code> (after its last MOT, which begins about two years after the last test because the annualisation carries the area forward) or <code>unknown</code> (a year inside its life with no area recorded, including the code <code>XX</code>. Most <code>unknown</code> vehicles were never MOT tested: with no last MOT year they are never <code>dead</code>, so they stay <code>unknown</code> from birth to the end of the data; see <code>quality/pca_unknown_by_year.csv</code>). “Observed” in this report means a real area, not necessarily a test.</p>
+<p><strong>A postcode area</strong> is <code>pca_YYYY</code>: either a real area, or one of <code>unborn</code> (before the vehicle existed), <code>dead</code> (after its last MOT, which begins the year after the last test, or a year later when that test’s certificate is still valid on 1 July, because the annualisation keeps the area while it is) or <code>unknown</code> (a year inside its life with no area recorded, including the code <code>XX</code>. Most <code>unknown</code> vehicles were never MOT tested: with no last MOT year they are never <code>dead</code>, so they stay <code>unknown</code> from birth to the end of the data; see <code>quality/pca_unknown_by_year.csv</code>). “Observed” in this report means a real area, not necessarily a test.</p>
 <p><strong><code>body_type</code></strong> is the DfT body type attached in Stage 2, not the MOT test class, so it exists for vehicles with no test class.</p>
 <p>The charts group it as <code>Cars</code>, <code>Light goods vehicles</code>, <code>Motorcycles</code> and <code>Other</code>, with everything else in <code>Other</code>.</p>
 <p><strong><code>fuel_simple</code></strong> is the harmonised fuel in six groups, which separates plug-in hybrids from other hybrids; every table uses it, as the churn tables do. <strong><code>test_class</code></strong> is the harmonised MOT test class (the anonymised class, else that of similar vehicles), as in the churn tables.</p>
@@ -1587,307 +1587,307 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td style="text-align: right;">0</td>
 <td style="text-align: left;">0-1,000</td>
-<td style="text-align: right;">65,651,203</td>
-<td style="text-align: right;">8.75</td>
+<td style="text-align: right;">65,609,156</td>
+<td style="text-align: right;">8.74</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">1,000</td>
 <td style="text-align: left;">1,000-2,000</td>
-<td style="text-align: right;">55,094,106</td>
+<td style="text-align: right;">55,093,699</td>
 <td style="text-align: right;">7.34</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">2,000</td>
 <td style="text-align: left;">2,000-3,000</td>
-<td style="text-align: right;">60,069,481</td>
+<td style="text-align: right;">60,068,931</td>
 <td style="text-align: right;">8.01</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">3,000</td>
 <td style="text-align: left;">3,000-4,000</td>
-<td style="text-align: right;">63,962,523</td>
+<td style="text-align: right;">63,961,892</td>
 <td style="text-align: right;">8.53</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">4,000</td>
 <td style="text-align: left;">4,000-5,000</td>
-<td style="text-align: right;">65,608,879</td>
+<td style="text-align: right;">65,608,151</td>
 <td style="text-align: right;">8.74</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">5,000</td>
 <td style="text-align: left;">5,000-6,000</td>
-<td style="text-align: right;">64,355,984</td>
+<td style="text-align: right;">64,355,564</td>
 <td style="text-align: right;">8.58</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">6,000</td>
 <td style="text-align: left;">6,000-7,000</td>
-<td style="text-align: right;">60,252,755</td>
+<td style="text-align: right;">60,252,364</td>
 <td style="text-align: right;">8.03</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">7,000</td>
 <td style="text-align: left;">7,000-8,000</td>
-<td style="text-align: right;">54,289,721</td>
+<td style="text-align: right;">54,289,441</td>
 <td style="text-align: right;">7.24</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">8,000</td>
 <td style="text-align: left;">8,000-9,000</td>
-<td style="text-align: right;">47,153,132</td>
+<td style="text-align: right;">47,152,885</td>
 <td style="text-align: right;">6.28</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">9,000</td>
 <td style="text-align: left;">9,000-10,000</td>
-<td style="text-align: right;">39,877,953</td>
+<td style="text-align: right;">39,877,765</td>
 <td style="text-align: right;">5.32</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">10,000</td>
 <td style="text-align: left;">10,000-11,000</td>
-<td style="text-align: right;">32,783,608</td>
+<td style="text-align: right;">32,783,432</td>
 <td style="text-align: right;">4.37</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">11,000</td>
 <td style="text-align: left;">11,000-12,000</td>
-<td style="text-align: right;">26,540,969</td>
+<td style="text-align: right;">26,540,720</td>
 <td style="text-align: right;">3.54</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">12,000</td>
 <td style="text-align: left;">12,000-13,000</td>
-<td style="text-align: right;">21,260,040</td>
+<td style="text-align: right;">21,259,785</td>
 <td style="text-align: right;">2.83</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">13,000</td>
 <td style="text-align: left;">13,000-14,000</td>
-<td style="text-align: right;">16,925,410</td>
+<td style="text-align: right;">16,925,206</td>
 <td style="text-align: right;">2.26</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">14,000</td>
 <td style="text-align: left;">14,000-15,000</td>
-<td style="text-align: right;">13,484,437</td>
+<td style="text-align: right;">13,484,176</td>
 <td style="text-align: right;">1.80</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">15,000</td>
 <td style="text-align: left;">15,000-16,000</td>
-<td style="text-align: right;">10,738,177</td>
+<td style="text-align: right;">10,737,982</td>
 <td style="text-align: right;">1.43</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">16,000</td>
 <td style="text-align: left;">16,000-17,000</td>
-<td style="text-align: right;">8,588,796</td>
+<td style="text-align: right;">8,588,648</td>
 <td style="text-align: right;">1.15</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">17,000</td>
 <td style="text-align: left;">17,000-18,000</td>
-<td style="text-align: right;">6,918,100</td>
+<td style="text-align: right;">6,917,892</td>
 <td style="text-align: right;">0.92</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">18,000</td>
 <td style="text-align: left;">18,000-19,000</td>
-<td style="text-align: right;">5,625,920</td>
+<td style="text-align: right;">5,625,724</td>
 <td style="text-align: right;">0.75</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">19,000</td>
 <td style="text-align: left;">19,000-20,000</td>
-<td style="text-align: right;">4,609,947</td>
+<td style="text-align: right;">4,609,753</td>
 <td style="text-align: right;">0.61</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">20,000</td>
 <td style="text-align: left;">20,000-21,000</td>
-<td style="text-align: right;">3,800,819</td>
+<td style="text-align: right;">3,800,654</td>
 <td style="text-align: right;">0.51</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">21,000</td>
 <td style="text-align: left;">21,000-22,000</td>
-<td style="text-align: right;">3,160,679</td>
+<td style="text-align: right;">3,160,452</td>
 <td style="text-align: right;">0.42</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">22,000</td>
 <td style="text-align: left;">22,000-23,000</td>
-<td style="text-align: right;">2,653,435</td>
+<td style="text-align: right;">2,653,285</td>
 <td style="text-align: right;">0.35</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">23,000</td>
 <td style="text-align: left;">23,000-24,000</td>
-<td style="text-align: right;">2,242,044</td>
+<td style="text-align: right;">2,241,884</td>
 <td style="text-align: right;">0.30</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">24,000</td>
 <td style="text-align: left;">24,000-25,000</td>
-<td style="text-align: right;">1,910,565</td>
+<td style="text-align: right;">1,910,407</td>
 <td style="text-align: right;">0.26</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">25,000</td>
 <td style="text-align: left;">25,000-26,000</td>
-<td style="text-align: right;">1,634,437</td>
+<td style="text-align: right;">1,634,282</td>
 <td style="text-align: right;">0.22</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">26,000</td>
 <td style="text-align: left;">26,000-27,000</td>
-<td style="text-align: right;">1,404,427</td>
+<td style="text-align: right;">1,404,263</td>
 <td style="text-align: right;">0.19</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">27,000</td>
 <td style="text-align: left;">27,000-28,000</td>
-<td style="text-align: right;">1,215,328</td>
+<td style="text-align: right;">1,215,197</td>
 <td style="text-align: right;">0.16</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">28,000</td>
 <td style="text-align: left;">28,000-29,000</td>
-<td style="text-align: right;">1,055,193</td>
+<td style="text-align: right;">1,055,038</td>
 <td style="text-align: right;">0.14</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">29,000</td>
 <td style="text-align: left;">29,000-30,000</td>
-<td style="text-align: right;">920,601</td>
+<td style="text-align: right;">920,505</td>
 <td style="text-align: right;">0.12</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">30,000</td>
 <td style="text-align: left;">30,000-31,000</td>
-<td style="text-align: right;">803,285</td>
+<td style="text-align: right;">803,161</td>
 <td style="text-align: right;">0.11</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">31,000</td>
 <td style="text-align: left;">31,000-32,000</td>
-<td style="text-align: right;">700,076</td>
+<td style="text-align: right;">699,966</td>
 <td style="text-align: right;">0.09</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">32,000</td>
 <td style="text-align: left;">32,000-33,000</td>
-<td style="text-align: right;">616,027</td>
+<td style="text-align: right;">615,894</td>
 <td style="text-align: right;">0.08</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">33,000</td>
 <td style="text-align: left;">33,000-34,000</td>
-<td style="text-align: right;">544,110</td>
+<td style="text-align: right;">543,997</td>
 <td style="text-align: right;">0.07</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">34,000</td>
 <td style="text-align: left;">34,000-35,000</td>
-<td style="text-align: right;">478,812</td>
+<td style="text-align: right;">478,755</td>
 <td style="text-align: right;">0.06</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">35,000</td>
 <td style="text-align: left;">35,000-36,000</td>
-<td style="text-align: right;">424,888</td>
+<td style="text-align: right;">424,767</td>
 <td style="text-align: right;">0.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">36,000</td>
 <td style="text-align: left;">36,000-37,000</td>
-<td style="text-align: right;">375,664</td>
+<td style="text-align: right;">375,545</td>
 <td style="text-align: right;">0.05</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">37,000</td>
 <td style="text-align: left;">37,000-38,000</td>
-<td style="text-align: right;">334,092</td>
+<td style="text-align: right;">333,979</td>
 <td style="text-align: right;">0.04</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">38,000</td>
 <td style="text-align: left;">38,000-39,000</td>
-<td style="text-align: right;">296,724</td>
+<td style="text-align: right;">296,622</td>
 <td style="text-align: right;">0.04</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">39,000</td>
 <td style="text-align: left;">39,000-40,000</td>
-<td style="text-align: right;">264,589</td>
+<td style="text-align: right;">264,505</td>
 <td style="text-align: right;">0.04</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">40,000</td>
 <td style="text-align: left;">40,000-41,000</td>
-<td style="text-align: right;">237,708</td>
+<td style="text-align: right;">237,632</td>
 <td style="text-align: right;">0.03</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">41,000</td>
 <td style="text-align: left;">41,000-42,000</td>
-<td style="text-align: right;">212,478</td>
+<td style="text-align: right;">212,395</td>
 <td style="text-align: right;">0.03</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">42,000</td>
 <td style="text-align: left;">42,000-43,000</td>
-<td style="text-align: right;">192,024</td>
+<td style="text-align: right;">191,957</td>
 <td style="text-align: right;">0.03</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">43,000</td>
 <td style="text-align: left;">43,000-44,000</td>
-<td style="text-align: right;">171,911</td>
+<td style="text-align: right;">171,811</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">44,000</td>
 <td style="text-align: left;">44,000-45,000</td>
-<td style="text-align: right;">156,597</td>
+<td style="text-align: right;">156,501</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">45,000</td>
 <td style="text-align: left;">45,000-46,000</td>
-<td style="text-align: right;">141,855</td>
+<td style="text-align: right;">141,807</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">46,000</td>
 <td style="text-align: left;">46,000-47,000</td>
-<td style="text-align: right;">129,509</td>
+<td style="text-align: right;">129,422</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">47,000</td>
 <td style="text-align: left;">47,000-48,000</td>
-<td style="text-align: right;">118,646</td>
+<td style="text-align: right;">118,573</td>
 <td style="text-align: right;">0.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">48,000</td>
 <td style="text-align: left;">48,000-49,000</td>
-<td style="text-align: right;">109,514</td>
+<td style="text-align: right;">109,474</td>
 <td style="text-align: right;">0.01</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">49,000</td>
 <td style="text-align: left;">49,000-50,000</td>
-<td style="text-align: right;">101,099</td>
+<td style="text-align: right;">101,028</td>
 <td style="text-align: right;">0.01</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">50,000</td>
 <td style="text-align: left;">50,000-99,999</td>
-<td style="text-align: right;">105,256</td>
+<td style="text-align: right;">105,192</td>
 <td style="text-align: right;">0.01</td>
 </tr>
 </tbody>
@@ -1919,15 +1919,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td style="text-align: left;">test_class</td>
 <td style="text-align: left;">INTEGER</td>
-<td style="text-align: right;">5,506,284</td>
-<td style="text-align: right;">5.90</td>
+<td style="text-align: right;">5,231,196</td>
+<td style="text-align: right;">5.63</td>
 <td style="text-align: left;">Harmonised MOT test class; the test class tables are grouped by it</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">body_type</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">2,927,128</td>
-<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">2,667,403</td>
+<td style="text-align: right;">2.87</td>
 <td style="text-align: left;">DfT body type; the area tables are grouped by it</td>
 </tr>
 <tr class="odd">
@@ -1940,15 +1940,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td style="text-align: left;">first_use_date</td>
 <td style="text-align: left;">DATE</td>
-<td style="text-align: right;">123</td>
+<td style="text-align: right;">161</td>
 <td style="text-align: right;">0.00</td>
 <td style="text-align: left;">First use date, which every age in the tables is measured from</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">body_type_src</td>
 <td style="text-align: left;">VARCHAR</td>
-<td style="text-align: right;">2,927,128</td>
-<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">2,667,403</td>
+<td style="text-align: right;">2.87</td>
 <td style="text-align: left;">How the body type was decided</td>
 </tr>
 <tr class="even">
@@ -2008,219 +2008,219 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">31,890,814</td>
-<td style="text-align: right;">32,452,752</td>
-<td style="text-align: right;">32,452,752</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">31,790,392</td>
+<td style="text-align: right;">32,448,679</td>
+<td style="text-align: right;">32,448,679</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">218,725</td>
-<td style="text-align: right;">8,670.4</td>
+<td style="text-align: right;">216,030</td>
+<td style="text-align: right;">8,671.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">34,664,396</td>
-<td style="text-align: right;">32,735,312</td>
-<td style="text-align: right;">32,735,312</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">34,552,824</td>
+<td style="text-align: right;">32,732,254</td>
+<td style="text-align: right;">32,732,254</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">541,103</td>
-<td style="text-align: right;">7,839.4</td>
+<td style="text-align: right;">539,343</td>
+<td style="text-align: right;">7,840.0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">37,492,560</td>
-<td style="text-align: right;">33,362,375</td>
-<td style="text-align: right;">33,362,375</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">35,849,881</td>
+<td style="text-align: right;">33,359,574</td>
+<td style="text-align: right;">33,359,574</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">545,480</td>
-<td style="text-align: right;">7,666.2</td>
+<td style="text-align: right;">543,992</td>
+<td style="text-align: right;">7,666.7</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">39,498,165</td>
-<td style="text-align: right;">33,674,380</td>
-<td style="text-align: right;">33,674,380</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">36,263,416</td>
+<td style="text-align: right;">33,671,641</td>
+<td style="text-align: right;">33,671,641</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">527,435</td>
-<td style="text-align: right;">7,647.0</td>
+<td style="text-align: right;">526,093</td>
+<td style="text-align: right;">7,647.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">39,689,081</td>
-<td style="text-align: right;">33,746,331</td>
-<td style="text-align: right;">33,746,331</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">36,387,400</td>
+<td style="text-align: right;">33,743,697</td>
+<td style="text-align: right;">33,743,697</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">515,834</td>
-<td style="text-align: right;">7,574.5</td>
+<td style="text-align: right;">514,478</td>
+<td style="text-align: right;">7,574.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">39,868,130</td>
-<td style="text-align: right;">34,011,749</td>
-<td style="text-align: right;">34,011,749</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">36,550,369</td>
+<td style="text-align: right;">34,008,681</td>
+<td style="text-align: right;">34,008,681</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">540,551</td>
-<td style="text-align: right;">7,457.7</td>
+<td style="text-align: right;">539,193</td>
+<td style="text-align: right;">7,458.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">40,000,358</td>
-<td style="text-align: right;">34,169,721</td>
-<td style="text-align: right;">34,169,721</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">36,815,092</td>
+<td style="text-align: right;">34,167,343</td>
+<td style="text-align: right;">34,167,343</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">571,336</td>
-<td style="text-align: right;">7,418.4</td>
+<td style="text-align: right;">569,693</td>
+<td style="text-align: right;">7,418.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">40,324,608</td>
-<td style="text-align: right;">34,487,669</td>
-<td style="text-align: right;">34,487,669</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">37,211,120</td>
+<td style="text-align: right;">34,486,660</td>
+<td style="text-align: right;">34,486,660</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">520,621</td>
-<td style="text-align: right;">7,373.0</td>
+<td style="text-align: right;">518,241</td>
+<td style="text-align: right;">7,373.2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">40,946,581</td>
-<td style="text-align: right;">35,114,700</td>
-<td style="text-align: right;">35,114,700</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">37,825,714</td>
+<td style="text-align: right;">35,114,076</td>
+<td style="text-align: right;">35,114,076</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">449,110</td>
-<td style="text-align: right;">7,361.0</td>
+<td style="text-align: right;">446,806</td>
+<td style="text-align: right;">7,361.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">41,739,261</td>
-<td style="text-align: right;">36,047,684</td>
-<td style="text-align: right;">36,047,684</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">38,673,180</td>
+<td style="text-align: right;">36,046,336</td>
+<td style="text-align: right;">36,046,336</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">436,351</td>
-<td style="text-align: right;">7,310.3</td>
+<td style="text-align: right;">434,737</td>
+<td style="text-align: right;">7,310.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">42,826,695</td>
-<td style="text-align: right;">37,105,128</td>
-<td style="text-align: right;">37,105,128</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">39,843,537</td>
+<td style="text-align: right;">37,102,639</td>
+<td style="text-align: right;">37,102,639</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">397,347</td>
-<td style="text-align: right;">7,257.4</td>
+<td style="text-align: right;">396,978</td>
+<td style="text-align: right;">7,257.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">44,041,507</td>
-<td style="text-align: right;">37,960,662</td>
-<td style="text-align: right;">37,960,662</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">41,092,943</td>
+<td style="text-align: right;">37,958,298</td>
+<td style="text-align: right;">37,958,298</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">358,508</td>
-<td style="text-align: right;">7,237.2</td>
+<td style="text-align: right;">358,176</td>
+<td style="text-align: right;">7,237.7</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">44,440,999</td>
-<td style="text-align: right;">37,795,641</td>
-<td style="text-align: right;">37,795,641</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">41,219,360</td>
+<td style="text-align: right;">37,788,156</td>
+<td style="text-align: right;">37,788,156</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">333,007</td>
-<td style="text-align: right;">7,197.9</td>
+<td style="text-align: right;">332,532</td>
+<td style="text-align: right;">7,198.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">45,204,045</td>
-<td style="text-align: right;">38,279,976</td>
-<td style="text-align: right;">38,279,976</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">41,572,952</td>
+<td style="text-align: right;">38,272,820</td>
+<td style="text-align: right;">38,272,820</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">317,630</td>
-<td style="text-align: right;">7,064.9</td>
+<td style="text-align: right;">317,434</td>
+<td style="text-align: right;">7,064.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">45,686,599</td>
-<td style="text-align: right;">38,650,340</td>
-<td style="text-align: right;">38,650,340</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">42,027,267</td>
+<td style="text-align: right;">38,643,469</td>
+<td style="text-align: right;">38,643,469</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">283,619</td>
-<td style="text-align: right;">6,308.7</td>
+<td style="text-align: right;">283,490</td>
+<td style="text-align: right;">6,308.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">45,534,317</td>
-<td style="text-align: right;">39,525,908</td>
-<td style="text-align: right;">39,525,908</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">41,877,128</td>
+<td style="text-align: right;">39,525,329</td>
+<td style="text-align: right;">39,525,329</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">302,900</td>
+<td style="text-align: right;">302,916</td>
 <td style="text-align: right;">5,905.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">45,686,134</td>
-<td style="text-align: right;">39,827,085</td>
-<td style="text-align: right;">39,827,085</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">42,621,654</td>
+<td style="text-align: right;">39,826,830</td>
+<td style="text-align: right;">39,826,830</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">253,213</td>
+<td style="text-align: right;">253,088</td>
 <td style="text-align: right;">6,580.8</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">45,033,210</td>
-<td style="text-align: right;">39,931,328</td>
-<td style="text-align: right;">39,931,328</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">42,352,991</td>
+<td style="text-align: right;">39,931,100</td>
+<td style="text-align: right;">39,931,100</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">238,072</td>
+<td style="text-align: right;">238,042</td>
 <td style="text-align: right;">6,759.7</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">43,408,595</td>
-<td style="text-align: right;">38,901,210</td>
-<td style="text-align: right;">38,901,210</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">40,714,473</td>
+<td style="text-align: right;">38,901,061</td>
+<td style="text-align: right;">38,901,061</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">224,156</td>
+<td style="text-align: right;">224,153</td>
 <td style="text-align: right;">6,913.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">41,590,370</td>
-<td style="text-align: right;">36,728,440</td>
-<td style="text-align: right;">36,728,440</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">38,798,863</td>
+<td style="text-align: right;">36,728,391</td>
+<td style="text-align: right;">36,728,391</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">211,842</td>
+<td style="text-align: right;">211,765</td>
 <td style="text-align: right;">6,883.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">93,352,321</td>
-<td style="text-align: right;">39,143,414</td>
-<td style="text-align: right;">25,795,142</td>
-<td style="text-align: right;">25,795,142</td>
+<td style="text-align: right;">92,950,776</td>
+<td style="text-align: right;">36,053,059</td>
+<td style="text-align: right;">25,795,082</td>
+<td style="text-align: right;">25,795,082</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">147,847</td>
+<td style="text-align: right;">147,805</td>
 <td style="text-align: right;">6,775.6</td>
 </tr>
 </tbody>
 </table>
 <p><img src="mileage_report_figures/profile-coverage-1.png" class="img-fluid"></p>
 <p><strong>Figure 1.</strong> Top: the vehicle-years each year whose mileage the annualisation judged plausible, and those whose mileage it removed as implausible (the <code>n_legit_mileage</code> and <code>n_mileage_removed</code> columns of the table above). Bottom: every in-scope vehicle each year by its postcode area status (<code>pca_YYYY</code>). Both are summed from <code>mileage_by_pca_year_body_fuel.csv</code>.</p>
-<p>The <code>unknown</code> group grows from 5,283,304 vehicles in 2005 to 12,626,767 in 2025, so a larger share of the fleet each year has no location at all. Those vehicles are in the vehicle counts but in none of the postcode area rows.</p>
+<p>The <code>unknown</code> group grows from 4,981,977 vehicles in 2005 to 12,385,467 in 2025, so a larger share of the fleet each year has no location at all. Those vehicles are in the vehicle counts but in none of the postcode area rows.</p>
 </section>
 </section>
 </section>
@@ -2251,51 +2251,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Cars</td>
-<td style="text-align: right;">1,585,516,191</td>
-<td style="text-align: right;">80.88</td>
-<td style="text-align: right;">4,573.45</td>
-<td style="text-align: right;">84.97</td>
+<td style="text-align: right;">1,582,264,446</td>
+<td style="text-align: right;">81.06</td>
+<td style="text-align: right;">4,569.88</td>
+<td style="text-align: right;">84.90</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Light goods vehicles</td>
-<td style="text-align: right;">197,035,398</td>
-<td style="text-align: right;">10.05</td>
-<td style="text-align: right;">730.86</td>
-<td style="text-align: right;">13.58</td>
+<td style="text-align: right;">197,854,545</td>
+<td style="text-align: right;">10.14</td>
+<td style="text-align: right;">734.07</td>
+<td style="text-align: right;">13.64</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Motorcycles</td>
-<td style="text-align: right;">84,434,427</td>
-<td style="text-align: right;">4.31</td>
-<td style="text-align: right;">45.10</td>
+<td style="text-align: right;">83,935,761</td>
+<td style="text-align: right;">4.30</td>
+<td style="text-align: right;">45.09</td>
 <td style="text-align: right;">0.84</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">(none)</td>
-<td style="text-align: right;">61,469,688</td>
-<td style="text-align: right;">3.14</td>
-<td style="text-align: right;">9.02</td>
+<td style="text-align: right;">56,015,463</td>
+<td style="text-align: right;">2.87</td>
+<td style="text-align: right;">9.28</td>
 <td style="text-align: right;">0.17</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Heavy goods vehicles</td>
-<td style="text-align: right;">16,765,350</td>
+<td style="text-align: right;">16,757,181</td>
 <td style="text-align: right;">0.86</td>
-<td style="text-align: right;">6.49</td>
+<td style="text-align: right;">6.45</td>
 <td style="text-align: right;">0.12</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other vehicles</td>
-<td style="text-align: right;">11,974,704</td>
+<td style="text-align: right;">11,941,398</td>
 <td style="text-align: right;">0.61</td>
 <td style="text-align: right;">10.47</td>
 <td style="text-align: right;">0.19</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Buses and coaches</td>
-<td style="text-align: right;">3,202,983</td>
+<td style="text-align: right;">3,197,502</td>
 <td style="text-align: right;">0.16</td>
-<td style="text-align: right;">7.24</td>
+<td style="text-align: right;">7.23</td>
 <td style="text-align: right;">0.13</td>
 </tr>
 </tbody>
@@ -2324,45 +2324,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">1,094,061,129</td>
-<td style="text-align: right;">55.81</td>
-<td style="text-align: right;">2,526.73</td>
+<td style="text-align: right;">1,087,410,009</td>
+<td style="text-align: right;">55.71</td>
+<td style="text-align: right;">2,526.36</td>
 <td style="text-align: right;">46.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">703,487,358</td>
-<td style="text-align: right;">35.88</td>
-<td style="text-align: right;">2,704.09</td>
+<td style="text-align: right;">701,464,533</td>
+<td style="text-align: right;">35.94</td>
+<td style="text-align: right;">2,704.02</td>
 <td style="text-align: right;">50.24</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">77,625,135</td>
-<td style="text-align: right;">3.96</td>
-<td style="text-align: right;">88.91</td>
+<td style="text-align: right;">77,619,108</td>
+<td style="text-align: right;">3.98</td>
+<td style="text-align: right;">88.88</td>
 <td style="text-align: right;">1.65</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
-<td style="text-align: right;">57,605,877</td>
-<td style="text-align: right;">2.94</td>
-<td style="text-align: right;">29.63</td>
+<td style="text-align: right;">57,584,772</td>
+<td style="text-align: right;">2.95</td>
+<td style="text-align: right;">29.64</td>
 <td style="text-align: right;">0.55</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Plug-in Hybrid Electric</td>
-<td style="text-align: right;">22,887,312</td>
+<td style="text-align: right;">22,887,543</td>
 <td style="text-align: right;">1.17</td>
 <td style="text-align: right;">19.69</td>
 <td style="text-align: right;">0.37</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">4,731,930</td>
-<td style="text-align: right;">0.24</td>
-<td style="text-align: right;">13.58</td>
-<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">5,000,331</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">13.87</td>
+<td style="text-align: right;">0.26</td>
 </tr>
 </tbody>
 </table>
@@ -2390,49 +2390,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Cars, Vans and Small Motorhomes</td>
-<td style="text-align: right;">696,338,202</td>
+<td style="text-align: right;">696,274,352</td>
 <td style="text-align: right;">92.81</td>
-<td style="text-align: right;">5,081.94</td>
+<td style="text-align: right;">5,081.58</td>
 <td style="text-align: right;">94.41</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Motorcycles over 200cc</td>
-<td style="text-align: right;">22,126,358</td>
+<td style="text-align: right;">22,111,847</td>
 <td style="text-align: right;">2.95</td>
-<td style="text-align: right;">31.25</td>
+<td style="text-align: right;">31.24</td>
 <td style="text-align: right;">0.58</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Light Goods Vehicles</td>
-<td style="text-align: right;">18,571,489</td>
+<td style="text-align: right;">18,570,358</td>
 <td style="text-align: right;">2.48</td>
-<td style="text-align: right;">224.06</td>
+<td style="text-align: right;">224.04</td>
 <td style="text-align: right;">4.16</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Motorcycles up to 200cc</td>
-<td style="text-align: right;">8,403,603</td>
+<td style="text-align: right;">8,400,960</td>
 <td style="text-align: right;">1.12</td>
 <td style="text-align: right;">13.70</td>
 <td style="text-align: right;">0.25</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(none)</td>
-<td style="text-align: right;">3,550,333</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">22.52</td>
+<td style="text-align: right;">3,581,928</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">22.76</td>
 <td style="text-align: right;">0.42</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Minibuses and Larger Passenger Vehicles</td>
-<td style="text-align: right;">997,730</td>
+<td style="text-align: right;">996,823</td>
 <td style="text-align: right;">0.13</td>
-<td style="text-align: right;">8.71</td>
+<td style="text-align: right;">8.70</td>
 <td style="text-align: right;">0.16</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Three-wheeled vehicles up to 450kg</td>
-<td style="text-align: right;">315,818</td>
+<td style="text-align: right;">315,848</td>
 <td style="text-align: right;">0.04</td>
 <td style="text-align: right;">0.46</td>
 <td style="text-align: right;">0.01</td>
@@ -2463,45 +2463,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">443,236,482</td>
-<td style="text-align: right;">59.07</td>
-<td style="text-align: right;">2,526.73</td>
+<td style="text-align: right;">443,126,395</td>
+<td style="text-align: right;">59.06</td>
+<td style="text-align: right;">2,526.36</td>
 <td style="text-align: right;">46.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">288,875,407</td>
+<td style="text-align: right;">288,867,986</td>
 <td style="text-align: right;">38.50</td>
-<td style="text-align: right;">2,704.09</td>
+<td style="text-align: right;">2,704.02</td>
 <td style="text-align: right;">50.24</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">10,368,534</td>
+<td style="text-align: right;">10,366,243</td>
 <td style="text-align: right;">1.38</td>
-<td style="text-align: right;">88.91</td>
+<td style="text-align: right;">88.88</td>
 <td style="text-align: right;">1.65</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
-<td style="text-align: right;">3,828,329</td>
+<td style="text-align: right;">3,830,510</td>
 <td style="text-align: right;">0.51</td>
-<td style="text-align: right;">29.63</td>
+<td style="text-align: right;">29.64</td>
 <td style="text-align: right;">0.55</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Plug-in Hybrid Electric</td>
-<td style="text-align: right;">2,107,715</td>
+<td style="text-align: right;">2,107,866</td>
 <td style="text-align: right;">0.28</td>
 <td style="text-align: right;">19.69</td>
 <td style="text-align: right;">0.37</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">1,887,066</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">13.58</td>
-<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">1,953,116</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">13.87</td>
+<td style="text-align: right;">0.26</td>
 </tr>
 </tbody>
 </table>
@@ -2531,159 +2531,159 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">47,415,118</td>
-<td style="text-align: right;">47,188,836</td>
-<td style="text-align: right;">9,125.4</td>
+<td style="text-align: right;">47,403,337</td>
+<td style="text-align: right;">47,183,042</td>
+<td style="text-align: right;">9,125.2</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">50,180,865</td>
-<td style="text-align: right;">49,926,032</td>
-<td style="text-align: right;">10,111.8</td>
+<td style="text-align: right;">50,170,791</td>
+<td style="text-align: right;">49,920,325</td>
+<td style="text-align: right;">10,111.9</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">53,173,276</td>
-<td style="text-align: right;">51,959,836</td>
-<td style="text-align: right;">9,447.9</td>
+<td style="text-align: right;">53,155,134</td>
+<td style="text-align: right;">51,954,459</td>
+<td style="text-align: right;">9,448.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">3</td>
-<td style="text-align: right;">55,416,887</td>
-<td style="text-align: right;">53,302,265</td>
-<td style="text-align: right;">8,803.2</td>
+<td style="text-align: right;">55,305,146</td>
+<td style="text-align: right;">53,301,385</td>
+<td style="text-align: right;">8,803.0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">4</td>
-<td style="text-align: right;">56,457,160</td>
-<td style="text-align: right;">53,563,937</td>
-<td style="text-align: right;">8,418.1</td>
+<td style="text-align: right;">55,677,057</td>
+<td style="text-align: right;">53,562,621</td>
+<td style="text-align: right;">8,417.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">5</td>
-<td style="text-align: right;">55,978,473</td>
-<td style="text-align: right;">52,763,874</td>
-<td style="text-align: right;">8,054.5</td>
+<td style="text-align: right;">54,940,866</td>
+<td style="text-align: right;">52,763,614</td>
+<td style="text-align: right;">8,054.2</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">55,514,127</td>
-<td style="text-align: right;">51,953,895</td>
-<td style="text-align: right;">7,701.5</td>
+<td style="text-align: right;">54,493,739</td>
+<td style="text-align: right;">51,953,433</td>
+<td style="text-align: right;">7,701.2</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">7</td>
-<td style="text-align: right;">54,314,462</td>
-<td style="text-align: right;">50,183,340</td>
-<td style="text-align: right;">7,358.5</td>
+<td style="text-align: right;">53,162,530</td>
+<td style="text-align: right;">50,182,329</td>
+<td style="text-align: right;">7,358.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">8</td>
-<td style="text-align: right;">52,946,625</td>
-<td style="text-align: right;">47,686,022</td>
-<td style="text-align: right;">7,011.0</td>
+<td style="text-align: right;">51,463,023</td>
+<td style="text-align: right;">47,683,439</td>
+<td style="text-align: right;">7,010.7</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">50,421,990</td>
-<td style="text-align: right;">43,692,249</td>
-<td style="text-align: right;">6,667.1</td>
+<td style="text-align: right;">48,416,483</td>
+<td style="text-align: right;">43,691,684</td>
+<td style="text-align: right;">6,666.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">47,647,201</td>
-<td style="text-align: right;">39,036,641</td>
-<td style="text-align: right;">6,343.3</td>
+<td style="text-align: right;">44,791,857</td>
+<td style="text-align: right;">39,036,130</td>
+<td style="text-align: right;">6,343.0</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">44,327,275</td>
-<td style="text-align: right;">33,770,667</td>
-<td style="text-align: right;">6,027.2</td>
+<td style="text-align: right;">40,325,086</td>
+<td style="text-align: right;">33,770,570</td>
+<td style="text-align: right;">6,027.0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">12</td>
-<td style="text-align: right;">40,436,197</td>
-<td style="text-align: right;">28,322,947</td>
-<td style="text-align: right;">5,699.0</td>
+<td style="text-align: right;">35,267,381</td>
+<td style="text-align: right;">28,321,472</td>
+<td style="text-align: right;">5,698.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">13</td>
-<td style="text-align: right;">35,510,576</td>
-<td style="text-align: right;">22,795,403</td>
-<td style="text-align: right;">5,376.5</td>
+<td style="text-align: right;">29,546,067</td>
+<td style="text-align: right;">22,795,961</td>
+<td style="text-align: right;">5,376.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">14</td>
-<td style="text-align: right;">30,392,360</td>
-<td style="text-align: right;">18,007,967</td>
-<td style="text-align: right;">5,048.0</td>
+<td style="text-align: right;">24,145,524</td>
+<td style="text-align: right;">18,008,656</td>
+<td style="text-align: right;">5,047.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">15</td>
-<td style="text-align: right;">25,081,380</td>
-<td style="text-align: right;">13,891,325</td>
+<td style="text-align: right;">19,157,212</td>
+<td style="text-align: right;">13,892,127</td>
 <td style="text-align: right;">4,703.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">16</td>
-<td style="text-align: right;">19,909,378</td>
-<td style="text-align: right;">10,538,624</td>
+<td style="text-align: right;">14,732,483</td>
+<td style="text-align: right;">10,538,556</td>
 <td style="text-align: right;">4,343.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">17</td>
-<td style="text-align: right;">15,305,202</td>
-<td style="text-align: right;">7,836,571</td>
-<td style="text-align: right;">3,984.0</td>
+<td style="text-align: right;">11,103,508</td>
+<td style="text-align: right;">7,837,452</td>
+<td style="text-align: right;">3,984.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">18</td>
-<td style="text-align: right;">11,306,298</td>
-<td style="text-align: right;">5,759,410</td>
-<td style="text-align: right;">3,609.2</td>
+<td style="text-align: right;">8,134,074</td>
+<td style="text-align: right;">5,760,211</td>
+<td style="text-align: right;">3,609.4</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">19</td>
-<td style="text-align: right;">8,203,297</td>
-<td style="text-align: right;">4,251,341</td>
-<td style="text-align: right;">3,236.1</td>
+<td style="text-align: right;">5,933,077</td>
+<td style="text-align: right;">4,252,023</td>
+<td style="text-align: right;">3,236.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">20</td>
-<td style="text-align: right;">5,960,055</td>
-<td style="text-align: right;">3,200,066</td>
-<td style="text-align: right;">2,873.2</td>
+<td style="text-align: right;">4,383,595</td>
+<td style="text-align: right;">3,200,162</td>
+<td style="text-align: right;">2,873.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">21</td>
-<td style="text-align: right;">4,285,094</td>
-<td style="text-align: right;">2,405,299</td>
-<td style="text-align: right;">2,548.6</td>
+<td style="text-align: right;">3,228,640</td>
+<td style="text-align: right;">2,405,841</td>
+<td style="text-align: right;">2,549.0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">22</td>
-<td style="text-align: right;">3,135,364</td>
-<td style="text-align: right;">1,858,880</td>
-<td style="text-align: right;">2,246.6</td>
+<td style="text-align: right;">2,434,834</td>
+<td style="text-align: right;">1,859,301</td>
+<td style="text-align: right;">2,246.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">23</td>
-<td style="text-align: right;">2,348,417</td>
-<td style="text-align: right;">1,471,887</td>
-<td style="text-align: right;">1,977.6</td>
+<td style="text-align: right;">1,880,907</td>
+<td style="text-align: right;">1,472,247</td>
+<td style="text-align: right;">1,977.9</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">24</td>
-<td style="text-align: right;">1,844,915</td>
-<td style="text-align: right;">1,223,764</td>
-<td style="text-align: right;">1,752.4</td>
+<td style="text-align: right;">1,522,302</td>
+<td style="text-align: right;">1,223,914</td>
+<td style="text-align: right;">1,752.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">25</td>
-<td style="text-align: right;">1,484,898</td>
-<td style="text-align: right;">1,028,029</td>
-<td style="text-align: right;">1,588.5</td>
+<td style="text-align: right;">1,256,172</td>
+<td style="text-align: right;">1,028,309</td>
+<td style="text-align: right;">1,588.8</td>
 </tr>
 </tbody>
 </table>
@@ -2721,59 +2721,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Cars</td>
-<td style="text-align: right;">30,097,265</td>
-<td style="text-align: right;">34,415,663</td>
-<td style="text-align: right;">36,785,044</td>
-<td style="text-align: right;">38,728,990</td>
-<td style="text-align: right;">38,130,350</td>
+<td style="text-align: right;">29,961,999</td>
+<td style="text-align: right;">31,454,975</td>
+<td style="text-align: right;">34,139,111</td>
+<td style="text-align: right;">35,578,332</td>
+<td style="text-align: right;">35,820,173</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Light goods vehicles</td>
-<td style="text-align: right;">2,872,021</td>
-<td style="text-align: right;">3,517,292</td>
-<td style="text-align: right;">4,088,155</td>
-<td style="text-align: right;">4,879,651</td>
-<td style="text-align: right;">5,093,987</td>
+<td style="text-align: right;">2,902,495</td>
+<td style="text-align: right;">3,292,069</td>
+<td style="text-align: right;">3,886,398</td>
+<td style="text-align: right;">4,565,239</td>
+<td style="text-align: right;">4,877,779</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Motorcycles</td>
-<td style="text-align: right;">1,562,233</td>
-<td style="text-align: right;">1,773,765</td>
-<td style="text-align: right;">1,752,781</td>
-<td style="text-align: right;">1,702,702</td>
-<td style="text-align: right;">1,614,499</td>
+<td style="text-align: right;">1,559,370</td>
+<td style="text-align: right;">1,646,613</td>
+<td style="text-align: right;">1,624,011</td>
+<td style="text-align: right;">1,536,137</td>
+<td style="text-align: right;">1,479,029</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Unknown</td>
-<td style="text-align: right;">49,326</td>
-<td style="text-align: right;">47,084</td>
-<td style="text-align: right;">55,847</td>
-<td style="text-align: right;">60,964</td>
-<td style="text-align: right;">51,316</td>
+<td style="text-align: right;">46,266</td>
+<td style="text-align: right;">48,258</td>
+<td style="text-align: right;">57,320</td>
+<td style="text-align: right;">52,165</td>
+<td style="text-align: right;">47,183</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Heavy goods vehicles</td>
-<td style="text-align: right;">9,287</td>
-<td style="text-align: right;">19,244</td>
-<td style="text-align: right;">36,029</td>
-<td style="text-align: right;">51,568</td>
-<td style="text-align: right;">50,380</td>
+<td style="text-align: right;">8,585</td>
+<td style="text-align: right;">18,335</td>
+<td style="text-align: right;">34,890</td>
+<td style="text-align: right;">47,266</td>
+<td style="text-align: right;">46,737</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Other vehicles</td>
-<td style="text-align: right;">49,692</td>
-<td style="text-align: right;">58,584</td>
-<td style="text-align: right;">59,888</td>
-<td style="text-align: right;">53,600</td>
-<td style="text-align: right;">47,316</td>
+<td style="text-align: left;">Buses and coaches</td>
+<td style="text-align: right;">24,501</td>
+<td style="text-align: right;">34,676</td>
+<td style="text-align: right;">46,734</td>
+<td style="text-align: right;">52,004</td>
+<td style="text-align: right;">41,463</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Buses and coaches</td>
-<td style="text-align: right;">24,572</td>
-<td style="text-align: right;">36,498</td>
-<td style="text-align: right;">48,951</td>
-<td style="text-align: right;">56,842</td>
-<td style="text-align: right;">45,362</td>
+<td style="text-align: left;">Other vehicles</td>
+<td style="text-align: right;">49,608</td>
+<td style="text-align: right;">55,443</td>
+<td style="text-align: right;">55,073</td>
+<td style="text-align: right;">45,985</td>
+<td style="text-align: right;">40,627</td>
 </tr>
 </tbody>
 </table>
@@ -2808,59 +2808,59 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Buses and coaches</td>
-<td style="text-align: right;">12,215</td>
-<td style="text-align: right;">11,049</td>
-<td style="text-align: right;">9,612</td>
-<td style="text-align: right;">5,698</td>
-<td style="text-align: right;">7,228</td>
+<td style="text-align: right;">12,214</td>
+<td style="text-align: right;">11,071</td>
+<td style="text-align: right;">9,617</td>
+<td style="text-align: right;">5,703</td>
+<td style="text-align: right;">7,230</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Cars</td>
-<td style="text-align: right;">7,898</td>
-<td style="text-align: right;">7,501</td>
-<td style="text-align: right;">7,245</td>
-<td style="text-align: right;">5,641</td>
-<td style="text-align: right;">6,624</td>
+<td style="text-align: right;">7,899</td>
+<td style="text-align: right;">7,502</td>
+<td style="text-align: right;">7,248</td>
+<td style="text-align: right;">5,643</td>
+<td style="text-align: right;">6,627</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Heavy goods vehicles</td>
-<td style="text-align: right;">14,867</td>
-<td style="text-align: right;">13,651</td>
-<td style="text-align: right;">15,661</td>
-<td style="text-align: right;">13,107</td>
-<td style="text-align: right;">12,154</td>
+<td style="text-align: right;">14,854</td>
+<td style="text-align: right;">13,621</td>
+<td style="text-align: right;">15,626</td>
+<td style="text-align: right;">13,046</td>
+<td style="text-align: right;">12,093</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Light goods vehicles</td>
-<td style="text-align: right;">11,059</td>
-<td style="text-align: right;">10,531</td>
-<td style="text-align: right;">10,000</td>
-<td style="text-align: right;">9,136</td>
-<td style="text-align: right;">9,398</td>
+<td style="text-align: right;">11,010</td>
+<td style="text-align: right;">10,481</td>
+<td style="text-align: right;">9,953</td>
+<td style="text-align: right;">9,099</td>
+<td style="text-align: right;">9,366</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Motorcycles</td>
 <td style="text-align: right;">1,677</td>
-<td style="text-align: right;">1,476</td>
+<td style="text-align: right;">1,475</td>
 <td style="text-align: right;">1,390</td>
 <td style="text-align: right;">1,232</td>
 <td style="text-align: right;">1,501</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other vehicles</td>
-<td style="text-align: right;">12,384</td>
-<td style="text-align: right;">13,044</td>
-<td style="text-align: right;">11,355</td>
-<td style="text-align: right;">5,698</td>
-<td style="text-align: right;">10,330</td>
+<td style="text-align: right;">12,386</td>
+<td style="text-align: right;">13,049</td>
+<td style="text-align: right;">11,363</td>
+<td style="text-align: right;">5,703</td>
+<td style="text-align: right;">10,341</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Unknown</td>
-<td style="text-align: right;">9,663</td>
-<td style="text-align: right;">11,774</td>
-<td style="text-align: right;">12,438</td>
-<td style="text-align: right;">6,563</td>
-<td style="text-align: right;">9,979</td>
+<td style="text-align: right;">9,670</td>
+<td style="text-align: right;">11,781</td>
+<td style="text-align: right;">12,467</td>
+<td style="text-align: right;">6,695</td>
+<td style="text-align: right;">10,061</td>
 </tr>
 </tbody>
 </table>

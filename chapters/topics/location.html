@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -667,16 +667,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/location/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/location/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-pca-status"></a></p>
 <section id="postcode-area-status-infill" class="level3">
 <h3 class="anchored" data-anchor-id="postcode-area-status-infill">Postcode area status infill</h3>
-<p>The annualisation supplies a postcode area for most years of a vehicle’s life, not only the years it was tested. Two features of the annualisation, found in the October 2026 audit, matter for every table built on <code>pca_YYYY</code>:</p>
+<p>The annualisation supplies a postcode area for most years of a vehicle’s life, not only the years it was tested. Two features of the annualisation matter for every table built on <code>pca_YYYY</code>:</p>
 <ul>
 <li><strong>Back-fill before the first test.</strong> A new car has no MOT until it is three years old (four in Northern Ireland), but the annualisation copies its first test’s postcode area back to the year it was first registered: of the vehicles first used in 2016, 99.4% have the same area in 2016, 2017 and 2018. So a vehicle cannot be seen to move before its first test, and those years’ areas are not observations. The annualisation estimates mileage for those years too. <em>(Figures measured when this was written, on the build of 16 October 2026, commit <code>802557f</code>; not updated with each build.)</em></li>
-<li><strong>Carry-forward after the last test.</strong> A vehicle keeps its last test’s area for two more years: 95% of the vehicles last tested in 2015 still have a postcode area in 2016 and 2017, with no mileage, and become <code>dead</code> in 2018. In 2019, 4,644,454 of the 45,686,599 vehicles in a postcode area (10.2%) were past their last MOT year. This is why the MOT stock of cars aged 3+ exceeds DfT’s licensed + SORN count (<a href="../../chapters/topics/make-model.html#method-dft-comparison">Comparison with the DfT counts</a>), and why every <code>dead</code> and “leaver” count lags the end of testing by about two years. <em>(Figures measured when this was written, on the build of 16 October 2026, commit <code>802557f</code>; not updated with each build.)</em></li>
+<li><strong>The year after the last test.</strong> A vehicle keeps its last test’s area into the next year when the certificate from that test is still valid on 1 July of that year, which in practice means a last test taken from July on; it has no mileage in that year and is <code>dead</code> from the year after. A vehicle last tested in the first half of the year is <code>dead</code> from the next year. In 2019, 991,607 of the 42,027,267 vehicles in a postcode area (2.4%) were past their last MOT year. So a vehicle scrapped after a summer or autumn test stays in its area’s stock for one more year, which raises the MOT stock against DfT’s count (<a href="../../chapters/topics/make-model.html#method-dft-comparison">Comparison with the DfT counts</a>), and every <code>dead</code> and “leaver” count lags the end of testing by up to a year.</li>
 </ul>
 <p><code>quality/pca_observation_by_year.csv</code> measures both every build. Where the annualisation supplies no area, the blank is replaced with a status:</p>
 <table class="caption-top table">
@@ -731,10 +731,10 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="pca-status-by-year">PCA status by year</h3>
 <p>In-scope vehicles by their <code>pca_YYYY</code> status in each year (<a href="#method-pca-status">Postcode area status infill</a>). Each row adds up to the in-scope total. In the latest years <code>pca</code> falls as <code>unknown</code> rises: vehicles whose tests in those years are not yet in the data.</p>
 <ul>
-<li><code>pca</code>: The annualisation supplied a postcode area for the year. That is not proof of a test that year: it copies a vehicle’s first-test area back to its first registration, and carries its last-test area on for two years after its last MOT (see the next table)</li>
+<li><code>pca</code>: The annualisation supplied a postcode area for the year. That is not proof of a test that year: it copies a vehicle’s first-test area back to its first registration, and keeps its last-test area into the next year while that test’s certificate is valid on 1 July (see the next table)</li>
 <li><code>unborn</code>: not yet born (birth year the same as or later than the year)</li>
 <li><code>unknown</code>: born, no postcode area supplied, and not after its last MOT year (for example a gap between tests); rare, because the years before the first MOT are back-filled</li>
-<li><code>dead</code>: no postcode area supplied, and after the vehicle’s last MOT year. Because the area is carried on for two years after the last MOT, <code>dead</code> begins about two years after the vehicle stopped being tested; not necessarily scrapped (it may be exported or SORN)</li>
+<li><code>dead</code>: no postcode area supplied, and after the vehicle’s last MOT year. Because the area is kept while the last certificate is valid on 1 July, <code>dead</code> begins one or two years after the year of the last test; not necessarily scrapped (it may be exported or SORN)</li>
 </ul>
 <table class="caption-top table">
 <thead>
@@ -750,149 +750,149 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">2005</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">31,890,814</td>
-<td style="text-align: right;">56,178,203</td>
-<td style="text-align: right;">5,283,304</td>
+<td style="text-align: right;">31,790,392</td>
+<td style="text-align: right;">56,178,407</td>
+<td style="text-align: right;">4,981,977</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
-<td style="text-align: right;">25,596</td>
-<td style="text-align: right;">34,664,396</td>
-<td style="text-align: right;">53,232,690</td>
-<td style="text-align: right;">5,429,639</td>
+<td style="text-align: right;">25,707</td>
+<td style="text-align: right;">34,552,824</td>
+<td style="text-align: right;">53,232,903</td>
+<td style="text-align: right;">5,139,342</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
-<td style="text-align: right;">160,283</td>
-<td style="text-align: right;">37,492,560</td>
-<td style="text-align: right;">50,200,477</td>
-<td style="text-align: right;">5,499,001</td>
+<td style="text-align: right;">1,687,208</td>
+<td style="text-align: right;">35,849,881</td>
+<td style="text-align: right;">50,200,697</td>
+<td style="text-align: right;">5,212,990</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
-<td style="text-align: right;">789,715</td>
-<td style="text-align: right;">39,498,165</td>
-<td style="text-align: right;">47,499,312</td>
-<td style="text-align: right;">5,565,129</td>
+<td style="text-align: right;">3,905,800</td>
+<td style="text-align: right;">36,263,416</td>
+<td style="text-align: right;">47,499,512</td>
+<td style="text-align: right;">5,282,048</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
-<td style="text-align: right;">2,969,241</td>
-<td style="text-align: right;">39,689,081</td>
-<td style="text-align: right;">45,042,641</td>
-<td style="text-align: right;">5,651,358</td>
+<td style="text-align: right;">6,149,571</td>
+<td style="text-align: right;">36,387,400</td>
+<td style="text-align: right;">45,042,781</td>
+<td style="text-align: right;">5,371,024</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
-<td style="text-align: right;">5,201,210</td>
-<td style="text-align: right;">39,868,130</td>
-<td style="text-align: right;">42,587,008</td>
-<td style="text-align: right;">5,695,973</td>
+<td style="text-align: right;">8,395,256</td>
+<td style="text-align: right;">36,550,369</td>
+<td style="text-align: right;">42,587,136</td>
+<td style="text-align: right;">5,418,015</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
-<td style="text-align: right;">7,421,129</td>
-<td style="text-align: right;">40,000,358</td>
-<td style="text-align: right;">40,189,055</td>
-<td style="text-align: right;">5,741,779</td>
+<td style="text-align: right;">10,480,451</td>
+<td style="text-align: right;">36,815,092</td>
+<td style="text-align: right;">40,189,147</td>
+<td style="text-align: right;">5,466,086</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
-<td style="text-align: right;">9,618,034</td>
-<td style="text-align: right;">40,324,608</td>
-<td style="text-align: right;">37,673,002</td>
-<td style="text-align: right;">5,736,677</td>
+<td style="text-align: right;">12,602,601</td>
+<td style="text-align: right;">37,211,120</td>
+<td style="text-align: right;">37,673,052</td>
+<td style="text-align: right;">5,464,003</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
-<td style="text-align: right;">11,697,205</td>
-<td style="text-align: right;">40,946,581</td>
-<td style="text-align: right;">34,889,723</td>
-<td style="text-align: right;">5,818,812</td>
+<td style="text-align: right;">14,683,325</td>
+<td style="text-align: right;">37,825,714</td>
+<td style="text-align: right;">34,889,714</td>
+<td style="text-align: right;">5,552,023</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">13,791,101</td>
-<td style="text-align: right;">41,739,261</td>
-<td style="text-align: right;">31,835,215</td>
-<td style="text-align: right;">5,986,744</td>
+<td style="text-align: right;">16,720,198</td>
+<td style="text-align: right;">38,673,180</td>
+<td style="text-align: right;">31,835,306</td>
+<td style="text-align: right;">5,722,092</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">15,843,408</td>
-<td style="text-align: right;">42,826,695</td>
-<td style="text-align: right;">28,574,965</td>
-<td style="text-align: right;">6,107,253</td>
+<td style="text-align: right;">18,688,114</td>
+<td style="text-align: right;">39,843,537</td>
+<td style="text-align: right;">28,574,952</td>
+<td style="text-align: right;">5,844,173</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">17,845,185</td>
-<td style="text-align: right;">44,041,507</td>
-<td style="text-align: right;">25,229,361</td>
-<td style="text-align: right;">6,236,268</td>
+<td style="text-align: right;">20,655,379</td>
+<td style="text-align: right;">41,092,943</td>
+<td style="text-align: right;">25,229,348</td>
+<td style="text-align: right;">5,973,106</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">19,813,587</td>
-<td style="text-align: right;">44,440,999</td>
-<td style="text-align: right;">22,729,428</td>
-<td style="text-align: right;">6,368,307</td>
+<td style="text-align: right;">22,886,073</td>
+<td style="text-align: right;">41,219,360</td>
+<td style="text-align: right;">22,735,558</td>
+<td style="text-align: right;">6,109,785</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">21,943,949</td>
-<td style="text-align: right;">45,204,045</td>
-<td style="text-align: right;">19,065,573</td>
-<td style="text-align: right;">7,138,754</td>
+<td style="text-align: right;">25,422,157</td>
+<td style="text-align: right;">41,572,952</td>
+<td style="text-align: right;">19,065,641</td>
+<td style="text-align: right;">6,890,026</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">24,289,832</td>
-<td style="text-align: right;">45,686,599</td>
-<td style="text-align: right;">16,122,693</td>
-<td style="text-align: right;">7,253,197</td>
+<td style="text-align: right;">27,792,163</td>
+<td style="text-align: right;">42,027,267</td>
+<td style="text-align: right;">16,122,723</td>
+<td style="text-align: right;">7,008,623</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">26,768,499</td>
-<td style="text-align: right;">45,534,317</td>
-<td style="text-align: right;">13,936,284</td>
-<td style="text-align: right;">7,113,221</td>
+<td style="text-align: right;">30,265,845</td>
+<td style="text-align: right;">41,877,128</td>
+<td style="text-align: right;">13,936,285</td>
+<td style="text-align: right;">6,871,518</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">29,148,298</td>
-<td style="text-align: right;">45,686,134</td>
-<td style="text-align: right;">11,716,456</td>
-<td style="text-align: right;">6,801,433</td>
+<td style="text-align: right;">32,055,366</td>
+<td style="text-align: right;">42,621,654</td>
+<td style="text-align: right;">11,716,623</td>
+<td style="text-align: right;">6,557,133</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">31,567,081</td>
-<td style="text-align: right;">45,033,210</td>
-<td style="text-align: right;">9,698,473</td>
-<td style="text-align: right;">7,053,557</td>
+<td style="text-align: right;">34,090,121</td>
+<td style="text-align: right;">42,352,991</td>
+<td style="text-align: right;">9,698,539</td>
+<td style="text-align: right;">6,809,125</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">33,357,045</td>
-<td style="text-align: right;">43,408,595</td>
-<td style="text-align: right;">9,306,851</td>
-<td style="text-align: right;">7,279,830</td>
+<td style="text-align: right;">35,893,032</td>
+<td style="text-align: right;">40,714,473</td>
+<td style="text-align: right;">9,306,975</td>
+<td style="text-align: right;">7,036,296</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">35,261,278</td>
-<td style="text-align: right;">41,590,370</td>
-<td style="text-align: right;">6,952,465</td>
-<td style="text-align: right;">9,548,208</td>
+<td style="text-align: right;">37,893,059</td>
+<td style="text-align: right;">38,798,863</td>
+<td style="text-align: right;">6,952,560</td>
+<td style="text-align: right;">9,306,294</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">37,100,945</td>
-<td style="text-align: right;">39,143,414</td>
-<td style="text-align: right;">4,481,195</td>
-<td style="text-align: right;">12,626,767</td>
+<td style="text-align: right;">40,031,058</td>
+<td style="text-align: right;">36,053,059</td>
+<td style="text-align: right;">4,481,192</td>
+<td style="text-align: right;">12,385,467</td>
 </tr>
 </tbody>
 </table>
@@ -902,7 +902,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="observation-behind-the-postcode-areas" class="level3">
 <h3 class="anchored" data-anchor-id="observation-behind-the-postcode-areas">Observation behind the postcode areas</h3>
-<p>How many of each year’s vehicles in a real postcode area were not tested that year. On the October 2026 build, 95% of the vehicles last tested in 2015 still had a postcode area in 2016 and 2017. A scrapped vehicle therefore stays in its area’s stock for about two years, which inflates stock counts of older vehicles (see the registration report), shifts every ‘dead’ and ‘leaver’ count two years late, and puts copies, not observations, in the years before the first MOT.</p>
+<p>How many of each year’s vehicles in a real postcode area were not tested that year. A vehicle keeps its last test’s area into the next year when that test’s certificate is still valid on 1 July, so a vehicle scrapped after a summer or autumn test stays in its area’s stock for a year, which raises stock counts of older vehicles (see the registration report) and makes ‘dead’ and ‘leaver’ counts up to a year late; the years before the first MOT hold copies, not observations.</p>
 <ul>
 <li><code>n_real_pca</code>: vehicles in a real postcode area that year</li>
 <li><code>n_after_last_mot</code>: of those, vehicles past their last MOT year</li>
@@ -932,171 +932,171 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2005</td>
-<td style="text-align: right;">31,890,814</td>
+<td style="text-align: right;">31,790,392</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">41,913</td>
-<td style="text-align: right;">737,086</td>
-<td style="text-align: right;">8,843,993</td>
+<td style="text-align: right;">41,513</td>
+<td style="text-align: right;">639,563</td>
+<td style="text-align: right;">8,842,796</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2006</td>
-<td style="text-align: right;">34,664,396</td>
-<td style="text-align: right;">484,603</td>
-<td style="text-align: right;">37,310</td>
-<td style="text-align: right;">3,149,977</td>
-<td style="text-align: right;">8,597,830</td>
+<td style="text-align: right;">34,552,824</td>
+<td style="text-align: right;">376,033</td>
+<td style="text-align: right;">36,916</td>
+<td style="text-align: right;">3,039,678</td>
+<td style="text-align: right;">8,596,660</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2007</td>
-<td style="text-align: right;">37,492,560</td>
-<td style="text-align: right;">2,527,758</td>
-<td style="text-align: right;">32,097</td>
-<td style="text-align: right;">5,256,114</td>
-<td style="text-align: right;">8,468,375</td>
+<td style="text-align: right;">35,849,881</td>
+<td style="text-align: right;">887,966</td>
+<td style="text-align: right;">31,722</td>
+<td style="text-align: right;">3,614,351</td>
+<td style="text-align: right;">8,466,955</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2008</td>
-<td style="text-align: right;">39,498,165</td>
-<td style="text-align: right;">4,145,188</td>
-<td style="text-align: right;">27,682</td>
-<td style="text-align: right;">6,855,953</td>
-<td style="text-align: right;">8,132,155</td>
+<td style="text-align: right;">36,263,416</td>
+<td style="text-align: right;">913,283</td>
+<td style="text-align: right;">27,309</td>
+<td style="text-align: right;">3,622,019</td>
+<td style="text-align: right;">8,130,734</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2009</td>
-<td style="text-align: right;">39,689,081</td>
-<td style="text-align: right;">4,198,424</td>
-<td style="text-align: right;">23,526</td>
-<td style="text-align: right;">6,882,031</td>
-<td style="text-align: right;">7,622,226</td>
+<td style="text-align: right;">36,387,400</td>
+<td style="text-align: right;">899,780</td>
+<td style="text-align: right;">23,169</td>
+<td style="text-align: right;">3,581,006</td>
+<td style="text-align: right;">7,620,861</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2010</td>
-<td style="text-align: right;">39,868,130</td>
-<td style="text-align: right;">4,170,322</td>
-<td style="text-align: right;">19,477</td>
-<td style="text-align: right;">6,724,570</td>
-<td style="text-align: right;">7,075,826</td>
+<td style="text-align: right;">36,550,369</td>
+<td style="text-align: right;">855,636</td>
+<td style="text-align: right;">19,117</td>
+<td style="text-align: right;">3,407,344</td>
+<td style="text-align: right;">7,074,612</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2011</td>
-<td style="text-align: right;">40,000,358</td>
-<td style="text-align: right;">4,026,011</td>
-<td style="text-align: right;">16,151</td>
-<td style="text-align: right;">6,625,388</td>
-<td style="text-align: right;">6,814,889</td>
+<td style="text-align: right;">36,815,092</td>
+<td style="text-align: right;">843,733</td>
+<td style="text-align: right;">15,757</td>
+<td style="text-align: right;">3,440,187</td>
+<td style="text-align: right;">6,813,913</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2012</td>
-<td style="text-align: right;">40,324,608</td>
-<td style="text-align: right;">3,950,448</td>
-<td style="text-align: right;">12,955</td>
-<td style="text-align: right;">6,512,944</td>
-<td style="text-align: right;">6,902,277</td>
+<td style="text-align: right;">37,211,120</td>
+<td style="text-align: right;">839,639</td>
+<td style="text-align: right;">12,494</td>
+<td style="text-align: right;">3,398,692</td>
+<td style="text-align: right;">6,901,416</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2013</td>
-<td style="text-align: right;">40,946,581</td>
-<td style="text-align: right;">3,953,891</td>
-<td style="text-align: right;">9,169</td>
-<td style="text-align: right;">6,453,942</td>
-<td style="text-align: right;">7,199,125</td>
+<td style="text-align: right;">37,825,714</td>
+<td style="text-align: right;">836,860</td>
+<td style="text-align: right;">8,640</td>
+<td style="text-align: right;">3,332,715</td>
+<td style="text-align: right;">7,198,429</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">41,739,261</td>
-<td style="text-align: right;">3,864,652</td>
-<td style="text-align: right;">6,201</td>
-<td style="text-align: right;">6,279,141</td>
-<td style="text-align: right;">7,817,563</td>
+<td style="text-align: right;">38,673,180</td>
+<td style="text-align: right;">802,366</td>
+<td style="text-align: right;">5,570</td>
+<td style="text-align: right;">3,213,418</td>
+<td style="text-align: right;">7,816,812</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">42,826,695</td>
-<td style="text-align: right;">3,772,442</td>
-<td style="text-align: right;">5,137</td>
-<td style="text-align: right;">6,260,275</td>
-<td style="text-align: right;">8,548,706</td>
+<td style="text-align: right;">39,843,537</td>
+<td style="text-align: right;">792,453</td>
+<td style="text-align: right;">4,363</td>
+<td style="text-align: right;">3,278,587</td>
+<td style="text-align: right;">8,548,083</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">44,041,507</td>
-<td style="text-align: right;">3,865,628</td>
-<td style="text-align: right;">4,054</td>
-<td style="text-align: right;">6,558,749</td>
-<td style="text-align: right;">9,077,799</td>
+<td style="text-align: right;">41,092,943</td>
+<td style="text-align: right;">917,319</td>
+<td style="text-align: right;">3,152</td>
+<td style="text-align: right;">3,610,568</td>
+<td style="text-align: right;">9,077,157</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">44,440,999</td>
-<td style="text-align: right;">4,239,028</td>
-<td style="text-align: right;">3,068</td>
-<td style="text-align: right;">7,028,710</td>
-<td style="text-align: right;">8,486,464</td>
+<td style="text-align: right;">41,219,360</td>
+<td style="text-align: right;">1,025,234</td>
+<td style="text-align: right;">2,007</td>
+<td style="text-align: right;">3,814,285</td>
+<td style="text-align: right;">8,479,671</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">45,204,045</td>
-<td style="text-align: right;">4,628,470</td>
-<td style="text-align: right;">2,354</td>
-<td style="text-align: right;">7,244,328</td>
-<td style="text-align: right;">8,189,053</td>
+<td style="text-align: right;">41,572,952</td>
+<td style="text-align: right;">1,003,690</td>
+<td style="text-align: right;">1,097</td>
+<td style="text-align: right;">3,619,427</td>
+<td style="text-align: right;">8,181,993</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">45,686,599</td>
-<td style="text-align: right;">4,644,454</td>
-<td style="text-align: right;">1,762</td>
-<td style="text-align: right;">7,312,518</td>
-<td style="text-align: right;">7,794,868</td>
+<td style="text-align: right;">42,027,267</td>
+<td style="text-align: right;">991,607</td>
+<td style="text-align: right;">364</td>
+<td style="text-align: right;">3,659,405</td>
+<td style="text-align: right;">7,787,654</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">45,534,317</td>
-<td style="text-align: right;">4,599,762</td>
-<td style="text-align: right;">1,510</td>
-<td style="text-align: right;">6,616,965</td>
-<td style="text-align: right;">7,503,496</td>
+<td style="text-align: right;">41,877,128</td>
+<td style="text-align: right;">949,055</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">2,966,124</td>
+<td style="text-align: right;">7,502,333</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">45,686,134</td>
-<td style="text-align: right;">4,043,564</td>
-<td style="text-align: right;">1,481</td>
-<td style="text-align: right;">6,141,751</td>
-<td style="text-align: right;">6,791,765</td>
+<td style="text-align: right;">42,621,654</td>
+<td style="text-align: right;">980,981</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">3,078,123</td>
+<td style="text-align: right;">6,789,989</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">45,033,210</td>
-<td style="text-align: right;">3,491,962</td>
-<td style="text-align: right;">1,309</td>
-<td style="text-align: right;">5,548,960</td>
-<td style="text-align: right;">5,891,796</td>
+<td style="text-align: right;">42,352,991</td>
+<td style="text-align: right;">812,019</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2,868,896</td>
+<td style="text-align: right;">5,889,714</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">43,408,595</td>
-<td style="text-align: right;">3,572,526</td>
-<td style="text-align: right;">848</td>
-<td style="text-align: right;">5,772,643</td>
-<td style="text-align: right;">4,017,413</td>
+<td style="text-align: right;">40,714,473</td>
+<td style="text-align: right;">878,797</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3,078,722</td>
+<td style="text-align: right;">4,015,122</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">41,590,370</td>
-<td style="text-align: right;">3,740,930</td>
-<td style="text-align: right;">477</td>
-<td style="text-align: right;">6,144,006</td>
-<td style="text-align: right;">1,976,867</td>
+<td style="text-align: right;">38,798,863</td>
+<td style="text-align: right;">950,597</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3,353,331</td>
+<td style="text-align: right;">1,974,951</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">39,143,414</td>
-<td style="text-align: right;">4,125,429</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">15,180,365</td>
-<td style="text-align: right;">133,254</td>
+<td style="text-align: right;">36,053,059</td>
+<td style="text-align: right;">1,036,283</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12,090,532</td>
+<td style="text-align: right;">131,490</td>
 </tr>
 </tbody>
 </table>
@@ -1135,8 +1135,8 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>“Dead” means no longer observed, not scrapped.</strong> A vehicle is <code>dead</code> in every year after the year of its last MOT. This includes vehicles that were exported, declared off-road (SORN), or simply stopped being tested.</li>
 <li><strong>Unobserved years before the last MOT are “unknown”.</strong> This prevents vehicles from apparently coming back to life when a later test appears. Such gaps inside a tested life are uncommon, because the annualisation back-fills the years before the first test (above).</li>
-<li><strong>Most <code>unknown</code> vehicles were never MOT tested.</strong> A vehicle with no postcode area in any year has no last MOT year, so it is never <code>dead</code>: it is <code>unknown</code> in every year from birth to the end of the data. These vehicles are in scope through DVLA records (<a href="../../chapters/topics/coverage.html#method-scope">Scope: which vehicles are kept</a>), not MOT tests, so <code>unknown</code> is a large group, not a rare one. In 2016, 6,236,268 vehicles were unknown, against 44,041,507 in a postcode area. Of them, 5,569,133 (89.3%) had no area in any year and were three or more years old, so past the age of a first MOT; 504,333 had no area and were under three, with no MOT due yet; and 162,802 had an area in another year (a gap inside a tested life, years before the first area or after one last recorded at the end of the data, or the code XX). <code>quality/pca_unknown_by_year.csv</code> gives the split every year. The vehicles never tested at three or more years old may have been exported, scrapped or kept off the road before a first MOT, or be exempt from it; the data cannot tell which.</li>
-<li><strong>2018 to 2020 are exceptional.</strong> Vehicles first registered between March and July 2017 had their first MOT due in March to July 2020, when MOT due dates were extended by six months because of COVID-19. The annualisation did not back-fill their years before that delayed first test, so about a quarter of the 2017 cohort has no area until 2020 (2021 for some), against about 3% of other cohorts. These vehicles are counted in <code>n_area_other_years</code>, which is 800,602, 791,044, 522,169 in 2018, 2019 and 2020 against a median of 169,629 in other complete years. The same vehicles enter the churn flows (Set 1d) three years late, as reappearing rather than new (<code>pipeline_audit_november_2026.md</code>, F31). <em>(Figures measured when this was written, on the build of 22 November 2026, commit <code>6c57edc</code>; not updated with each build.)</em></li>
+<li><strong>Most <code>unknown</code> vehicles were never MOT tested.</strong> A vehicle with no postcode area in any year has no last MOT year, so it is never <code>dead</code>: it is <code>unknown</code> in every year from birth to the end of the data. These vehicles are in scope through DVLA records (<a href="../../chapters/topics/coverage.html#method-scope">Scope: which vehicles are kept</a>), not MOT tests, so <code>unknown</code> is a large group, not a rare one. In 2016, 5,973,106 vehicles were unknown, against 41,092,943 in a postcode area. Of them, 5,388,070 (90.2%) had no area in any year and were three or more years old, so past the age of a first MOT; 423,234 had no area and were under three, with no MOT due yet; and 161,802 had an area in another year (a gap inside a tested life, years before the first area or after one last recorded at the end of the data, or the code XX). <code>quality/pca_unknown_by_year.csv</code> gives the split every year. The vehicles never tested at three or more years old may have been exported, scrapped or kept off the road before a first MOT, or be exempt from it; the data cannot tell which.</li>
+<li><strong>2018 to 2020 are exceptional.</strong> Vehicles first registered between March and July 2017 had their first MOT due in March to July 2020, when MOT due dates were extended by six months because of COVID-19. The annualisation did not back-fill their years before that delayed first test, so about a quarter of the 2017 cohort has no area until 2020 (2021 for some), against about 3% of other cohorts. These vehicles are counted in <code>n_area_other_years</code>, which is 805,545, 796,163, 527,559 in 2018, 2019 and 2020 against a median of 171,902 in other complete years. The same vehicles enter the churn flows (Set 1d) three years late, as reappearing rather than new (<code>pipeline_audit_november_2026.md</code>, F31). <em>(Figures measured when this was written, on the build of 22 November 2026, commit <code>6c57edc</code>; not updated with each build.)</em></li>
 <li><strong>Birth is compared by calendar year.</strong> A vehicle born during 2010 with no recorded PCA in 2010 is <code>unborn</code> for 2010.</li>
 <li><strong>A vehicle with no dates is treated as already born</strong> in every year. It is then <code>dead</code> or <code>unknown</code> by the rules above.</li>
 <li><strong>Recorded postcode areas are used as supplied,</strong> including single-letter areas (B, G, L, …). The data covers the whole UK, and Northern Ireland is its real postcode area <code>BT</code>, as input deliveries code it since October 2026 and as the boundary, area name and DfT reference files in <code>inputs/</code> do. An older delivery’s <code>NI</code> is recoded to <code>BT</code>. A small number of vehicles (about 2,400 cars a year) have the code <code>XX</code>, which Bristol supplies for a vehicle recorded with no postcode area; it is recoded to <code>unknown</code>, so the pipeline has one value for a year with no area. Both recodes are in <code>pca_recode_sql()</code> (<code>R/stage_core.R</code>). <em>(Figures measured when this was written, on the build of 22 November 2026, commit <code>6c57edc</code>; not updated with each build.)</em></li>
@@ -1146,7 +1146,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="life-path-charts-1">Life path charts</h3>
 <p>Assumptions:</p>
 <ul>
-<li><strong>“Scrapped” means the trajectory ends <code>dead</code>,</strong> which is the end of MOT testing and not necessarily scrapping, and arrives about two years after the last test because the annualisation carries the area forward (<a href="#method-pca-status">Postcode area status infill</a>).</li>
+<li><strong>“Scrapped” means the trajectory ends <code>dead</code>,</strong> which is the end of MOT testing and not necessarily scrapping, and arrives the year after the last test, or a year later when that test’s certificate is still valid on 1 July (<a href="#method-pca-status">Postcode area status infill</a>).</li>
 <li><strong>“New vehicle” arrivals are placed in the area from their first registration,</strong> using the area of their first test (<a href="#method-pca-status">Postcode area status infill</a>).</li>
 <li><strong>A vehicle counted as stable is stable only within the chart years.</strong> It may have moved before or after them.</li>
 </ul>

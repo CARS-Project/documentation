@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -665,7 +665,7 @@ Table&nbsp;37.1: Colour columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DVSA</td>
 <td style="text-align: left;">As supplied by DVSA</td>
-<td style="text-align: left;">8.71%</td>
+<td style="text-align: left;">8.51%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/colour.html">Topic</a></td>
 </tr>
 <tr class="odd">
@@ -674,7 +674,7 @@ Table&nbsp;37.1: Colour columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">23.04%</td>
+<td style="text-align: left;">24.2%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/colour.html">Topic</a></td>
 </tr>
 </tbody>
@@ -703,7 +703,7 @@ Table&nbsp;37.1: Colour columns.
 <section id="coverage" class="level2" data-number="37.2">
 <h2 data-number="37.2" class="anchored" data-anchor-id="coverage"><span class="header-section-number">37.2</span> Coverage</h2>
 <p>The DVSA primary colour is present for every vehicle and the secondary colour for 91%. The secondary colour is less often present for vehicles first used in 2023 and 2024 (41% for 2024) than for older or newer ones (<a href="#fig-dd-colour" class="quarto-xref">Figure&nbsp;<span>37.1</span></a>). A value is not necessarily a colour, though: most vehicles have the secondary colour <code>Not Stated</code> (<a href="#fig-dd-v-secondarycolour-dvsa" class="quarto-xref">Figure&nbsp;<span>37.3</span></a>), so the column is not particularly useful.</p>
-<p>The <strong><code>colour_DVLA</code></strong>, like every VES field, is present only where a VES record was found: 77% of vehicles. When a vehicle does exist in the VES API it almost always has a colour value. The <strong><code>colour_DVLA</code></strong> is less present for those first used before 2010, most of which have left the fleet and so are no longer included in the VES API (<a href="dvla-status.html" class="quarto-xref"><span>Chapter 45</span></a>).</p>
+<p>The <strong><code>colour_DVLA</code></strong>, like every VES field, is present only where a VES record was found: 76% of vehicles. When a vehicle does exist in the VES API it almost always has a colour value. The <strong><code>colour_DVLA</code></strong> is less present for those first used before 2010, most of which have left the fleet and so are no longer included in the VES API (<a href="dvla-status.html" class="quarto-xref"><span>Chapter 45</span></a>).</p>
 <p>Data coverage is shown in the table and charts below.</p>
 <div class="cell" data-layout-align="center">
 <div id="tbl-dd-colour-coverage" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
@@ -743,19 +743,19 @@ Table&nbsp;37.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>secondaryColour_DVSA</code></td>
-<td style="text-align: right;">91.3%</td>
-<td style="text-align: right;">86.6%</td>
-<td style="text-align: right;">95.7%</td>
+<td style="text-align: right;">91.5%</td>
+<td style="text-align: right;">87.2%</td>
+<td style="text-align: right;">95.9%</td>
 <td style="text-align: right;">94.7%</td>
-<td style="text-align: right;">82.4%</td>
+<td style="text-align: right;">82.5%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>colour_DVLA</code></td>
-<td style="text-align: right;">77.0%</td>
-<td style="text-align: right;">61.9%</td>
-<td style="text-align: right;">64.8%</td>
-<td style="text-align: right;">96.3%</td>
-<td style="text-align: right;">82.0%</td>
+<td style="text-align: right;">75.8%</td>
+<td style="text-align: right;">58.2%</td>
+<td style="text-align: right;">63.2%</td>
+<td style="text-align: right;">95.8%</td>
+<td style="text-align: right;">83.2%</td>
 </tr>
 </tbody>
 </table>

@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -666,7 +666,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/make-model/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/make-model/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-make-model"></a></p>
@@ -716,7 +716,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Of 93,352,321 in-scope vehicles, 94.9% have a DfT generic model, 4.3% have a placeholder model such as <code>UNKNOWN</code> (so no model), and 0.8% keep their normalised raw model because nothing matched.</p>
+<p>Of 92,950,776 in-scope vehicles, 95.2% have a DfT generic model, 4.0% have a placeholder model such as <code>UNKNOWN</code> (so no model), and 0.8% keep their normalised raw model because nothing matched.</p>
 <p><a id="method-dft-reference"></a></p>
 </section>
 <section id="the-dft-reference" class="level3">
@@ -747,52 +747,52 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><code>placeholder</code></td>
 <td><code>UNKNOWN</code>, <code>NOT KNOWN</code> and similar: no make</td>
-<td style="text-align: right;">520,919</td>
+<td style="text-align: right;">471,148</td>
 </tr>
 <tr class="even">
 <td><code>alias</code></td>
 <td>Listed in <code>inputs/make_aliases.csv</code> (SMART (MCC) → SMART; CHRYSLER-JEEP → JEEP or CHRYSLER, whichever has the model)</td>
-<td style="text-align: right;">4,148,375</td>
+<td style="text-align: right;">4,147,118</td>
 </tr>
 <tr class="odd">
 <td><code>exact</code></td>
 <td>A DfT make, after upper-casing and collapsing spaces</td>
-<td style="text-align: right;">88,368,796</td>
+<td style="text-align: right;">88,036,812</td>
 </tr>
 <tr class="even">
 <td><code>punctuation</code></td>
 <td>A DfT make ignoring punctuation and spaces</td>
-<td style="text-align: right;">12,037</td>
+<td style="text-align: right;">11,721</td>
 </tr>
 <tr class="odd">
 <td><code>dvla</code></td>
 <td>At least 80% of the raw make’s vehicles with a recognised DVLA make have the same one (ENFIELD → ROYAL ENFIELD, VOLKSWAGON → VOLKSWAGEN)</td>
-<td style="text-align: right;">25,569</td>
+<td style="text-align: right;">26,169</td>
 </tr>
 <tr class="even">
 <td><code>prefix</code></td>
 <td>Starts with a DfT make as whole words (DODGE (USA) → DODGE)</td>
-<td style="text-align: right;">29,117</td>
+<td style="text-align: right;">28,685</td>
 </tr>
 <tr class="odd">
 <td><code>fuzzy</code></td>
 <td>One letter from a DfT make (two for 8+ letters) with at least 100 times the vehicles, and not contradicted by the DVLA make</td>
-<td style="text-align: right;">3,216</td>
+<td style="text-align: right;">3,813</td>
 </tr>
 <tr class="even">
 <td><code>dvla_vehicle</code></td>
 <td>A placeholder or unmatched DVSA make, where this vehicle’s own DVLA make is a DfT make</td>
-<td style="text-align: right;">114,015</td>
+<td style="text-align: right;">97,289</td>
 </tr>
 <tr class="odd">
 <td><code>override</code></td>
 <td><code>inputs/make_model_overrides.csv</code> (<a href="#method-reviewed-decisions">Reviewed decisions and the review list</a>)</td>
-<td style="text-align: right;">101</td>
+<td style="text-align: right;">99</td>
 </tr>
 <tr class="even">
 <td><code>unmatched</code></td>
 <td>Kept as recorded, upper case. Many are trailer makers, or old makes DfT groups as OTHER BRITISH</td>
-<td style="text-align: right;">130,176</td>
+<td style="text-align: right;">127,922</td>
 </tr>
 </tbody>
 </table>
@@ -815,61 +815,61 @@ ul.task-list li input[type="checkbox"] {
 <td><code>exact</code></td>
 <td>A DfT model string of the make</td>
 <td>FIESTA ZETEC CLIMATE → FIESTA</td>
-<td style="text-align: right;">49,339,939</td>
+<td style="text-align: right;">49,240,631</td>
 </tr>
 <tr class="even">
 <td><code>generic</code></td>
 <td>A DfT generic model name, ignoring punctuation, or with CLASS or SERIES added</td>
 <td>A-CLASS → A CLASS; GL → GL CLASS</td>
-<td style="text-align: right;">35,159,648</td>
+<td style="text-align: right;">35,143,205</td>
 </tr>
 <tr class="odd">
 <td><code>prefix</code></td>
 <td>The longest start of the text, in whole words, that begins DfT model strings of the make or is a generic model name; character prefixes of 3+ characters also count. At least 90% of the DfT vehicles under it must share one generic model</td>
 <td>118 → 1 SERIES; C200 → C CLASS</td>
-<td style="text-align: right;">3,036,554</td>
+<td style="text-align: right;">3,030,444</td>
 </tr>
 <tr class="even">
 <td><code>words</code></td>
 <td>Every word of the text appears in DfT model strings of the make that are at least 90% one generic model, and at least one word is used by fewer than three makes and is not a body style word such as PICKUP or MOTOR HOME</td>
 <td>LDV CONVOY → 400 SERIES</td>
-<td style="text-align: right;">85,257</td>
+<td style="text-align: right;">84,884</td>
 </tr>
 <tr class="odd">
 <td><code>fuzzy</code></td>
 <td>A spelling fix, then the steps above: a leading letter that repeats the make’s initial is dropped, or a first word of 5+ letters is one letter (two for 8+) from a single word that starts DfT model strings and has at least 20 times the DfT vehicles</td>
 <td>RENAULT R19 → 19; MOMDEO → MONDEO</td>
-<td style="text-align: right;">67,396</td>
+<td style="text-align: right;">66,686</td>
 </tr>
 <tr class="even">
 <td><code>ambiguous</code></td>
 <td>The longest prefix is split between generic models, or the text is a series: chosen per vehicle (<a href="#method-model-choices">Choices made per vehicle</a>)</td>
 <td>LEXUS NX → NX 300 / NX 350; VOLVO 400 SERIES → 440 / 480</td>
-<td style="text-align: right;">500,689</td>
+<td style="text-align: right;">498,768</td>
 </tr>
 <tr class="odd">
 <td><code>make_only</code></td>
 <td>The text only repeats the make: every generic model of the make is a candidate, chosen per vehicle</td>
 <td>MINI MINI</td>
-<td style="text-align: right;">435,389</td>
+<td style="text-align: right;">434,945</td>
 </tr>
 <tr class="even">
 <td><code>placeholder</code></td>
 <td><code>UNKNOWN</code>, <code>N/A</code>, <code>NOT STATED</code> and similar: no model</td>
 <td></td>
-<td style="text-align: right;">3,986,501</td>
+<td style="text-align: right;">3,731,425</td>
 </tr>
 <tr class="odd">
 <td><code>override</code></td>
 <td><code>inputs/make_model_overrides.csv</code></td>
 <td>PORSCHE TARGA → 911</td>
-<td style="text-align: right;">101</td>
+<td style="text-align: right;">99</td>
 </tr>
 <tr class="even">
 <td><code>unmatched</code></td>
 <td>The normalised text is kept as <code>model_final</code>, with no <code>dft_genmodel</code></td>
 <td>KAWASAKI ZZR600</td>
-<td style="text-align: right;">740,847</td>
+<td style="text-align: right;">719,689</td>
 </tr>
 </tbody>
 </table>
@@ -879,7 +879,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="choices-made-per-vehicle" class="level3">
 <h3 class="anchored" data-anchor-id="choices-made-per-vehicle">Choices made per vehicle</h3>
-<p>For <code>ambiguous</code> and <code>make_only</code> text, each candidate generic model starts from its share of the DfT vehicles under the text. That share is multiplied by how common the vehicle’s fuel group and engine size band, and its year of first use, are among DfT vehicles of that generic model (with add-half smoothing, so a combination DfT never records is unlikely but possible). The candidate with the largest weight is chosen, and <code>model_confidence</code> is its share of the total weight. 936,078 vehicles are chosen this way, and 129,941 vehicles have a <code>model_confidence</code> below 0.5.</p>
+<p>For <code>ambiguous</code> and <code>make_only</code> text, each candidate generic model starts from its share of the DfT vehicles under the text. That share is multiplied by how common the vehicle’s fuel group and engine size band, and its year of first use, are among DfT vehicles of that generic model (with add-half smoothing, so a combination DfT never records is unlikely but possible). The candidate with the largest weight is chosen, and <code>model_confidence</code> is its share of the total weight. 933,713 vehicles are chosen this way, and 129,672 vehicles have a <code>model_confidence</code> below 0.5.</p>
 <p>Engine size bands follow DfT: up to 50cc, 51–125cc, 126–200cc, then 100cc steps. Fuel groups are petrol, diesel, electric, hybrid (including plug-in and range extended), gas and other.</p>
 <p><a id="method-derivative"></a></p>
 </section>
@@ -925,111 +925,111 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">2014</td>
-<td style="text-align: right;">41,739,261</td>
+<td style="text-align: right;">38,673,180</td>
 <td style="text-align: right;">39,343,796</td>
-<td style="text-align: right;">1.06</td>
-<td style="text-align: right;">33,921,697</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">30,856,356</td>
 <td style="text-align: right;">30,082,307</td>
-<td style="text-align: right;">1.13</td>
+<td style="text-align: right;">1.03</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2015</td>
-<td style="text-align: right;">42,826,695</td>
+<td style="text-align: right;">39,843,537</td>
 <td style="text-align: right;">40,733,900</td>
-<td style="text-align: right;">1.05</td>
-<td style="text-align: right;">34,277,988</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">31,295,441</td>
 <td style="text-align: right;">30,758,412</td>
-<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">1.02</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2016</td>
-<td style="text-align: right;">44,041,507</td>
+<td style="text-align: right;">41,092,943</td>
 <td style="text-align: right;">42,313,138</td>
-<td style="text-align: right;">1.04</td>
-<td style="text-align: right;">34,963,707</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">32,015,773</td>
 <td style="text-align: right;">31,744,621</td>
-<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">1.01</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2017</td>
-<td style="text-align: right;">44,440,999</td>
+<td style="text-align: right;">41,219,360</td>
 <td style="text-align: right;">43,312,393</td>
-<td style="text-align: right;">1.03</td>
-<td style="text-align: right;">35,954,534</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">32,739,676</td>
 <td style="text-align: right;">32,659,695</td>
-<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">1.00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2018</td>
-<td style="text-align: right;">45,204,045</td>
+<td style="text-align: right;">41,572,952</td>
 <td style="text-align: right;">44,127,401</td>
-<td style="text-align: right;">1.02</td>
-<td style="text-align: right;">37,014,991</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">33,390,946</td>
 <td style="text-align: right;">33,737,202</td>
-<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">0.99</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2019</td>
-<td style="text-align: right;">45,686,599</td>
+<td style="text-align: right;">42,027,267</td>
 <td style="text-align: right;">45,065,076</td>
-<td style="text-align: right;">1.01</td>
-<td style="text-align: right;">37,891,730</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">34,239,600</td>
 <td style="text-align: right;">35,040,138</td>
-<td style="text-align: right;">1.08</td>
+<td style="text-align: right;">0.98</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2020</td>
-<td style="text-align: right;">45,534,317</td>
+<td style="text-align: right;">41,877,128</td>
 <td style="text-align: right;">45,423,040</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">38,030,820</td>
+<td style="text-align: right;">0.92</td>
+<td style="text-align: right;">34,374,784</td>
 <td style="text-align: right;">36,367,504</td>
-<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">0.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2021</td>
-<td style="text-align: right;">45,686,134</td>
+<td style="text-align: right;">42,621,654</td>
 <td style="text-align: right;">46,018,975</td>
-<td style="text-align: right;">0.99</td>
-<td style="text-align: right;">38,894,369</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">35,831,656</td>
 <td style="text-align: right;">37,594,987</td>
-<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">0.95</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2022</td>
-<td style="text-align: right;">45,033,210</td>
+<td style="text-align: right;">42,352,991</td>
 <td style="text-align: right;">46,692,409</td>
-<td style="text-align: right;">0.96</td>
-<td style="text-align: right;">39,141,414</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">36,463,268</td>
 <td style="text-align: right;">38,986,256</td>
-<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.94</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2023</td>
-<td style="text-align: right;">43,408,595</td>
+<td style="text-align: right;">40,714,473</td>
 <td style="text-align: right;">47,571,998</td>
-<td style="text-align: right;">0.91</td>
-<td style="text-align: right;">39,391,182</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">36,699,343</td>
 <td style="text-align: right;">39,505,696</td>
-<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.93</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">2024</td>
-<td style="text-align: right;">41,590,370</td>
+<td style="text-align: right;">38,798,863</td>
 <td style="text-align: right;">48,347,774</td>
-<td style="text-align: right;">0.86</td>
-<td style="text-align: right;">39,613,503</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">36,823,907</td>
 <td style="text-align: right;">39,961,014</td>
-<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.92</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2025</td>
-<td style="text-align: right;">39,143,414</td>
+<td style="text-align: right;">36,053,059</td>
 <td style="text-align: right;">49,363,856</td>
-<td style="text-align: right;">0.79</td>
-<td style="text-align: right;">39,010,160</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">35,921,564</td>
 <td style="text-align: right;">40,519,427</td>
-<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.89</td>
 </tr>
 </tbody>
 </table>
@@ -1076,29 +1076,29 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">exact</td>
-<td style="text-align: right;">67,196</td>
-<td style="text-align: right;">48,434,563</td>
-<td style="text-align: right;">48,434,563</td>
-<td style="text-align: right;">48,434,563</td>
-<td style="text-align: right;">48,433,564</td>
+<td style="text-align: right;">66,994</td>
+<td style="text-align: right;">48,335,692</td>
+<td style="text-align: right;">48,335,692</td>
+<td style="text-align: right;">48,335,692</td>
+<td style="text-align: right;">48,334,703</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">generic</td>
-<td style="text-align: right;">4,899</td>
-<td style="text-align: right;">32,143,546</td>
-<td style="text-align: right;">32,143,546</td>
-<td style="text-align: right;">32,143,546</td>
-<td style="text-align: right;">32,143,546</td>
+<td style="text-align: right;">4,879</td>
+<td style="text-align: right;">32,127,717</td>
+<td style="text-align: right;">32,127,717</td>
+<td style="text-align: right;">32,127,717</td>
+<td style="text-align: right;">32,127,717</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">3,186</td>
-<td style="text-align: right;">3,224,788</td>
-<td style="text-align: right;">3,224,788</td>
+<td style="text-align: right;">3,173</td>
+<td style="text-align: right;">3,034,158</td>
+<td style="text-align: right;">3,034,158</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -1107,88 +1107,88 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">alias</td>
 <td style="text-align: left;">generic</td>
 <td style="text-align: right;">159</td>
-<td style="text-align: right;">3,012,054</td>
-<td style="text-align: right;">3,012,054</td>
-<td style="text-align: right;">3,012,054</td>
-<td style="text-align: right;">3,012,054</td>
+<td style="text-align: right;">3,011,624</td>
+<td style="text-align: right;">3,011,624</td>
+<td style="text-align: right;">3,011,624</td>
+<td style="text-align: right;">3,011,624</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">prefix</td>
-<td style="text-align: right;">37,298</td>
-<td style="text-align: right;">2,877,221</td>
-<td style="text-align: right;">2,877,221</td>
-<td style="text-align: right;">2,877,221</td>
-<td style="text-align: right;">2,877,221</td>
+<td style="text-align: right;">36,851</td>
+<td style="text-align: right;">2,870,883</td>
+<td style="text-align: right;">2,870,883</td>
+<td style="text-align: right;">2,870,883</td>
+<td style="text-align: right;">2,870,883</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">alias</td>
 <td style="text-align: left;">exact</td>
-<td style="text-align: right;">3,240</td>
-<td style="text-align: right;">887,147</td>
-<td style="text-align: right;">887,147</td>
-<td style="text-align: right;">887,147</td>
-<td style="text-align: right;">887,147</td>
+<td style="text-align: right;">3,239</td>
+<td style="text-align: right;">886,851</td>
+<td style="text-align: right;">886,851</td>
+<td style="text-align: right;">886,851</td>
+<td style="text-align: right;">886,851</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">81,820</td>
-<td style="text-align: right;">604,052</td>
-<td style="text-align: right;">604,052</td>
-<td style="text-align: right;">604,052</td>
+<td style="text-align: right;">79,075</td>
+<td style="text-align: right;">586,974</td>
+<td style="text-align: right;">586,974</td>
+<td style="text-align: right;">586,974</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">ambiguous</td>
-<td style="text-align: right;">2,071</td>
-<td style="text-align: right;">499,613</td>
-<td style="text-align: right;">499,613</td>
-<td style="text-align: right;">499,613</td>
-<td style="text-align: right;">499,613</td>
-<td style="text-align: right;">22,607</td>
+<td style="text-align: right;">2,046</td>
+<td style="text-align: right;">497,700</td>
+<td style="text-align: right;">497,700</td>
+<td style="text-align: right;">497,700</td>
+<td style="text-align: right;">497,700</td>
+<td style="text-align: right;">22,387</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">placeholder</td>
-<td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">468,324</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">make_only</td>
-<td style="text-align: right;">409</td>
-<td style="text-align: right;">432,945</td>
-<td style="text-align: right;">432,945</td>
-<td style="text-align: right;">432,223</td>
-<td style="text-align: right;">432,223</td>
-<td style="text-align: right;">107,101</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">432,728</td>
+<td style="text-align: right;">432,728</td>
+<td style="text-align: right;">432,029</td>
+<td style="text-align: right;">432,029</td>
+<td style="text-align: right;">107,062</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">417,818</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">alias</td>
 <td style="text-align: left;">prefix</td>
-<td style="text-align: right;">1,676</td>
-<td style="text-align: right;">156,052</td>
-<td style="text-align: right;">156,052</td>
-<td style="text-align: right;">156,052</td>
-<td style="text-align: right;">156,052</td>
+<td style="text-align: right;">1,674</td>
+<td style="text-align: right;">155,846</td>
+<td style="text-align: right;">155,846</td>
+<td style="text-align: right;">155,846</td>
+<td style="text-align: right;">155,846</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dvla_vehicle</td>
 <td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">1,197</td>
-<td style="text-align: right;">99,773</td>
-<td style="text-align: right;">99,773</td>
+<td style="text-align: right;">860</td>
+<td style="text-align: right;">87,507</td>
+<td style="text-align: right;">87,507</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -1196,19 +1196,19 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">words</td>
-<td style="text-align: right;">1,229</td>
-<td style="text-align: right;">84,939</td>
-<td style="text-align: right;">84,939</td>
-<td style="text-align: right;">84,939</td>
-<td style="text-align: right;">84,939</td>
+<td style="text-align: right;">1,224</td>
+<td style="text-align: right;">84,564</td>
+<td style="text-align: right;">84,564</td>
+<td style="text-align: right;">84,564</td>
+<td style="text-align: right;">84,564</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">alias</td>
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: right;">36</td>
-<td style="text-align: right;">84,652</td>
-<td style="text-align: right;">84,652</td>
+<td style="text-align: right;">84,357</td>
+<td style="text-align: right;">84,357</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -1216,9 +1216,9 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">unmatched</td>
 <td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">12,460</td>
-<td style="text-align: right;">81,929</td>
-<td style="text-align: right;">81,929</td>
+<td style="text-align: right;">12,333</td>
+<td style="text-align: right;">80,887</td>
+<td style="text-align: right;">80,887</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -1226,119 +1226,119 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">fuzzy</td>
-<td style="text-align: right;">3,591</td>
-<td style="text-align: right;">67,129</td>
-<td style="text-align: right;">67,129</td>
-<td style="text-align: right;">67,129</td>
-<td style="text-align: right;">67,129</td>
+<td style="text-align: right;">3,545</td>
+<td style="text-align: right;">66,396</td>
+<td style="text-align: right;">66,396</td>
+<td style="text-align: right;">66,396</td>
+<td style="text-align: right;">66,396</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">583</td>
-<td style="text-align: right;">52,595</td>
+<td style="text-align: right;">584</td>
+<td style="text-align: right;">53,330</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">52,595</td>
+<td style="text-align: right;">53,330</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">unmatched</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">21,279</td>
-<td style="text-align: right;">46,913</td>
-<td style="text-align: right;">46,913</td>
-<td style="text-align: right;">46,913</td>
+<td style="text-align: right;">20,969</td>
+<td style="text-align: right;">45,721</td>
+<td style="text-align: right;">45,721</td>
+<td style="text-align: right;">45,721</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">11,764</td>
+<td style="text-align: right;">11,764</td>
+<td style="text-align: right;">11,764</td>
+<td style="text-align: right;">11,758</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">4,383</td>
+<td style="text-align: right;">11,118</td>
+<td style="text-align: right;">11,118</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">10,896</td>
+<td style="text-align: right;">10,896</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">dvla_vehicle</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">4,093</td>
-<td style="text-align: right;">14,031</td>
-<td style="text-align: right;">14,031</td>
-<td style="text-align: right;">14,031</td>
+<td style="text-align: right;">2,686</td>
+<td style="text-align: right;">9,665</td>
+<td style="text-align: right;">9,665</td>
+<td style="text-align: right;">9,665</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">prefix</td>
-<td style="text-align: left;">exact</td>
-<td style="text-align: right;">499</td>
-<td style="text-align: right;">11,871</td>
-<td style="text-align: right;">11,871</td>
-<td style="text-align: right;">11,871</td>
-<td style="text-align: right;">11,865</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">prefix</td>
-<td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">4,423</td>
-<td style="text-align: right;">11,374</td>
-<td style="text-align: right;">11,374</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">dvla</td>
-<td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">508</td>
-<td style="text-align: right;">11,046</td>
-<td style="text-align: right;">11,046</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,792</td>
+<td style="text-align: right;">8,113</td>
+<td style="text-align: right;">8,113</td>
+<td style="text-align: right;">8,113</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">alias</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">876</td>
-<td style="text-align: right;">7,819</td>
-<td style="text-align: right;">7,819</td>
-<td style="text-align: right;">7,819</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">dvla</td>
-<td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">3,182</td>
-<td style="text-align: right;">7,277</td>
-<td style="text-align: right;">7,277</td>
-<td style="text-align: right;">7,277</td>
+<td style="text-align: right;">861</td>
+<td style="text-align: right;">7,790</td>
+<td style="text-align: right;">7,790</td>
+<td style="text-align: right;">7,790</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">prefix</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">3,602</td>
-<td style="text-align: right;">4,329</td>
-<td style="text-align: right;">4,329</td>
-<td style="text-align: right;">4,329</td>
+<td style="text-align: right;">3,581</td>
+<td style="text-align: right;">4,251</td>
+<td style="text-align: right;">4,251</td>
+<td style="text-align: right;">4,251</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dvla</td>
 <td style="text-align: left;">exact</td>
-<td style="text-align: right;">432</td>
-<td style="text-align: right;">3,627</td>
-<td style="text-align: right;">3,627</td>
-<td style="text-align: right;">3,627</td>
-<td style="text-align: right;">3,627</td>
+<td style="text-align: right;">345</td>
+<td style="text-align: right;">3,578</td>
+<td style="text-align: right;">3,578</td>
+<td style="text-align: right;">3,578</td>
+<td style="text-align: right;">3,578</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">punctuation</td>
 <td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">257</td>
-<td style="text-align: right;">3,588</td>
-<td style="text-align: right;">3,588</td>
+<td style="text-align: right;">247</td>
+<td style="text-align: right;">3,466</td>
+<td style="text-align: right;">3,466</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -1346,79 +1346,79 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">punctuation</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">1,487</td>
-<td style="text-align: right;">2,708</td>
-<td style="text-align: right;">2,708</td>
-<td style="text-align: right;">2,708</td>
+<td style="text-align: right;">1,405</td>
+<td style="text-align: right;">2,572</td>
+<td style="text-align: right;">2,572</td>
+<td style="text-align: right;">2,572</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">punctuation</td>
 <td style="text-align: left;">exact</td>
-<td style="text-align: right;">268</td>
-<td style="text-align: right;">2,483</td>
-<td style="text-align: right;">2,483</td>
-<td style="text-align: right;">2,483</td>
-<td style="text-align: right;">2,463</td>
+<td style="text-align: right;">263</td>
+<td style="text-align: right;">2,466</td>
+<td style="text-align: right;">2,466</td>
+<td style="text-align: right;">2,466</td>
+<td style="text-align: right;">2,446</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dvla</td>
+<td style="text-align: left;">prefix</td>
+<td style="text-align: right;">499</td>
+<td style="text-align: right;">1,665</td>
+<td style="text-align: right;">1,665</td>
+<td style="text-align: right;">1,665</td>
+<td style="text-align: right;">1,665</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dvla</td>
 <td style="text-align: left;">generic</td>
-<td style="text-align: right;">385</td>
-<td style="text-align: right;">1,776</td>
-<td style="text-align: right;">1,776</td>
-<td style="text-align: right;">1,776</td>
-<td style="text-align: right;">1,776</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">1,437</td>
+<td style="text-align: right;">1,437</td>
+<td style="text-align: right;">1,437</td>
+<td style="text-align: right;">1,437</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">188</td>
+<td style="text-align: right;">1,318</td>
+<td style="text-align: right;">1,318</td>
+<td style="text-align: right;">1,318</td>
+<td style="text-align: right;">1,318</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">unmatched</td>
 <td style="text-align: left;">make_only</td>
-<td style="text-align: right;">744</td>
-<td style="text-align: right;">1,334</td>
-<td style="text-align: right;">1,334</td>
+<td style="text-align: right;">747</td>
+<td style="text-align: right;">1,314</td>
+<td style="text-align: right;">1,314</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">punctuation</td>
-<td style="text-align: left;">generic</td>
-<td style="text-align: right;">190</td>
-<td style="text-align: right;">1,333</td>
-<td style="text-align: right;">1,333</td>
-<td style="text-align: right;">1,333</td>
-<td style="text-align: right;">1,333</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">dvla</td>
-<td style="text-align: left;">prefix</td>
-<td style="text-align: right;">554</td>
-<td style="text-align: right;">1,256</td>
-<td style="text-align: right;">1,256</td>
-<td style="text-align: right;">1,256</td>
-<td style="text-align: right;">1,256</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuzzy</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">1,080</td>
-<td style="text-align: right;">1,123</td>
-<td style="text-align: right;">1,123</td>
-<td style="text-align: right;">1,123</td>
+<td style="text-align: right;">1,187</td>
+<td style="text-align: right;">1,273</td>
+<td style="text-align: right;">1,273</td>
+<td style="text-align: right;">1,273</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuzzy</td>
 <td style="text-align: left;">placeholder</td>
-<td style="text-align: right;">667</td>
-<td style="text-align: right;">1,027</td>
-<td style="text-align: right;">1,027</td>
+<td style="text-align: right;">685</td>
+<td style="text-align: right;">1,218</td>
+<td style="text-align: right;">1,218</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -1426,44 +1426,54 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">prefix</td>
 <td style="text-align: left;">prefix</td>
-<td style="text-align: right;">565</td>
-<td style="text-align: right;">971</td>
-<td style="text-align: right;">971</td>
-<td style="text-align: right;">971</td>
-<td style="text-align: right;">971</td>
+<td style="text-align: right;">566</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">973</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">punctuation</td>
 <td style="text-align: left;">prefix</td>
-<td style="text-align: right;">501</td>
-<td style="text-align: right;">851</td>
-<td style="text-align: right;">851</td>
-<td style="text-align: right;">851</td>
-<td style="text-align: right;">851</td>
+<td style="text-align: right;">491</td>
+<td style="text-align: right;">832</td>
+<td style="text-align: right;">832</td>
+<td style="text-align: right;">832</td>
+<td style="text-align: right;">832</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">punctuation</td>
 <td style="text-align: left;">ambiguous</td>
 <td style="text-align: right;">17</td>
-<td style="text-align: right;">824</td>
-<td style="text-align: right;">824</td>
-<td style="text-align: right;">824</td>
-<td style="text-align: right;">824</td>
-<td style="text-align: right;">61</td>
+<td style="text-align: right;">823</td>
+<td style="text-align: right;">823</td>
+<td style="text-align: right;">823</td>
+<td style="text-align: right;">823</td>
+<td style="text-align: right;">60</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuzzy</td>
 <td style="text-align: left;">generic</td>
-<td style="text-align: right;">390</td>
-<td style="text-align: right;">530</td>
-<td style="text-align: right;">530</td>
-<td style="text-align: right;">530</td>
-<td style="text-align: right;">530</td>
+<td style="text-align: right;">444</td>
+<td style="text-align: right;">694</td>
+<td style="text-align: right;">694</td>
+<td style="text-align: right;">694</td>
+<td style="text-align: right;">694</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">generic</td>
+<td style="text-align: right;">244</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">alias</td>
 <td style="text-align: left;">make_only</td>
 <td style="text-align: right;">6</td>
@@ -1473,104 +1483,94 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">411</td>
 <td style="text-align: right;">48</td>
 </tr>
+<tr class="even">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: right;">255</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">0</td>
+</tr>
 <tr class="odd">
+<td style="text-align: left;">fuzzy</td>
 <td style="text-align: left;">prefix</td>
-<td style="text-align: left;">generic</td>
-<td style="text-align: right;">247</td>
-<td style="text-align: right;">409</td>
-<td style="text-align: right;">409</td>
-<td style="text-align: right;">409</td>
-<td style="text-align: right;">409</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">245</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dvla</td>
 <td style="text-align: left;">make_only</td>
-<td style="text-align: right;">67</td>
-<td style="text-align: right;">267</td>
-<td style="text-align: right;">267</td>
-<td style="text-align: right;">236</td>
-<td style="text-align: right;">236</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">157</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">14</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">dvla</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">punctuation</td>
+<td style="text-align: left;">make_only</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">137</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dvla</td>
 <td style="text-align: left;">fuzzy</td>
-<td style="text-align: left;">exact</td>
-<td style="text-align: right;">227</td>
-<td style="text-align: right;">248</td>
-<td style="text-align: right;">248</td>
-<td style="text-align: right;">248</td>
-<td style="text-align: right;">247</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">124</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dvla_vehicle</td>
 <td style="text-align: left;">make_only</td>
-<td style="text-align: right;">160</td>
-<td style="text-align: right;">211</td>
-<td style="text-align: right;">211</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">117</td>
+<td style="text-align: right;">117</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">fuzzy</td>
-<td style="text-align: left;">prefix</td>
-<td style="text-align: right;">197</td>
-<td style="text-align: right;">203</td>
-<td style="text-align: right;">203</td>
-<td style="text-align: right;">203</td>
-<td style="text-align: right;">203</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">dvla</td>
-<td style="text-align: left;">words</td>
-<td style="text-align: right;">59</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">148</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">punctuation</td>
-<td style="text-align: left;">make_only</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">140</td>
-<td style="text-align: right;">140</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">4</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">dvla</td>
-<td style="text-align: left;">fuzzy</td>
-<td style="text-align: right;">88</td>
-<td style="text-align: right;">114</td>
-<td style="text-align: right;">114</td>
-<td style="text-align: right;">114</td>
-<td style="text-align: right;">114</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">alias</td>
 <td style="text-align: left;">ambiguous</td>
-<td style="text-align: right;">19</td>
-<td style="text-align: right;">107</td>
-<td style="text-align: right;">107</td>
-<td style="text-align: right;">107</td>
-<td style="text-align: right;">107</td>
-<td style="text-align: right;">47</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">46</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">override</td>
 <td style="text-align: left;">override</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">101</td>
-<td style="text-align: right;">101</td>
-<td style="text-align: right;">53</td>
-<td style="text-align: right;">53</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">51</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
@@ -1586,11 +1586,11 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">prefix</td>
 <td style="text-align: left;">make_only</td>
-<td style="text-align: right;">62</td>
-<td style="text-align: right;">67</td>
-<td style="text-align: right;">67</td>
-<td style="text-align: right;">52</td>
-<td style="text-align: right;">52</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">53</td>
 <td style="text-align: right;">21</td>
 </tr>
 <tr class="odd">
@@ -1606,7 +1606,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td style="text-align: left;">prefix</td>
 <td style="text-align: left;">ambiguous</td>
-<td style="text-align: right;">61</td>
+<td style="text-align: right;">60</td>
 <td style="text-align: right;">64</td>
 <td style="text-align: right;">64</td>
 <td style="text-align: right;">64</td>
@@ -1616,79 +1616,79 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">punctuation</td>
 <td style="text-align: left;">words</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">64</td>
-<td style="text-align: right;">64</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">62</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dvla</td>
 <td style="text-align: left;">ambiguous</td>
-<td style="text-align: right;">35</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">58</td>
-<td style="text-align: right;">58</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
 <td style="text-align: right;">6</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: left;">fuzzy</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">punctuation</td>
 <td style="text-align: left;">fuzzy</td>
-<td style="text-align: right;">41</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">46</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">fuzzy</td>
-<td style="text-align: left;">fuzzy</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">32</td>
-<td style="text-align: right;">32</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">45</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">prefix</td>
-<td style="text-align: left;">words</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">fuzzy</td>
 <td style="text-align: left;">ambiguous</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
 <td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">prefix</td>
+<td style="text-align: left;">words</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">fuzzy</td>
 <td style="text-align: left;">words</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">fuzzy</td>
 <td style="text-align: left;">make_only</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">13</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">3</td>
@@ -1749,7 +1749,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">PILOT</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">10,942</td>
+<td style="text-align: right;">10,924</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NISSAN</td>
@@ -1758,7 +1758,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">PICKUP</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">10,637</td>
+<td style="text-align: right;">10,632</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SDC</td>
@@ -1776,7 +1776,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">TIGGO 8 SUMMIT PHEV AUTO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">8,414</td>
+<td style="text-align: right;">8,508</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">VOLKSWAGEN</td>
@@ -1785,7 +1785,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">CAMPER</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">7,851</td>
+<td style="text-align: right;">7,781</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">KAWASAKI</td>
@@ -1794,7 +1794,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">ZZR600</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">6,486</td>
+<td style="text-align: right;">6,482</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NISSAN</td>
@@ -1803,7 +1803,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">FIGARO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">5,895</td>
+<td style="text-align: right;">5,804</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRIUMPH</td>
@@ -1821,7 +1821,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">ZZ R1100</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">4,021</td>
+<td style="text-align: right;">4,018</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">DIRECT BIKES</td>
@@ -1839,18 +1839,27 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">STARRAY EM I MAX PHEV AUTO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">3,678</td>
+<td style="text-align: right;">3,740</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">EX5 MAX</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">placeholder</td>
+<td style="text-align: left;">EX5 MAX</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">3,192</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">KAWASAKI</td>
 <td style="text-align: left;">GPZ500S</td>
 <td style="text-align: left;">KAWASAKI</td>
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">GPZ500S</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">3,197</td>
+<td style="text-align: right;">3,191</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">OMODA</td>
 <td style="text-align: left;">7 NOBLE PHEV AUTO</td>
 <td style="text-align: left;">OMODA</td>
@@ -1859,15 +1868,6 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">unmatched</td>
 <td style="text-align: right;">3,188</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">EX5 MAX</td>
-<td style="text-align: left;">NA</td>
-<td style="text-align: left;">placeholder</td>
-<td style="text-align: left;">EX5 MAX</td>
-<td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">3,130</td>
-</tr>
 <tr class="odd">
 <td style="text-align: left;">NA</td>
 <td style="text-align: left;">TIGGO 7 SUMMIT PHEV AUTO</td>
@@ -1875,7 +1875,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">TIGGO 7 SUMMIT PHEV AUTO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">3,071</td>
+<td style="text-align: right;">3,111</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NA</td>
@@ -1884,7 +1884,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">STARRAY EM I ULTRA PHEV AUTO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,866</td>
+<td style="text-align: right;">2,920</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">NA</td>
@@ -1893,7 +1893,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">TIGGO 9 SUMMIT PHEV AWD AUTO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,827</td>
+<td style="text-align: right;">2,874</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">NA</td>
@@ -1902,43 +1902,25 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">TIGGO 7 SUMMIT AUTO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,819</td>
+<td style="text-align: right;">2,852</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">LAMBRETTA</td>
-<td style="text-align: left;">LI125</td>
-<td style="text-align: left;">LAMBRETTA</td>
-<td style="text-align: left;">exact</td>
-<td style="text-align: left;">LI125</td>
-<td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,741</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">APRILIA</td>
 <td style="text-align: left;">HABANA</td>
 <td style="text-align: left;">APRILIA</td>
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">HABANA</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,664</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">FIAT</td>
-<td style="text-align: left;">MOTORHOME</td>
-<td style="text-align: left;">FIAT</td>
-<td style="text-align: left;">exact</td>
-<td style="text-align: left;">MOTORHOME</td>
-<td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,639</td>
+<td style="text-align: right;">2,663</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">LAMBRETTA</td>
-<td style="text-align: left;">LI150</td>
-<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">FIAT</td>
+<td style="text-align: left;">MOTORHOME</td>
+<td style="text-align: left;">FIAT</td>
 <td style="text-align: left;">exact</td>
-<td style="text-align: left;">LI150</td>
+<td style="text-align: left;">MOTORHOME</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,633</td>
+<td style="text-align: right;">2,638</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">SCHMITZ</td>
@@ -1950,22 +1932,40 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">2,600</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">LI125</td>
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">LI125</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,535</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">NA</td>
 <td style="text-align: left;">TIGGO 8 ASPIRE PHEV AUTO</td>
 <td style="text-align: left;">NA</td>
 <td style="text-align: left;">placeholder</td>
 <td style="text-align: left;">TIGGO 8 ASPIRE PHEV AUTO</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,488</td>
+<td style="text-align: right;">2,512</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">CATERHAM</td>
 <td style="text-align: left;">SEVEN (S3)</td>
 <td style="text-align: left;">CATERHAM</td>
 <td style="text-align: left;">exact</td>
 <td style="text-align: left;">SEVEN S3</td>
 <td style="text-align: left;">unmatched</td>
-<td style="text-align: right;">2,440</td>
+<td style="text-align: right;">2,439</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">LI150</td>
+<td style="text-align: left;">LAMBRETTA</td>
+<td style="text-align: left;">exact</td>
+<td style="text-align: left;">LI150</td>
+<td style="text-align: left;">unmatched</td>
+<td style="text-align: right;">2,435</td>
 </tr>
 </tbody>
 </table>

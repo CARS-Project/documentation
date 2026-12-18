@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -685,7 +685,7 @@ Table&nbsp;34.1: Registration and number plate columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">Registration returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">2.94%</td>
+<td style="text-align: left;">24.2%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/number-plates.html#method-plates">Method</a> · <a href="../../chapters/topics/number-plates.html#quality-plates">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -766,7 +766,7 @@ Table&nbsp;34.1: Registration and number plate columns.
 <td style="text-align: left;">BOOLEAN</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">TRUE if the registration returned a different vehicle between VES checks: the plate moved</td>
-<td style="text-align: left;">2.94%</td>
+<td style="text-align: left;">24.2%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/sources.html#method-input-data">Method</a> · <a href="../../chapters/topics/number-plates.html#quality-plate-changes">Quality</a></td>
 </tr>
 </tbody>
@@ -794,8 +794,8 @@ Table&nbsp;34.1: Registration and number plate columns.
 </section>
 <section id="coverage" class="level2" data-number="34.2">
 <h2 data-number="34.2" class="anchored" data-anchor-id="coverage"><span class="header-section-number">34.2</span> Coverage</h2>
-<p>The DVSA registration, and everything decoded from it, is present for every vehicle. The plate’s issue dates are blank only for the 76,242 vehicles whose plate has no dated period, and <code>vanity_plate</code> is blank where either the plate period or the birth date is missing.</p>
-<p>The DVLA registration and <code>plate_ever_changed_VES</code> are present wherever a VES lookup was made: 97% of all vehicles. The lookups were made for every DVSA registration between 2024 and 2026, so they cover almost every vehicle first used up to 2022, fewer of those first used since (92% for 2025), and almost none of those first used in 2026, which were registered after the lookups were made (<a href="#fig-dd-registration" class="quarto-xref">Figure&nbsp;<span>34.1</span></a>).</p>
+<p>The DVSA registration, and everything decoded from it, is present for every vehicle. The plate’s issue dates are blank only for the 75,296 vehicles whose plate has no dated period, and <code>vanity_plate</code> is blank where either the plate period or the birth date is missing.</p>
+<p>The DVLA registration and <code>plate_ever_changed_VES</code> are present wherever a VES lookup was made: 76% of all vehicles. The lookups were made for every DVSA registration between 2024 and 2026, so they cover almost every vehicle first used up to 2022, fewer of those first used since (92% for 2025), and almost none of those first used in 2026, which were registered after the lookups were made (<a href="#fig-dd-registration" class="quarto-xref">Figure&nbsp;<span>34.1</span></a>).</p>
 <div class="cell" data-layout-align="center">
 <div id="tbl-dd-registration-coverage" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -834,11 +834,11 @@ Table&nbsp;34.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>registration_DVLA</code></td>
-<td style="text-align: right;">97.1%</td>
-<td style="text-align: right;">99.9%</td>
-<td style="text-align: right;">99.8%</td>
-<td style="text-align: right;">99.4%</td>
-<td style="text-align: right;">84.3%</td>
+<td style="text-align: right;">75.8%</td>
+<td style="text-align: right;">58.2%</td>
+<td style="text-align: right;">63.2%</td>
+<td style="text-align: right;">95.8%</td>
+<td style="text-align: right;">83.2%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>registration_clean</code></td>
@@ -906,11 +906,11 @@ Table&nbsp;34.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>plate_ever_changed_VES</code></td>
-<td style="text-align: right;">97.1%</td>
-<td style="text-align: right;">99.9%</td>
-<td style="text-align: right;">99.8%</td>
-<td style="text-align: right;">99.4%</td>
-<td style="text-align: right;">84.3%</td>
+<td style="text-align: right;">75.8%</td>
+<td style="text-align: right;">58.2%</td>
+<td style="text-align: right;">63.2%</td>
+<td style="text-align: right;">95.8%</td>
+<td style="text-align: right;">83.2%</td>
 </tr>
 </tbody>
 </table>
@@ -933,7 +933,7 @@ Figure&nbsp;34.1: Share of vehicles with a value in each registration column, by
 </div>
 </div>
 </div>
-<p><code>vanity_plate</code> is almost never blank, but the share of vehicles flagged varies a good deal with age (<a href="#fig-dd-vanity" class="quarto-xref">Figure&nbsp;<span>34.2</span></a>), from about 4% of vehicles first used in 1995 to 17% of those first used in 2018. Take this into account before reading the decoded plate period or location as the vehicle’s own.</p>
+<p><code>vanity_plate</code> is almost never blank, but the share of vehicles flagged varies a good deal with age (<a href="#fig-dd-vanity" class="quarto-xref">Figure&nbsp;<span>34.2</span></a>), from about 4% of vehicles first used in 1995 to 16% of those first used in 2018. Take this into account before reading the decoded plate period or location as the vehicle’s own.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-dd-vanity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">

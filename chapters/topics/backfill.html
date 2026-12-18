@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -674,7 +674,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/backfill/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/backfill/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-harmonisation"></a></p>
@@ -739,7 +739,7 @@ ul.task-list li input[type="checkbox"] {
 <li><code>*_src</code> is <code>variant</code> or <code>model_year_fuel</code> by the level the value came from, whether it was matched on the other attribute or taken from the group.</li>
 <li><strong>The DfT body type</strong> (<a href="../../chapters/topics/vehicle-type.html#method-body-type">Body type</a>) uses the type approval only when it is allowed with the test class, so a recorded M1 on a class 2 motorcycle no longer makes it a car.</li>
 </ul>
-<p>For vehicles with a mismatched VES record, recorded VES values are ignored and filled as if missing. This affects the CO2 value of 179,908 vehicles.</p>
+<p>For vehicles with a mismatched VES record, recorded VES values are ignored and filled as if missing. This affects the CO2 value of 3,134 vehicles.</p>
 <p><strong>A recorded CO2 of 0 g/km is only kept for a vehicle with no engine.</strong> Only a pure electric or fuel cell vehicle can emit nothing; anywhere else a zero is a value the VES never held, and taken at face value it would put millions of petrol cars and diesel vans in the “0 g/km” band. The zero is cleared in <code>R/fuel_engine.R</code>, before the backfill references are built, so that the modal CO2 of a variant is taken from real values only and a vehicle recorded as 0 is filled from similar vehicles instead. A vehicle with no fuel recorded is not known to be electric, so its zero goes too. <code>co2Emissions_DVLA</code> keeps the value as supplied, and <code>co2_check</code> records what happened:</p>
 <table class="caption-top table">
 <colgroup>
@@ -893,30 +893,30 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">fuel</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">1,089,872</td>
-<td style="text-align: right;">288,236</td>
-<td style="text-align: right;">91,968,857</td>
+<td style="text-align: right;">1,089,883</td>
+<td style="text-align: right;">272,270</td>
+<td style="text-align: right;">91,583,388</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">447</td>
+<td style="text-align: right;">95</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,909</td>
+<td style="text-align: right;">5,140</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">engine_cc</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">10,153,552</td>
-<td style="text-align: right;">77,259,118</td>
+<td style="text-align: right;">10,077,112</td>
+<td style="text-align: right;">77,170,935</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">814,600</td>
+<td style="text-align: right;">808,792</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">82,990</td>
-<td style="text-align: right;">2,298,821</td>
-<td style="text-align: right;">2,743,240</td>
+<td style="text-align: right;">78,743</td>
+<td style="text-align: right;">2,072,955</td>
+<td style="text-align: right;">2,742,239</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
@@ -924,90 +924,90 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">28,359,652</td>
+<td style="text-align: right;">28,490,006</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">30,037,056</td>
+<td style="text-align: right;">35,412,157</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">12,280,564</td>
+<td style="text-align: right;">9,106,615</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">22,675,049</td>
+<td style="text-align: right;">19,941,998</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">co2</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">50,372,968</td>
+<td style="text-align: right;">50,593,258</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">24,400,524</td>
+<td style="text-align: right;">27,258,048</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">1,863,400</td>
+<td style="text-align: right;">950,380</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">16,715,429</td>
+<td style="text-align: right;">14,149,090</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">euro_status</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">13,521,205</td>
+<td style="text-align: right;">13,778,795</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">53,794,377</td>
-<td style="text-align: right;">8,251,016</td>
+<td style="text-align: right;">56,695,299</td>
+<td style="text-align: right;">7,918,994</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">6,238,831</td>
+<td style="text-align: right;">5,067,443</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">11,546,892</td>
+<td style="text-align: right;">9,490,245</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">type_approval</td>
-<td style="text-align: right;">24,639</td>
-<td style="text-align: right;">32,383</td>
+<td style="text-align: right;">18,574</td>
+<td style="text-align: right;">31,893</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">54,983,746</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">17,611,900</td>
+<td style="text-align: right;">55,181,634</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3,943,490</td>
+<td style="text-align: right;">22,806,821</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">16,756,163</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,523,643</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">13,388,211</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">wheelplan</td>
-<td style="text-align: right;">120</td>
+<td style="text-align: right;">580</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">71,629,045</td>
+<td style="text-align: right;">70,431,343</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">575,492</td>
+<td style="text-align: right;">891,431</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">135,261</td>
+<td style="text-align: right;">301,855</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">21,012,403</td>
+<td style="text-align: right;">21,325,567</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">test_class</td>
-<td style="text-align: right;">4,902</td>
+<td style="text-align: right;">3,969</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">74,061,184</td>
+<td style="text-align: right;">74,025,152</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,501,382</td>
+<td style="text-align: right;">5,227,227</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">759,141</td>
+<td style="text-align: right;">748,540</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">13,025,712</td>
+<td style="text-align: right;">12,945,888</td>
 </tr>
 </tbody>
 </table>

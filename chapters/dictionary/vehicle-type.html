@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -658,7 +658,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">DfT body type: Cars, Light goods vehicles, Motorcycles, Buses and coaches, Heavy goods vehicles or Other vehicles (see body_type_src)</td>
-<td style="text-align: left;">3.14%</td>
+<td style="text-align: left;">2.87%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vehicle-type.html#method-body-type">Method</a> · <a href="../../chapters/topics/vehicle-type.html#quality-body-type">Quality</a></td>
 </tr>
 <tr class="even">
@@ -667,7 +667,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Source of body_type: model (the DfT model string’s body type), type_approval (DVLA type approval, where the generic model has that body type), genmodel (the generic model’s most common body type) or test_class</td>
-<td style="text-align: left;">3.14%</td>
+<td style="text-align: left;">2.87%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/vehicle-type.html#method-body-type">Method</a> · <a href="../../chapters/topics/vehicle-type.html#quality-body-type">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -676,7 +676,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">MOT test class: test_class_ANON, else the most common class of similar vehicles with the same recorded type approval (variant, then model_year_fuel), else of similar vehicles born at least backfill.test_class_min_age years before the last year, so that minibuses (first tested at one year) do not outnumber vans and cars (three); a borrowed class that contradicts the type approval, wheel plan or engine size is not used (test_class_src conflict). Imputed for vehicles never tested and for most vehicles in Northern Ireland (the anonymised class is missing for NI tests); the backfill does not use weight, so a van near the class 4 / 7 boundary can take the wrong class</td>
-<td style="text-align: left;">5.9%</td>
+<td style="text-align: left;">5.63%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/vehicle-type.html#quality-type-approval">Quality</a></td>
 </tr>
 <tr class="even">
@@ -685,7 +685,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Source of the matching harmonised column: dvsa or dvla (recorded), variant (same make/model/birth year/fuel/engine size) or model_year_fuel (same make/model/birth year/fuel)</td>
-<td style="text-align: left;">5.89%</td>
+<td style="text-align: left;">5.62%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/vehicle-type.html#quality-type-approval">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -694,7 +694,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">INTEGER</td>
 <td style="text-align: left;">DVSA</td>
 <td style="text-align: left;">Anonymised MOT test class as supplied</td>
-<td style="text-align: left;">20.66%</td>
+<td style="text-align: left;">20.36%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/sources.html#method-input-data">Method</a> · <a href="../../chapters/topics/vehicle-type.html#quality-type-approval">Quality</a></td>
 </tr>
 <tr class="even">
@@ -703,7 +703,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Type approval category: the cleaned DVLA value (same vehicle only; see type_approval_check), else the most common cleaned category of similar vehicles with the same test class (variant, then model_year_fuel), else of similar vehicles; a borrowed category that would contradict the test class, wheel plan or engine size is not used (type_approval_src conflict). See R/type_approval.R and R/backfill.R</td>
-<td style="text-align: left;">18.89%</td>
+<td style="text-align: left;">24.56%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/vehicle-type.html#quality-type-approval">Quality</a></td>
 </tr>
 <tr class="odd">
@@ -712,7 +712,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">pipeline</td>
 <td style="text-align: left;">Source of type_approval: dvla (recorded), corrected (the DVLA value corrected; see type_approval_check), variant (same make/model/birth year/fuel/engine size), model_year_fuel (same make/model/birth year/fuel) or conflict (every candidate contradicted the vehicle’s other values, left missing)</td>
-<td style="text-align: left;">18.87%</td>
+<td style="text-align: left;">24.54%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a> · <a href="../../chapters/topics/vehicle-type.html#quality-type-approval">Quality</a></td>
 </tr>
 <tr class="even">
@@ -730,7 +730,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">40.86%</td>
+<td style="text-align: left;">40.57%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/backfill.html#method-other-attributes">Method</a></td>
 </tr>
 <tr class="even">
@@ -739,7 +739,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">BOOLEAN</td>
 <td style="text-align: left;">DVLA (VES)</td>
 <td style="text-align: left;">As returned by the DVLA Vehicle Enquiry Service</td>
-<td style="text-align: left;">98.49%</td>
+<td style="text-align: left;">98.43%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/dvla-record.html">Topic</a></td>
 </tr>
 <tr class="odd">
@@ -748,7 +748,7 @@ Table&nbsp;36.1: Vehicle type columns.
 <td style="text-align: left;">VARCHAR</td>
 <td style="text-align: left;">RACF (pipeline link)</td>
 <td style="text-align: left;">SMMT segment with the largest fleet among the linked RACF rows</td>
-<td style="text-align: left;">26.16%</td>
+<td style="text-align: left;">25.98%</td>
 <td style="text-align: left;"><a href="../../chapters/topics/racf.html#method-racf">Method</a></td>
 </tr>
 </tbody>
@@ -779,10 +779,10 @@ Table&nbsp;36.1: Vehicle type columns.
 <p><code>body_type</code> is present for 97% of vehicles and changes little with age (<a href="#fig-dd-vehicle-type" class="quarto-xref">Figure&nbsp;<span>36.1</span></a>). The vehicles without one are those whose model could not be matched and which have no type approval or test class to fall back on.</p>
 <p>The other harmonised columns depend on what their sources hold:</p>
 <ul>
-<li><strong><code>type_approval</code></strong> is rare for vehicles first used before 2000 (24%), because the DVLA rarely records a type approval category for them, and the backfill can only copy values that similar vehicles have. From the mid-2000s it is present for more than 90%.</li>
-<li><strong><code>test_class</code></strong> comes from the anonymised MOT data, so it is present only for vehicles that have been tested, or are like vehicles that have. Coverage falls for vehicles first used since 2023, which are too new for their first MOT test: 78% for 2025.</li>
+<li><strong><code>type_approval</code></strong> is rare for vehicles first used before 2000 (3%), because the DVLA rarely records a type approval category for them, and the backfill can only copy values that similar vehicles have. From the mid-2000s it is present for more than 90%.</li>
+<li><strong><code>test_class</code></strong> comes from the anonymised MOT data, so it is present only for vehicles that have been tested, or are like vehicles that have. Coverage falls for vehicles first used since 2023, which are too new for their first MOT test: 79% for 2025.</li>
 </ul>
-<p><code>typeApproval_DVLA</code> shares the pattern of every VES field, being present only where a VES record was found (<a href="dvla-status.html" class="quarto-xref"><span>Chapter 45</span></a>). <code>automatedVehicle_DVLA</code> is present only for some vehicles first used since 2021 (25% of those first used in 2025).</p>
+<p><code>typeApproval_DVLA</code> shares the pattern of every VES field, being present only where a VES record was found (<a href="dvla-status.html" class="quarto-xref"><span>Chapter 45</span></a>). <code>automatedVehicle_DVLA</code> is present only for some vehicles first used since 2021 (26% of those first used in 2025).</p>
 <p><code>smmt_type</code> is present for 74% of vehicles: it is blank for vehicles that are not cars, and for cars whose model could not be linked to the RACF fleet or has no SMMT segment there.</p>
 <div class="cell" data-layout-align="center">
 <div id="tbl-dd-vehicle-type-coverage" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
@@ -814,59 +814,59 @@ Table&nbsp;36.2: Share of vehicles with a value, by year of first use.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><code>body_type</code></td>
-<td style="text-align: right;">96.9%</td>
-<td style="text-align: right;">93.3%</td>
-<td style="text-align: right;">97.3%</td>
-<td style="text-align: right;">98.0%</td>
-<td style="text-align: right;">98.2%</td>
+<td style="text-align: right;">97.1%</td>
+<td style="text-align: right;">94.0%</td>
+<td style="text-align: right;">97.4%</td>
+<td style="text-align: right;">98.1%</td>
+<td style="text-align: right;">98.5%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>body_type_src</code></td>
-<td style="text-align: right;">96.9%</td>
-<td style="text-align: right;">93.3%</td>
-<td style="text-align: right;">97.3%</td>
-<td style="text-align: right;">98.0%</td>
-<td style="text-align: right;">98.2%</td>
+<td style="text-align: right;">97.1%</td>
+<td style="text-align: right;">94.0%</td>
+<td style="text-align: right;">97.4%</td>
+<td style="text-align: right;">98.1%</td>
+<td style="text-align: right;">98.5%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>test_class</code></td>
-<td style="text-align: right;">94.1%</td>
-<td style="text-align: right;">93.0%</td>
-<td style="text-align: right;">96.4%</td>
-<td style="text-align: right;">96.1%</td>
-<td style="text-align: right;">87.7%</td>
+<td style="text-align: right;">94.4%</td>
+<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">96.5%</td>
+<td style="text-align: right;">96.2%</td>
+<td style="text-align: right;">87.9%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>test_class_src</code></td>
-<td style="text-align: right;">94.1%</td>
-<td style="text-align: right;">93.0%</td>
-<td style="text-align: right;">96.4%</td>
-<td style="text-align: right;">96.1%</td>
-<td style="text-align: right;">87.7%</td>
+<td style="text-align: right;">94.4%</td>
+<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">96.5%</td>
+<td style="text-align: right;">96.2%</td>
+<td style="text-align: right;">88.0%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>test_class_ANON</code></td>
+<td style="text-align: right;">79.6%</td>
 <td style="text-align: right;">79.3%</td>
-<td style="text-align: right;">78.5%</td>
-<td style="text-align: right;">92.0%</td>
-<td style="text-align: right;">90.3%</td>
+<td style="text-align: right;">92.2%</td>
+<td style="text-align: right;">90.5%</td>
 <td style="text-align: right;">36.9%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>type_approval</code></td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">24.3%</td>
-<td style="text-align: right;">93.1%</td>
-<td style="text-align: right;">97.1%</td>
-<td style="text-align: right;">96.4%</td>
+<td style="text-align: right;">75.4%</td>
+<td style="text-align: right;">3.1%</td>
+<td style="text-align: right;">87.9%</td>
+<td style="text-align: right;">97.2%</td>
+<td style="text-align: right;">96.9%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>type_approval_src</code></td>
-<td style="text-align: right;">81.1%</td>
-<td style="text-align: right;">24.3%</td>
-<td style="text-align: right;">93.2%</td>
-<td style="text-align: right;">97.1%</td>
-<td style="text-align: right;">96.4%</td>
+<td style="text-align: right;">75.5%</td>
+<td style="text-align: right;">3.1%</td>
+<td style="text-align: right;">88.0%</td>
+<td style="text-align: right;">97.2%</td>
+<td style="text-align: right;">96.9%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>type_approval_check</code></td>
@@ -878,26 +878,26 @@ Table&nbsp;36.2: Share of vehicles with a value, by year of first use.
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>typeApproval_DVLA</code></td>
-<td style="text-align: right;">59.1%</td>
-<td style="text-align: right;">0.1%</td>
-<td style="text-align: right;">52.5%</td>
+<td style="text-align: right;">59.4%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">52.2%</td>
 <td style="text-align: right;">92.6%</td>
-<td style="text-align: right;">79.8%</td>
+<td style="text-align: right;">81.4%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>automatedVehicle_DVLA</code></td>
-<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">1.6%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
 <td style="text-align: right;">0.0%</td>
-<td style="text-align: right;">8.8%</td>
+<td style="text-align: right;">9.2%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>smmt_type</code></td>
-<td style="text-align: right;">73.8%</td>
-<td style="text-align: right;">65.6%</td>
-<td style="text-align: right;">78.1%</td>
-<td style="text-align: right;">79.9%</td>
+<td style="text-align: right;">74.0%</td>
+<td style="text-align: right;">65.9%</td>
+<td style="text-align: right;">78.3%</td>
+<td style="text-align: right;">80.1%</td>
 <td style="text-align: right;">64.5%</td>
 </tr>
 </tbody>

@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8e6b7d0e571bdf40580b256c781226ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8d16a7548b369d191570406802673ddf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -531,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../reports/suspected_dvla_mismatches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v05_20261214.parquet</span></a>
+ <span class="menu-text">Suspected DVSA–DVLA mismatches in annualised_with_ves_v06_20261217.parquet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -667,7 +667,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/fuel-engine/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/9939845/outputs/quality/data_quality_report.md">data quality report</a>.</p>
+<p>The sections below are written in the MOT-pipline repository, in <code>reports/topics/fuel-engine/</code>, and rendered from the latest pipeline build, so their numbers, tables and figures update when the pipeline is rerun. For the pipeline’s developers, the same sections are also assembled in pipeline-stage order into its <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/methodology.md">methodology</a> and <a href="https://github.com/CARS-Project/MOT-pipline/blob/75c9c42/outputs/quality/data_quality_report.md">data quality report</a>.</p>
 </div>
 </div>
 <p><a id="method-fuel"></a></p>
@@ -697,22 +697,22 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><code>dvsa</code></td>
 <td>DVSA fuel</td>
-<td>91,968,857</td>
+<td>91,583,388</td>
 </tr>
 <tr class="even">
 <td><code>dvla</code></td>
 <td>VES fuel (steps 1.1, 1.2 or 1.4)</td>
-<td>288,236</td>
+<td>272,270</td>
 </tr>
 <tr class="odd">
 <td><code>variant</code></td>
 <td>fuel from engine size (step 2)</td>
-<td>4,909</td>
+<td>5,140</td>
 </tr>
 <tr class="even">
 <td><code>model</code></td>
 <td>set to Electric by the make/model check</td>
-<td>447</td>
+<td>95</td>
 </tr>
 </tbody>
 </table>
@@ -731,41 +731,41 @@ ul.task-list li input[type="checkbox"] {
 <td>Electric</td>
 <td>Hybrid</td>
 <td>VES says hybrid</td>
-<td>31,450</td>
+<td>31,136</td>
 </tr>
 <tr class="even">
 <td>Electric</td>
 <td>Hybrid</td>
 <td>engine size</td>
-<td>3,854</td>
+<td>3,991</td>
 </tr>
 <tr class="odd">
 <td>Electric</td>
 <td>Petrol / Diesel</td>
 <td>VES fuel and engine size</td>
-<td>1,807</td>
+<td>1,540</td>
 </tr>
 <tr class="even">
 <td>Electric</td>
 <td>Petrol / Diesel</td>
 <td>engine size</td>
-<td>1,022</td>
+<td>1,112</td>
 </tr>
 <tr class="odd">
 <td>Fuel Cells</td>
 <td>Hybrid</td>
 <td>VES or engine size</td>
-<td>421</td>
+<td>416</td>
 </tr>
 <tr class="even">
 <td>Other</td>
 <td>a recorded fuel</td>
 <td>VES fuel</td>
-<td>254,377</td>
+<td>239,020</td>
 </tr>
 </tbody>
 </table>
-<p>The Electric and Fuel Cells changes are mostly Toyota, Lexus, Hyundai and Honda hybrids. DVSA fuel is never missing; 129,764 vehicles (0.14%) are “Other” in both sources.</p>
+<p>The Electric and Fuel Cells changes are mostly Toyota, Lexus, Hyundai and Honda hybrids. DVSA fuel is never missing; 144,791 vehicles (0.16%) are “Other” in both sources.</p>
 <p><a id="method-fuel-check"></a></p>
 </section>
 <section id="fuel-check-against-the-makemodel" class="level3">
@@ -788,37 +788,37 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><code>ok</code></td>
 <td>The fuel is at least 1% (<code>checks.rare_fuel_share</code>) of the make/model, or of the make/model in the vehicle’s birth year when that year has at least 100 vehicles</td>
-<td>88,759,116</td>
+<td>88,611,566</td>
 </tr>
 <tr class="even">
 <td><code>rare_conversion</code></td>
 <td>Rarer, and a plausible aftermarket change: a gas fuel (LPG, CNG, LNG, Gas, Gas Bi-Fuel, Gas Diesel) or Electric</td>
-<td>47,410</td>
+<td>47,370</td>
 </tr>
 <tr class="odd">
 <td><code>rare_for_model</code></td>
 <td>Rarer, any other fuel</td>
-<td>13,628</td>
+<td>13,507</td>
 </tr>
 <tr class="even">
 <td><code>corrected_electric</code></td>
 <td>A fuel with an engine on an electric-only make/model (at least 99% Electric, <code>checks.electric_model_share</code>), where the records disagree. <strong>Fuel is set to Electric</strong> (or back to Fuel Cells)</td>
-<td>447</td>
+<td>95</td>
 </tr>
 <tr class="odd">
 <td><code>implausible_for_model</code></td>
 <td>A fuel with an engine on an electric-only make/model that the records agree on. <strong>Kept</strong></td>
-<td>58</td>
+<td>57</td>
 </tr>
 <tr class="even">
 <td><code>unknown_fuel</code></td>
 <td>Fuel is “Other”</td>
-<td>129,764</td>
+<td>144,791</td>
 </tr>
 <tr class="odd">
 <td><code>no_reference</code></td>
 <td>No make/model, or fewer than 100 vehicles of it (<code>checks.min_model_vehicles</code>)</td>
-<td>4,401,898</td>
+<td>4,133,390</td>
 </tr>
 </tbody>
 </table>
@@ -831,8 +831,8 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong><code>rare_conversion</code>:</strong> LPG VAUXHALL ASTRA, LPG FORD TRANSIT, LPG VAUXHALL VECTRA and LPG TOYOTA AVENSIS. Many are factory or aftermarket conversions.</li>
 <li><strong><code>rare_for_model</code>:</strong> Petrol MERCEDES SPRINTER, Hybrid Electric (Clean) FORD FIESTA, Diesel FORD KA and Petrol MERCEDES VITO. These are genuine but uncommon variants, or make/model cleaning merges.</li>
-<li><strong><code>corrected_electric</code>:</strong> LEAPMOTOR B10, BMW IX, AUDI E-TRON and AUDI Q4: vehicles recorded by DVSA as Electric whose VES record, for another vehicle of the same make and year, said petrol or diesel.</li>
-<li><strong><code>implausible_for_model</code>:</strong> usually make/model cleaning errors, which go into the overrides file once reviewed (<a href="../../chapters/topics/make-model.html#method-reviewed-decisions">Reviewed decisions and the review list</a>). The largest in this build are NISSAN LEAF recorded as Hybrid Electric (Clean) (10 vehicles, born 2011–2018), AUDI Q4 recorded as Hybrid Electric (Clean) (8 vehicles, born 2023–2024) and MERCEDES EQC CLASS recorded as Diesel (3 vehicles, born 2021–2021).</li>
+<li><strong><code>corrected_electric</code>:</strong> LEAPMOTOR B10, LOTUS ELETRE, AUDI Q4 and MERCEDES EQC CLASS: vehicles recorded by DVSA as Electric whose VES record, for another vehicle of the same make and year, said petrol or diesel.</li>
+<li><strong><code>implausible_for_model</code>:</strong> usually make/model cleaning errors, which go into the overrides file once reviewed (<a href="../../chapters/topics/make-model.html#method-reviewed-decisions">Reviewed decisions and the review list</a>). The largest in this build are NISSAN LEAF recorded as Hybrid Electric (Clean) (10 vehicles, born 2011–2018), AUDI Q4 recorded as Hybrid Electric (Clean) (9 vehicles, born 2023–2024) and MERCEDES EQC CLASS recorded as Diesel (3 vehicles, born 2021–2021).</li>
 </ul>
 <p><a id="method-engine-size"></a></p>
 </section>
@@ -856,27 +856,27 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>dvsa</code></td>
-<td>77,259,118</td>
+<td>77,170,935</td>
 </tr>
 <tr class="even">
 <td><code>dvla</code></td>
-<td>10,153,552</td>
+<td>10,077,112</td>
 </tr>
 <tr class="odd">
 <td><code>no_engine</code></td>
-<td>2,743,240</td>
+<td>2,742,239</td>
 </tr>
 <tr class="even">
 <td><code>model_year_fuel</code></td>
-<td>2,298,821</td>
+<td>2,072,955</td>
 </tr>
 <tr class="odd">
 <td><code>model_fuel</code></td>
-<td>82,990</td>
+<td>78,743</td>
 </tr>
 <tr class="even">
 <td>missing</td>
-<td>814,600</td>
+<td>808,792</td>
 </tr>
 </tbody>
 </table>
@@ -898,26 +898,26 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><code>engine_removed</code></td>
 <td>Electric or Fuel Cells, with a recorded engine size that was replaced by 0</td>
-<td>1,131</td>
+<td>842</td>
 </tr>
 <tr class="even">
 <td><code>zero_replaced</code></td>
 <td>A fuel with an engine, recorded as 0cc, filled by steps 3–4</td>
-<td>10,990</td>
+<td>14,630</td>
 </tr>
 <tr class="odd">
 <td><code>missing</code></td>
 <td>A fuel with an engine and still no engine size</td>
-<td>774,533</td>
+<td>769,323</td>
 </tr>
 <tr class="even">
 <td><code>ok</code></td>
 <td>Everything else</td>
-<td>92,565,667</td>
+<td>92,165,981</td>
 </tr>
 </tbody>
 </table>
-<p>The most common make/models with a removed engine size are MITSUBISHI I-MIEV, PEUGEOT PARTNER, BMW IX and AUDI E-TRON. Of the vehicles still <code>missing</code>, 655,233 are diesel; these are mostly tractors and plant with no model, so there is nothing to backfill from.</p>
+<p>The most common make/models with a removed engine size are MITSUBISHI I-MIEV, TOYOTA PRIUS, PEUGEOT PARTNER and REVA G-WIZ. Of the vehicles still <code>missing</code>, 648,043 are diesel; these are mostly tractors and plant with no model, so there is nothing to backfill from.</p>
 <p><a id="method-plug-in-hybrids"></a></p>
 </section>
 <section id="plug-in-hybrids-the-dft-fuel-detail" class="level3">
@@ -993,11 +993,11 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>dft_model</code></td>
-<td>49,216,541</td>
+<td>49,104,537</td>
 </tr>
 <tr class="even">
 <td><code>dft_genmodel</code></td>
-<td>38,964,874</td>
+<td>38,937,419</td>
 </tr>
 <tr class="odd">
 <td><code>ambiguous_model</code></td>
@@ -1005,19 +1005,19 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><code>ambiguous_genmodel</code></td>
-<td>244,330</td>
+<td>244,315</td>
 </tr>
 <tr class="odd">
 <td><code>no_reference</code></td>
-<td>4,793,047</td>
+<td>4,516,845</td>
 </tr>
 <tr class="even">
 <td>no fuel group</td>
-<td>133,528</td>
+<td>147,659</td>
 </tr>
 </tbody>
 </table>
-<p><code>fuel_DFT</code> is written for 94.5% of in-scope vehicles and is kept as DfT writes it, in upper case, so it is always clear which column a value came from.</p>
+<p><code>fuel_DFT</code> is written for 94.7% of in-scope vehicles and is kept as DfT writes it, in upper case, so it is always clear which column a value came from.</p>
 <p>The harmonised <code>fuel</code> is then replaced <strong>only</strong> for the three plug-in fuels, and only when the vehicle has an engine size above 0: a plug-in hybrid has both an engine and a plug, so a “plug-in hybrid” with no engine contradicts itself and keeps its recorded fuel. <code>fuel_src</code> becomes <code>dft</code> where the replacement was made.</p>
 <table class="caption-top table">
 <thead>
@@ -1029,24 +1029,24 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>Plug-in Hybrid Electric (Petrol)</code></td>
-<td>1,062,982</td>
+<td>1,062,994</td>
 </tr>
 <tr class="even">
 <td><code>Plug-in Hybrid Electric (Diesel)</code></td>
-<td>11,080</td>
+<td>11,082</td>
 </tr>
 <tr class="odd">
 <td><code>Range Extended Electric</code></td>
-<td>15,810</td>
+<td>15,807</td>
 </tr>
 <tr class="even">
 <td>plug-in in DfT but no engine size, so not replaced</td>
-<td>170</td>
+<td>168</td>
 </tr>
 </tbody>
 </table>
 <p>Nothing else is overwritten: a full hybrid that DfT confirms as a full hybrid keeps the fuel it already had, and <code>fuel_check</code> (<a href="#method-fuel-check">Fuel check against the make/model</a>) still describes the fuel as it was before this step. <code>fuel_simple</code> gains a sixth group, <code>Plug-in Hybrid Electric</code>, so the distinction is visible in every summary that uses it; the churn tables use the same six groups (<a href="../../chapters/topics/churn.html#method-churn-population">Population and definitions</a>).</p>
-<p><strong>What this does not do.</strong> The DfT fuel is a property of the make, model and variant, not of the individual vehicle, so a vehicle whose model text was matched to the wrong model string takes the wrong fuel with it. The match is only as good as <a href="../../chapters/topics/make-model.html#method-make-model">Make and model</a>, and <code>model_confidence</code> is the guide to that. Nor can it find a plug-in hybrid whose make/model DfT does not record at all (<code>no_reference</code>), or one of an ambiguous generic model: those vehicles are undercounted as ordinary hybrids, which makes 1,089,872 a lower bound on the plug-in fleet.</p>
+<p><strong>What this does not do.</strong> The DfT fuel is a property of the make, model and variant, not of the individual vehicle, so a vehicle whose model text was matched to the wrong model string takes the wrong fuel with it. The match is only as good as <a href="../../chapters/topics/make-model.html#method-make-model">Make and model</a>, and <code>model_confidence</code> is the guide to that. Nor can it find a plug-in hybrid whose make/model DfT does not record at all (<code>no_reference</code>), or one of an ambiguous generic model: those vehicles are undercounted as ordinary hybrids, which makes 1,089,883 a lower bound on the plug-in fleet.</p>
 <p><a id="method-derived-fields"></a></p>
 </section>
 <section id="derived-fields" class="level3">
@@ -1123,25 +1123,25 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
 <td style="text-align: left;">dft</td>
-<td style="text-align: right;">1,055,403</td>
+<td style="text-align: right;">1,055,405</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Petrol</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">232,014</td>
+<td style="text-align: right;">216,910</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">31,156</td>
+<td style="text-align: right;">30,843</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">19,257</td>
+<td style="text-align: right;">19,151</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
@@ -1159,85 +1159,85 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
 <td style="text-align: left;">dft</td>
-<td style="text-align: right;">6,035</td>
+<td style="text-align: right;">6,034</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">variant</td>
-<td style="text-align: right;">3,771</td>
+<td style="text-align: right;">3,908</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Electric Diesel</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">2,358</td>
+<td style="text-align: right;">2,362</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
 <td style="text-align: left;">dft</td>
-<td style="text-align: right;">1,516</td>
+<td style="text-align: right;">1,527</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">Petrol</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">1,091</td>
+<td style="text-align: right;">858</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
-<td style="text-align: left;">Diesel</td>
-<td style="text-align: left;">dvla</td>
-<td style="text-align: right;">716</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">770</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
-<td style="text-align: left;">Petrol</td>
-<td style="text-align: left;">variant</td>
-<td style="text-align: right;">697</td>
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">682</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Fuel Cells</td>
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">396</td>
+<td style="text-align: right;">390</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">Range Extended Electric</td>
 <td style="text-align: left;">dft</td>
-<td style="text-align: right;">387</td>
+<td style="text-align: right;">384</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Diesel</td>
+<td style="text-align: left;">variant</td>
+<td style="text-align: right;">342</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electric</td>
+<td style="text-align: left;">Electric Diesel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">293</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Diesel</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">368</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Electric</td>
-<td style="text-align: left;">Diesel</td>
-<td style="text-align: left;">variant</td>
-<td style="text-align: right;">325</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Electric</td>
-<td style="text-align: left;">Electric Diesel</td>
-<td style="text-align: left;">dvla</td>
-<td style="text-align: right;">294</td>
+<td style="text-align: right;">253</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Gas Bi-Fuel</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">230</td>
+<td style="text-align: right;">209</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
 <td style="text-align: left;">dft</td>
-<td style="text-align: right;">155</td>
+<td style="text-align: right;">157</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
@@ -1249,19 +1249,19 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">model</td>
-<td style="text-align: right;">77</td>
+<td style="text-align: right;">75</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Gas</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">76</td>
+<td style="text-align: right;">62</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">Gas Bi-Fuel</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">47</td>
+<td style="text-align: right;">41</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other</td>
@@ -1285,7 +1285,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Fuel Cells</td>
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">variant</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Other</td>
@@ -1297,37 +1297,37 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Fuel Cells</td>
-<td style="text-align: left;">Petrol</td>
-<td style="text-align: left;">dvla</td>
-<td style="text-align: right;">12</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Fuel Cells</td>
 <td style="text-align: left;">Petrol</td>
 <td style="text-align: left;">variant</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Range Extended Electric</td>
 <td style="text-align: left;">dft</td>
 <td style="text-align: right;">11</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Petrol</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">10</td>
+</tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">Gas</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">LPG</td>
 <td style="text-align: left;">dvla</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Fuel Cells</td>
@@ -1336,22 +1336,22 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Fuel Cells</td>
-<td style="text-align: left;">Gas Bi-Fuel</td>
-<td style="text-align: left;">dvla</td>
-<td style="text-align: right;">3</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: left;">Steam</td>
 <td style="text-align: left;">dvla</td>
 <td style="text-align: right;">3</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">Petrol</td>
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">model</td>
 <td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuel Cells</td>
+<td style="text-align: left;">Gas Bi-Fuel</td>
+<td style="text-align: left;">dvla</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
@@ -1433,9 +1433,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">CNG</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">208</td>
+<td style="text-align: right;">207</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -1443,19 +1443,19 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Diesel</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">12</td>
-<td style="text-align: right;">2,560,343</td>
-<td style="text-align: right;">30,933,627</td>
+<td style="text-align: right;">2,482,223</td>
+<td style="text-align: right;">30,915,521</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">5,416</td>
+<td style="text-align: right;">5,317</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
-<td style="text-align: right;">447</td>
+<td style="text-align: right;">95</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">304,756</td>
-<td style="text-align: right;">2,434,606</td>
-<td style="text-align: right;">3,328</td>
+<td style="text-align: right;">303,430</td>
+<td style="text-align: right;">2,435,106</td>
+<td style="text-align: right;">3,501</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -1463,8 +1463,8 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Electric Diesel</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">634</td>
-<td style="text-align: right;">142,124</td>
+<td style="text-align: right;">633</td>
+<td style="text-align: right;">142,127</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1,308</td>
 <td style="text-align: right;">0</td>
@@ -1476,16 +1476,16 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">31</td>
 <td style="text-align: right;">56</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">20</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Gas</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">10,209</td>
+<td style="text-align: right;">9,677</td>
 <td style="text-align: right;">1,347</td>
-<td style="text-align: right;">540</td>
+<td style="text-align: right;">525</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -1493,9 +1493,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Gas Bi-Fuel</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">1,593</td>
-<td style="text-align: right;">10,951</td>
-<td style="text-align: right;">12,043</td>
+<td style="text-align: right;">1,434</td>
+<td style="text-align: right;">10,944</td>
+<td style="text-align: right;">12,005</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -1503,9 +1503,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Gas Diesel</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2,078</td>
+<td style="text-align: right;">2,028</td>
 <td style="text-align: right;">80</td>
-<td style="text-align: right;">136</td>
+<td style="text-align: right;">135</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -1513,10 +1513,10 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">26</td>
-<td style="text-align: right;">36,573</td>
-<td style="text-align: right;">3,513,628</td>
+<td style="text-align: right;">36,389</td>
+<td style="text-align: right;">3,513,530</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2,142</td>
+<td style="text-align: right;">2,135</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
@@ -1533,9 +1533,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">LPG</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3,556</td>
-<td style="text-align: right;">17,784</td>
-<td style="text-align: right;">31,058</td>
+<td style="text-align: right;">3,066</td>
+<td style="text-align: right;">17,882</td>
+<td style="text-align: right;">30,900</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -1547,16 +1547,16 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">129,764</td>
+<td style="text-align: right;">144,791</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Petrol</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">1,478,234</td>
-<td style="text-align: right;">50,615,580</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">1,291,482</td>
+<td style="text-align: right;">50,485,628</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">4,315</td>
+<td style="text-align: right;">4,300</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
@@ -1564,7 +1564,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">25</td>
-<td style="text-align: right;">10,970</td>
+<td style="text-align: right;">10,972</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">85</td>
 <td style="text-align: right;">0</td>
@@ -1573,10 +1573,10 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">167</td>
-<td style="text-align: right;">1,062,579</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">1,062,592</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">236</td>
+<td style="text-align: right;">234</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
@@ -1584,7 +1584,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">15,782</td>
+<td style="text-align: right;">15,779</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">28</td>
 <td style="text-align: right;">0</td>
@@ -1593,10 +1593,10 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Steam</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3,682</td>
+<td style="text-align: right;">2,788</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">82</td>
+<td style="text-align: right;">80</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
@@ -1626,31 +1626,31 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">dft_model</td>
-<td style="text-align: right;">49,216,541</td>
-<td style="text-align: right;">49,216,541</td>
-<td style="text-align: right;">966,221</td>
+<td style="text-align: right;">49,104,537</td>
+<td style="text-align: right;">49,104,537</td>
+<td style="text-align: right;">966,225</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">dft_genmodel</td>
-<td style="text-align: right;">38,964,874</td>
-<td style="text-align: right;">38,964,874</td>
-<td style="text-align: right;">123,651</td>
+<td style="text-align: right;">38,937,419</td>
+<td style="text-align: right;">38,937,419</td>
+<td style="text-align: right;">123,658</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">no_reference</td>
-<td style="text-align: right;">4,793,047</td>
+<td style="text-align: right;">4,516,845</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">ambiguous_genmodel</td>
-<td style="text-align: right;">244,330</td>
+<td style="text-align: right;">244,315</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">(no fuel group)</td>
-<td style="text-align: right;">133,528</td>
+<td style="text-align: right;">147,659</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
@@ -1696,31 +1696,31 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">BATTERY ELECTRIC</td>
 <td style="text-align: left;">dft_model</td>
-<td style="text-align: right;">2,271,333</td>
+<td style="text-align: right;">2,271,438</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">(none)</td>
 <td style="text-align: left;">no_reference</td>
-<td style="text-align: right;">317,680</td>
+<td style="text-align: right;">316,540</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: left;">BATTERY ELECTRIC</td>
 <td style="text-align: left;">dft_genmodel</td>
-<td style="text-align: right;">154,124</td>
+<td style="text-align: right;">154,154</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric Diesel</td>
 <td style="text-align: left;">HYBRID ELECTRIC (DIESEL)</td>
 <td style="text-align: left;">dft_model</td>
-<td style="text-align: right;">127,881</td>
+<td style="text-align: right;">127,885</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric Diesel</td>
 <td style="text-align: left;">(none)</td>
 <td style="text-align: left;">ambiguous_genmodel</td>
-<td style="text-align: right;">11,219</td>
+<td style="text-align: right;">11,218</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric Diesel</td>
@@ -1732,7 +1732,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Electric Diesel</td>
 <td style="text-align: left;">(none)</td>
 <td style="text-align: left;">no_reference</td>
-<td style="text-align: right;">763</td>
+<td style="text-align: right;">762</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric Diesel</td>
@@ -1750,7 +1750,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Fuel Cells</td>
 <td style="text-align: left;">(none)</td>
 <td style="text-align: left;">no_reference</td>
-<td style="text-align: right;">71</td>
+<td style="text-align: right;">75</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Fuel Cells</td>
@@ -1768,31 +1768,31 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">HYBRID ELECTRIC (PETROL)</td>
 <td style="text-align: left;">dft_model</td>
-<td style="text-align: right;">2,670,627</td>
+<td style="text-align: right;">2,670,612</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">HYBRID ELECTRIC (PETROL)</td>
 <td style="text-align: left;">dft_genmodel</td>
-<td style="text-align: right;">570,536</td>
+<td style="text-align: right;">570,303</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">(none)</td>
 <td style="text-align: left;">ambiguous_genmodel</td>
-<td style="text-align: right;">233,111</td>
+<td style="text-align: right;">233,097</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">(none)</td>
 <td style="text-align: left;">no_reference</td>
-<td style="text-align: right;">78,080</td>
+<td style="text-align: right;">78,055</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (PETROL)</td>
 <td style="text-align: left;">dft_model</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
@@ -1804,7 +1804,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
 <td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (DIESEL)</td>
 <td style="text-align: left;">dft_model</td>
-<td style="text-align: right;">10,484</td>
+<td style="text-align: right;">10,486</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
@@ -1816,19 +1816,19 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
 <td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (PETROL)</td>
 <td style="text-align: left;">dft_model</td>
-<td style="text-align: right;">950,237</td>
+<td style="text-align: right;">950,239</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
 <td style="text-align: left;">PLUG-IN HYBRID ELECTRIC (PETROL)</td>
 <td style="text-align: left;">dft_genmodel</td>
-<td style="text-align: right;">112,745</td>
+<td style="text-align: right;">112,755</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Range Extended Electric</td>
 <td style="text-align: left;">RANGE EXTENDED ELECTRIC</td>
 <td style="text-align: left;">dft_genmodel</td>
-<td style="text-align: right;">10,310</td>
+<td style="text-align: right;">10,307</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Range Extended Electric</td>
@@ -1864,119 +1864,119 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">CNG</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">221</td>
+<td style="text-align: right;">219</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Diesel</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">655,233</td>
-<td style="text-align: right;">32,833,767</td>
-<td style="text-align: right;">10,398</td>
+<td style="text-align: right;">648,043</td>
+<td style="text-align: right;">32,740,985</td>
+<td style="text-align: right;">14,045</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Electric</td>
-<td style="text-align: right;">1,103</td>
+<td style="text-align: right;">809</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2,742,034</td>
+<td style="text-align: right;">2,741,323</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric Diesel</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">579</td>
-<td style="text-align: right;">143,485</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">572</td>
+<td style="text-align: right;">143,496</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Fuel Cells</td>
-<td style="text-align: right;">28</td>
+<td style="text-align: right;">33</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">75</td>
+<td style="text-align: right;">74</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Gas</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">1,568</td>
-<td style="text-align: right;">10,528</td>
+<td style="text-align: right;">2,114</td>
+<td style="text-align: right;">9,435</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Gas Bi-Fuel</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">190</td>
-<td style="text-align: right;">24,367</td>
-<td style="text-align: right;">30</td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">23,953</td>
+<td style="text-align: right;">121</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Gas Diesel</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">960</td>
-<td style="text-align: right;">1,334</td>
+<td style="text-align: right;">1,027</td>
+<td style="text-align: right;">1,216</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric (Clean)</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">46,326</td>
-<td style="text-align: right;">3,506,007</td>
-<td style="text-align: right;">36</td>
+<td style="text-align: right;">42,136</td>
+<td style="text-align: right;">3,509,938</td>
+<td style="text-align: right;">6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">LNG</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">103</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">102</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">LPG</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">521</td>
-<td style="text-align: right;">51,874</td>
+<td style="text-align: right;">496</td>
+<td style="text-align: right;">51,349</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">129,764</td>
+<td style="text-align: right;">144,791</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Petrol</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">69,156</td>
-<td style="text-align: right;">52,028,507</td>
-<td style="text-align: right;">486</td>
+<td style="text-align: right;">74,625</td>
+<td style="text-align: right;">51,706,359</td>
+<td style="text-align: right;">445</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Plug-in Hybrid Electric (Diesel)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">11,080</td>
+<td style="text-align: right;">11,082</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Plug-in Hybrid Electric (Petrol)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">1,062,950</td>
-<td style="text-align: right;">32</td>
+<td style="text-align: right;">1,062,987</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Range Extended Electric</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">15,807</td>
+<td style="text-align: right;">15,804</td>
 <td style="text-align: right;">3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Steam</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">3,764</td>
+<td style="text-align: right;">2,868</td>
 <td style="text-align: right;">0</td>
 </tr>
 </tbody>
@@ -2018,17 +2018,17 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Diesel</td>
-<td style="text-align: right;">655,233</td>
+<td style="text-align: right;">648,043</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">6,608</td>
-<td style="text-align: right;">19,551</td>
-<td style="text-align: right;">31,978,186</td>
-<td style="text-align: right;">839,820</td>
+<td style="text-align: right;">6,166</td>
+<td style="text-align: right;">17,901</td>
+<td style="text-align: right;">31,899,141</td>
+<td style="text-align: right;">831,822</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Electric</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2,743,137</td>
+<td style="text-align: right;">2,742,132</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
@@ -2036,30 +2036,30 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Hybrid Electric</td>
-<td style="text-align: right;">46,905</td>
+<td style="text-align: right;">42,708</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">50</td>
-<td style="text-align: right;">152</td>
-<td style="text-align: right;">3,649,281</td>
-<td style="text-align: right;">47</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">3,653,191</td>
+<td style="text-align: right;">48</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">43,306</td>
-<td style="text-align: right;">103</td>
-<td style="text-align: right;">2,941</td>
-<td style="text-align: right;">1,693</td>
-<td style="text-align: right;">171,874</td>
-<td style="text-align: right;">5,413</td>
+<td style="text-align: right;">43,416</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">2,951</td>
+<td style="text-align: right;">2,693</td>
+<td style="text-align: right;">183,664</td>
+<td style="text-align: right;">5,280</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Petrol</td>
-<td style="text-align: right;">69,156</td>
+<td style="text-align: right;">74,625</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">429,316</td>
-<td style="text-align: right;">2,418,501</td>
-<td style="text-align: right;">49,167,449</td>
-<td style="text-align: right;">13,727</td>
+<td style="text-align: right;">418,440</td>
+<td style="text-align: right;">2,314,893</td>
+<td style="text-align: right;">48,961,599</td>
+<td style="text-align: right;">11,872</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Plug-in Hybrid Electric</td>
@@ -2067,7 +2067,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: right;">2</td>
-<td style="text-align: right;">1,089,858</td>
+<td style="text-align: right;">1,089,869</td>
 <td style="text-align: right;">3</td>
 </tr>
 </tbody>
